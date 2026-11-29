@@ -38,6 +38,8 @@ export class HTMLCanvasUtility {
     /**
      * Asserts that `input` is an {@link HTMLCanvasElement}.
      *
+     * @see {@link HTMLCanvasUtility.isHTMLCanvasElement}
+     *
      * @param {unknown} input
      * @param {string} [message]
      *
