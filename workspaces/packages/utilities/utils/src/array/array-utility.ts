@@ -2,7 +2,7 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
-import {IndexRangeError, LengthRangeError, PrimitiveTypeError, StaticInstanceError, throwError} from '../error';
+import { IndexRangeError, LengthRangeError, PrimitiveTypeError, StaticInstanceError, throwError } from '../error';
 import { NumberUtility } from '../number';
 
 /**
@@ -306,5 +306,28 @@ export class ArrayUtility {
         }
     }
 
-    // TODO - trimArray(array, length)
+    /**
+     * Trims `input` to `targetLength`.
+     *
+     * @see {@link ArrayUtility.assertArray}
+     * @see {@link NumberUtility.assertPositiveInteger}
+     * @see {@link NumberUtility.assertLTE}
+     *
+     * @param {unknown[]} input
+     * @param {number} targetLength
+     *
+     * @returns {unknown[]}
+     *
+     * @throws {PrimitiveTypeError} When `input` is not an array.
+     * @throws {PrimitiveTypeError} When `targetLength` is not zero or a positive integer.
+     * @throws {ValueRangeError} When `targetLength` is greater than {@link ArrayUtility.MAX_LENGTH}.
+     *
+     * @public
+     */
+    public static trimArray(input: unknown[], targetLength: number): unknown[] {
+        ArrayUtility.assertArray(input, 'input must be an array.');
+        NumberUtility.assertPositiveInteger(targetLength, true, 'targetLength must be zero or a positive integer.');
+        NumberUtility.assertLTE(targetLength, ArrayUtility.MAX_LENGTH, 'targetLength must be less than or equal to ArrayUtility.MAX_LENGTH.');
+        return input.slice(0, targetLength);
+    }
 }
