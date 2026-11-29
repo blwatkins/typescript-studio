@@ -2,7 +2,7 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
-import { LengthRangeError, PrimitiveTypeError, StaticInstanceError, throwError } from '../error';
+import {IndexRangeError, LengthRangeError, PrimitiveTypeError, StaticInstanceError, throwError} from '../error';
 import { NumberUtility } from '../number';
 
 /**
@@ -143,8 +143,8 @@ export class ArrayUtility {
      * @public
      */
     public static hasMinLength(input: unknown[], minLength: number): boolean {
-        ArrayUtility.assertArray(input);
-        NumberUtility.assertPositiveInteger(minLength, true);
+        ArrayUtility.assertArray(input, 'input must be an array.');
+        NumberUtility.assertPositiveInteger(minLength, true, 'minLength must be zero or a positive integer.');
         return input.length >= minLength;
     }
 
@@ -186,8 +186,8 @@ export class ArrayUtility {
      * @public
      */
     public static hasMaxLength(input: unknown[], maxLength: number): boolean {
-        ArrayUtility.assertArray(input);
-        NumberUtility.assertPositiveInteger(maxLength, true);
+        ArrayUtility.assertArray(input, 'input must be an array.');
+        NumberUtility.assertPositiveInteger(maxLength, true, 'maxLength must be zero or a positive integer.');
         return input.length <= maxLength;
     }
 
@@ -229,8 +229,8 @@ export class ArrayUtility {
      * @public
      */
     public static hasLength(input: unknown[], length: number): boolean {
-        ArrayUtility.assertArray(input);
-        NumberUtility.assertPositiveInteger(length, true);
+        ArrayUtility.assertArray(input, 'input must be an array.');
+        NumberUtility.assertPositiveInteger(length, true, 'length must be zero or a positive integer.');
         return input.length === length;
     }
 
@@ -257,7 +257,54 @@ export class ArrayUtility {
         }
     }
 
-    // TODO - isValidIndex
-    // TODO - assertValidIndex
+    /**
+     * Is `index` a valid index for `array`?
+     *
+     * @see {@link NumberUtility.assertPositiveInteger}
+     * @see {@link NumberUtility.assertLTE}
+     * @see {@link ArrayUtility.assertArray}
+     *
+     * @param {number} index
+     * @param {unknown[]} array
+     *
+     * @returns {boolean}
+     *
+     * @throws {PrimitiveTypeError} When `index` is not zero or a positive integer.
+     * @throws {ValueRangeError} When `index` is greater than {@link ArrayUtility.MAX_LENGTH}.
+     * @throws {PrimitiveTypeError} When `array` is not an array.
+     *
+     * @public
+     */
+    public static isValidIndex(index: number, array: unknown[]): boolean {
+        NumberUtility.assertPositiveInteger(index, true, 'index must be zero or a positive integer.');
+        NumberUtility.assertLTE(index, ArrayUtility.MAX_LENGTH, 'index must be less than or equal to ArrayUtility.MAX_LENGTH.');
+        ArrayUtility.assertArray(array, 'array must be an array.');
+        return index < array.length && Object.hasOwn(array, index);
+    }
+
+    /**
+     * Assert that `index` is a valid index for `array`.
+     *
+     * @see {@link ArrayUtility.isValidIndex}
+     *
+     * @param {number} index
+     * @param {unknown[]} array
+     * @param {string} [message]
+     *
+     * @returns {void}
+     *
+     * @throws {PrimitiveTypeError} When `index` is not zero or a positive integer.
+     * @throws {ValueRangeError} When `index` is greater than {@link ArrayUtility.MAX_LENGTH}.
+     * @throws {PrimitiveTypeError} When `array` is not an array.
+     * @throws {IndexRangeError} When `index` is not a valid index for `array`.
+     *
+     * @public
+     */
+    public static assertValidIndex(index: number, array: unknown[], message?: string): void {
+        if (!ArrayUtility.isValidIndex(index, array)) {
+            throwError(IndexRangeError, 'Expected index to be a valid index for array.', message);
+        }
+    }
+
     // TODO - trimArray(array, length)
 }
