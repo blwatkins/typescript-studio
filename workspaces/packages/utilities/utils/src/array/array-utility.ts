@@ -149,7 +149,7 @@ export class ArrayUtility {
     }
 
     /**
-     * Assers that `input` has a length greater than or equal to `minLength`.
+     * Asserts that `input` has a length greater than or equal to `minLength`.
      *
      * @param {unknown[]} input
      * @param {number} minLength
@@ -192,7 +192,7 @@ export class ArrayUtility {
     }
 
     /**
-     * Assers that `input` has a length less than or equal to `maxLength`.
+     * Asserts that `input` has a length less than or equal to `maxLength`.
      *
      * @param {unknown[]} input
      * @param {number} maxLength
