@@ -2,8 +2,12 @@
  * Copyright (c) 2024-2026 Brittni Watkins. All rights reserved.
  */
 
-import { PrimitiveTypeError, StaticInstanceError } from '../error';
+import { LengthRangeError, PrimitiveTypeError, StaticInstanceError, throwError } from '../error';
+import { NumberUtility } from '../number';
 
+/**
+ * Regular expressions for validating strings.
+ */
 const regularExpressions = {
     singleLineLowercase: /^[^\s\p{Lu}]+(?:\u0020[^\s\p{Lu}]+)*$/u,
     singleLineUppercase: /^[^\s\p{Ll}]+(?:\u0020[^\s\p{Ll}]+)*$/u,
@@ -14,6 +18,8 @@ const regularExpressions = {
 
 /**
  * Static properties and methods for validating strings and string types.
+ *
+ * This class is static and cannot be instantiated.
  */
 export class StringUtility {
     /**
@@ -339,10 +345,53 @@ export class StringUtility {
         }
     }
 
-    // TODO - hasMinLength
+    /**
+     * Does `input` have a length greater than or equal to `minLength`?
+     *
+     * @see {StringUtility.assertString}
+     * @see {@link NumberUtility.assertPositiveInteger}
+     *
+     * @param {string} input
+     * @param {number} minLength
+     *
+     * @returns {boolean}
+     *
+     * @throws {PrimitiveTypeError} When `input` is not a string.
+     * @throws {PrimitiveTypeError} When `minLength` is not a positive integer or zero.
+     *
+     * @public
+     */
+    public static hasMinLength(input: string, minLength: number): boolean {
+        StringUtility.assertString(input, 'input must be a string.');
+        NumberUtility.assertPositiveInteger(minLength, true, 'minLength must be a positive integer or zero.');
+        return input.length >= minLength;
+    }
+
+    /**
+     * Asserts that `input` has a length greater than or equal to `minLength`.
+     *
+     * @see {StringUtility.hasMinLength}
+     *
+     * @param {string} input
+     * @param {number} minLength
+     * @param {string} [message]
+     *
+     * @returns {void}
+     *
+     * @throws {PrimitiveTypeError} When `input` is not a string.
+     * @throws {PrimitiveTypeError} When `minLength` is not a positive integer or zero.
+     * @throws {LengthRangeError} When `input` does not have a length greater than or equal to `minLength`.
+     *
+     * @public
+     */
+    public static assertMinLength(input: string, minLength: number, message?: string): void {
+        if (!StringUtility.hasMinLength(input, minLength)) {
+            throwError(LengthRangeError, 'Expected input to meet minimum length requirements.', message);
+        }
+    }
+
     // TODO - hasMaxLength
     // TODO - hasLength
-    // TODO - assertMinLength
     // TODO - assertMaxLength
     // TODO - assertLength
     // TODO - trimString(string, length)
