@@ -138,13 +138,13 @@ export class ArrayUtility {
      * @returns {boolean}
      *
      * @throws {PrimitiveTypeError} When `input` is not an array.
-     * @throws {PrimitiveTypeError} When `minLength` is not zero or a positive integer.
+     * @throws {PrimitiveTypeError} When `minLength` is not a positive integer or zero.
      *
      * @public
      */
     public static hasMinLength(input: unknown[], minLength: number): boolean {
         ArrayUtility.assertArray(input, 'input must be an array.');
-        NumberUtility.assertPositiveInteger(minLength, true, 'minLength must be zero or a positive integer.');
+        NumberUtility.assertPositiveInteger(minLength, true, 'minLength must be a positive integer or zero.');
         return input.length >= minLength;
     }
 
@@ -158,7 +158,7 @@ export class ArrayUtility {
      * @returns {void}
      *
      * @throws {PrimitiveTypeError} When `input` is not an array.
-     * @throws {PrimitiveTypeError} When `minLength` is not zero or a positive integer.
+     * @throws {PrimitiveTypeError} When `minLength` is not a positive integer or zero.
      * @throws {LengthRangeError} When `input` does not have a length greater than or equal to `minLength`.
      *
      * @public
@@ -181,13 +181,13 @@ export class ArrayUtility {
      * @returns {boolean}
      *
      * @throws {PrimitiveTypeError} When `input` is not an array.
-     * @throws {PrimitiveTypeError} When `maxLength` is not zero or a positive integer.
+     * @throws {PrimitiveTypeError} When `maxLength` is not a positive integer or zero.
      *
      * @public
      */
     public static hasMaxLength(input: unknown[], maxLength: number): boolean {
         ArrayUtility.assertArray(input, 'input must be an array.');
-        NumberUtility.assertPositiveInteger(maxLength, true, 'maxLength must be zero or a positive integer.');
+        NumberUtility.assertPositiveInteger(maxLength, true, 'maxLength must be a positive integer or zero.');
         return input.length <= maxLength;
     }
 
@@ -201,7 +201,7 @@ export class ArrayUtility {
      * @returns {void}
      *
      * @throws {PrimitiveTypeError} When `input` is not an array.
-     * @throws {PrimitiveTypeError} When `maxLength` is not zero or a positive integer.
+     * @throws {PrimitiveTypeError} When `maxLength` is not a positive integer or zero.
      * @throws {LengthRangeError} When `input` does not have a length less than or equal to `maxLength`.
      *
      * @public
@@ -224,13 +224,13 @@ export class ArrayUtility {
      * @returns {boolean}
      *
      * @throws {PrimitiveTypeError} When `input` is not an array.
-     * @throws {PrimitiveTypeError} When `length` is not zero or a positive integer.
+     * @throws {PrimitiveTypeError} When `length` is not a positive integer or zero.
      *
      * @public
      */
     public static hasLength(input: unknown[], length: number): boolean {
         ArrayUtility.assertArray(input, 'input must be an array.');
-        NumberUtility.assertPositiveInteger(length, true, 'length must be zero or a positive integer.');
+        NumberUtility.assertPositiveInteger(length, true, 'length must be a positive integer or zero.');
         return input.length === length;
     }
 
@@ -246,7 +246,7 @@ export class ArrayUtility {
      * @returns {void}
      *
      * @throws {PrimitiveTypeError} When `input` is not an array.
-     * @throws {PrimitiveTypeError} When `length` is not zero or a positive integer.
+     * @throws {PrimitiveTypeError} When `length` is not a positive integer or zero.
      * @throws {LengthRangeError} When `input` does not have a length equal to `length`.
      *
      * @public
@@ -269,14 +269,14 @@ export class ArrayUtility {
      *
      * @returns {boolean}
      *
-     * @throws {PrimitiveTypeError} When `index` is not zero or a positive integer.
+     * @throws {PrimitiveTypeError} When `index` is not a positive integer or zero.
      * @throws {ValueRangeError} When `index` is greater than {@link ArrayUtility.MAX_LENGTH}.
      * @throws {PrimitiveTypeError} When `array` is not an array.
      *
      * @public
      */
     public static isValidIndex(index: number, array: unknown[]): boolean {
-        NumberUtility.assertPositiveInteger(index, true, 'index must be zero or a positive integer.');
+        NumberUtility.assertPositiveInteger(index, true, 'index must be a positive integer or zero.');
         NumberUtility.assertLTE(index, ArrayUtility.MAX_LENGTH, 'index must be less than or equal to ArrayUtility.MAX_LENGTH.');
         ArrayUtility.assertArray(array, 'array must be an array.');
         return index < array.length && Object.hasOwn(array, index);
@@ -293,7 +293,7 @@ export class ArrayUtility {
      *
      * @returns {void}
      *
-     * @throws {PrimitiveTypeError} When `index` is not zero or a positive integer.
+     * @throws {PrimitiveTypeError} When `index` is not a positive integer or zero.
      * @throws {ValueRangeError} When `index` is greater than {@link ArrayUtility.MAX_LENGTH}.
      * @throws {PrimitiveTypeError} When `array` is not an array.
      * @throws {IndexRangeError} When `index` is not a valid index for `array`.
@@ -319,14 +319,14 @@ export class ArrayUtility {
      * @returns {unknown[]}
      *
      * @throws {PrimitiveTypeError} When `input` is not an array.
-     * @throws {PrimitiveTypeError} When `targetLength` is not zero or a positive integer.
+     * @throws {PrimitiveTypeError} When `targetLength` is not a positive integer or zero.
      * @throws {ValueRangeError} When `targetLength` is greater than {@link ArrayUtility.MAX_LENGTH}.
      *
      * @public
      */
     public static trimArray(input: unknown[], targetLength: number): unknown[] {
         ArrayUtility.assertArray(input, 'input must be an array.');
-        NumberUtility.assertPositiveInteger(targetLength, true, 'targetLength must be zero or a positive integer.');
+        NumberUtility.assertPositiveInteger(targetLength, true, 'targetLength must be a positive integer or zero.');
         NumberUtility.assertLTE(targetLength, ArrayUtility.MAX_LENGTH, 'targetLength must be less than or equal to ArrayUtility.MAX_LENGTH.');
         return input.slice(0, targetLength);
     }
