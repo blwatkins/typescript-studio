@@ -4,6 +4,23 @@
   "license": "MIT",
   "private": false,
   "description": "ESLint configuration helpers for JavaScript and TypeScript.",
+  "author": {
+    "name": "Brittni Watkins",
+    "url": "https://blwatkins.github.io/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/blwatkins/typescript-studio.git"
+  },
+  "bugs": {
+    "url": "https://github.com/blwatkins/typescript-studio/issues"
+  },
+  "funding": [
+    {
+      "type": "individual",
+      "url": "https://github.com/sponsors/blwatkins"
+    }
+  ],
   "main": "src/index.mjs",
   "scripts": {
     "lint": "eslint .",
