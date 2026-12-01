@@ -13,7 +13,7 @@ import { getPort } from './port.mjs';
  * Builds the webpack configuration for a sketch.
  *
  * @param {string} sketchDir
- * @param {number} [port] - Optional port number for the webpack dev server configuration.
+ * @param {number} [port] - Port number for the webpack dev server configuration.
  * Should be an integer between 3000 and 9999.
  *
  * @returns {object} The webpack configuration object.
