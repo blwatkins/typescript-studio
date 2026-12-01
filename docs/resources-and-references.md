@@ -1,13 +1,11 @@
 ---
 title: 'Resources and References'
+description: 'Resources and references used to develop the projects in Brittni''s TypeScript Studio.'
 layout: 'custom-post'
-author:
-  - 'Brittni Watkins'
 date: 2026-11-19
 modified_date: 2026-11-20
 toc: true
 read_time: false
-description: 'Resources and references used to develop the projects in Brittni''s TypeScript Studio.'
 ---
 
 ## Languages
