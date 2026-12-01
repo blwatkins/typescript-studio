@@ -6,4 +6,4 @@
 
 ---
 
-Copyright &copy; 2024-2026 Brittni Watkins.
+Copyright &copy; 2026 Brittni Watkins.
