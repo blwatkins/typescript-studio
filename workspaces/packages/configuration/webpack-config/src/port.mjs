@@ -7,14 +7,14 @@
  *
  * @type {number}
  */
-const MIN_PORT = 3000;
+const minPort = 3000;
 
 /**
  * The maximum port number that can be used.
  *
  * @type {number}
  */
-const MAX_PORT = 9999;
+const maxPort = 9999;
 
 /**
  * Regular expression pattern for port numbers.
@@ -26,14 +26,14 @@ const portPattern = /^[0-9]{4}$/;
 /**
  * Is `port` a valid port number?
  *
- * @remarks For a port to be valid, it must be an integer between {@link MIN_PORT} and {@link MAX_PORT}.
+ * @remarks For a port to be valid, it must be an integer between {@link minPort} and {@link maxPort}.
  *
  * @param {unknown} port
  *
  * @returns {boolean}
  */
 function isValidPortNumber(port) {
-    return typeof port === 'number' && Number.isInteger(port) && port >= MIN_PORT && port <= MAX_PORT;
+    return typeof port === 'number' && Number.isInteger(port) && port >= minPort && port <= maxPort;
 }
 
 /**
@@ -52,15 +52,13 @@ export function getPort(port) {
         return port;
     }
 
-    if (process.env.WEBPACK_DEV_SERVER_PORT) {
-        const envPort = process.env.WEBPACK_DEV_SERVER_PORT;
+    const envPort = process.env.WEBPACK_DEV_SERVER_PORT;
 
-        if (portPattern.test(envPort)) {
-            const parsedPort = Number(process.env.WEBPACK_DEV_SERVER_PORT);
+    if (envPort && portPattern.test(envPort)) {
+        const parsedPort = Number(envPort);
 
-            if (isValidPortNumber(parsedPort)) {
-                return parsedPort;
-            }
+        if (isValidPortNumber(parsedPort)) {
+            return parsedPort;
         }
     }
 
