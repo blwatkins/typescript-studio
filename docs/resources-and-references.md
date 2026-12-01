@@ -29,6 +29,7 @@ read_time: false
 ## Packages and Frameworks
 
 - [tsdown](https://tsdown.dev/)
+- [TypeDoc](https://typedoc.org/)
 - [Vitest](https://vitest.dev/)
 - [webpack](https://webpack.js.org/)
 
