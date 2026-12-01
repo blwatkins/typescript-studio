@@ -17,7 +17,7 @@ import { stylisticRules } from './rules/stylistic.mjs';
 /**
  * Builds the ESLint configuration for JavaScript files.
  *
- * @returns {object} The ESLint configuration object.
+ * @returns {object}
  */
 export function buildJavaScriptConfig() {
     return defineConfig([
@@ -65,7 +65,7 @@ export function buildJavaScriptConfig() {
                 jsdoc
             },
             extends: [
-                jsdoc.configs['flat/recommended-typescript']
+                jsdoc.configs['flat/recommended']
             ],
             rules: {
                 ...jsdocRules

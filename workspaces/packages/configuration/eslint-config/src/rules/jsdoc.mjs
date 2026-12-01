@@ -2,6 +2,13 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
+/**
+ * Rules from `eslint-plugin-jsdoc`.
+ *
+ * @see {@link https://github.com/gajus/eslint-plugin-jsdoc#user-content-eslint-plugin-jsdoc-rules GitHub - gajus/eslint-plugin-jsdoc - Rules}
+ *
+ * @type {object}
+ */
 export const jsdocRules = {
     'jsdoc/check-access': 'error',
 

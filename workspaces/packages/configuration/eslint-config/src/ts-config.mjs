@@ -19,7 +19,7 @@ import { typescriptRules } from './rules/typescript.mjs';
 /**
  * Builds the ESLint configuration for TypeScript files.
  *
- * @returns {object} The ESLint configuration object.
+ * @returns {object}
  */
 export function buildTypeScriptConfig() {
     return defineConfig([

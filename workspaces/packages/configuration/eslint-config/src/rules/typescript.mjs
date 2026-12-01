@@ -2,6 +2,13 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
+/**
+ * Rules from `typescript-eslint`.
+ *
+ * @see {@link https://typescript-eslint.io/rules/#rules typescript-eslint - Rules}
+ *
+ * @type {object}
+ */
 export const typescriptRules = {
     'dot-notation': 'off',
     '@typescript-eslint/dot-notation': 'error',

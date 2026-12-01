@@ -2,6 +2,13 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
+/**
+ * Rules from `eslint`.
+ *
+ * @see {@link https://eslint.org/docs/latest/rules/ ESLint - Rules Reference}
+ *
+ * @type {object}
+ */
 export const eslintRules = {
     'array-callback-return': ['error', {
         checkForEach: true

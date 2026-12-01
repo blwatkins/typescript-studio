@@ -2,6 +2,13 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
+/**
+ * Rules from `@stylistic/eslint-plugin`.
+ *
+ * @see {@link https://eslint.style/rules#rules ESLint Stylistic - Rules}
+ *
+ * @type {object}
+ */
 export const stylisticRules = {
     '@stylistic/brace-style': ['error', '1tbs'],
 
