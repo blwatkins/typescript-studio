@@ -32,12 +32,13 @@ function isValidPortNumber(port) {
 /**
  * Gets the port number.
  *
- * @param {number} port
+ * @param {number} [port] - Optional port number.
+ * Should be an integer between 3000 and 9999.
  *
- * @returns {number | string} `port`, the value of the `WEBPACK_DEV_SERVER_PORT` environment variable, or `'auto'`.
- * - If `port` is a number between 3000 and 9999, `port` will be returned.
- * - If `port` is not a number and the `WEBPACK_DEV_SERVER_PORT` environment variable is a number between 3000 and 9999, the value of the `WEBPACK_DEV_SERVER_PORT` environment variable will be returned.
- * - Otherwise, `'auto'` will be returned.
+ * @returns {number | 'auto'} `port`, the value of the `WEBPACK_DEV_SERVER_PORT` environment variable, or `'auto'`.
+ * - Returns `port` when it is an integer between 3000 and 9999.
+ * - Returns the value of the `WEBPACK_DEV_SERVER_PORT` environment variable when it is an integer between 3000 and 9999.
+ * - Otherwise, returns `'auto'`.
  */
 export function getPort(port) {
     if (isValidPortNumber(port)) {

@@ -15,11 +15,10 @@ import { getPort } from './port.mjs';
  * @param {string} sketchDir
  * @param {number} [port] - Optional port number for the webpack dev server configuration.
  * Should be an integer between 3000 and 9999.
- * @param {object} [overrides] - Optional overrides for the webpack configuration.
  *
  * @returns {object} The webpack configuration object.
  */
-export function buildSketchConfig(sketchDir, port, overrides) {
+export function buildSketchConfig(sketchDir, port) {
     return {
         entry: path.join(sketchDir, 'src/main.ts'),
         module: {
@@ -78,7 +77,6 @@ export function buildSketchConfig(sketchDir, port, overrides) {
             liveReload: true,
             open: true,
             webSocketServer: 'ws'
-        },
-        ...overrides
+        }
     };
 }
