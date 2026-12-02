@@ -16,7 +16,7 @@ read_time: true
 
 ## Installation
 
-```script
+```shell
 npm install --save-dev @blwatkins/eslint-config
 ```
 
@@ -41,6 +41,6 @@ If you would like to use this package configuration as a starting point for your
 
 To lint your files, run the following command:
 
-```script
+```shell
 npx eslint .
 ```
