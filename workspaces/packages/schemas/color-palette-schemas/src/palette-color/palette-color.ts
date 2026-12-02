@@ -4,12 +4,17 @@
 
 import { Static, Type } from 'typebox';
 import { Compile } from 'typebox/compile';
+
 import { urlSchema } from '../url';
 
 export const paletteColorSchema = Type.Object({
-        hex: Type.String(),
-        name: Type.String(),
-        sources: Type.Array(urlSchema),
+        hex: Type.Readonly(Type.String({
+            format: 'hexRGB',
+        })),
+        name: Type.Readonly(Type.Optional(Type.String({
+            format: 'name',
+        }))),
+        sources: Type.Readonly(Type.Optional(Type.Array(urlSchema))),
     },
     { additionalProperties: false }
 );
