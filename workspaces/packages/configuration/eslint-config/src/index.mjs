@@ -20,5 +20,139 @@
  * SPDX-License-Identifier: MIT
  */
 
-export * from './js-config.mjs';
-export * from './ts-config.mjs';
+import { defineConfig, globalIgnores } from 'eslint/config';
+
+import eslint from '@eslint/js';
+import stylistic from '@stylistic/eslint-plugin';
+import esX from 'eslint-plugin-es-x';
+import jsdoc from 'eslint-plugin-jsdoc';
+import globals from 'globals';
+import tsEslint from 'typescript-eslint';
+
+import { eslintRules } from './rules/eslint.mjs';
+import { jsdocRules } from './rules/jsdoc.mjs';
+import { stylisticRules } from './rules/stylistic.mjs';
+import { typescriptRules } from './rules/typescript.mjs';
+
+/**
+ * Builds the ESLint configuration.
+ *
+ * @returns {object}
+ */
+export function buildConfig() {
+    return defineConfig([
+        globalIgnores([
+            '_compiled/**',
+            '_coverage/**',
+            '_dist/**',
+            '_doc/**'
+        ]),
+        {
+            files: [
+                '**/*.js',
+                '**/*.mjs',
+                '**/*.cjs',
+                '**/*.ts',
+                '**/*.d.ts',
+                '**/*.mts',
+                '**/*.d.mts',
+                '**/*.cts',
+                '**/*.d.cts'
+            ],
+            plugins: {
+                'es-x': esX,
+                '@stylistic': stylistic
+            },
+            extends: [
+                eslint.configs.recommended,
+                stylistic.configs.recommended,
+                esX.configs['flat/restrict-to-es2024']
+            ],
+            languageOptions: {
+                ecmaVersion: 2024
+            },
+            rules: {
+                ...eslintRules,
+                ...stylisticRules
+            }
+        },
+        {
+            files: [
+                '**/*.js',
+                '**/*.mjs',
+                '**/*.cjs'
+            ],
+            plugins: {
+                jsdoc
+            },
+            extends: [
+                jsdoc.configs['flat/recommended']
+            ],
+            languageOptions: {
+                globals: {
+                    ...globals.node
+                }
+            },
+            rules: {
+                ...jsdocRules
+            }
+        },
+        {
+            files: [
+                '**/*.ts',
+                '**/*.d.ts',
+                '**/*.mts',
+                '**/*.d.mts',
+                '**/*.cts',
+                '**/*.d.cts'
+            ],
+            extends: [
+                ...tsEslint.configs.recommendedTypeChecked,
+                ...tsEslint.configs.strictTypeChecked,
+                ...tsEslint.configs.stylisticTypeChecked
+            ],
+            languageOptions: {
+                sourceType: 'module',
+                parserOptions: {
+                    projectService: true
+                },
+                globals: {
+                    ...globals.node,
+                    ...globals.browser
+                }
+            },
+            rules: {
+                ...typescriptRules
+            }
+        },
+        {
+            files: ['**/*.ts', '**/*.mts', '**/*.cts'],
+            plugins: {
+                jsdoc
+            },
+            extends: [
+                jsdoc.configs['flat/recommended-typescript']
+            ],
+            rules: {
+                ...jsdocRules
+            }
+        },
+        {
+            files: [
+                '**/*.js',
+                '**/*.mjs'
+            ],
+            languageOptions: {
+                sourceType: 'module'
+            }
+        },
+        {
+            files: [
+                '**/*.cjs'
+            ],
+            languageOptions: {
+                sourceType: 'commonjs'
+            }
+        }
+    ]);
+}
