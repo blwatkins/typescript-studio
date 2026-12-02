@@ -63,7 +63,10 @@ export function buildConfig() {
                 esX.configs['flat/restrict-to-es2024']
             ],
             languageOptions: {
-                ecmaVersion: 2024
+                ecmaVersion: 2024,
+                globals: {
+                    ...globals.node
+                }
             },
             rules: {
                 ...eslintRules,
@@ -99,11 +102,6 @@ export function buildConfig() {
             extends: [
                 jsdoc.configs['flat/recommended']
             ],
-            languageOptions: {
-                globals: {
-                    ...globals.node
-                }
-            },
             rules: {
                 ...jsdocRules
             }
