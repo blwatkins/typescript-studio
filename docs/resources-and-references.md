@@ -3,7 +3,7 @@ title: 'Resources and References'
 description: 'Resources and references used to develop the projects in Brittni''s TypeScript Studio.'
 layout: 'custom-post'
 date: 2026-11-19
-modified_date: 2026-11-24
+modified_date: 2026-12-01
 toc: true
 read_time: false
 ---
@@ -27,15 +27,43 @@ read_time: false
 ### TypeScript
 
 - [TypeScript](https://www.typescriptlang.org/)
+- [GitHub - microsoft/TypeScript](https://github.com/microsoft/TypeScript)
 
 ## Packages and Frameworks
 
 - [color-name-list](https://github.com/meodai/color-names)
-- [ESLint](https://eslint.org/)
 - [nearest-color](https://github.com/dtao/nearest-color)
 - [tsdown](https://tsdown.dev/)
+- [TypeDoc](https://typedoc.org/)
 - [Vitest](https://vitest.dev/)
 - [webpack](https://webpack.js.org/)
+
+### ESLint
+
+- [ESLint](https://eslint.org/)
+- [ESLint - Rules Reference](https://eslint.org/docs/latest/rules/)
+- [npm - eslint](https://www.npmjs.com/package/eslint)
+- [GitHub - eslint/eslint](https://github.com/eslint/eslint)
+
+#### `@stylistic/eslint-plugin`
+
+- [ESLint Stylistic](https://eslint.style/)
+- [ESLint Stylistic - Rules](https://eslint.style/rules#rules)
+- [npm - @stylistic/eslint-plugin](https://www.npmjs.com/package/@stylistic/eslint-plugin)
+- [GitHub - eslint-stylistic/eslint-stylistic](https://github.com/eslint-stylistic/eslint-stylistic)
+
+#### `eslint-plugin-jsdoc`
+
+- [npm - eslint-plugin-jsdoc](https://www.npmjs.com/package/eslint-plugin-jsdoc)
+- [GitHub - gajus/eslint-plugin-jsdoc](https://github.com/gajus/eslint-plugin-jsdoc)
+- [GitHub - gajus/eslint-plugin-jsdoc - Rules](https://github.com/gajus/eslint-plugin-jsdoc#user-content-eslint-plugin-jsdoc-rules)
+
+#### `typescript-eslint`
+
+- [typescript-eslint](https://typescript-eslint.io/)
+- [typescript-eslint - Rules](https://typescript-eslint.io/rules/#rules)
+- [npm - typescript-eslint](https://www.npmjs.com/package/typescript-eslint)
+- [GitHub - typescript-eslint/typescript-eslint](https://github.com/typescript-eslint/typescript-eslint)
 
 ## Runtime Environments
 
@@ -56,9 +84,15 @@ read_time: false
 
 - [GitHub Docs - Dependabot options reference](https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference)
 
+### npm
+
+- [npm](https://www.npmjs.com/)
+- [flaviocopes.com - npm peerDependencies explained, and how npm 7+ installs them](https://flaviocopes.com/npm-peer-dependencies/)
+
 ### rbenv
 
 - [rbenv](https://rbenv.org/)
+- [GitHub - rbenv/rbenv](https://github.com/rbenv/rbenv)
 
 ## Math
 

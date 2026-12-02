@@ -1,0 +1,54 @@
+{
+  "$schema": "https://typedoc.org/schema.json",
+
+  "compilerOptions": {
+    "skipLibCheck": true,
+    "allowJs": true
+  },
+
+  "entryPoints": [
+    "./src/index.mjs"
+  ],
+
+  "out": "./_doc",
+
+  "includeVersion": true,
+
+  "navigationLinks": {
+    "Brittni Watkins": "https://blwatkins.github.io/",
+    "TypeScript Studio": "https://blwatkins.github.io/typescript-studio/",
+    "@blwatkins/eslint-config": "https://blwatkins.github.io/typescript-studio/projects/packages/eslint-config/"
+  },
+
+  "navigation": {
+    "includeCategories": true,
+    "includeGroups": true,
+    "includeFolders": true
+  },
+
+  "visibilityFilters": {
+    "private": true,
+    "protected": true,
+    "inherited": true,
+    "external": true,
+    "@alpha": true,
+    "@beta": true,
+    "@deprecated": true
+  },
+
+  "sort": ["kind", "visibility", "static-first", "alphabetical", "enum-value-ascending"],
+
+  "validation": {
+    "notExported": true,
+    "invalidLink": true,
+    "notDocumented": true
+  },
+
+  "intentionallyNotDocumented": [],
+
+  "treatWarningsAsErrors": true,
+
+  "customFooterHtml": "<br/>Copyright &copy; 2026 Brittni Watkins.",
+
+  "externalSymbolLinkMappings": {}
+}
