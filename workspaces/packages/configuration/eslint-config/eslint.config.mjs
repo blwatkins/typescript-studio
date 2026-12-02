@@ -20,6 +20,6 @@
  * SPDX-License-Identifier: MIT
  */
 
-import { buildJavaScriptConfig } from './src/js-config.mjs';
+import { buildConfig } from './src/index.mjs';
 
-export default buildJavaScriptConfig();
+export default buildConfig();

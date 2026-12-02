@@ -14,7 +14,11 @@
 
   "includeVersion": true,
 
-  "navigationLinks": {},
+  "navigationLinks": {
+    "Brittni Watkins": "https://blwatkins.github.io/",
+    "TypeScript Studio": "https://blwatkins.github.io/typescript-studio/",
+    "@blwatkins/eslint-config": "https://blwatkins.github.io/typescript-studio/projects/packages/eslint-config/"
+  },
 
   "navigation": {
     "includeCategories": true,
