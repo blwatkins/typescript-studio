@@ -8,6 +8,10 @@ layout: 'page'
 
 ESLint configuration helpers for JavaScript and TypeScript.
 
+## Quickstart
+
+- [Quickstart Guide](./quickstart.md)
+
 ## Documentation
 
 - [Latest Release](./doc/index.html)

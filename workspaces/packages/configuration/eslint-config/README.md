@@ -4,6 +4,10 @@
 
 ESLint configuration helpers for JavaScript and TypeScript.
 
+## Quickstart
+
+- [Quickstart Guide](https://blwatkins.github.io/typescript-studio/projects/packages/eslint-config/quickstart.html)
+
 ## Documentation
 
 - [Latest Release](https://blwatkins.github.io/typescript-studio/projects/packages/eslint-config/doc/index.html)
