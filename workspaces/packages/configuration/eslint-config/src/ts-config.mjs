@@ -48,8 +48,7 @@ export function buildTypeScriptConfig() {
             '_doc/**',
             '**/*.js',
             '**/*.cjs',
-            '**/*.mjs',
-            '**/*.jsx'
+            '**/*.mjs'
         ]),
         {
             files: [
@@ -58,8 +57,7 @@ export function buildTypeScriptConfig() {
                 '**/*.mts',
                 '**/*.d.mts',
                 '**/*.cts',
-                '**/*.d.cts',
-                '**/*.tsx'
+                '**/*.d.cts'
             ],
             plugins: {
                 'es-x': esX,
@@ -80,7 +78,8 @@ export function buildTypeScriptConfig() {
                     projectService: true
                 },
                 globals: {
-                    ...globals.node
+                    ...globals.node,
+                    ...globals.browser
                 }
             },
             rules: {

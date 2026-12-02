@@ -49,8 +49,6 @@ export function buildJavaScriptConfig() {
             files: [
                 '**/*.js',
                 '**/*.mjs',
-                '**/*.cjs',
-                '**/*.jsx'
             ],
             plugins: {
                 'es-x': esX,
@@ -64,6 +62,31 @@ export function buildJavaScriptConfig() {
             languageOptions: {
                 ecmaVersion: 2024,
                 sourceType: 'module',
+                globals: {
+                    ...globals.node
+                }
+            },
+            rules: {
+                ...eslintRules,
+                ...stylisticRules
+            }
+        },
+        {
+            files: [
+                '**/*.cjs',
+            ],
+            plugins: {
+                'es-x': esX,
+                '@stylistic': stylistic
+            },
+            extends: [
+                eslint.configs.recommended,
+                stylistic.configs.recommended,
+                esX.configs['flat/restrict-to-es2024']
+            ],
+            languageOptions: {
+                ecmaVersion: 2024,
+                sourceType: 'commonjs',
                 globals: {
                     ...globals.node
                 }
