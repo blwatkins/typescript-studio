@@ -2,6 +2,6 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
-import { buildTypeScriptConfig } from '@blwatkins/eslint-config';
+import { buildConfig } from '@blwatkins/eslint-config';
 
-export default buildTypeScriptConfig();
+export default buildConfig();
