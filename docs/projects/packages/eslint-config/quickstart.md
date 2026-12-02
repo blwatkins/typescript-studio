@@ -10,7 +10,7 @@ read_time: true
 
 ## System Requirements
 
-- Node.js - Current version compatibility is specified in package.json under the engines field.
+- Node.js - Current version compatibility is specified in `package.json` under the engines field.
 - npm - Bundled with Node.js installation.
 - Text editor or IDE of your choice - Visual Studio Code and WebStorm are two popular options for JavaScript and TypeScript development. For a pared down developer experience, you can use a text editor like Sublime Text.
 
