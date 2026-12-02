@@ -401,7 +401,7 @@ export class StringUtility {
 
 Format.Set('name', (value): boolean => {
     // TODO - hasMaxLength(value, 64);
-   return StringUtility.isSingleLineText(value);
+    return StringUtility.isSingleLineText(value);
 });
 
 Format.Set('single-line', (value): boolean => {
@@ -410,5 +410,5 @@ Format.Set('single-line', (value): boolean => {
 
 Format.Set('title', (value): boolean => {
     // TODO - hasMaxLength(value, 256);
-   return StringUtility.isSingleLineText(value);
+    return StringUtility.isSingleLineText(value);
 });
