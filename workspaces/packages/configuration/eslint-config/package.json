@@ -24,6 +24,12 @@
   ],
   "type": "module",
   "main": "src/index.mjs",
+  "files": [
+    "./src",
+    "./LICENSE",
+    "./package.json",
+    "./README.md"
+  ],
   "scripts": {
     "lint": "eslint .",
     "docs": "typedoc",
