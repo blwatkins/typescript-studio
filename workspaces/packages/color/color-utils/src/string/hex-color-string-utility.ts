@@ -2,6 +2,8 @@
  * Copyright (c) 2024-2026 Brittni Watkins. All rights reserved.
  */
 
+import Format from 'typebox/format';
+
 import { PrimitiveTypeError, StaticInstanceError, StringUtility } from '@blwatkins/utils';
 
 const regularExpressions = {
@@ -194,3 +196,11 @@ export class HexColorStringUtility {
         }
     }
 }
+
+Format.Set('hex', (value): boolean => {
+    return HexColorStringUtility.isHexColor(value);
+});
+
+Format.Set('hexRGB', (value): boolean => {
+    return HexColorStringUtility.isHexColorRGB(value);
+});
