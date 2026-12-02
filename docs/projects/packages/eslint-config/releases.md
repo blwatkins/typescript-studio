@@ -1,0 +1,17 @@
+---
+title: '@blwatkins/eslint-config Releases'
+description: 'Past and current releases of the @blwatkins/eslint-config package.'
+layout: 'custom-post'
+date: 2026-12-01
+modified_date: 2026-12-01
+toc: true
+read_time: false
+---
+
+## Tagged Releases
+
+- [@latest](./doc/index.html)
+
+## v0.1.x
+
+- [v0.1.0](./releases/v0.x/v0.1.x/v0.1.0/doc/index.html) *(December 1, 2026)* - **@latest**
