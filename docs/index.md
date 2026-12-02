@@ -1,7 +1,7 @@
 ---
 title: 'TypeScript Studio'
-layout: 'page'
 description: 'A home for all of Brittni''s TypeScript projects.'
+layout: 'page'
 ---
 
 ## About

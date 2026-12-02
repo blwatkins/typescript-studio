@@ -43,14 +43,7 @@ export function buildTypeScriptConfig(packageDir, environment = 'node') {
                 reportsDirectory: path.join(packageDir, '_coverage'),
                 include: ['src/**'],
                 exclude: [
-                    '_dist/**',
-                    '_compiled/**',
-                    '_coverage/**',
-                    '_doc/**',
-                    'test/**',
-                    '**/*.d.ts',
-                    '**/*.config.{js,mjs,cjs,ts}',
-                    'eslint.config.*.mjs'
+                    '**/*.d.ts'
                 ]
             }
         }
