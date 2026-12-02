@@ -48,7 +48,7 @@ export function buildJavaScriptConfig() {
         {
             files: [
                 '**/*.js',
-                '**/*.mjs',
+                '**/*.mjs'
             ],
             plugins: {
                 'es-x': esX,
@@ -73,7 +73,7 @@ export function buildJavaScriptConfig() {
         },
         {
             files: [
-                '**/*.cjs',
+                '**/*.cjs'
             ],
             plugins: {
                 'es-x': esX,
