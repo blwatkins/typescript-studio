@@ -22,6 +22,7 @@
       "url": "https://github.com/sponsors/blwatkins"
     }
   ],
+  "type": "module",
   "main": "src/index.mjs",
   "scripts": {
     "lint": "eslint .",
