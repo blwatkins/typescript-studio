@@ -8,7 +8,9 @@ A home for all of Brittni's TypeScript projects.
 
 ### Projects
 
-Coming soon!
+#### Packages
+
+- [@blwatkins/eslint-config](https://blwatkins.github.io/typescript-studio/projects/packages/eslint-config/index.html)
 
 ### Learn TypeScript
 
