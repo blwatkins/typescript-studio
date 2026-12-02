@@ -12,7 +12,9 @@ A home for all of Brittni's TypeScript projects.
 
 ### Projects
 
-Coming soon!
+#### Packages
+
+- [@blwatkins/eslint-config](./projects/packages/eslint-config/index.md)
 
 ### Learn TypeScript
 
