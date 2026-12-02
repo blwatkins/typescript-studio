@@ -23,7 +23,15 @@
     }
   ],
   "type": "module",
-  "main": "src/index.mjs",
+  "engines": {
+    "node": "^22.23.0 || ^24.23.0 || ^26.13.0"
+  },
+  "main": "./src/index.mjs",
+  "exports": {
+    ".": {
+      "default": "./src/index.mjs"
+    }
+  },
   "files": [
     "./src",
     "./LICENSE",
