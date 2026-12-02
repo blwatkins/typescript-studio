@@ -36,7 +36,6 @@
   "files": [
     "./src",
     "./LICENSE",
-    "./package.json",
     "./README.md"
   ],
   "scripts": {
