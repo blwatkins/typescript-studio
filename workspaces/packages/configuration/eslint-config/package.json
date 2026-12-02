@@ -33,7 +33,7 @@
   "scripts": {
     "lint": "eslint .",
     "docs": "typedoc",
-    "validate": "npm run lint"
+    "validate": "npm run docs && npm run lint"
   },
   "peerDependencies": {
     "@eslint/js": "^10.0.1",
