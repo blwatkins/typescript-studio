@@ -2,7 +2,7 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
-import { StringUtility } from '@blwatkins/utils';
+import { TitleUtility } from '@blwatkins/base-schemas';
 
 import { URLSource } from './url-source';
 import { URLSourceUtility } from './url-source-utility';
@@ -12,8 +12,7 @@ export class UrlSourceBuilder {
     #url: string = '';
 
     public setTitle(title: string): this {
-        StringUtility.assertSingleLineText(title);
-        // TODO - StringUtility.assertMaxLength(title, 64);
+        TitleUtility.assertTitle(title);
         this.#title = title;
         return this;
     }
