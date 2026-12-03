@@ -1,0 +1,22 @@
+{
+  "name": "@blwatkins/base-schemas",
+  "private": true,
+  "description": "General schemas and utilities.",
+  "main": "src/index.ts",
+  "scripts": {
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:ui": "vitest --ui",
+    "test:coverage": "vitest run --coverage",
+    "validate": "npm run lint && npx tsc --noEmit && npm test"
+  },
+  "dependencies": {
+    "@blwatkins/utils": "*",
+    "typebox": "^1.4.7"
+  },
+  "devDependencies": {
+    "@blwatkins/eslint-config": "*",
+    "@blwatkins/vitest-config": "*"
+  }
+}

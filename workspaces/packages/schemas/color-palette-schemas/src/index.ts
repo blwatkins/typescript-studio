@@ -3,4 +3,3 @@
  */
 
 export * from './palette-color';
-export * from './url-source';

@@ -2,7 +2,7 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
-import { HexColorStringUtility } from '../../string';
+import { HexColorStringUtility } from '@blwatkins/utils';
 
 /**
  * A source of color names.
