@@ -5,7 +5,7 @@
 import { Static, Type } from 'typebox';
 import { Compile } from 'typebox/compile';
 
-import { urlSchema } from '../url';
+import { urlSourceSchema } from '../url';
 
 export const paletteColorSchema = Type.Object({
     hex: Type.Readonly(Type.String({
@@ -14,7 +14,7 @@ export const paletteColorSchema = Type.Object({
     name: Type.Readonly(Type.Optional(Type.String({
         format: 'name'
     }))),
-    sources: Type.Readonly(Type.Optional(Type.Array(urlSchema)))
+    sources: Type.Readonly(Type.Optional(Type.Array(urlSourceSchema)))
 }, { additionalProperties: false });
 
 export const paletteColorValidator = Compile(paletteColorSchema);
