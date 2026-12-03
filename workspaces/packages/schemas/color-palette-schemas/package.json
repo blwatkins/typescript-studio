@@ -12,6 +12,7 @@
     "validate": "npm run lint && npx tsc --noEmit && npm test"
   },
   "dependencies": {
+    "@blwatkins/base-schemas": "*",
     "@blwatkins/utils": "*",
     "typebox": "^1.4.7"
   },
