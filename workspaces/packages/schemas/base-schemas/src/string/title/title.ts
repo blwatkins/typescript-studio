@@ -5,7 +5,6 @@
 import Format from 'typebox/format';
 
 import { Static, Type } from 'typebox';
-
 import { Compile } from 'typebox/compile';
 
 import { StringUtility } from '@blwatkins/utils';
@@ -41,7 +40,7 @@ export const titleSchema = Type.String({
 export const titleValidator = Compile(titleSchema);
 
 /**
- * Interface for a title.
+ * Type alias for a title.
  *
  * A valid title must fulfill the following requirements:
  * - Must be a single line of text. See {@link StringUtility.isSingleLineText}.
