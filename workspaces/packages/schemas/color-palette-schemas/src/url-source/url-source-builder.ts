@@ -8,11 +8,14 @@ import { URLSource } from './url-source';
 import { URLSourceUtility } from './url-source-utility';
 
 export class UrlSourceBuilder {
-    #title: string = '';
+    #title: string | undefined = undefined;
     #url: string = '';
 
-    public setTitle(title: string): this {
-        TitleUtility.assertTitle(title);
+    public setTitle(title: string | undefined): this {
+        if (title !== undefined) {
+            TitleUtility.assertTitle(title);
+        }
+
         this.#title = title;
         return this;
     }

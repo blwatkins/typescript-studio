@@ -5,16 +5,14 @@
 import { Static, Type } from 'typebox';
 import { Compile } from 'typebox/compile';
 
-import '@blwatkins/utils';
+import { titleSchema } from '@blwatkins/base-schemas';
 
 // TODO - urlSourceSchema docs
 export const urlSourceSchema = Type.Object({
     url: Type.String({
         format: 'url'
     }),
-    title: Type.Optional(Type.String({
-        format: 'title'
-    }))
+    title: Type.Optional(titleSchema)
 }, { additionalProperties: false });
 
 // TODO - urlSourceValidator docs
