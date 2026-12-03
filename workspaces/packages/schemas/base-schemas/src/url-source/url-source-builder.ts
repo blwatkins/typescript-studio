@@ -40,7 +40,7 @@ export class URLSourceBuilder {
      *
      * @returns {URLSource}
      *
-     * @throws {PrimitiveTypeError} When `url` is not a single-line text string.
+     * @throws {PrimitiveTypeError} When `url` is not a well-formed single-line text string.
      * @throws {SchemaTypeError} When `url` is not a well-formed URL.
      *
      * @public
@@ -70,7 +70,7 @@ export class URLSourceBuilder {
      *
      * @param url
      *
-     * @throws {PrimitiveTypeError} When `url` is not a single-line text string.
+     * @throws {PrimitiveTypeError} When `url` is not a well-formed single-line text string.
      */
     public setURL(url: string): this {
         StringUtility.assertSingleLineText(url);

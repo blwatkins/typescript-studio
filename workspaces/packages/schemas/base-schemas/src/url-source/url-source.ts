@@ -10,9 +10,9 @@ import { titleSchema } from '../string';
 /**
  * TypeBox schema for a {@link URLSource}.
  *
- * A valid {@link URLSource} must fulfill the following requirements:
+ * A well-formed {@link URLSource} must fulfill the following requirements:
  * - Must have a well-formed URL.
- * - Must have a valid title, if provided. See {@link titleSchema}.
+ * - Must have a well-formed title, if provided. See {@link titleSchema}.
  */
 export const urlSourceSchema = Type.Object({
     url: Type.String({
@@ -31,9 +31,9 @@ export const urlSourceValidator = Compile(urlSourceSchema);
 /**
  * Type alias for a URL source.
  *
- * A valid {@link URLSource} must fulfill the following requirements:
+ * A well-formed {@link URLSource} must fulfill the following requirements:
  * - Must have a well-formed URL.
- * - Must have a valid title, if provided. See {@link titleSchema}.
+ * - Must have a well-formed title, if provided. See {@link titleSchema}.
  *
  * @see {@link urlSourceSchema}
  */
