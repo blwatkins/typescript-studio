@@ -5,7 +5,7 @@
 import { InstanceTypeError, StaticInstanceError, throwError } from '@blwatkins/utils';
 
 /**
- * Static methods and properties for validating {@link HTMLCanvasElement} objects.
+ * Static properties and methods for validating {@link HTMLCanvasElement} objects.
  *
  * This class is static and cannot be instantiated.
  */
