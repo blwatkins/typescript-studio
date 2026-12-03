@@ -5,7 +5,7 @@
 import { Static, Type } from 'typebox';
 import { Compile } from 'typebox/compile';
 
-import { urlSourceSchema } from '../url-source';
+import { urlSourceSchema } from '@blwatkins/base-schemas';
 
 export const paletteColorSchema = Type.Object({
     hex: Type.Readonly(Type.String({
