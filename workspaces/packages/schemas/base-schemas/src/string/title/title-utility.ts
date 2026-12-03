@@ -4,7 +4,7 @@
 
 import { SchemaTypeError, StaticInstanceError, throwError } from '@blwatkins/utils';
 
-import {Title, titleValidator} from './title';
+import { Title, titleValidator } from './title';
 
 /**
  * Static properties and methods for validating {@link Title} strings.
