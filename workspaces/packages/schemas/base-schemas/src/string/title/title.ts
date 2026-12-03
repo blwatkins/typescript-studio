@@ -6,6 +6,8 @@ import Format from 'typebox/format';
 
 import { Static, Type } from 'typebox';
 
+import { Compile } from 'typebox/compile';
+
 import { StringUtility } from '@blwatkins/utils';
 
 Format.Set('title', (value): boolean => {
@@ -30,6 +32,13 @@ export const titleSchema = Type.String({
     format: 'title',
     maxLength
 });
+
+/**
+ * TypeBox validator for a {@link Title}.
+ *
+ * @see {@link titleSchema}
+ */
+export const titleValidator = Compile(titleSchema);
 
 /**
  * Interface for a title.
