@@ -28,5 +28,8 @@
     "workspaces/packages/utilities/*",
     "workspaces/sketches/*",
     "workspaces/sketches/experiments/*"
-  ]
+  ],
+  "scripts": {
+    "validate": "npm run validate --workspaces"
+  }
 }
