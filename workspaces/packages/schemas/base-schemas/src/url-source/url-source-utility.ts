@@ -25,7 +25,7 @@ export class URLSourceUtility {
     }
 
     /**
-     * Is `input` a well-formed {@link URLSource} object?
+     * Is `input` a well-formed {@link URLSource}?
      *
      * @param {unknown} input
      *
@@ -38,7 +38,7 @@ export class URLSourceUtility {
     }
 
     /**
-     * Asserts that `input` is a well-formed {@link URLSource} object.
+     * Asserts that `input` is a well-formed {@link URLSource}.
      *
      * @see {@link URLSourceUtility.isURLSource}
      *
@@ -47,13 +47,13 @@ export class URLSourceUtility {
      *
      * @returns {asserts input is URLSource}
      *
-     * @throws {SchemaTypeError} When `input` is not a well-formed {@link URLSource} object.
+     * @throws {SchemaTypeError} When `input` is not a well-formed {@link URLSource}.
      *
      * @public
      */
     public static assertURLSource(input: unknown, message?: string): asserts input is URLSource {
         if (!URLSourceUtility.isURLSource(input)) {
-            throwError(SchemaTypeError, 'Expected input to be a well-formed URLSource object.', message);
+            throwError(SchemaTypeError, 'Expected input to be a well-formed URLSource.', message);
         }
     }
 }
