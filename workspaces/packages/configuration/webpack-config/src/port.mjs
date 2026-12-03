@@ -24,9 +24,9 @@ const maxPort = 9999;
 const portPattern = /^[0-9]{4}$/;
 
 /**
- * Is `port` a valid port number?
+ * Is `port` a usable port number?
  *
- * @remarks For a port to be valid, it must be an integer between {@link minPort} and {@link maxPort}.
+ * @remarks A usable port is an integer between {@link minPort} and {@link maxPort}.
  *
  * @param {unknown} port
  *
@@ -44,8 +44,8 @@ function isValidPortNumber(port) {
  *
  * @returns {number | 'auto'} `port`, the value of the `WEBPACK_DEV_SERVER_PORT` environment variable, or `'auto'`.
  * - Returns `port` when it is an integer between 3000 and 9999.
- * - Returns the value of the `WEBPACK_DEV_SERVER_PORT` environment variable when `port` is not valid and `WEBPACK_DEV_SERVER_PORT` is an integer between 3000 and 9999.
- * - Returns `'auto'` when neither `port` nor `WEBPACK_DEV_SERVER_PORT` is a valid port number.
+ * - Returns the value of the `WEBPACK_DEV_SERVER_PORT` environment variable when `port` is not usable and `WEBPACK_DEV_SERVER_PORT` is an integer between 3000 and 9999.
+ * - Returns `'auto'` when neither `port` nor `WEBPACK_DEV_SERVER_PORT` is a usable port number.
  */
 export function getPort(port) {
     if (isValidPortNumber(port)) {

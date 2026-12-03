@@ -23,7 +23,7 @@ export const titleMaxLength: 256 = 256 as const;
 /**
  * TypeBox schema for a {@link Title}.
  *
- * A valid title must fulfill the following requirements:
+ * A well-formed title must fulfill the following requirements:
  * - Must be a single line of text. See {@link StringUtility.isSingleLineText}.
  * - Must not exceed {@link titleMaxLength} characters.
  */
@@ -42,7 +42,7 @@ export const titleValidator = Compile(titleSchema);
 /**
  * Type alias for a title.
  *
- * A valid title must fulfill the following requirements:
+ * A well-formed title must fulfill the following requirements:
  * - Must be a single line of text. See {@link StringUtility.isSingleLineText}.
  * - Must not exceed {@link titleMaxLength} characters.
  *

@@ -258,7 +258,7 @@ export class ArrayUtility {
     }
 
     /**
-     * Is `index` a valid index for `array`?
+     * Is `index` an existing index of `array`?
      *
      * @see {@link NumberUtility.assertPositiveInteger}
      * @see {@link NumberUtility.assertLTE}
@@ -283,7 +283,7 @@ export class ArrayUtility {
     }
 
     /**
-     * Assert that `index` is a valid index for `array`.
+     * Asserts that `index` is an existing index of `array`.
      *
      * @see {@link ArrayUtility.isValidIndex}
      *
@@ -296,13 +296,13 @@ export class ArrayUtility {
      * @throws {PrimitiveTypeError} When `index` is not a positive integer or zero.
      * @throws {ValueRangeError} When `index` is greater than {@link ArrayUtility.MAX_LENGTH}.
      * @throws {PrimitiveTypeError} When `array` is not an array.
-     * @throws {IndexRangeError} When `index` is not a valid index for `array`.
+     * @throws {IndexRangeError} When `index` is not an existing index of `array`.
      *
      * @public
      */
     public static assertValidIndex(index: number, array: unknown[], message?: string): void {
         if (!ArrayUtility.isValidIndex(index, array)) {
-            throwError(IndexRangeError, 'Expected index to be a valid index for array.', message);
+            throwError(IndexRangeError, 'Expected index to be an existing index of array.', message);
         }
     }
 
