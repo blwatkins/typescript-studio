@@ -23,8 +23,8 @@ export const titleMaxLength: 256 = 256 as const;
 /**
  * TypeBox schema for a {@link Title}.
  *
- * A well-formed title must fulfill the following requirements:
- * - Must be a single line of text. See {@link StringUtility.isSingleLineText}.
+ * A well-formed {@link Title} must fulfill the following requirements:
+ * - Must be a well-formed single-line text string. See {@link StringUtility.isSingleLineText}.
  * - Must not exceed {@link titleMaxLength} characters.
  */
 export const titleSchema = Type.String({
@@ -42,8 +42,8 @@ export const titleValidator = Compile(titleSchema);
 /**
  * Type alias for a title.
  *
- * A well-formed title must fulfill the following requirements:
- * - Must be a single line of text. See {@link StringUtility.isSingleLineText}.
+ * A well-formed {@link Title} must fulfill the following requirements:
+ * - Must be a well-formed single-line text string. See {@link StringUtility.isSingleLineText}.
  * - Must not exceed {@link titleMaxLength} characters.
  *
  * @see {@link titleSchema}
