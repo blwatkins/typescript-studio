@@ -4,7 +4,7 @@
 
 import { StringUtility } from '@blwatkins/utils';
 
-import { Title, TitleUtility } from '../string';
+import { TitleUtility, Title } from '../string';
 
 import { URLSource } from './url-source';
 import { URLSourceUtility } from './url-source-utility';
@@ -22,7 +22,7 @@ export class URLSourceBuilder {
     #title: Title | undefined = undefined;
 
     /**
-     * The url of the {@link URLSource}.
+     * The URL of the {@link URLSource}.
      *
      * @type {string}
      * @private
@@ -34,7 +34,7 @@ export class URLSourceBuilder {
      *
      * @see {@link URLSourceBuilder.setURL}
      * @see {@link URLSourceBuilder.setTitle}
-     * @see {@link URLSourceUtility.build}
+     * @see {@link URLSourceBuilder.build}
      *
      * @param {string} url
      * @param {Title} [title]
@@ -83,6 +83,8 @@ export class URLSourceBuilder {
      * @returns {this}
      *
      * @throws {PrimitiveTypeError} When `url` is not a well-formed, single-line text string.
+     *
+     * @public
      */
     public setURL(url: string): this {
         StringUtility.assertSingleLineText(url);
