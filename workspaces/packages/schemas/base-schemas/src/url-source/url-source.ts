@@ -5,7 +5,7 @@
 import { Static, Type } from 'typebox';
 import { Compile } from 'typebox/compile';
 
-import { titleSchema } from '../string';
+import { titleSchema, urlSchema } from '../string';
 
 /**
  * TypeBox schema for a {@link URLSource}.
@@ -14,12 +14,11 @@ import { titleSchema } from '../string';
  * - Must have a well-formed URL.
  * - Must have a well-formed title, if provided.
  *
+ * @see {@link urlSchema}
  * @see {@link titleSchema}
  */
 export const urlSourceSchema = Type.Object({
-    url: Type.String({
-        format: 'url'
-    }),
+    url: urlSchema,
     title: Type.Optional(titleSchema)
 }, { additionalProperties: false });
 

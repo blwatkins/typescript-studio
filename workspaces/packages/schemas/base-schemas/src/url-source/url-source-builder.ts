@@ -2,9 +2,7 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
-import { StringUtility } from '@blwatkins/utils';
-
-import { TitleUtility, Title } from '../string';
+import { TitleUtility, URLUtility, Title } from '../string';
 
 import { URLSource } from './url-source';
 import { URLSourceUtility } from './url-source-utility';
@@ -41,7 +39,7 @@ export class URLSourceBuilder {
      *
      * @returns {URLSource}
      *
-     * @throws {PrimitiveTypeError} When `url` is not a well-formed, single-line text string.
+     * @throws {SchemaTypeError} When `url` is not a well-formed URL.
      * @throws {SchemaTypeError} When `title` is not a well-formed {@link Title}.
      * @throws {SchemaTypeError} When the built object is not a well-formed {@link URLSource}.
      *
@@ -76,18 +74,18 @@ export class URLSourceBuilder {
     /**
      * Sets the URL of the {@link URLSource}.
      *
-     * @see {@link StringUtility.assertSingleLineText}
+     * @see {@link URLUtility.assertURL}
      *
      * @param {string} url
      *
      * @returns {this}
      *
-     * @throws {PrimitiveTypeError} When `url` is not a well-formed, single-line text string.
+     * @throws {SchemaTypeError} When `url` is not a well-formed URL.
      *
      * @public
      */
     public setURL(url: string): this {
-        StringUtility.assertSingleLineText(url, 'url must be a well-formed, single-line text string.');
+        URLUtility.assertURL(url, 'url must be a well-formed URL.');
         this.#url = url;
         return this;
     }
