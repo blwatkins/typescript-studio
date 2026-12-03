@@ -10,9 +10,11 @@ import { titleSchema } from '../string';
 /**
  * TypeBox schema for a {@link URLSource}.
  *
+ * @see {@link titleSchema}
+ *
  * @remarks A well-formed {@link URLSource} must fulfill the following requirements:
  * - Must have a well-formed URL.
- * - Must have a well-formed title, if provided. See {@link titleSchema}.
+ * - Must have a well-formed title, if provided.
  */
 export const urlSourceSchema = Type.Object({
     url: Type.String({
