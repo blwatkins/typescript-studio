@@ -2,7 +2,7 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
-import { HexColorStringUtility } from '@blwatkins/utils';
+import { HexColorUtility } from '@blwatkins/utils';
 
 /**
  * A source of color names.
@@ -20,7 +20,7 @@ export abstract class ColorNamesSource {
     /**
      * Gets the name of `color`.
      *
-     * @see {@link HexColorStringUtility.assertHexColor}
+     * @see {@link HexColorUtility.assertHexColor}
      *
      * @param {string} color
      *
@@ -31,7 +31,7 @@ export abstract class ColorNamesSource {
      * @public
      */
     public getName(color: string): string {
-        HexColorStringUtility.assertHexColor(color);
+        HexColorUtility.assertHexColor(color);
         return this.getNameFromHex(color);
     }
 
