@@ -3,4 +3,5 @@
  */
 
 export * from './url-source';
+export * from './url-source-builder';
 export * from './url-source-utility';
