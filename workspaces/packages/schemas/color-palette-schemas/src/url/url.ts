@@ -2,7 +2,8 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
-import { Type } from 'typebox';
+import { Static, Type } from 'typebox';
+import { Compile } from 'typebox/compile';
 
 export const urlSchema = Type.Object({
     url: Type.String({
@@ -12,3 +13,7 @@ export const urlSchema = Type.Object({
         format: 'title'
     }))
 }, { additionalProperties: false });
+
+export const urlValidator = Compile(urlSchema);
+
+export type URL = Static<typeof urlSchema>;
