@@ -12,7 +12,6 @@
     "validate": "npm run lint && npx tsc --noEmit && npm test"
   },
   "dependencies": {
-    "@blwatkins/color-utils": "*",
     "@blwatkins/utils": "*",
     "typebox": "^1.4.7"
   },
