@@ -32,7 +32,7 @@ const portPattern = /^[0-9]{4}$/;
  *
  * @returns {boolean}
  */
-function isValidPortNumber(port) {
+function isPortNumber(port) {
     return typeof port === 'number' && Number.isInteger(port) && port >= minPort && port <= maxPort;
 }
 
@@ -48,7 +48,7 @@ function isValidPortNumber(port) {
  * - Returns `'auto'` when neither `port` nor `WEBPACK_DEV_SERVER_PORT` is a usable port number.
  */
 export function getPort(port) {
-    if (isValidPortNumber(port)) {
+    if (isPortNumber(port)) {
         return port;
     }
 
@@ -57,7 +57,7 @@ export function getPort(port) {
     if (envPort && portPattern.test(envPort)) {
         const parsedPort = Number(envPort);
 
-        if (isValidPortNumber(parsedPort)) {
+        if (isPortNumber(parsedPort)) {
             return parsedPort;
         }
     }

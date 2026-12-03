@@ -275,7 +275,7 @@ export class ArrayUtility {
      *
      * @public
      */
-    public static isValidIndex(index: number, array: unknown[]): boolean {
+    public static isIndex(index: number, array: unknown[]): boolean {
         NumberUtility.assertPositiveInteger(index, true, 'index must be a positive integer or zero.');
         NumberUtility.assertLTE(index, ArrayUtility.MAX_LENGTH, 'index must be less than or equal to ArrayUtility.MAX_LENGTH.');
         ArrayUtility.assertArray(array, 'array must be an array.');
@@ -285,7 +285,7 @@ export class ArrayUtility {
     /**
      * Asserts that `index` is an existing index of `array`.
      *
-     * @see {@link ArrayUtility.isValidIndex}
+     * @see {@link ArrayUtility.isIndex}
      *
      * @param {number} index
      * @param {unknown[]} array
@@ -300,8 +300,8 @@ export class ArrayUtility {
      *
      * @public
      */
-    public static assertValidIndex(index: number, array: unknown[], message?: string): void {
-        if (!ArrayUtility.isValidIndex(index, array)) {
+    public static assertIndex(index: number, array: unknown[], message?: string): void {
+        if (!ArrayUtility.isIndex(index, array)) {
             throwError(IndexRangeError, 'Expected index to be an existing index of array.', message);
         }
     }

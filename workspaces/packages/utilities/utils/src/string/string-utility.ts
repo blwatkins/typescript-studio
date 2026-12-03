@@ -160,9 +160,9 @@ export class StringUtility {
     }
 
     /**
-     * Is `input` a text string?
+     * Is `input` a well-formed text string?
      *
-     * @remarks To be a text string, `input` must satisfy all of the following rules:
+     * @remarks To be a well-formed text string, `input` must satisfy all of the following rules:
      * - It must be a non-empty string.
      * - Every character must be a tab, a line feed, a carriage return, printable Basic Latin (U+0020 to U+007E), printable Latin-1 Supplement (U+00A1 to U+00FF), the bullet `•` (U+2022), or part of an emoji sequence recommended for general interchange (RGI).
      * - A line feed must immediately follow every carriage return.
@@ -183,9 +183,9 @@ export class StringUtility {
     }
 
     /**
-     * Asserts that `input` is a text string.
+     * Asserts that `input` is a well-formed text string.
      *
-     * @remarks To be a text string, `input` must satisfy all of the following rules:
+     * @remarks To be a well-formed text string, `input` must satisfy all of the following rules:
      * - It must be a non-empty string.
      * - Every character must be a tab, a line feed, a carriage return, printable Basic Latin (U+0020 to U+007E), printable Latin-1 Supplement (U+00A1 to U+00FF), the bullet `•` (U+2022), or part of an emoji sequence recommended for general interchange (RGI).
      * - A line feed must immediately follow every carriage return.
@@ -198,7 +198,7 @@ export class StringUtility {
      *
      * @returns {asserts input is string}
      *
-     * @throws {PrimitiveTypeError} When `input` is not a text string.
+     * @throws {PrimitiveTypeError} When `input` is not a well-formed text string.
      *
      * @public
      */
@@ -208,14 +208,14 @@ export class StringUtility {
                 throw new PrimitiveTypeError(message);
             }
 
-            throw new PrimitiveTypeError('Expected a text string.');
+            throw new PrimitiveTypeError('Expected a well-formed text string.');
         }
     }
 
     /**
-     * Is `input` a single-line text string?
+     * Is `input` a well-formed single-line text string?
      *
-     * @remarks A single-line text string is a text string whose non-whitespace characters are separated by single spaces (U+0020).
+     * @remarks A well-formed single-line text string is a well-formed text string whose non-whitespace characters are separated by single spaces (U+0020).
      * It does not allow tabs, line breaks, leading whitespace, trailing whitespace, or consecutive whitespace.
      *
      * @see {@link StringUtility.isText}
@@ -231,9 +231,9 @@ export class StringUtility {
     }
 
     /**
-     * Asserts that `input` is a single-line text string.
+     * Asserts that `input` is a well-formed single-line text string.
      *
-     * @remarks A single-line text string is a text string whose non-whitespace characters are separated by single spaces (U+0020).
+     * @remarks A well-formed single-line text string is a well-formed text string whose non-whitespace characters are separated by single spaces (U+0020).
      * It does not allow tabs, line breaks, leading whitespace, trailing whitespace, or consecutive whitespace.
      *
      * @see {@link StringUtility.isSingleLineText}
@@ -243,7 +243,7 @@ export class StringUtility {
      *
      * @returns {asserts input is string}
      *
-     * @throws {PrimitiveTypeError} When `input` is not a single-line text string.
+     * @throws {PrimitiveTypeError} When `input` is not a well-formed single-line text string.
      *
      * @public
      */
@@ -253,14 +253,14 @@ export class StringUtility {
                 throw new PrimitiveTypeError(message);
             }
 
-            throw new PrimitiveTypeError('Expected a single-line text string.');
+            throw new PrimitiveTypeError('Expected a well-formed single-line text string.');
         }
     }
 
     /**
-     * Is `input` a single-line, lowercase text string?
+     * Is `input` a well-formed single-line, lowercase text string?
      *
-     * @remarks A single-line text string is a text string whose non-whitespace characters are separated by single spaces (U+0020).
+     * @remarks A well-formed single-line text string is a well-formed text string whose non-whitespace characters are separated by single spaces (U+0020).
      * It does not allow tabs, line breaks, leading whitespace, trailing whitespace, or consecutive whitespace.
      *
      * @see {@link StringUtility.isText}
@@ -276,9 +276,9 @@ export class StringUtility {
     }
 
     /**
-     * Asserts that `input` is a single-line, lowercase text string.
+     * Asserts that `input` is a well-formed single-line, lowercase text string.
      *
-     * @remarks A single-line text string is a text string whose non-whitespace characters are separated by single spaces (U+0020).
+     * @remarks A well-formed single-line text string is a well-formed text string whose non-whitespace characters are separated by single spaces (U+0020).
      * It does not allow tabs, line breaks, leading whitespace, trailing whitespace, or consecutive whitespace.
      *
      * @see {@link StringUtility.isSingleLineLowercaseText}
@@ -288,7 +288,7 @@ export class StringUtility {
      *
      * @returns {asserts input is string}
      *
-     * @throws {PrimitiveTypeError} When `input` is not a single-line, lowercase text string.
+     * @throws {PrimitiveTypeError} When `input` is not a well-formed single-line, lowercase text string.
      *
      * @public
      */
@@ -298,14 +298,14 @@ export class StringUtility {
                 throw new PrimitiveTypeError(message);
             }
 
-            throw new PrimitiveTypeError('Expected a single-line, lowercase text string.');
+            throw new PrimitiveTypeError('Expected a well-formed single-line, lowercase text string.');
         }
     }
 
     /**
-     * Is `input` a single-line, uppercase text string?
+     * Is `input` a well-formed single-line, uppercase text string?
      *
-     * @remarks A single-line text string is a text string whose non-whitespace characters are separated by single spaces (U+0020).
+     * @remarks A well-formed single-line text string is a well-formed text string whose non-whitespace characters are separated by single spaces (U+0020).
      * It does not allow tabs, line breaks, leading whitespace, trailing whitespace, or consecutive whitespace.
      *
      * @see {@link StringUtility.isText}
@@ -321,9 +321,9 @@ export class StringUtility {
     }
 
     /**
-     * Asserts that `input` is a single-line, uppercase text string.
+     * Asserts that `input` is a well-formed single-line, uppercase text string.
      *
-     * @remarks A single-line text string is a text string whose non-whitespace characters are separated by single spaces (U+0020).
+     * @remarks A well-formed single-line text string is a well-formed text string whose non-whitespace characters are separated by single spaces (U+0020).
      * It does not allow tabs, line breaks, leading whitespace, trailing whitespace, or consecutive whitespace.
      *
      * @see {@link StringUtility.isSingleLineUppercaseText}
@@ -333,7 +333,7 @@ export class StringUtility {
      *
      * @returns {asserts input is string}
      *
-     * @throws {PrimitiveTypeError} When `input` is not a single-line, uppercase text string.
+     * @throws {PrimitiveTypeError} When `input` is not a well-formed single-line, uppercase text string.
      *
      * @public
      */
@@ -343,7 +343,7 @@ export class StringUtility {
                 throw new PrimitiveTypeError(message);
             }
 
-            throw new PrimitiveTypeError('Expected a single-line, uppercase text string.');
+            throw new PrimitiveTypeError('Expected a well-formed single-line, uppercase text string.');
         }
     }
 
