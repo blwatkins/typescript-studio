@@ -5,6 +5,8 @@
 import { Static, Type } from 'typebox';
 import { Compile } from 'typebox/compile';
 
+import '@blwatkins/utils';
+
 export const urlSchema = Type.Object({
     url: Type.String({
         format: 'url'
