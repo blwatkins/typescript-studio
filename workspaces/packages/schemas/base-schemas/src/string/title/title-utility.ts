@@ -25,7 +25,7 @@ export class TitleUtility {
     }
 
     /**
-     * Is `input` a well-formed {@link Title} string?
+     * Is `input` a well-formed {@link Title}?
      *
      * @param {unknown} input
      *
@@ -38,7 +38,7 @@ export class TitleUtility {
     }
 
     /**
-     * Asserts that `input` is a well-formed {@link Title} string.
+     * Asserts that `input` is a well-formed {@link Title}.
      *
      * @see {@link TitleUtility.isTitle}
      *
@@ -47,13 +47,13 @@ export class TitleUtility {
      *
      * @returns {asserts input is Title}
      *
-     * @throws {SchemaTypeError} When `input` is not a well-formed {@link Title} string.
+     * @throws {SchemaTypeError} When `input` is not a well-formed {@link Title}.
      *
      * @public
      */
     public static assertTitle(input: unknown, message?: string): asserts input is Title {
         if (!TitleUtility.isTitle(input)) {
-            throwError(SchemaTypeError, 'Expected input to be a well-formed Title string.', message);
+            throwError(SchemaTypeError, 'Expected input to be a well-formed Title.', message);
         }
     }
 }
