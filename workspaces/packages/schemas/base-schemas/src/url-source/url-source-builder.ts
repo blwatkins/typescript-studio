@@ -17,7 +17,6 @@ export class URLSourceBuilder {
      * The title of the {@link URLSource}.
      *
      * @type {Title | undefined}
-     *
      * @private
      */
     #title: Title | undefined = undefined;
@@ -26,7 +25,6 @@ export class URLSourceBuilder {
      * The url of the {@link URLSource}.
      *
      * @type {string}
-     *
      * @private
      */
     #url: string = '';
@@ -35,14 +33,17 @@ export class URLSourceBuilder {
      * Builds a {@link URLSource}.
      *
      * @see {@link URLSourceBuilder.setURL}
+     * @see {@link URLSourceBuilder.setTitle}
+     * @see {@link URLSourceUtility.build}
      *
      * @param {string} url
      * @param {Title} [title]
      *
      * @returns {URLSource}
      *
-     * @throws {PrimitiveTypeError} When `url` is not a well-formed single-line text string.
-     * @throws {SchemaTypeError} When `url` is not a well-formed URL.
+     * @throws {PrimitiveTypeError} When `url` is not a well-formed, single-line text string.
+     * @throws {SchemaTypeError} When `title` is not a well-formed {@link Title}.
+     * @throws {SchemaTypeError} When the built object is not a well-formed {@link URLSource}.
      *
      * @public
      */
@@ -51,11 +52,17 @@ export class URLSourceBuilder {
     }
 
     /**
+     * Sets the title of the {@link URLSource}.
+     *
      * @see {@link TitleUtility.assertTitle}
      *
-     * @param title
+     * @param {Title | undefined} title
+     *
+     * @returns {this}
      *
      * @throws {SchemaTypeError} When `title` is not a well-formed {@link Title}.
+     *
+     * @public
      */
     public setTitle(title: Title | undefined): this {
         if (title !== undefined) {
@@ -67,11 +74,15 @@ export class URLSourceBuilder {
     }
 
     /**
+     * Sets the URL of the {@link URLSource}.
+     *
      * @see {@link StringUtility.assertSingleLineText}
      *
-     * @param url
+     * @param {string} url
      *
-     * @throws {PrimitiveTypeError} When `url` is not a well-formed single-line text string.
+     * @returns {this}
+     *
+     * @throws {PrimitiveTypeError} When `url` is not a well-formed, single-line text string.
      */
     public setURL(url: string): this {
         StringUtility.assertSingleLineText(url);
@@ -79,6 +90,17 @@ export class URLSourceBuilder {
         return this;
     }
 
+    /**
+     * Builds the {@link URLSource}.
+     *
+     * @see {@link URLSourceUtility.assertURLSource}
+     *
+     * @returns {URLSource}
+     *
+     * @throws {SchemaTypeError} When the built object is not a well-formed {@link URLSource}.
+     *
+     * @public
+     */
     public build(): URLSource {
         const urlSource: URLSource = {
             url: this.#url
