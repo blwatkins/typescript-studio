@@ -25,7 +25,7 @@ export class TitleUtility {
     }
 
     /**
-     * Is `input` a valid {@link Title} string.
+     * Is `input` a valid {@link Title} string?
      *
      * @param {unknown} input
      *
