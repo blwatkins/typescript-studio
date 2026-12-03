@@ -2,9 +2,10 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
-import {URLSource} from "./url-source";
-import {URLSourceUtility} from "./url-source-utility";
-import {StringUtility} from "@blwatkins/utils/src/string/string-utility";
+import { StringUtility } from '@blwatkins/utils';
+
+import { URLSource } from './url-source';
+import { URLSourceUtility } from './url-source-utility';
 
 export class UrlSourceBuilder {
     #title: string = '';
