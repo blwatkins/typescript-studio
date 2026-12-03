@@ -13,10 +13,10 @@ Format.Set('single-line-text', (value): boolean => {
 });
 
 /**
- * TypeBox schema for a single-line text string.
+ * TypeBox schema for a well-formed, single-line text string.
  *
  * @see {@link StringUtility.isSingleLineText}
  */
 export const singleLineTextSchema = Type.String({
-    format: 'single-line-text',
+    format: 'single-line-text'
 });
