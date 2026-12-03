@@ -7,7 +7,7 @@ import { SchemaTypeError, StaticInstanceError, throwError } from '@blwatkins/uti
 import { URL, urlValidator } from './url';
 
 /**
- * Static methods and properties for validating {@link URL} objects.
+ * Static properties and methods for validating {@link URL} objects.
  *
  * This class is static and cannot be instantiated.
  */

@@ -6,7 +6,7 @@ import { IndexRangeError, LengthRangeError, PrimitiveTypeError, StaticInstanceEr
 import { NumberUtility } from '../number';
 
 /**
- * Static methods and properties for validating arrays and array types.
+ * Static properties and methods for validating arrays and array types.
  *
  * This class is static and cannot be instantiated.
  */
