@@ -20,5 +20,5 @@ export const urlSourceSchema = Type.Object({
 // TODO - urlSourceValidator docs
 export const urlSourceValidator = Compile(urlSourceSchema);
 
-// TODO - urlSource docs
+// TODO - URLSource docs
 export type URLSource = Static<typeof urlSourceSchema>;
