@@ -37,6 +37,18 @@ export class URLUtility {
         return urlValidator.Check(input);
     }
 
+    /**
+     * Asserts that `input` is a valid {@link URL} object.
+     *
+     * @param {unknown} input
+     * @param {string} [message]
+     *
+     * @returns {asserts input is URL}
+     *
+     * @throws {SchemaTypeError} When `input` is not a valid {@link URL} object.
+     *
+     * @public
+     */
     public static assertURL(input: unknown, message?: string): asserts input is URL {
         if (!URLUtility.isURL(input)) {
             throwError(SchemaTypeError, 'Expected input to be a valid URL object.', message);
