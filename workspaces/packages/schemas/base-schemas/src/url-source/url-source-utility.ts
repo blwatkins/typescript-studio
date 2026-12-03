@@ -27,6 +27,8 @@ export class URLSourceUtility {
     /**
      * Is `input` a well-formed {@link URLSource}?
      *
+     * @see {@link urlSourceValidator}
+     *
      * @param {unknown} input
      *
      * @returns {input is URLSource}

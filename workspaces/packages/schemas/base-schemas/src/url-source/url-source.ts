@@ -10,7 +10,7 @@ import { titleSchema } from '../string';
 /**
  * TypeBox schema for a {@link URLSource}.
  *
- * A well-formed {@link URLSource} must fulfill the following requirements:
+ * @remarks A well-formed {@link URLSource} must fulfill the following requirements:
  * - Must have a well-formed URL.
  * - Must have a well-formed title, if provided. See {@link titleSchema}.
  */
@@ -30,10 +30,6 @@ export const urlSourceValidator = Compile(urlSourceSchema);
 
 /**
  * Type alias for a URL source.
- *
- * A well-formed {@link URLSource} must fulfill the following requirements:
- * - Must have a well-formed URL.
- * - Must have a well-formed title, if provided. See {@link titleSchema}.
  *
  * @see {@link urlSourceSchema}
  */
