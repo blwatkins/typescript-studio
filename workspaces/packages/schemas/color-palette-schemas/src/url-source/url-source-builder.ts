@@ -2,18 +2,20 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
-import { StringUtility } from '@blwatkins/utils';
+import { TitleUtility } from '@blwatkins/base-schemas';
 
 import { URLSource } from './url-source';
 import { URLSourceUtility } from './url-source-utility';
 
 export class UrlSourceBuilder {
-    #title: string = '';
+    #title: string | undefined = undefined;
     #url: string = '';
 
-    public setTitle(title: string): this {
-        StringUtility.assertSingleLineText(title);
-        // TODO - StringUtility.assertMaxLength(title, 64);
+    public setTitle(title: string | undefined): this {
+        if (title !== undefined) {
+            TitleUtility.assertTitle(title);
+        }
+
         this.#title = title;
         return this;
     }
@@ -25,9 +27,12 @@ export class UrlSourceBuilder {
 
     public build(): URLSource {
         const urlSource: URLSource = {
-            title: this.#title,
             url: this.#url
         };
+
+        if (this.#title !== undefined) {
+            urlSource.title = this.#title;
+        }
 
         URLSourceUtility.assertURLSource(urlSource);
         return urlSource;

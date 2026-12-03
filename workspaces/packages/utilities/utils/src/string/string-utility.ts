@@ -403,12 +403,3 @@ Format.Set('name', (value): boolean => {
     // TODO - hasMaxLength(value, 64);
     return StringUtility.isSingleLineText(value);
 });
-
-Format.Set('single-line', (value): boolean => {
-    return StringUtility.isSingleLineText(value);
-});
-
-Format.Set('title', (value): boolean => {
-    // TODO - hasMaxLength(value, 256);
-    return StringUtility.isSingleLineText(value);
-});
