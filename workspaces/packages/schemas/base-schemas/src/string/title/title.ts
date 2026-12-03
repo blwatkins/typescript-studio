@@ -2,16 +2,10 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
-import Format from 'typebox/format';
-
 import { Static, Type } from 'typebox';
 import { Compile } from 'typebox/compile';
 
-import { StringUtility } from '@blwatkins/utils';
-
-Format.Set('title', (value): boolean => {
-    return StringUtility.isSingleLineText(value);
-});
+import { singleLineTextSchema } from '../single-line-text';
 
 /**
  * The maximum length of a {@link Title}.
@@ -23,14 +17,18 @@ export const titleMaxLength: 256 = 256 as const;
 /**
  * TypeBox schema for a {@link Title}.
  *
- * A well-formed {@link Title} must fulfill the following requirements:
- * - Must be a well-formed single-line text string. See {@link StringUtility.isSingleLineText}.
+ * @remarks A well-formed {@link Title} must fulfill the following requirements:
+ * - Must be a well-formed, single-line text string.
  * - Must not exceed {@link titleMaxLength} characters.
+ *
+ * @see {@link singleLineTextSchema}
  */
-export const titleSchema = Type.String({
-    format: 'title',
-    maxLength: titleMaxLength
-});
+export const titleSchema = Type.Intersect([
+    singleLineTextSchema,
+    Type.String({
+        maxLength: titleMaxLength
+    })
+]);
 
 /**
  * TypeBox validator for a {@link Title}.
@@ -41,10 +39,6 @@ export const titleValidator = Compile(titleSchema);
 
 /**
  * Type alias for a title.
- *
- * A well-formed {@link Title} must fulfill the following requirements:
- * - Must be a well-formed single-line text string. See {@link StringUtility.isSingleLineText}.
- * - Must not exceed {@link titleMaxLength} characters.
  *
  * @see {@link titleSchema}
  */
