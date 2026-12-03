@@ -2,11 +2,17 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
+import Format from 'typebox/format';
+
 import { Static, Type } from 'typebox';
 
 import { Compile } from 'typebox/compile';
 
 import { StringUtility } from '@blwatkins/utils';
+
+Format.Set('title', (value): boolean => {
+    return StringUtility.isSingleLineText(value);
+});
 
 /**
  * The maximum length of a {@link Title}.
