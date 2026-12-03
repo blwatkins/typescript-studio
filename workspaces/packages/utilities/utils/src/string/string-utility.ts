@@ -215,8 +215,10 @@ export class StringUtility {
     /**
      * Is `input` a well-formed, single-line text string?
      *
-     * @remarks A well-formed, single-line text string is a well-formed text string whose non-whitespace characters are separated by single spaces (U+0020).
-     * It does not allow tabs, line breaks, leading whitespace, trailing whitespace, or consecutive whitespace.
+     * @remarks A well-formed, single-line text string must fulfill the following requirements:
+     * - Must be a well-formed text string.
+     * - Must separate its non-whitespace characters with single spaces (U+0020).
+     * - Must not contain tabs, line breaks, leading whitespace, trailing whitespace, or consecutive whitespace.
      *
      * @see {@link StringUtility.isText}
      *
@@ -233,8 +235,10 @@ export class StringUtility {
     /**
      * Asserts that `input` is a well-formed, single-line text string.
      *
-     * @remarks A well-formed, single-line text string is a well-formed text string whose non-whitespace characters are separated by single spaces (U+0020).
-     * It does not allow tabs, line breaks, leading whitespace, trailing whitespace, or consecutive whitespace.
+     * @remarks A well-formed, single-line text string must fulfill the following requirements:
+     * - Must be a well-formed text string.
+     * - Must separate its non-whitespace characters with single spaces (U+0020).
+     * - Must not contain tabs, line breaks, leading whitespace, trailing whitespace, or consecutive whitespace.
      *
      * @see {@link StringUtility.isSingleLineText}
      *
@@ -260,8 +264,10 @@ export class StringUtility {
     /**
      * Is `input` a well-formed, single-line, lowercase text string?
      *
-     * @remarks A well-formed, single-line text string is a well-formed text string whose non-whitespace characters are separated by single spaces (U+0020).
-     * It does not allow tabs, line breaks, leading whitespace, trailing whitespace, or consecutive whitespace.
+     * @remarks A well-formed, single-line text string must fulfill the following requirements:
+     * - Must be a well-formed text string.
+     * - Must separate its non-whitespace characters with single spaces (U+0020).
+     * - Must not contain tabs, line breaks, leading whitespace, trailing whitespace, or consecutive whitespace.
      *
      * @see {@link StringUtility.isText}
      *
@@ -278,8 +284,10 @@ export class StringUtility {
     /**
      * Asserts that `input` is a well-formed, single-line, lowercase text string.
      *
-     * @remarks A well-formed, single-line text string is a well-formed text string whose non-whitespace characters are separated by single spaces (U+0020).
-     * It does not allow tabs, line breaks, leading whitespace, trailing whitespace, or consecutive whitespace.
+     * @remarks A well-formed, single-line text string must fulfill the following requirements:
+     * - Must be a well-formed text string.
+     * - Must separate its non-whitespace characters with single spaces (U+0020).
+     * - Must not contain tabs, line breaks, leading whitespace, trailing whitespace, or consecutive whitespace.
      *
      * @see {@link StringUtility.isSingleLineLowercaseText}
      *
@@ -305,8 +313,10 @@ export class StringUtility {
     /**
      * Is `input` a well-formed, single-line, uppercase text string?
      *
-     * @remarks A well-formed, single-line text string is a well-formed text string whose non-whitespace characters are separated by single spaces (U+0020).
-     * It does not allow tabs, line breaks, leading whitespace, trailing whitespace, or consecutive whitespace.
+     * @remarks A well-formed, single-line text string must fulfill the following requirements:
+     * - Must be a well-formed text string.
+     * - Must separate its non-whitespace characters with single spaces (U+0020).
+     * - Must not contain tabs, line breaks, leading whitespace, trailing whitespace, or consecutive whitespace.
      *
      * @see {@link StringUtility.isText}
      *
@@ -323,8 +333,10 @@ export class StringUtility {
     /**
      * Asserts that `input` is a well-formed, single-line, uppercase text string.
      *
-     * @remarks A well-formed, single-line text string is a well-formed text string whose non-whitespace characters are separated by single spaces (U+0020).
-     * It does not allow tabs, line breaks, leading whitespace, trailing whitespace, or consecutive whitespace.
+     * @remarks A well-formed, single-line text string must fulfill the following requirements:
+     * - Must be a well-formed text string.
+     * - Must separate its non-whitespace characters with single spaces (U+0020).
+     * - Must not contain tabs, line breaks, leading whitespace, trailing whitespace, or consecutive whitespace.
      *
      * @see {@link StringUtility.isSingleLineUppercaseText}
      *
