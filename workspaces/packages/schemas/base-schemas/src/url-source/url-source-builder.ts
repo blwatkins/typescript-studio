@@ -66,7 +66,7 @@ export class URLSourceBuilder {
      */
     public setTitle(title: Title | undefined): this {
         if (title !== undefined) {
-            TitleUtility.assertTitle(title);
+            TitleUtility.assertTitle(title, 'title must be a well-formed Title.');
         }
 
         this.#title = title;
@@ -87,7 +87,7 @@ export class URLSourceBuilder {
      * @public
      */
     public setURL(url: string): this {
-        StringUtility.assertSingleLineText(url);
+        StringUtility.assertSingleLineText(url, 'url must be a well-formed, single-line text string.');
         this.#url = url;
         return this;
     }
