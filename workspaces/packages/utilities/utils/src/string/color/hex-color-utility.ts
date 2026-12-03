@@ -2,8 +2,6 @@
  * Copyright (c) 2024-2026 Brittni Watkins. All rights reserved.
  */
 
-import Format from 'typebox/format';
-
 import { PrimitiveTypeError, StaticInstanceError } from '../../error';
 
 import { StringUtility } from '../string-utility';
@@ -198,11 +196,3 @@ export class HexColorUtility {
         }
     }
 }
-
-Format.Set('hex', (value): boolean => {
-    return HexColorUtility.isHexColor(value);
-});
-
-Format.Set('hexRGB', (value): boolean => {
-    return HexColorUtility.isHexColorRGB(value);
-});

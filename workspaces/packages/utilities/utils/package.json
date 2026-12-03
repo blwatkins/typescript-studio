@@ -11,9 +11,6 @@
     "test:coverage": "vitest run --coverage",
     "validate": "npm run lint && npx tsc --noEmit && npm test"
   },
-  "dependencies": {
-    "typebox": "^1.4.7"
-  },
   "devDependencies": {
     "@blwatkins/eslint-config": "*",
     "@blwatkins/vitest-config": "*"
