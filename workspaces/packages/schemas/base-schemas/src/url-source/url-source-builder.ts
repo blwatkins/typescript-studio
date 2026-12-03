@@ -2,11 +2,12 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
+import { StringUtility } from '@blwatkins/utils';
+
 import { Title, TitleUtility } from '../string';
 
 import { URLSource } from './url-source';
 import { URLSourceUtility } from './url-source-utility';
-import { StringUtility } from '@blwatkins/utils';
 
 /**
  * Builder for {@link URLSource} objects.
