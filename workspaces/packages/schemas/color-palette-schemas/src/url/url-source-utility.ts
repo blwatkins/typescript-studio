@@ -4,7 +4,7 @@
 
 import { SchemaTypeError, StaticInstanceError, throwError } from '@blwatkins/utils';
 
-import { URLSource, URLSourceValidator } from './url-source';
+import { URLSource, urlSourceValidator } from './url-source';
 
 /**
  * Static properties and methods for validating {@link URLSource} objects.
@@ -34,7 +34,7 @@ export class URLSourceUtility {
      * @public
      */
     public static isURLSource(input: unknown): input is URLSource {
-        return URLSourceValidator.Check(input);
+        return urlSourceValidator.Check(input);
     }
 
     /**

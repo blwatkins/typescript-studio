@@ -7,6 +7,7 @@ import { Compile } from 'typebox/compile';
 
 import '@blwatkins/utils';
 
+// TODO - urlSourceSchema docs
 export const urlSourceSchema = Type.Object({
     url: Type.String({
         format: 'url'
@@ -16,6 +17,8 @@ export const urlSourceSchema = Type.Object({
     }))
 }, { additionalProperties: false });
 
-export const URLSourceValidator = Compile(urlSourceSchema);
+// TODO - urlSourceValidator docs
+export const urlSourceValidator = Compile(urlSourceSchema);
 
+// TODO - urlSource docs
 export type URLSource = Static<typeof urlSourceSchema>;
