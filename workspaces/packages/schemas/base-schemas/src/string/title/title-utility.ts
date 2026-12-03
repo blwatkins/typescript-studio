@@ -27,6 +27,8 @@ export class TitleUtility {
     /**
      * Is `input` a well-formed {@link Title}?
      *
+     * @see {@link titleValidator}
+     *
      * @param {unknown} input
      *
      * @returns {input is Title}
