@@ -196,7 +196,7 @@ export class PaletteColorBuilder {
             hex: this.#hex,
             name: this.#name,
             sources: this.#sources
-        }
+        };
 
         PaletteColorUtility.assertPaletteColor(paletteColor);
         return paletteColor;
@@ -209,6 +209,8 @@ export class PaletteColorBuilder {
      * @see {@link URLSourceUtility.assertURLSource}
      *
      * @param {URLSource[]} sources
+     *
+     * @returns {void}
      *
      * @throws {PrimitiveTypeError} When `sources` is not a dense array.
      * @throws {SchemaTypeError} When `sources` is not an array of well-formed {@link URLSource} objects.
