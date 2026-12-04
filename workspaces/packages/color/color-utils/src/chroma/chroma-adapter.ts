@@ -7,6 +7,7 @@ import chroma from 'chroma-js';
 import { PaletteColor, PaletteColorUtility } from '@blwatkins/color-palette-schemas';
 import { HexColorUtility, StaticInstanceError, throwError } from '@blwatkins/utils';
 
+// TODO - Make HexRGB type alias
 export type ChromaCompatible = string | PaletteColor;
 
 /**
@@ -30,7 +31,36 @@ export class ChromaAdapter {
     }
 
     /**
+     * Gets the WCAG contrast ratio between two colors.
+     *
+     * @see {@link https://gka.github.io/chroma.js/#chroma-contrast chroma.js - chroma.contrast}
+     *
+     * @param {ChromaCompatible} colorA
+     * @param {ChromaCompatible} colorB
+     *
+     * @returns {number}
+     *
+     * @throws {TypeError} When the type of `colorA` is not supported by {@link ChromaAdapter}.
+     * @throws {TypeError} When the type of `colorB` is not supported by {@link ChromaAdapter}.
+     *
+     * @public
+     */
+    public static contrastRatio(colorA: ChromaCompatible, colorB: ChromaCompatible): number {
+        return chroma.contrast(ChromaAdapter.#buildChromaInput(colorA), ChromaAdapter.#buildChromaInput(colorB));
+    }
+
+    /**
+     * Gets the WCAG luminance of a color.
+     *
+     * @see {@link https://gka.github.io/chroma.js/#color-luminance chroma.js - color.luminance}
+     *
      * @param {ChromaCompatible} color
+     *
+     * @returns {number} A luminance value between 0 and 1.
+     *
+     * @throws {TypeError} When the type of `color` is not supported by {@link ChromaAdapter}.
+     *
+     * @public
      */
     public static luminance(color: ChromaCompatible): number {
         const chromaColor: chroma.Color = ChromaAdapter.#buildChroma(color);
@@ -38,15 +68,38 @@ export class ChromaAdapter {
     }
 
     /**
+     * Builds a chroma.js color from `color`.
+     *
+     * @see {@link https://gka.github.io/chroma.js/#chroma chroma.js - chroma}
+     *
      * @param {ChromaCompatible} color
+     *
+     * @returns {chroma.Color}
+     *
+     * @throws {TypeError} When the type of `color` is not supported by {@link ChromaAdapter}.
      *
      * @private
      */
     static #buildChroma(color: ChromaCompatible): chroma.Color {
+        return chroma(ChromaAdapter.#buildChromaInput(color));
+    }
+
+    /**
+     * Builds a well-formed input for chroma.js from `color`.
+     *
+     * @param {ChromaCompatible} color
+     *
+     * @returns {string}
+     *
+     * @throws {TypeError} When the type of `color` is not supported by {@link ChromaAdapter}.
+     *
+     * @private
+     */
+    static #buildChromaInput(color: ChromaCompatible): string {
         if (HexColorUtility.isHexColorRGB(color)) {
-            return chroma(color);
+            return color;
         } else if (PaletteColorUtility.isPaletteColor(color)) {
-            return chroma(color.hex);
+            return color.hex;
         }
 
         // TODO - New error type: UnsupportedTypeError
