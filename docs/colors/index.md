@@ -1,5 +1,5 @@
 ---
-title: 'TypeScript Studio Colors'
+title: 'Colors'
 layout: 'custom-post'
 date: 2026-12-04
 modified_date: 2026-12-04

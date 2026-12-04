@@ -16,6 +16,10 @@ A home for all of Brittni's TypeScript projects.
 
 - [@blwatkins/eslint-config](./projects/packages/eslint-config/index.md)
 
+### Colors
+
+- [Colors](./colors/index.md)
+
 ### Learn TypeScript
 
 Coming soon!
