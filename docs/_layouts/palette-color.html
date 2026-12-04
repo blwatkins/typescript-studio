@@ -1,0 +1,51 @@
+---
+layout: 'base'
+---
+<style>
+    div.color-block {
+        text-align: center;
+    }
+
+    .color-block {
+        width: 100%;
+        margin: 0;
+        padding: 0.5em 0;
+    }
+
+    .black-text {
+        color: black;
+    }
+
+    .white-text {
+        color: white;
+    }
+</style>
+
+<header id="post-header" class="post-header">
+    <h1 class="post-title p-name" itemprop="name headline">{{ page.title }}</h1>
+</header>
+
+<div class="color-block" style="background: {{ page.hex }};">
+    <h2 class="color-block {{ page.contrast }}">{{ page.title }}</h2>
+</div>
+
+{% if page.palettes.size > 0 %}
+<hr/>
+
+<h2>Featured Palettes</h2>
+
+<ul>
+    {% for palette in site.palettes %}
+    {%- for palette_name in page.palettes -%}
+    {%- if palette.name == palette_name -%}
+    <li>
+        <h3><a href="{{ palette.url | relative_url }}">{{ palette.name }}</a></h3>
+    </li>
+    {%- break -%}
+    {%- endif -%}
+    {%- endfor -%}
+    {% endfor %}
+</ul>
+{% endif %}
+
+{{ content }}
