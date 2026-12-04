@@ -41,6 +41,8 @@ const colorCategories: ColorCollection[] = [
 /**
  * Builds the directory at `directoryPath`.
  *
+ * @see {@link StringUtility.assertSingleLineText}
+ *
  * @param {string} directoryPath
  *
  * @returns {void}
@@ -57,7 +59,7 @@ function buildDirectory(directoryPath: string): void {
 /**
  * Builds the directories for each category.
  *
- * @param {string[]} categories
+ * @param {ColorCategory[]} categories
  *
  * @returns {void}
  */
@@ -87,6 +89,8 @@ function getContrastCategory(color: PaletteColor): 'black-text' | 'white-text' {
 
 /**
  * Builds the data for Markdown frontmatter from a {@link PaletteColor}.
+ *
+ * @see {@link PaletteColorUtility.assertPaletteColor}
  *
  * @param {PaletteColor} color
  *
@@ -167,7 +171,7 @@ function buildPaletteColorMarkdown(color: PaletteColor, category: ColorCategory)
 function savePaletteColorMarkdown(color: PaletteColor, category: ColorCategory): void {
     const markdown: string = buildPaletteColorMarkdown(color, category);
     const categoryDirectory: string = path.join(outputDir, category);
-    const filenameHex: string = color.hex.substring(1, color.hex.length);
+    const filenameHex: string = color.hex.substring(1);
     const filePath: string = path.join(categoryDirectory, `pc-${filenameHex}.md`);
     console.debug(`  - WRITING FILE: ${filePath}`);
     writeFileSync(filePath, markdown);
