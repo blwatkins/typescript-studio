@@ -18,8 +18,8 @@ import { titleSchema, urlSchema } from '../string';
  * @see {@link titleSchema}
  */
 export const urlSourceSchema = Type.Object({
-    url: urlSchema,
-    title: Type.Optional(titleSchema)
+    url: Type.Readonly(urlSchema),
+    title: Type.Readonly(Type.Optional(titleSchema))
 }, { additionalProperties: false });
 
 /**
