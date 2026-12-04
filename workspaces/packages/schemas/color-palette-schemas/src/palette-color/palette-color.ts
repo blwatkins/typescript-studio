@@ -11,9 +11,9 @@ import { hexColorRGBSchema, nameSchema, urlSourceSchema } from '@blwatkins/base-
  * TypeBox schema for a {@link PaletteColor}.
  *
  * @remarks A well-formed {@link PaletteColor} must fulfill the following requirements:
- * - Must have a well-formed hex color.
+ * - Must have a well-formed hex RGB color (#RRGGBB).
  * - Must have a well-formed name, if provided.
- * - Must have a well-formed {@link URLSource} objets, if provided.
+ * - Must have well-formed {@link URLSource} objects, if provided.
  *
  * @see {@link hexColorRGBSchema}
  * @see {@link nameSchema}

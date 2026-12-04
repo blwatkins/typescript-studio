@@ -2,8 +2,8 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
-import { ArrayUtility, HexColorUtility } from '@blwatkins/utils';
 import { NameUtility, URLSourceUtility, Name, URLSource } from '@blwatkins/base-schemas';
+import { ArrayUtility, HexColorUtility } from '@blwatkins/utils';
 
 import { PaletteColor } from './palette-color';
 import { PaletteColorUtility } from './palette-color-utility';
@@ -23,10 +23,10 @@ export class PaletteColorBuilder {
     /**
      * The name of the {@link PaletteColor}.
      *
-     * @type {string | undefined}
+     * @type {Name | undefined}
      * @private
      */
-    #name: string | undefined = undefined;
+    #name: Name | undefined = undefined;
 
     /**
      * The sources of the {@link PaletteColor}.
@@ -50,10 +50,11 @@ export class PaletteColorBuilder {
      *
      * @returns {PaletteColor}
      *
-     * @throws {PrimitiveTypeError} When `hex` is not a well-formed hex color (#RRGGBB).
+     * @throws {PrimitiveTypeError} When `hex` is not a well-formed RGB hex color (#RRGGBB).
      * @throws {SchemaTypeError} When `name` is not a well-formed {@link Name}.
      * @throws {PrimitiveTypeError} When `sources` is not a dense array.
      * @throws {SchemaTypeError} When `sources` is not an array of well-formed {@link URLSource} objects.
+     * @throws {SchemaTypeError} When the built object is not a well-formed {@link PaletteColor}.
      *
      * @public
      */
@@ -74,12 +75,12 @@ export class PaletteColorBuilder {
      *
      * @returns {this}
      *
-     * @throws {PrimitiveTypeError} When `hex` is not a well-formed hex color (#RRGGBB).
+     * @throws {PrimitiveTypeError} When `hex` is not a well-formed hex RGB color (#RRGGBB).
      *
      * @public
      */
     public setHex(hex: string): this {
-        HexColorUtility.assertHexColorRGB(hex);
+        HexColorUtility.assertHexColorRGB(hex, 'hex must be a well-formed RGB hex color.');
         this.#hex = hex;
         return this;
     }
@@ -99,7 +100,7 @@ export class PaletteColorBuilder {
      */
     public setName(name: Name | undefined): this {
         if (name !== undefined) {
-            NameUtility.assertName(name, 'Name must be a well-formed Name.');
+            NameUtility.assertName(name, 'name must be a well-formed Name.');
         }
 
         this.#name = name;
@@ -168,7 +169,7 @@ export class PaletteColorBuilder {
      * @private
      */
     static #assertSources(sources: URLSource[]): void {
-        ArrayUtility.assertDenseArray(sources);
+        ArrayUtility.assertDenseArray(sources, 'sources must be a dense array.');
         sources.forEach((source: URLSource) => {
             URLSourceUtility.assertURLSource(source, 'Every element of sources must be a well-formed URLSource.');
         });
