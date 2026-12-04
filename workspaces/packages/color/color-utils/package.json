@@ -9,10 +9,12 @@
   },
   "dependencies": {
     "@blwatkins/utils": "*",
+    "chroma-js": "^3.3.0",
     "nearest-color": "^0.4.4"
   },
   "devDependencies": {
     "@blwatkins/eslint-config": "*",
+    "@types/chroma-js": "^3.1.3",
     "@types/nearest-color": "^0.4.2",
     "typescript": "^6.0.3"
   }
