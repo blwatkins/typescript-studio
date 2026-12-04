@@ -13,7 +13,7 @@ Format.Set('hex-color-rgb', (value): boolean => {
 });
 
 /**
- * TypeBox schema for a well-formed hex color RGB string.
+ * TypeBox schema for a well-formed RGB hex color string.
  *
  * @see {@link HexColorUtility.isHexColorRGB}
  */
