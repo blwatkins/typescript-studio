@@ -10,14 +10,17 @@ import { fileURLToPath } from 'url';
 import { PaletteColorUtility, PaletteColor } from '@blwatkins/color-palette-schemas';
 import { ChromaAdapter } from '@blwatkins/color-utils';
 import { pc_000000, pc_121212 } from '@blwatkins/palette-colors';
+import { StringUtility } from '@blwatkins/utils';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const outputDir = path.normalize(path.join(__dirname, '../_dist'));
 
-interface ColorCategory { readonly category: string; readonly colors: PaletteColor[]; }
+type ColorCategory = 'black';
+
+interface ColorCollection { readonly category: ColorCategory; readonly colors: PaletteColor[]; }
 
 // TODO - Get colors from PaletteColor maps
-const colorCategories: ColorCategory[] = [
+const colorCategories: ColorCollection[] = [
     {
         category: 'black',
         colors: [
@@ -35,7 +38,7 @@ const colorCategories: ColorCategory[] = [
  * @returns {void}
  */
 function buildDirectory(directoryPath: string): void {
-    // TODO - assert directoryPath is single-line text string
+    StringUtility.assertSingleLineText(directoryPath);
     // TODO - assert directoryPath is well-formed directory name
     if (!existsSync(directoryPath)) {
         console.debug(`CREATING DIRECTORY: ${directoryPath}`);
@@ -50,12 +53,19 @@ function buildDirectory(directoryPath: string): void {
  *
  * @returns {void}
  */
-function buildCategoryDirectories(categories: string[]): void {
+function buildCategoryDirectories(categories: ColorCategory[]): void {
     for (const category of categories) {
         buildDirectory(path.join(outputDir, category));
     }
 }
 
+/**
+ * Gets the contrast category for a {@link PaletteColor}.
+ *
+ * @param {PaletteColor} color
+ *
+ * @returns {'black-text' | 'white-text'}
+ */
 function getContrastCategory(color: PaletteColor): 'black-text' | 'white-text' {
     const blackContrast: number = ChromaAdapter.contrastRatio('#000000', color);
     const whiteContrast: number = ChromaAdapter.contrastRatio('#ffffff', color);
@@ -71,11 +81,11 @@ function getContrastCategory(color: PaletteColor): 'black-text' | 'white-text' {
  * Builds the frontmatter for a {@link PaletteColor}.
  *
  * @param {PaletteColor} color
- * @param {string} category
+ * @param {ColorCategory} category
  *
  * @returns {string}
  */
-function buildPaletteColorFrontmatter(color: PaletteColor, category: string): string {
+function buildPaletteColorFrontmatter(color: PaletteColor, category: ColorCategory): string {
     let frontmatter = '---\n';
     frontmatter += "layout: 'palette-color'\n";
 
@@ -97,20 +107,28 @@ function buildPaletteColorFrontmatter(color: PaletteColor, category: string): st
 }
 
 /**
- * Builds the Markdown string for a {@link PaletteColor} and saves it to a file.
+ * Builds the Markdown string for a {@link PaletteColor}.
  *
  * @param {PaletteColor} color
- * @param {string} category
+ * @param {ColorCategory} category
  *
  * @returns {string}
  */
-function buildPaletteColorMarkdown(color: PaletteColor, category: string): string {
+function buildPaletteColorMarkdown(color: PaletteColor, category: ColorCategory): string {
     let markdown: string = '';
     markdown += buildPaletteColorFrontmatter(color, category);
     return markdown;
 }
 
-function savePaletteColorMarkdown(color: PaletteColor, category: string): void {
+/**
+ * Saves the Markdown file for a {@link PaletteColor}.
+ *
+ * @param {PaletteColor} color
+ * @param {ColorCategory} category
+ *
+ * @returns {void}
+ */
+function savePaletteColorMarkdown(color: PaletteColor, category: ColorCategory): void {
     PaletteColorUtility.assertPaletteColor(color, 'color must be a well-formed PaletteColor.');
     const markdown: string = buildPaletteColorMarkdown(color, category);
     const categoryDirectory: string = path.join(outputDir, category);
@@ -129,14 +147,16 @@ function main(): void {
     console.debug('START');
 
     buildDirectory(outputDir);
-    buildCategoryDirectories(colorCategories.map((paletteColor: ColorCategory): string => paletteColor.category));
+    buildCategoryDirectories(colorCategories.map((paletteColor: ColorCollection): ColorCategory => paletteColor.category));
 
-    // TODO - Save palette color markdown asynchronously
-    colorCategories.forEach((colorCategory: ColorCategory): void => {
+    // TODO - Save palette color markdown categories asynchronously
+    colorCategories.forEach((colorCategory: ColorCollection): void => {
         console.debug(`PROCESSING CATEGORY: ${colorCategory.category}`);
+
         colorCategory.colors.forEach((color: PaletteColor): void => {
             savePaletteColorMarkdown(color, colorCategory.category);
         });
+
         console.debug(`CATEGORY COMPLETE: ${colorCategory.category}`);
     });
 
