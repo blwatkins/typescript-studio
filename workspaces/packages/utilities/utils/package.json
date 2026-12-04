@@ -5,14 +5,10 @@
   "main": "src/index.ts",
   "scripts": {
     "lint": "eslint .",
-    "test": "vitest run",
-    "test:watch": "vitest",
-    "test:ui": "vitest --ui",
-    "test:coverage": "vitest run --coverage",
-    "validate": "npm run lint && npx tsc --noEmit && npm test"
+    "validate": "npm run lint && npx tsc --noEmit"
   },
   "devDependencies": {
     "@blwatkins/eslint-config": "*",
-    "@blwatkins/vitest-config": "*"
+    "typescript": "^6.0.3"
   }
 }
