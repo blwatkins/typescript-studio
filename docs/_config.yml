@@ -60,6 +60,9 @@ collections:
   palette_colors:
     output: true
     sort_by: luminance
+  palettes:
+    output: true
+    sort_by: name
 
 sass:
   quiet_deps: true
