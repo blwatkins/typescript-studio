@@ -8,6 +8,7 @@
     "validate": "npm run lint && npx tsc --noEmit"
   },
   "dependencies": {
+    "@blwatkins/base-schemas": "*",
     "@blwatkins/color-palette-schemas": "*",
     "@blwatkins/utils": "*",
     "chroma-js": "^3.3.0",

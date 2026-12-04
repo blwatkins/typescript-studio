@@ -4,11 +4,11 @@
 
 import chroma from 'chroma-js';
 
+import { HexColorRGB } from '@blwatkins/base-schemas';
 import { PaletteColor, PaletteColorUtility } from '@blwatkins/color-palette-schemas';
 import { HexColorUtility, StaticInstanceError, UnsupportedTypeError, throwError } from '@blwatkins/utils';
 
-// TODO - Make HexRGB type alias
-export type ChromaCompatible = string | PaletteColor;
+export type ChromaCompatible = HexColorRGB | PaletteColor;
 
 /**
  * Static properties and methods for using `chroma-js`.
@@ -102,6 +102,6 @@ export class ChromaAdapter {
             return color.hex;
         }
 
-        throwError(UnsupportedTypeError, 'color type is not supported by this adapter.');
+        return throwError(UnsupportedTypeError, 'color type is not supported by this adapter.');
     }
 }
