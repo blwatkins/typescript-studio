@@ -54,15 +54,15 @@ title: 'Brittni''s TypeScript Studio'
 description: 'A home for all of Brittni''s TypeScript projects.'
 show_downloads: false
 
-collections_dir: "./_collections"
+collections_dir: './_collections'
 
 collections:
   palette_colors:
     output: true
-    sort_by: luminance
+    sort_by: 'luminance'
   palettes:
     output: true
-    sort_by: name
+    sort_by: 'name'
 
 sass:
   quiet_deps: true
