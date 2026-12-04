@@ -1,0 +1,21 @@
+{
+  "name": "@blwatkins/palette-colors",
+  "private": true,
+  "description": "A collection of colors for palettes.",
+  "main": "src/index.ts",
+  "scripts": {
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:ui": "vitest --ui",
+    "test:coverage": "vitest run --coverage",
+    "validate": "npm run lint && npx tsc --noEmit && npm test"
+  },
+  "dependencies": {
+    "@blwatkins/color-palette-schemas": "*"
+  },
+  "devDependencies": {
+    "@blwatkins/eslint-config": "*",
+    "@blwatkins/vitest-config": "*"
+  }
+}
