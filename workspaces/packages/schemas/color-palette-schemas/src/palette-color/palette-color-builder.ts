@@ -131,56 +131,6 @@ export class PaletteColorBuilder {
     }
 
     /**
-     * Adds `sources` to the {@link PaletteColor}.
-     *
-     * @see {@link ArrayUtility.assertDenseArray}
-     * @see {@link URLSourceUtility.assertURLSource}
-     *
-     * @param {URLSource[]} sources
-     *
-     * @returns {this}
-     *
-     * @throws {PrimitiveTypeError} When `sources` is not a dense array.
-     * @throws {SchemaTypeError} When `sources` is not an array of well-formed {@link URLSource} objects.
-     *
-     * @public
-     */
-    public addSources(sources: URLSource[]): this {
-        PaletteColorBuilder.#assertSources(sources);
-
-        if (!this.#sources) {
-            this.#sources = [];
-        }
-
-        this.#sources.push(...sources);
-        return this;
-    }
-
-    /**
-     * Adds `source` to the {@link PaletteColor}.
-     *
-     * @see {URLSourceUtility.assertURLSource}
-     *
-     * @param {URLSource} source
-     *
-     * @returns {this}
-     *
-     * @throws {SchemaTypeError} When `source` is not a well-formed {@link URLSource}.
-     *
-     * @public
-     */
-    public addSource(source: URLSource): this {
-        URLSourceUtility.assertURLSource(source, 'source must be a well-formed URLSource.');
-
-        if (!this.#sources) {
-            this.#sources = [];
-        }
-
-        this.#sources.push(source);
-        return this;
-    }
-
-    /**
      * Builds the {@link PaletteColor}.
      *
      * @see {@link PaletteColorUtility.assertPaletteColor}
