@@ -8,6 +8,9 @@ import { HexColorRGB } from '@blwatkins/base-schemas';
 import { PaletteColor, PaletteColorUtility } from '@blwatkins/color-palette-schemas';
 import { HexColorUtility, StaticInstanceError, UnsupportedTypeError, throwError } from '@blwatkins/utils';
 
+/**
+ * Union of the types supported by {@link ChromaAdapter}.
+ */
 export type ChromaCompatible = HexColorRGB | PaletteColor;
 
 /**
@@ -38,7 +41,7 @@ export class ChromaAdapter {
      * @param {ChromaCompatible} colorA
      * @param {ChromaCompatible} colorB
      *
-     * @returns {number}
+     * @returns {number} A contrast ratio in the range [1, 21].
      *
      * @throws {UnsupportedTypeError} When the type of `colorA` is not supported by {@link ChromaAdapter}.
      * @throws {UnsupportedTypeError} When the type of `colorB` is not supported by {@link ChromaAdapter}.
@@ -56,7 +59,7 @@ export class ChromaAdapter {
      *
      * @param {ChromaCompatible} color
      *
-     * @returns {number} A luminance value between 0 and 1.
+     * @returns {number} A luminance value in the range [0, 1].
      *
      * @throws {UnsupportedTypeError} When the type of `color` is not supported by {@link ChromaAdapter}.
      *
@@ -102,6 +105,6 @@ export class ChromaAdapter {
             return color.hex;
         }
 
-        return throwError(UnsupportedTypeError, 'color type is not supported by this adapter.');
+        return throwError(UnsupportedTypeError, 'Expected a ChromaCompatible color.');
     }
 }

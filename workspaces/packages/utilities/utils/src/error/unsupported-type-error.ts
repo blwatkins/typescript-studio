@@ -4,7 +4,7 @@
 
 /**
  * An error thrown when an input type is not supported.
- * This error is typically used when the input type does not conform with any types in a union.
+ * This error is typically used when the input type does not conform to any type in a union.
  */
 export class UnsupportedTypeError extends TypeError {
     /**

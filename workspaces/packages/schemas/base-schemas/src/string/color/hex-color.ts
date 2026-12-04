@@ -4,7 +4,7 @@
 
 import Format from 'typebox/format';
 
-import { Type, Static } from 'typebox';
+import { Static, Type } from 'typebox';
 
 import { HexColorUtility } from '@blwatkins/utils';
 
@@ -16,8 +16,8 @@ Format.Set('hex-color-rgb', (value): boolean => {
  * TypeBox schema for a well-formed RGB hex color string.
  *
  * @remarks A well-formed RGB hex color string must fulfill the following requirements:
- * - Must be a string
- * - Must be a valid RGB hex color (#RRGGBB)
+ * - Must be a string.
+ * - Must be a well-formed RGB hex color (#RRGGBB).
  * - Must have consistent casing for all alphabetic characters.
  *
  * @see {@link HexColorUtility.isHexColorRGB}
