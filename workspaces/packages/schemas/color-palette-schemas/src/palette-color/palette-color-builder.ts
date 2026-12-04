@@ -75,7 +75,7 @@ export class PaletteColorBuilder {
      *
      * @returns {this}
      *
-     * @throws {PrimitiveTypeError} When `hex` is not a well-formed hex RGB color (#RRGGBB).
+     * @throws {PrimitiveTypeError} When `hex` is not a well-formed RGB hex color (#RRGGBB).
      *
      * @public
      */
@@ -127,7 +127,7 @@ export class PaletteColorBuilder {
             PaletteColorBuilder.#assertSources(sources);
         }
 
-        this.#sources = sources;
+        this.#sources = PaletteColorBuilder.#copySources(sources);
         return this;
     }
 
@@ -146,7 +146,7 @@ export class PaletteColorBuilder {
         const paletteColor: PaletteColor = {
             hex: this.#hex,
             name: this.#name,
-            sources: this.#sources
+            sources: PaletteColorBuilder.#copySources(this.#sources)
         };
 
         PaletteColorUtility.assertPaletteColor(paletteColor);
@@ -173,5 +173,23 @@ export class PaletteColorBuilder {
         sources.forEach((source: URLSource) => {
             URLSourceUtility.assertURLSource(source, 'Every element of sources must be a well-formed URLSource.');
         });
+    }
+
+    /**
+     * Copies `sources`.
+     *
+     * @param {URLSource[] | undefined} sources
+     *
+     * @returns {URLSource[] | undefined} If `sources` is defined, returns a shallow copy of `sources`.
+     * Otherwise, returns `undefined`.
+     *
+     * @private
+     */
+    static #copySources(sources: URLSource[] | undefined): URLSource[] | undefined {
+        if (sources) {
+            return [...sources];
+        }
+
+        return undefined;
     }
 }
