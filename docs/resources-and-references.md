@@ -31,12 +31,13 @@ read_time: false
 
 ## Packages and Frameworks
 
-- [color-name-list](https://github.com/meodai/color-names)
-- [nearest-color](https://github.com/dtao/nearest-color)
-- [tsdown](https://tsdown.dev/)
+- [`chroma-js`](https://gka.github.io/chroma.js/)
+- [`color-name-list`](https://github.com/meodai/color-names)
+- [`nearest-color`](https://github.com/dtao/nearest-color)
+- [`tsdown`](https://tsdown.dev/)
 - [TypeDoc](https://typedoc.org/)
 - [Vitest](https://vitest.dev/)
-- [webpack](https://webpack.js.org/)
+- [`webpack`](https://webpack.js.org/)
 
 ### ESLint
 
