@@ -77,6 +77,31 @@ function getContrastCategory(color: PaletteColor): 'black-text' | 'white-text' {
     }
 }
 
+function getPaletteColorData(color: PaletteColor) {
+    const contrast: string = getContrastCategory(color);
+    const hex: string = color.hex;
+    const luminance: number = Number.parseFloat(ChromaAdapter.luminance(color).toFixed(10));
+    let name: string;
+    let title: string;
+
+    if (color.name) {
+        name = color.name;
+        title = `${color.name} (${color.hex})`;
+    } else {
+        // TODO - if color.name is undefined, request the name from the color names cache.
+        name = color.hex;
+        title = color.hex;
+    }
+
+    return {
+        contrast,
+        hex,
+        luminance,
+        name,
+        title
+    };
+}
+
 /**
  * Builds the frontmatter for a {@link PaletteColor}.
  *
@@ -86,22 +111,15 @@ function getContrastCategory(color: PaletteColor): 'black-text' | 'white-text' {
  * @returns {string}
  */
 function buildPaletteColorFrontmatter(color: PaletteColor, category: ColorCategory): string {
-    let frontmatter = '---\n';
+    const data = getPaletteColorData(color);
+    let frontmatter: string = '---\n';
+    frontmatter += `title: "${data.title}"\n`;
     frontmatter += "layout: 'palette-color'\n";
-
-    if (color.name) {
-        frontmatter += `title: '${color.name} (${color.hex})'\n`;
-        frontmatter += `name: '${color.name}'\n`;
-    } else {
-        // TODO - if color.name is undefined, request the name from the color names cache.
-        frontmatter += `title: '${color.hex}'\n`;
-        frontmatter += `name: '${color.hex}'\n`;
-    }
-
-    frontmatter += `hex: '${color.hex}'\n`;
     frontmatter += `color_category: '${category}'\n`;
-    frontmatter += `contrast: '${getContrastCategory(color)}'\n`;
-    frontmatter += `luminance: ${ChromaAdapter.luminance(color)}\n`;
+    frontmatter += `contrast: '${data.contrast}'\n`;
+    frontmatter += `hex: '${data.hex}'\n`;
+    frontmatter += `luminance: ${data.luminance}\n`;
+    frontmatter += `name: "${data.name}"\n`;
     frontmatter += '---\n';
     return frontmatter;
 }
