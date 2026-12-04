@@ -19,6 +19,14 @@ type ColorCategory = 'black';
 
 interface ColorCollection { readonly category: ColorCategory; readonly colors: PaletteColor[]; }
 
+interface FrontmatterData {
+    readonly contrast: string;
+    readonly hex: string;
+    readonly luminance: number;
+    readonly name: string;
+    readonly title: string;
+}
+
 // TODO - Get colors from PaletteColor maps
 const colorCategories: ColorCollection[] = [
     {
@@ -31,7 +39,7 @@ const colorCategories: ColorCollection[] = [
 ];
 
 /**
- * Builds the directory at `path`.
+ * Builds the directory at `directoryPath`.
  *
  * @param {string} directoryPath
  *
@@ -77,7 +85,17 @@ function getContrastCategory(color: PaletteColor): 'black-text' | 'white-text' {
     }
 }
 
-function getPaletteColorData(color: PaletteColor) {
+/**
+ * Builds the data for Markdown frontmatter from a {@link PaletteColor}.
+ *
+ * @param {PaletteColor} color
+ *
+ * @returns {FrontmatterData}
+ *
+ * @throws {SchemaTypeError} When `color` is not a well-formed {@link PaletteColor}.
+ */
+function buildFrontmatterData(color: PaletteColor): FrontmatterData {
+    PaletteColorUtility.assertPaletteColor(color, 'color must be a well-formed PaletteColor.');
     const contrast: string = getContrastCategory(color);
     const hex: string = color.hex;
     const luminance: number = Number.parseFloat(ChromaAdapter.luminance(color).toFixed(10));
@@ -111,7 +129,7 @@ function getPaletteColorData(color: PaletteColor) {
  * @returns {string}
  */
 function buildPaletteColorFrontmatter(color: PaletteColor, category: ColorCategory): string {
-    const data = getPaletteColorData(color);
+    const data: FrontmatterData = buildFrontmatterData(color);
     let frontmatter: string = '---\n';
     frontmatter += `title: "${data.title}"\n`;
     frontmatter += "layout: 'palette-color'\n";
@@ -147,7 +165,6 @@ function buildPaletteColorMarkdown(color: PaletteColor, category: ColorCategory)
  * @returns {void}
  */
 function savePaletteColorMarkdown(color: PaletteColor, category: ColorCategory): void {
-    PaletteColorUtility.assertPaletteColor(color, 'color must be a well-formed PaletteColor.');
     const markdown: string = buildPaletteColorMarkdown(color, category);
     const categoryDirectory: string = path.join(outputDir, category);
     const filenameHex: string = color.hex.substring(1, color.hex.length);
