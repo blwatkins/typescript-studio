@@ -1,0 +1,25 @@
+{
+  "name": "@blwatkins/palette-color-markdown-script",
+  "private": true,
+  "description": "A script for generating palette color Markdown.",
+  "main": "src/index.ts",
+  "scripts": {
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:ui": "vitest --ui",
+    "test:coverage": "vitest run --coverage",
+    "validate": "npm run lint && npx tsc --noEmit && npm test",
+    "start": "tsx src/index.ts"
+  },
+  "dependencies": {
+    "@blwatkins/color-palette-schemas": "*",
+    "@blwatkins/palette-colors": "*"
+  },
+  "devDependencies": {
+    "@blwatkins/eslint-config": "*",
+    "@blwatkins/vitest-config": "*",
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15"
+  }
+}
