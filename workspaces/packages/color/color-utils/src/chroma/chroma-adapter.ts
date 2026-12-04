@@ -5,7 +5,7 @@
 import chroma from 'chroma-js';
 
 import { PaletteColor, PaletteColorUtility } from '@blwatkins/color-palette-schemas';
-import { HexColorUtility, StaticInstanceError, throwError } from '@blwatkins/utils';
+import { HexColorUtility, StaticInstanceError, UnsupportedTypeError, throwError } from '@blwatkins/utils';
 
 // TODO - Make HexRGB type alias
 export type ChromaCompatible = string | PaletteColor;
@@ -40,8 +40,8 @@ export class ChromaAdapter {
      *
      * @returns {number}
      *
-     * @throws {TypeError} When the type of `colorA` is not supported by {@link ChromaAdapter}.
-     * @throws {TypeError} When the type of `colorB` is not supported by {@link ChromaAdapter}.
+     * @throws {UnsupportedTypeError} When the type of `colorA` is not supported by {@link ChromaAdapter}.
+     * @throws {UnsupportedTypeError} When the type of `colorB` is not supported by {@link ChromaAdapter}.
      *
      * @public
      */
@@ -58,7 +58,7 @@ export class ChromaAdapter {
      *
      * @returns {number} A luminance value between 0 and 1.
      *
-     * @throws {TypeError} When the type of `color` is not supported by {@link ChromaAdapter}.
+     * @throws {UnsupportedTypeError} When the type of `color` is not supported by {@link ChromaAdapter}.
      *
      * @public
      */
@@ -76,7 +76,7 @@ export class ChromaAdapter {
      *
      * @returns {chroma.Color}
      *
-     * @throws {TypeError} When the type of `color` is not supported by {@link ChromaAdapter}.
+     * @throws {UnsupportedTypeError} When the type of `color` is not supported by {@link ChromaAdapter}.
      *
      * @private
      */
@@ -91,7 +91,7 @@ export class ChromaAdapter {
      *
      * @returns {string}
      *
-     * @throws {TypeError} When the type of `color` is not supported by {@link ChromaAdapter}.
+     * @throws {UnsupportedTypeError} When the type of `color` is not supported by {@link ChromaAdapter}.
      *
      * @private
      */
@@ -102,7 +102,6 @@ export class ChromaAdapter {
             return color.hex;
         }
 
-        // TODO - New error type: UnsupportedTypeError
-        throwError(TypeError, 'color type is not supported by this adapter.');
+        throwError(UnsupportedTypeError, 'color type is not supported by this adapter.');
     }
 }
