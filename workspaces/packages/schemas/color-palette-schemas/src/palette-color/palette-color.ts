@@ -5,18 +5,36 @@
 import { Static, Type } from 'typebox';
 import { Compile } from 'typebox/compile';
 
-import { urlSourceSchema } from '@blwatkins/base-schemas';
+import { hexColorRGBSchema, nameSchema, urlSourceSchema } from '@blwatkins/base-schemas';
 
+/**
+ * TypeBox schema for a {@link PaletteColor}.
+ *
+ * @remarks A well-formed {@link PaletteColor} must fulfill the following requirements:
+ * - Must have a well-formed RGB hex color (#RRGGBB).
+ * - Must have a well-formed name, if provided.
+ * - Must have well-formed {@link URLSource} objects, if provided.
+ *
+ * @see {@link hexColorRGBSchema}
+ * @see {@link nameSchema}
+ * @see {@link urlSourceSchema}
+ */
 export const paletteColorSchema = Type.Object({
-    hex: Type.Readonly(Type.String({
-        format: 'hexRGB'
-    })),
-    name: Type.Readonly(Type.Optional(Type.String({
-        format: 'name'
-    }))),
+    hex: Type.Readonly(hexColorRGBSchema),
+    name: Type.Readonly(Type.Optional(nameSchema)),
     sources: Type.Readonly(Type.Optional(Type.Array(urlSourceSchema)))
 }, { additionalProperties: false });
 
+/**
+ * TypeBox validator for a {@link PaletteColor}.
+ *
+ * @see {@link paletteColorSchema}
+ */
 export const paletteColorValidator = Compile(paletteColorSchema);
 
+/**
+ * Type alias for a palette color.
+ *
+ * @see {@link paletteColorSchema}
+ */
 export type PaletteColor = Static<typeof paletteColorSchema>;

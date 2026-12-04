@@ -2,8 +2,6 @@
  * Copyright (c) 2024-2026 Brittni Watkins. All rights reserved.
  */
 
-import Format from 'typebox/format';
-
 import { LengthRangeError, PrimitiveTypeError, StaticInstanceError, throwError } from '../error';
 import { NumberUtility } from '../number';
 
@@ -410,8 +408,3 @@ export class StringUtility {
     // TODO - assertLength
     // TODO - trimString(string, length)
 }
-
-Format.Set('name', (value): boolean => {
-    // TODO - hasMaxLength(value, 64);
-    return StringUtility.isSingleLineText(value);
-});

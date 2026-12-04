@@ -103,12 +103,9 @@ export class URLSourceBuilder {
      */
     public build(): URLSource {
         const urlSource: URLSource = {
-            url: this.#url
+            url: this.#url,
+            title: this.#title
         };
-
-        if (this.#title !== undefined) {
-            urlSource.title = this.#title;
-        }
 
         URLSourceUtility.assertURLSource(urlSource);
         return urlSource;

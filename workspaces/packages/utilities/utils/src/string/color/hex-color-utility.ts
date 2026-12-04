@@ -2,8 +2,6 @@
  * Copyright (c) 2024-2026 Brittni Watkins. All rights reserved.
  */
 
-import Format from 'typebox/format';
-
 import { PrimitiveTypeError, StaticInstanceError } from '../../error';
 
 import { StringUtility } from '../string-utility';
@@ -17,17 +15,17 @@ const regularExpressions = {
 /**
  * Static properties and methods for validating formatted hex code color strings.
  */
-export class HexColorStringUtility {
+export class HexColorUtility {
     /**
      * Private constructor.
      *
      * @throws {StaticInstanceError} When the class is instantiated.
-     * {@link HexColorStringUtility} is a static class and cannot be instantiated.
+     * {@link HexColorUtility} is a static class and cannot be instantiated.
      *
      * @private
      */
     private constructor() {
-        throw new StaticInstanceError('HexColorStringUtility is a static class and cannot be instantiated.');
+        throw new StaticInstanceError('HexColorUtility is a static class and cannot be instantiated.');
     }
 
     /**
@@ -70,7 +68,7 @@ export class HexColorStringUtility {
     }
 
     /**
-     * Is `input` a string matching {@link HexColorStringUtility.hexColor}?
+     * Is `input` a string matching {@link HexColorUtility.hexColor}?
      *
      * @remarks Case must be consistent in hex color strings: either all lowercase or all uppercase.
      *
@@ -83,27 +81,27 @@ export class HexColorStringUtility {
      * @public
      */
     public static isHexColor(input: unknown): input is string {
-        return StringUtility.isString(input) && HexColorStringUtility.hexColor.test(input);
+        return StringUtility.isString(input) && HexColorUtility.hexColor.test(input);
     }
 
     /**
-     * Asserts that `input` matches {@link HexColorStringUtility.hexColor}.
+     * Asserts that `input` matches {@link HexColorUtility.hexColor}.
      *
      * @remarks Case must be consistent in hex color strings: either all lowercase or all uppercase.
      *
-     * @see {@link HexColorStringUtility.isHexColor}
+     * @see {@link HexColorUtility.isHexColor}
      *
      * @param {unknown} input
      * @param {string} [message]
      *
      * @returns {asserts input is string}
      *
-     * @throws {PrimitiveTypeError} When `input` does not match {@link HexColorStringUtility.hexColor}.
+     * @throws {PrimitiveTypeError} When `input` does not match {@link HexColorUtility.hexColor}.
      *
      * @public
      */
     public static assertHexColor(input: unknown, message?: string): asserts input is string {
-        if (!HexColorStringUtility.isHexColor(input)) {
+        if (!HexColorUtility.isHexColor(input)) {
             if (StringUtility.isSingleLineText(message)) {
                 throw new PrimitiveTypeError(message);
             }
@@ -113,7 +111,7 @@ export class HexColorStringUtility {
     }
 
     /**
-     * Is `input` a string matching {@link HexColorStringUtility.hexColorRGB}?
+     * Is `input` a string matching {@link HexColorUtility.hexColorRGB}?
      *
      * @remarks Case must be consistent in hex color strings: either all lowercase or all uppercase.
      *
@@ -126,27 +124,27 @@ export class HexColorStringUtility {
      * @public
      */
     public static isHexColorRGB(input: unknown): input is string {
-        return StringUtility.isString(input) && HexColorStringUtility.hexColorRGB.test(input);
+        return StringUtility.isString(input) && HexColorUtility.hexColorRGB.test(input);
     }
 
     /**
-     * Asserts that `input` matches {@link HexColorStringUtility.hexColorRGB}.
+     * Asserts that `input` matches {@link HexColorUtility.hexColorRGB}.
      *
      * @remarks Case must be consistent in hex color strings: either all lowercase or all uppercase.
      *
-     * @see {@link HexColorStringUtility.isHexColorRGB}
+     * @see {@link HexColorUtility.isHexColorRGB}
      *
      * @param {unknown} input
      * @param {string} [message]
      *
      * @returns {asserts input is string}
      *
-     * @throws {PrimitiveTypeError} When `input` does not match {@link HexColorStringUtility.hexColorRGB}.
+     * @throws {PrimitiveTypeError} When `input` does not match {@link HexColorUtility.hexColorRGB}.
      *
      * @public
      */
     public static assertHexColorRGB(input: unknown, message?: string): asserts input is string {
-        if (!HexColorStringUtility.isHexColorRGB(input)) {
+        if (!HexColorUtility.isHexColorRGB(input)) {
             if (StringUtility.isSingleLineText(message)) {
                 throw new PrimitiveTypeError(message);
             }
@@ -156,7 +154,7 @@ export class HexColorStringUtility {
     }
 
     /**
-     * Is `input` a string matching {@link HexColorStringUtility.hexColorRGBA}?
+     * Is `input` a string matching {@link HexColorUtility.hexColorRGBA}?
      *
      * @remarks Case must be consistent in hex color strings: either all lowercase or all uppercase.
      *
@@ -169,27 +167,27 @@ export class HexColorStringUtility {
      * @public
      */
     public static isHexColorRGBA(input: unknown): input is string {
-        return StringUtility.isString(input) && HexColorStringUtility.hexColorRGBA.test(input);
+        return StringUtility.isString(input) && HexColorUtility.hexColorRGBA.test(input);
     }
 
     /**
-     * Asserts that `input` matches {@link HexColorStringUtility.hexColorRGBA}.
+     * Asserts that `input` matches {@link HexColorUtility.hexColorRGBA}.
      *
      * @remarks Case must be consistent in hex color strings: either all lowercase or all uppercase.
      *
-     * @see {@link HexColorStringUtility.isHexColorRGBA}
+     * @see {@link HexColorUtility.isHexColorRGBA}
      *
      * @param {unknown} input
      * @param {string} [message]
      *
      * @returns {asserts input is string}
      *
-     * @throws {PrimitiveTypeError} When `input` does not match {@link HexColorStringUtility.hexColorRGBA}.
+     * @throws {PrimitiveTypeError} When `input` does not match {@link HexColorUtility.hexColorRGBA}.
      *
      * @public
      */
     public static assertHexColorRGBA(input: unknown, message?: string): asserts input is string {
-        if (!HexColorStringUtility.isHexColorRGBA(input)) {
+        if (!HexColorUtility.isHexColorRGBA(input)) {
             if (StringUtility.isSingleLineText(message)) {
                 throw new PrimitiveTypeError(message);
             }
@@ -198,11 +196,3 @@ export class HexColorStringUtility {
         }
     }
 }
-
-Format.Set('hex', (value): boolean => {
-    return HexColorStringUtility.isHexColor(value);
-});
-
-Format.Set('hexRGB', (value): boolean => {
-    return HexColorStringUtility.isHexColorRGB(value);
-});
