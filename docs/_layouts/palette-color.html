@@ -1,25 +1,7 @@
 ---
 layout: 'base'
 ---
-<style>
-    div.color-block {
-        text-align: center;
-    }
-
-    .color-block {
-        width: 100%;
-        margin: 0;
-        padding: 0.5em 0;
-    }
-
-    .black-text {
-        color: black;
-    }
-
-    .white-text {
-        color: white;
-    }
-</style>
+{%- include color-block-style.html -%}
 
 <header id="post-header" class="post-header">
     <h1 class="post-title p-name" itemprop="name headline">{{ page.title }}</h1>

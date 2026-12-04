@@ -1,35 +1,15 @@
 ---
 layout: 'base'
 ---
-<style>
-    div.color-block {
-        text-align: center;
-    }
-
-    .color-block {
-        width: 100%;
-        margin: 0;
-        padding: 0.5em 0;
-    }
-
-    .black-text {
-        color: black;
-    }
-
-    .white-text {
-        color: white;
-    }
-</style>
+{%- include color-block-style.html -%}
 
 <header id="post-header" class="post-header">
-    {%- assign category_title = page.color_category | capitalize -%}
-    <h1 class="post-title p-name" itemprop="name headline">{{ category_title }} Colors</h1>
+    <h1 class="post-title p-name" itemprop="name headline">{{ page.title }}</h1>
 </header>
 
 <div>
     {% for color in site.palette_colors %}
     {%- if color.color_category == page.color_category -%}
-    {%- assign lowercase_hex = color.hex | downcase -%}
     <div class="color-block" style="background: {{ color.hex }};">
         <a href="{{ color.url | relative_url }}">
             <h2 class="color-block {{ color.contrast }}">{{ color.title }}</h2>
