@@ -2,7 +2,6 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
-
 /**
  * An error thrown when an input type is not supported.
  * This error is typically used when the input type does not conform with any types in a union.
