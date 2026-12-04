@@ -5,11 +5,11 @@
 import { Static, Type } from 'typebox';
 import { Compile } from 'typebox/compile';
 
-import { hexColorRGBSchema, singleLineTextSchema, urlSourceSchema } from '@blwatkins/base-schemas';
+import { hexColorRGBSchema, nameSchema, urlSourceSchema } from '@blwatkins/base-schemas';
 
 export const paletteColorSchema = Type.Object({
     hex: Type.Readonly(hexColorRGBSchema),
-    name: Type.Readonly(Type.Optional(singleLineTextSchema)), // TODO - nameSchema to limit the length of the name to 64.
+    name: Type.Readonly(Type.Optional(nameSchema)),
     sources: Type.Readonly(Type.Optional(Type.Array(urlSourceSchema)))
 }, { additionalProperties: false });
 
