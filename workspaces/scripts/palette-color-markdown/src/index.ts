@@ -4,11 +4,12 @@
 
 import path from 'path';
 
-import { existsSync, mkdirSync } from 'fs';
+import { existsSync, mkdirSync, writeFileSync } from 'fs';
 import { fileURLToPath } from 'url';
 
-import { PaletteColor } from '@blwatkins/color-palette-schemas';
-import { pc_121212 } from '@blwatkins/palette-colors';
+import { PaletteColorUtility, PaletteColor } from '@blwatkins/color-palette-schemas';
+import { ChromaAdapter } from '@blwatkins/color-utils';
+import { pc_000000, pc_121212 } from '@blwatkins/palette-colors';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const outputDir = path.normalize(path.join(__dirname, '../_dist'));
@@ -20,7 +21,8 @@ const colorCategories: ColorCategory[] = [
     {
         category: 'black',
         colors: [
-            pc_121212
+            pc_121212,
+            pc_000000
         ]
     }
 ];
@@ -54,6 +56,17 @@ function buildCategoryDirectories(categories: string[]): void {
     }
 }
 
+function getContrastCategory(color: PaletteColor): 'black-text' | 'white-text' {
+    const blackContrast: number = ChromaAdapter.contrastRatio('#000000', color);
+    const whiteContrast: number = ChromaAdapter.contrastRatio('#ffffff', color);
+
+    if (blackContrast > whiteContrast) {
+        return 'black-text';
+    } else {
+        return 'white-text';
+    }
+}
+
 /**
  * Builds the frontmatter for a {@link PaletteColor}.
  *
@@ -77,10 +90,8 @@ function buildPaletteColorFrontmatter(color: PaletteColor, category: string): st
 
     frontmatter += `hex: '${color.hex}'\n`;
     frontmatter += `color_category: '${category}'\n`;
-
-    // TODO - Add color luminance
-    // TODO - Add color contrast category
-
+    frontmatter += `contrast: '${getContrastCategory(color)}'\n`;
+    frontmatter += `luminance: ${ChromaAdapter.luminance(color)}\n`;
     frontmatter += '---\n';
     return frontmatter;
 }
@@ -91,17 +102,22 @@ function buildPaletteColorFrontmatter(color: PaletteColor, category: string): st
  * @param {PaletteColor} color
  * @param {string} category
  *
- * @returns {void}
+ * @returns {string}
  */
-function savePaletteColorMarkdown(color: PaletteColor, category: string): void {
-    // TODO - assert well-formed PaletteColor
-    const categoryDirectory: string = path.join(outputDir, category);
-    console.debug(categoryDirectory);
-    // TODO - build Markdown string
+function buildPaletteColorMarkdown(color: PaletteColor, category: string): string {
     let markdown: string = '';
     markdown += buildPaletteColorFrontmatter(color, category);
-    // TODO - Save Markdown string to file (synchronous)
-    console.debug(`PALETTE COLOR MARKDOWN - ${color.hex}:\n${markdown}`);
+    return markdown;
+}
+
+function savePaletteColorMarkdown(color: PaletteColor, category: string): void {
+    PaletteColorUtility.assertPaletteColor(color, 'color must be a well-formed PaletteColor.');
+    const markdown: string = buildPaletteColorMarkdown(color, category);
+    const categoryDirectory: string = path.join(outputDir, category);
+    const filenameHex: string = color.hex.substring(1, color.hex.length);
+    const filePath: string = path.join(categoryDirectory, `pc-${filenameHex}.md`);
+    console.debug(`  - WRITING FILE: ${filePath}`)
+    writeFileSync(filePath, markdown);
 }
 
 /**
@@ -117,9 +133,11 @@ function main(): void {
 
     // TODO - Save palette color markdown asynchronously
     colorCategories.forEach((colorCategory: ColorCategory): void => {
+        console.debug(`PROCESSING CATEGORY: ${colorCategory.category}`);
         colorCategory.colors.forEach((color: PaletteColor): void => {
             savePaletteColorMarkdown(color, colorCategory.category);
         });
+        console.debug(`CATEGORY COMPLETE: ${colorCategory.category}`);
     });
 
     console.debug('COMPLETE');

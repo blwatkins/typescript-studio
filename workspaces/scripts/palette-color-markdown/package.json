@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@blwatkins/color-palette-schemas": "*",
+    "@blwatkins/color-utils": "*",
     "@blwatkins/palette-colors": "*"
   },
   "devDependencies": {
