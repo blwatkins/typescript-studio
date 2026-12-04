@@ -134,7 +134,7 @@ function savePaletteColorMarkdown(color: PaletteColor, category: ColorCategory):
     const categoryDirectory: string = path.join(outputDir, category);
     const filenameHex: string = color.hex.substring(1, color.hex.length);
     const filePath: string = path.join(categoryDirectory, `pc-${filenameHex}.md`);
-    console.debug(`  - WRITING FILE: ${filePath}`)
+    console.debug(`  - WRITING FILE: ${filePath}`);
     writeFileSync(filePath, markdown);
 }
 
