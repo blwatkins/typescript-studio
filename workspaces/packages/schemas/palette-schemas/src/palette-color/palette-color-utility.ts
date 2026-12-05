@@ -106,7 +106,7 @@ export class PaletteColorUtility {
      *
      * @public
      */
-    public static copyPaletteColors(colors: PaletteColor[] | undefined, optional: boolean): PaletteColor[] | undefined
+    public static copyPaletteColors(colors: PaletteColor[] | undefined, optional: boolean): PaletteColor[] | undefined;
     public static copyPaletteColors(colors: PaletteColor[] | undefined, optional: boolean = false): PaletteColor[] | undefined {
         BooleanUtility.assertBoolean(optional, 'optional must be a boolean.');
 

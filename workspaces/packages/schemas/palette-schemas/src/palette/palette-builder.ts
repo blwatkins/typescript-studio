@@ -7,8 +7,8 @@ import { BooleanUtility } from '@blwatkins/utils';
 
 import { PaletteColor, PaletteColorUtility } from '../palette-color';
 
-import { Palette } from "./palette";
-import { PaletteUtility } from "./palette-utility";
+import { Palette } from './palette';
+import { PaletteUtility } from './palette-utility';
 
 /**
  * Builder for {@link Palette} objects.
@@ -176,8 +176,8 @@ export class PaletteBuilder {
             name: this.#name,
             colors: PaletteColorUtility.copyPaletteColors(this.#colors),
             isGradient: this.#isGradient,
-            sources: URLSourceUtility.copyURLSources(this.#sources, true),
-        }
+            sources: URLSourceUtility.copyURLSources(this.#sources, true)
+        };
 
         PaletteUtility.assertPalette(palette);
         return palette;
