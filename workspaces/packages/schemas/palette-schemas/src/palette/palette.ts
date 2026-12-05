@@ -13,9 +13,9 @@ import { paletteColorSchema } from '../palette-color';
  * TypeBox schema for a {@link Palette}.
  *
  * @remarks A well-formed {@link Palette} must fulfill the following requirements:
- * - Must have a name.
- * - Must have at least two unique colors.
- * - Must have a boolean value for isGradient.
+ * - Must have a well-formed name.
+ * - Must have at least two colors.
+ * - Must specify whether the palette is a gradient.
  * - Must have well-formed {@link URLSource} objects, if provided.
  *
  * @see {@link nameSchema}
@@ -25,11 +25,12 @@ import { paletteColorSchema } from '../palette-color';
 export const paletteSchema = Type.Object({
     name: Type.Readonly(nameSchema),
     colors: Type.Readonly(Type.Array(paletteColorSchema, {
-        minItems: 2,
-        uniqueItems: true
+        minItems: 2
     })),
     isGradient: Type.Readonly(Type.Boolean()),
-    sources: Type.Readonly(Type.Optional(Type.Array(urlSourceSchema)))
+    sources: Type.Readonly(Type.Optional(Type.Array(urlSourceSchema, {
+        minItems: 1
+    })))
 }, { additionalProperties: false });
 
 /**

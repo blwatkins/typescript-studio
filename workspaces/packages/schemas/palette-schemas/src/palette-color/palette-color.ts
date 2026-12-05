@@ -22,7 +22,9 @@ import { hexColorRGBSchema, nameSchema, urlSourceSchema } from '@blwatkins/base-
 export const paletteColorSchema = Type.Object({
     hex: Type.Readonly(hexColorRGBSchema),
     name: Type.Readonly(Type.Optional(nameSchema)),
-    sources: Type.Readonly(Type.Optional(Type.Array(urlSourceSchema)))
+    sources: Type.Readonly(Type.Optional(Type.Array(urlSourceSchema, {
+        minItems: 1
+    })))
 }, { additionalProperties: false });
 
 /**

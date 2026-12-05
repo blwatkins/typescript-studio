@@ -177,6 +177,7 @@ export class PaletteColorBuilder {
      */
     static #assertSources(sources: URLSource[]): void {
         ArrayUtility.assertDenseArray(sources, 'sources must be a dense array.');
+        ArrayUtility.assertMinLength(sources, 1, 'sources must have at least one element.');
         sources.forEach((source: URLSource) => {
             URLSourceUtility.assertURLSource(source, 'Every element of sources must be a well-formed URLSource.');
         });
