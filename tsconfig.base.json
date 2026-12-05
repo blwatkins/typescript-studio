@@ -17,7 +17,6 @@
 
     /* Libraries */
     "lib": [
-      "dom",
       "es2024"
     ],
 

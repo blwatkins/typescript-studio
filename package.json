@@ -27,6 +27,7 @@
     "workspaces/packages/configuration/*",
     "workspaces/packages/schemas/*",
     "workspaces/packages/utilities/*",
+    "workspaces/scripts/*",
     "workspaces/sketches/*",
     "workspaces/sketches/experiments/*"
   ],

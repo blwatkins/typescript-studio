@@ -6,7 +6,7 @@ import { PaletteColor } from '@blwatkins/color-palette-schemas';
 
 /**
  * <div class="color-block" style="background: #121212;">
- *     <h2 class="color-block white-pass">dark tone ink (#121212)</h2>
+ *     <h2 class="color-block white-text">Dark Tone Ink (#121212)</h2>
  * </div>
  *
  * @type {PaletteColor}
