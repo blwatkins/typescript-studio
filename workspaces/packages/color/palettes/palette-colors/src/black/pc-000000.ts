@@ -4,9 +4,7 @@
 
 import { PaletteColor } from '@blwatkins/palette-schemas';
 
-import { allPaletteColors } from '../all-palette-colors';
-
-import { blackPaletteColors } from './black-palette-colors';
+import { registerBlackPaletteColor } from './black-palette-colors';
 
 /**
  * <div class="color-block" style="background: #000000;">
@@ -32,7 +30,4 @@ export const pc_000000: PaletteColor = {
     ]
 };
 
-allPaletteColors.set(pc_000000.hex, pc_000000);
-blackPaletteColors.set(pc_000000.hex, pc_000000);
-
-// TODO - Add to color names cache
+registerBlackPaletteColor(pc_000000);
