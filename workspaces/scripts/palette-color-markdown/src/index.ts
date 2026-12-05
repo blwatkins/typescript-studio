@@ -7,9 +7,9 @@ import path from 'path';
 import { existsSync, mkdirSync, writeFileSync } from 'fs';
 import { fileURLToPath } from 'url';
 
-import { PaletteColorUtility, PaletteColor } from '@blwatkins/palette-schemas';
 import { ChromaAdapter } from '@blwatkins/color-utils';
 import { blackPaletteColors } from '@blwatkins/palette-colors';
+import { PaletteColorUtility, PaletteColor } from '@blwatkins/palette-schemas';
 import { StringUtility } from '@blwatkins/utils';
 
 type ColorCategory = 'black';
