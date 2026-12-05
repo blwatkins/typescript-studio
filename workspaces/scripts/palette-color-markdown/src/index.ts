@@ -9,11 +9,11 @@ import { fileURLToPath } from 'url';
 
 import { HexColorRGB } from '@blwatkins/base-schemas';
 import { ChromaAdapter } from '@blwatkins/color-utils';
-import { blackPaletteColors } from '@blwatkins/palette-colors';
+import { blackPaletteColors, bluePaletteColors } from '@blwatkins/palette-colors';
 import { PaletteColorUtility, PaletteColor } from '@blwatkins/palette-schemas';
 import { StringUtility } from '@blwatkins/utils';
 
-type ColorCategory = 'black';
+type ColorCategory = 'black' | 'blue';
 
 type ContrastCategory = 'black-text' | 'white-text';
 
@@ -35,6 +35,10 @@ const colorCategories: ColorCollection[] = [
     {
         category: 'black',
         colors: Array.from(blackPaletteColors.values())
+    },
+    {
+        category: 'blue',
+        colors: Array.from(bluePaletteColors.values())
     }
 ];
 
@@ -217,7 +221,7 @@ function buildMarkdown(color: PaletteColor, category: ColorCategory): string {
 function savePaletteColorMarkdown(color: PaletteColor, category: ColorCategory): void {
     const markdown: string = buildMarkdown(color, category);
     const categoryDirectory: string = path.join(outputDir, category);
-    const filenameHex: string = color.hex.substring(1);
+    const filenameHex: string = color.hex.substring(1).toLowerCase();
     const filePath: string = path.join(categoryDirectory, `pc-${filenameHex}.md`);
     console.debug(`  - WRITING FILE: ${filePath}`);
     writeFileSync(filePath, markdown);

@@ -11,3 +11,5 @@ read_time: false
 ## Color Categories
 
 ### [Black](./black/index.md)
+
+### [Blue](./blue/index.md)
