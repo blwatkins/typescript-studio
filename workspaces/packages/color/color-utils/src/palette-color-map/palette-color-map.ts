@@ -7,17 +7,14 @@ import { HexColorUtility, ValueRangeError, throwError } from '@blwatkins/utils';
 
 /**
  * Map of RGB hex colors to {@link PaletteColor} objects.
- *
- * @remarks Keys are stored in uppercase, so a lookup matches a hex color in either casing.
- * A key that is not a well-formed RGB hex color is never present in the map.
  */
 export class PaletteColorMap extends Map<string, PaletteColor> {
     /**
-     * Removes the {@link PaletteColor} stored for the hex color `key`.
+     * Removes the {@link PaletteColor} stored for `key`, if it exists.
      *
-     * @param {string} key - The RGB hex color to remove, in either casing.
+     * @param {string} key
      *
-     * @returns {boolean} `true` when an entry for `key` existed and was removed, or `false` when `key` is not a well-formed RGB hex color or the map has no entry for it.
+     * @returns {boolean}
      *
      * @public
      * @override
@@ -31,11 +28,11 @@ export class PaletteColorMap extends Map<string, PaletteColor> {
     }
 
     /**
-     * Gets the {@link PaletteColor} stored for the hex color `key`.
+     * Gets the {@link PaletteColor} stored for `key`, if it exists.
      *
-     * @param {string} key - The RGB hex color to look up, in either casing.
+     * @param {string} key
      *
-     * @returns {PaletteColor | undefined} The {@link PaletteColor} stored for `key`, or `undefined` when `key` is not a well-formed RGB hex color or the map has no entry for it.
+     * @returns {PaletteColor | undefined} The {@link PaletteColor} stored for `key`, or `undefined` if it does not exist.
      *
      * @public
      * @override
@@ -49,11 +46,11 @@ export class PaletteColorMap extends Map<string, PaletteColor> {
     }
 
     /**
-     * Is a {@link PaletteColor} stored for the hex color `key`?
+     * Is there a {@link PaletteColor} stored for `key`?
      *
-     * @param {string} key - The RGB hex color to look up, in either casing.
+     * @param {string} key
      *
-     * @returns {boolean} `true` when the map has an entry for `key`, or `false` when `key` is not a well-formed RGB hex color or the map has no entry for it.
+     * @returns {boolean}
      *
      * @public
      * @override
@@ -67,21 +64,20 @@ export class PaletteColorMap extends Map<string, PaletteColor> {
     }
 
     /**
-     * Adds or replaces the {@link PaletteColor} stored for the hex color `key`.
-     *
-     * @remarks `key` is stored in uppercase. {@link PaletteColorMap.add} sets the key from the color itself.
+     * Adds or replaces the {@link PaletteColor} stored for `key`.
      *
      * @see {@link HexColorUtility.assertHexColorRGB}
      * @see {@link PaletteColorUtility.assertPaletteColor}
      *
-     * @param {string} key - The RGB hex color to store `value` under, in either casing.
-     * @param {PaletteColor} value - The palette color to store. Its `hex` must match `key`, ignoring case.
+     * @param {string} key
+     * @param {PaletteColor} value
      *
      * @returns {this}
      *
      * @throws {PrimitiveTypeError} When `key` is not a well-formed RGB hex color.
      * @throws {SchemaTypeError} When `value` is not a well-formed {@link PaletteColor}.
      * @throws {ValueRangeError} When `key` does not match the `hex` of `value`.
+     * This comparison is not case-sensitive.
      *
      * @public
      * @override
