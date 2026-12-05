@@ -9,7 +9,15 @@ import { fileURLToPath } from 'url';
 
 import { HexColorRGB } from '@blwatkins/base-schemas';
 import { ChromaAdapter } from '@blwatkins/color-utils';
-import { blackPaletteColors, bluePaletteColors, greenPaletteColors, pinkPaletteColors, purplePaletteColors } from '@blwatkins/palette-colors';
+
+import {
+    blackPaletteColors,
+    bluePaletteColors,
+    greenPaletteColors,
+    pinkPaletteColors,
+    purplePaletteColors
+} from '@blwatkins/palette-colors';
+
 import { PaletteColorUtility, PaletteColor } from '@blwatkins/palette-schemas';
 import { StringUtility } from '@blwatkins/utils';
 
