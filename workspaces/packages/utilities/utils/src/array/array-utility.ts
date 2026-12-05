@@ -158,6 +158,8 @@ export class ArrayUtility {
     /**
      * Asserts that `input` has a length greater than or equal to `minLength`.
      *
+     * @see {@link ArrayUtility.hasMinLength}
+     *
      * @param {unknown[]} input
      * @param {number} minLength
      * @param {string} [message]
@@ -200,6 +202,8 @@ export class ArrayUtility {
 
     /**
      * Asserts that `input` has a length less than or equal to `maxLength`.
+     *
+     * @see {@link ArrayUtility.hasMaxLength}
      *
      * @param {unknown[]} input
      * @param {number} maxLength
