@@ -9,7 +9,7 @@ import { Static, Type } from 'typebox';
 import { HexColorUtility } from '@blwatkins/utils';
 
 Format.Set('hex-color-rgb', (value): boolean => {
-    return HexColorUtility.isHexColorRGB(value) && value.toUpperCase() === value;
+    return HexColorUtility.isHexColorRGB(value);
 });
 
 /**
