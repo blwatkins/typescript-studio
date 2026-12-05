@@ -3,3 +3,5 @@
  */
 
 export * from './black';
+
+export * from './all-palette-colors';
