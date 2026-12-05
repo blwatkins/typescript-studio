@@ -1,0 +1,19 @@
+{
+  "name": "@blwatkins/palettes",
+  "private": true,
+  "description": "A collection of palettes.",
+  "main": "src/index.ts",
+  "scripts": {
+    "lint": "eslint .",
+    "validate": "npm run lint && npx tsc --noEmit"
+  },
+  "dependencies": {
+    "@blwatkins/color-utils": "*",
+    "@blwatkins/palette-colors": "*",
+    "@blwatkins/palette-schemas": "*"
+  },
+  "devDependencies": {
+    "@blwatkins/eslint-config": "*",
+    "typescript": "^6.0.3"
+  }
+}
