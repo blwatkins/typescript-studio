@@ -4,5 +4,6 @@
 
 export * from './black';
 export * from './blue';
+export * from './pink';
 
 export * from './all-palette-colors';
