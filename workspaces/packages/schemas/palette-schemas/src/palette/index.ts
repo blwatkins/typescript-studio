@@ -3,4 +3,5 @@
  */
 
 export * from './palette';
+export * from './palette-builder';
 export * from './palette-utility';
