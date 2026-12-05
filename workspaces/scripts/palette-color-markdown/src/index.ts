@@ -51,7 +51,7 @@ const colorCategories: ColorCollection[] = [
     {
         category: 'purple',
         colors: Array.from(purplePaletteColors.values())
-    },
+    }
 ];
 
 /**
