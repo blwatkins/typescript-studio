@@ -13,7 +13,7 @@ import { hexColorRGBSchema, nameSchema, urlSourceSchema } from '@blwatkins/base-
  * @remarks A well-formed {@link PaletteColor} must fulfill the following requirements:
  * - Must have a well-formed RGB hex color (#RRGGBB).
  * - Must have a well-formed name, if provided.
- * - Must have well-formed {@link URLSource} objects, if provided.
+ * - Must have at least one well-formed {@link URLSource} object, if provided.
  *
  * @see {@link hexColorRGBSchema}
  * @see {@link nameSchema}
@@ -22,7 +22,9 @@ import { hexColorRGBSchema, nameSchema, urlSourceSchema } from '@blwatkins/base-
 export const paletteColorSchema = Type.Object({
     hex: Type.Readonly(hexColorRGBSchema),
     name: Type.Readonly(Type.Optional(nameSchema)),
-    sources: Type.Readonly(Type.Optional(Type.Array(urlSourceSchema)))
+    sources: Type.Readonly(Type.Optional(Type.Array(urlSourceSchema, {
+        minItems: 1
+    })))
 }, { additionalProperties: false });
 
 /**
