@@ -7,6 +7,7 @@ import path from 'path';
 import { existsSync, mkdirSync, writeFileSync } from 'fs';
 import { fileURLToPath } from 'url';
 
+import { HexColorRGB } from '@blwatkins/base-schemas';
 import { ChromaAdapter } from '@blwatkins/color-utils';
 import { blackPaletteColors } from '@blwatkins/palette-colors';
 import { PaletteColorUtility, PaletteColor } from '@blwatkins/palette-schemas';
@@ -20,7 +21,8 @@ interface ColorCollection { readonly category: ColorCategory; readonly colors: P
 
 interface FrontmatterData {
     readonly contrast: ContrastCategory;
-    readonly hex: string;
+    readonly description: string;
+    readonly hex: HexColorRGB;
     readonly luminance: number;
     readonly name: string;
     readonly title: string;
@@ -99,15 +101,16 @@ function getContrastCategory(color: PaletteColor): ContrastCategory {
  * @see {@link PaletteColorUtility.assertPaletteColor}
  *
  * @param {PaletteColor} color
+ * @param {ColorCategory} category
  *
  * @returns {FrontmatterData}
  *
  * @throws {SchemaTypeError} When `color` is not a well-formed {@link PaletteColor}.
  */
-function buildFrontmatterData(color: PaletteColor): FrontmatterData {
+function buildFrontmatterData(color: PaletteColor, category: ColorCategory): FrontmatterData {
     PaletteColorUtility.assertPaletteColor(color, 'color must be a well-formed PaletteColor.');
     const contrast: ContrastCategory = getContrastCategory(color);
-    const hex: string = color.hex;
+    const hex: HexColorRGB = color.hex;
     const luminance: number = Number.parseFloat(ChromaAdapter.luminance(color).toFixed(10));
     let name: string;
     let title: string;
@@ -121,8 +124,11 @@ function buildFrontmatterData(color: PaletteColor): FrontmatterData {
         title = color.hex;
     }
 
+    const description: string = `${title}, a ${category} color in TypeScript Studio.`;
+
     return {
         contrast,
+        description,
         hex,
         luminance,
         name,
@@ -162,9 +168,10 @@ function formatYAML(input: string): string {
  * @throws {PrimitiveTypeError} When a frontmatter string value is not a well-formed, single-line text string.
  */
 function buildFrontmatter(color: PaletteColor, category: ColorCategory): string {
-    const data: FrontmatterData = buildFrontmatterData(color);
+    const data: FrontmatterData = buildFrontmatterData(color, category);
     let frontmatter: string = '---\n';
     frontmatter += `title: '${formatYAML(data.title)}'\n`;
+    frontmatter += `description: '${formatYAML(data.description)}'\n`;
     frontmatter += "layout: 'palette-color'\n";
     frontmatter += `color_category: '${formatYAML(category)}'\n`;
     frontmatter += `contrast: '${formatYAML(data.contrast)}'\n`;

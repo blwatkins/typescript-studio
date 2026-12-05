@@ -9,6 +9,7 @@
     "start": "tsx src/index.ts"
   },
   "dependencies": {
+    "@blwatkins/base-schemas": "*",
     "@blwatkins/color-utils": "*",
     "@blwatkins/palette-colors": "*",
     "@blwatkins/palette-schemas": "*",
