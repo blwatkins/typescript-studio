@@ -47,6 +47,8 @@ export class PaletteUtility {
      * @param {unknown} input
      * @param {string} [message]
      *
+     * @returns {asserts input is Palette}
+     *
      * @throws {SchemaTypeError} When `input` is not a well-formed {@link Palette}.
      *
      * @public
