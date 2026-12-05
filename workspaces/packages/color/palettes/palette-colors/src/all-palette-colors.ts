@@ -2,7 +2,7 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
-import { HexColorRGB } from '@blwatkins/base-schemas';
+import { PaletteColorMap } from '@blwatkins/color-utils';
 import { PaletteColorUtility, PaletteColor } from '@blwatkins/palette-schemas';
 
 /**
@@ -10,9 +10,9 @@ import { PaletteColorUtility, PaletteColor } from '@blwatkins/palette-schemas';
  *
  * @see {@link https://blwatkins.github.io/typescript-studio/colors/index.html Brittni's TypeScript Studio - Colors}
  *
- * @type {Map<HexColorRGB, PaletteColor>}
+ * @type {PaletteColorMap}
  */
-export const allPaletteColors: Map<HexColorRGB, PaletteColor> = new Map<HexColorRGB, PaletteColor>();
+export const allPaletteColors: PaletteColorMap = new PaletteColorMap();
 
 /**
  * Registers `color` to {@link allPaletteColors}.

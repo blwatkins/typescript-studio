@@ -2,7 +2,7 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
-import { HexColorRGB } from '@blwatkins/base-schemas';
+import { PaletteColorMap } from '@blwatkins/color-utils';
 import { PaletteColor } from '@blwatkins/palette-schemas';
 
 import { registerPaletteColor } from '../all-palette-colors';
@@ -12,9 +12,9 @@ import { registerPaletteColor } from '../all-palette-colors';
  *
  * @see {@link https://blwatkins.github.io/typescript-studio/colors/black/index.html Brittni's TypeScript Studio - Black Colors}
  *
- * @type {Map<HexColorRGB, PaletteColor>}
+ * @type {PaletteColorMap}
  */
-export const blackPaletteColors: Map<HexColorRGB, PaletteColor> = new Map<HexColorRGB, PaletteColor>();
+export const blackPaletteColors: PaletteColorMap = new PaletteColorMap();
 
 /**
  * Registers `color` to {@link blackPaletteColors}.
