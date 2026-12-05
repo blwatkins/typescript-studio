@@ -70,6 +70,7 @@ export class PaletteBuilder {
      * @throws {PrimitiveTypeError} When `sources` is not a dense array.
      * @throws {LengthRangeError} When `sources` does not contain at least one element.
      * @throws {SchemaTypeError} When `sources` is not an array of well-formed {@link URLSource} objects.
+     * @throws {SchemaTypeError} When the built object is not a well-formed {@link Palette}.
      *
      * @public
      */
@@ -163,10 +164,13 @@ export class PaletteBuilder {
     /**
      * Builds the {@link Palette}.
      *
+     * @see {@link PaletteColorUtility.copyPaletteColors}
+     * @see {@link URLSourceUtility.copyURLSources}
      * @see {@link PaletteUtility.assertPalette}
      *
      * @returns {Palette}
      *
+     * @throws {LengthRangeError} When `colors` does not contain at least two elements.
      * @throws {SchemaTypeError} When the built object is not a well-formed {@link Palette}.
      *
      * @public

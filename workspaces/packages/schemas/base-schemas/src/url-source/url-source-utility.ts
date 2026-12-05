@@ -74,11 +74,11 @@ export class URLSourceUtility {
      *
      * @param {URLSource[]} sources
      *
-     * @returns {URLSource[]}
+     * @returns {URLSource[]} A shallow copy of `sources`.
      *
      * @throws {PrimitiveTypeError} When `sources` is not a dense array.
-     * @throws {LengthRangeError} When `sources` does not contain at least one element.
-     * @throws {SchemaTypeError} When `sources` is not an array of well-formed {@link URLSource} objects.
+     * @throws {LengthRangeError} When `sources` is an empty array.
+     * @throws {SchemaTypeError} When any element of `sources` is not a well-formed {@link URLSource}.
      *
      * @public
      */
@@ -86,23 +86,21 @@ export class URLSourceUtility {
     /**
      * Copies `sources`.
      *
-     * @remarks When `optional` is `false`, `sources` must be a dense array of at least one well-formed {@link URLSource} object.
-     * When `optional` is `true`, `sources` may be `undefined`.
-     *
      * @see {@link BooleanUtility.assertBoolean}
      * @see {@link ArrayUtility.assertDenseArray}
      * @see {@link ArrayUtility.assertMinLength}
      * @see {@link URLSourceUtility.assertURLSource}
      *
      * @param {URLSource[] | undefined} sources
-     * @param {boolean} [optional]
+     * @param {boolean} optional When `optional` is `false`, `sources` must be a dense, non-empty array of well-formed {@link URLSource} objects.
+     * When `optional` is `true`, `sources` may be `undefined`.
      *
-     * @returns {URLSource[] | undefined}
+     * @returns {URLSource[] | undefined} A shallow copy of `sources`, or `undefined` when `optional` is `true` and `sources` is `undefined`.
      *
      * @throws {PrimitiveTypeError} When `optional` is not a boolean.
      * @throws {PrimitiveTypeError} When `sources` is not a dense array.
-     * @throws {LengthRangeError} When `sources` does not contain at least one element.
-     * @throws {SchemaTypeError} When `sources` is not an array of well-formed {@link URLSource} objects.
+     * @throws {LengthRangeError} When `sources` is an empty array.
+     * @throws {SchemaTypeError} When any element of `sources` is not a well-formed {@link URLSource}.
      *
      * @public
      */
@@ -130,14 +128,14 @@ export class URLSourceUtility {
      * @returns {asserts sources is URLSource[]}
      *
      * @throws {PrimitiveTypeError} When `sources` is not a dense array.
-     * @throws {LengthRangeError} When `sources` does not contain at least one element.
-     * @throws {SchemaTypeError} When `sources` is not an array of well-formed {@link URLSource} objects.
+     * @throws {LengthRangeError} When `sources` is an empty array.
+     * @throws {SchemaTypeError} When any element of `sources` is not a well-formed {@link URLSource}.
      *
      * @private
      */
     static #assertURLSources(sources: URLSource[] | undefined): asserts sources is URLSource[] {
         ArrayUtility.assertDenseArray(sources, 'sources must be a dense array.');
-        ArrayUtility.assertMinLength(sources, 1, 'sources must have at least one element.');
+        ArrayUtility.assertMinLength(sources, 1, 'sources must contain at least one element.');
         sources.forEach((source: URLSource) => {
             URLSourceUtility.assertURLSource(source, 'Every element of sources must be a well-formed URLSource.');
         });
