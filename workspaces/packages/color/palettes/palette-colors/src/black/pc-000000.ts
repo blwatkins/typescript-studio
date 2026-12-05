@@ -7,8 +7,8 @@ import { PaletteColor } from '@blwatkins/palette-schemas';
 import { registerBlackPaletteColor } from './black-palette-colors';
 
 /**
- * <div class="color-block" style="background: #000000;">
- *     <h2 class="color-block white-text">Black (#000000)</h2>
+ * <div style="background: #000000; color: white; text-align: center; width: 100%; margin: 0; padding: 0.5em 0;">
+ *     <h2>Black (#000000)</h2>
  * </div>
  *
  * @see {@link https://blwatkins.github.io/typescript-studio/palette_colors/black/pc-000000.html Brittni's TypeScript Studio - Black (#000000)}
