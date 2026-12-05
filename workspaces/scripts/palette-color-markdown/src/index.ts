@@ -12,20 +12,22 @@ import { ChromaAdapter } from '@blwatkins/color-utils';
 import { pc_000000, pc_121212 } from '@blwatkins/palette-colors';
 import { StringUtility } from '@blwatkins/utils';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const outputDir = path.normalize(path.join(__dirname, '../_dist'));
-
 type ColorCategory = 'black';
+
+type ContrastCategory = 'black-text' | 'white-text';
 
 interface ColorCollection { readonly category: ColorCategory; readonly colors: PaletteColor[]; }
 
 interface FrontmatterData {
-    readonly contrast: string;
+    readonly contrast: ContrastCategory;
     readonly hex: string;
     readonly luminance: number;
     readonly name: string;
     readonly title: string;
 }
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const outputDir = path.normalize(path.join(__dirname, '../_dist'));
 
 // TODO - Get colors from PaletteColor maps
 const colorCategories: ColorCollection[] = [
@@ -74,9 +76,9 @@ function buildCategoryDirectories(categories: ColorCategory[]): void {
  *
  * @param {PaletteColor} color
  *
- * @returns {'black-text' | 'white-text'}
+ * @returns {ContrastCategory}
  */
-function getContrastCategory(color: PaletteColor): 'black-text' | 'white-text' {
+function getContrastCategory(color: PaletteColor): ContrastCategory {
     const blackContrast: number = ChromaAdapter.contrastRatio('#000000', color);
     const whiteContrast: number = ChromaAdapter.contrastRatio('#ffffff', color);
 
@@ -100,7 +102,7 @@ function getContrastCategory(color: PaletteColor): 'black-text' | 'white-text' {
  */
 function buildFrontmatterData(color: PaletteColor): FrontmatterData {
     PaletteColorUtility.assertPaletteColor(color, 'color must be a well-formed PaletteColor.');
-    const contrast: string = getContrastCategory(color);
+    const contrast: ContrastCategory = getContrastCategory(color);
     const hex: string = color.hex;
     const luminance: number = Number.parseFloat(ChromaAdapter.luminance(color).toFixed(10));
     let name: string;
@@ -125,6 +127,21 @@ function buildFrontmatterData(color: PaletteColor): FrontmatterData {
 }
 
 /**
+ * Formats YAML by performing the following:
+ * - Escapes single quotes in a string for use in YAML.
+ *
+ * @param {string} input
+ *
+ * @returns {string}
+ *
+ * @throws {PrimitiveTypeError} When input is not a well-formed, single line text string.
+ */
+function formatYAML(input: string): string {
+    StringUtility.assertSingleLineText(input);
+    return input.replaceAll("'", "''");
+}
+
+/**
  * Builds the frontmatter for a {@link PaletteColor}.
  *
  * @param {PaletteColor} color
@@ -132,16 +149,16 @@ function buildFrontmatterData(color: PaletteColor): FrontmatterData {
  *
  * @returns {string}
  */
-function buildPaletteColorFrontmatter(color: PaletteColor, category: ColorCategory): string {
+function buildFrontmatter(color: PaletteColor, category: ColorCategory): string {
     const data: FrontmatterData = buildFrontmatterData(color);
     let frontmatter: string = '---\n';
-    frontmatter += `title: "${data.title}"\n`;
+    frontmatter += `title: '${formatYAML(data.title)}'\n`;
     frontmatter += "layout: 'palette-color'\n";
-    frontmatter += `color_category: '${category}'\n`;
-    frontmatter += `contrast: '${data.contrast}'\n`;
-    frontmatter += `hex: '${data.hex}'\n`;
+    frontmatter += `color_category: '${formatYAML(category)}'\n`;
+    frontmatter += `contrast: '${formatYAML(data.contrast)}'\n`;
+    frontmatter += `hex: '${formatYAML(data.hex)}'\n`;
     frontmatter += `luminance: ${data.luminance}\n`;
-    frontmatter += `name: "${data.name}"\n`;
+    frontmatter += `name: '${formatYAML(data.name)}'\n`;
     frontmatter += '---\n';
     return frontmatter;
 }
@@ -154,9 +171,9 @@ function buildPaletteColorFrontmatter(color: PaletteColor, category: ColorCatego
  *
  * @returns {string}
  */
-function buildPaletteColorMarkdown(color: PaletteColor, category: ColorCategory): string {
+function buildMarkdown(color: PaletteColor, category: ColorCategory): string {
     let markdown: string = '';
-    markdown += buildPaletteColorFrontmatter(color, category);
+    markdown += buildFrontmatter(color, category);
     return markdown;
 }
 
@@ -169,7 +186,7 @@ function buildPaletteColorMarkdown(color: PaletteColor, category: ColorCategory)
  * @returns {void}
  */
 function savePaletteColorMarkdown(color: PaletteColor, category: ColorCategory): void {
-    const markdown: string = buildPaletteColorMarkdown(color, category);
+    const markdown: string = buildMarkdown(color, category);
     const categoryDirectory: string = path.join(outputDir, category);
     const filenameHex: string = color.hex.substring(1);
     const filePath: string = path.join(categoryDirectory, `pc-${filenameHex}.md`);
