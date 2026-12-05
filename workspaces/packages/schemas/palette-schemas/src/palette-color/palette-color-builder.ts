@@ -60,6 +60,7 @@ export class PaletteColorBuilder {
      * @throws {PrimitiveTypeError} When `hex` is not a well-formed {@link HexColorRGB}.
      * @throws {SchemaTypeError} When `name` is not a well-formed {@link Name}.
      * @throws {PrimitiveTypeError} When `sources` is not a dense array.
+     * @throws {LengthRangeError} When `sources` is does not contain at least one element.
      * @throws {SchemaTypeError} When `sources` is not an array of well-formed {@link URLSource} objects.
      * @throws {SchemaTypeError} When the built object is not a well-formed {@link PaletteColor}.
      *
@@ -125,6 +126,7 @@ export class PaletteColorBuilder {
      * @returns {this}
      *
      * @throws {PrimitiveTypeError} When `sources` is not a dense array.
+     * @throws {LengthRangeError} When `sources` is does not contain at least one element.
      * @throws {SchemaTypeError} When `sources` is not an array of well-formed {@link URLSource} objects.
      *
      * @public
@@ -171,6 +173,7 @@ export class PaletteColorBuilder {
      * @returns {void}
      *
      * @throws {PrimitiveTypeError} When `sources` is not a dense array.
+     * @throws {LengthRangeError} When `sources` is does not contain at least one element.
      * @throws {SchemaTypeError} When `sources` is not an array of well-formed {@link URLSource} objects.
      *
      * @private
