@@ -18,7 +18,7 @@ Format.Set('hex-color-rgb', (value): boolean => {
  * @remarks A well-formed RGB hex color string must fulfill the following requirements:
  * - Must be a string.
  * - Must be a well-formed RGB hex color (#RRGGBB).
- * - Must not contain lowercase alphabetic characters.
+ * - Must have consistent casing for all alphabetic characters.
  *
  * @see {@link HexColorUtility.isHexColorRGB}
  */
