@@ -15,7 +15,7 @@ import { registerBluePaletteColor } from './blue-palette-colors';
  *
  * @type {PaletteColor}
  */
-export const pc_0437F1: PaletteColor = {
+export const pc_0437f1: PaletteColor = {
     hex: '#0437F1',
     name: 'Blue Bouquet',
     sources: [
@@ -30,4 +30,4 @@ export const pc_0437F1: PaletteColor = {
     ]
 };
 
-registerBluePaletteColor(pc_0437F1);
+registerBluePaletteColor(pc_0437f1);
