@@ -221,7 +221,7 @@ function buildMarkdown(color: PaletteColor, category: ColorCategory): string {
 function savePaletteColorMarkdown(color: PaletteColor, category: ColorCategory): void {
     const markdown: string = buildMarkdown(color, category);
     const categoryDirectory: string = path.join(outputDir, category);
-    const filenameHex: string = color.hex.substring(1);
+    const filenameHex: string = color.hex.substring(1).toLowerCase();
     const filePath: string = path.join(categoryDirectory, `pc-${filenameHex}.md`);
     console.debug(`  - WRITING FILE: ${filePath}`);
     writeFileSync(filePath, markdown);

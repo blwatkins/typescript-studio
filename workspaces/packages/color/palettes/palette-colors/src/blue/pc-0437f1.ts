@@ -11,7 +11,7 @@ import { registerBluePaletteColor } from './blue-palette-colors';
  *     <h2>Blue Bouquet (#0437F1)</h2>
  * </div>
  *
- * @see {@link https://blwatkins.github.io/typescript-studio/palette_colors/blue/pc-0437F1.html Brittni's TypeScript Studio - Blue Bouquet (#0437F1)}
+ * @see {@link https://blwatkins.github.io/typescript-studio/palette_colors/blue/pc-0437f1.html Brittni's TypeScript Studio - Blue Bouquet (#0437F1)}
  *
  * @type {PaletteColor}
  */
