@@ -16,7 +16,7 @@ import { paletteColorSchema } from '../palette-color';
  * - Must have a well-formed name.
  * - Must have at least two colors.
  * - Must specify whether the palette is a gradient.
- * - Must have well-formed {@link URLSource} objects, if provided.
+ * - Must have at least one well-formed {@link URLSource} object, if provided.
  *
  * @see {@link nameSchema}
  * @see {@link paletteColorSchema}
