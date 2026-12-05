@@ -2,7 +2,13 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
-import { SchemaTypeError, StaticInstanceError, throwError } from '@blwatkins/utils';
+import {
+    ArrayUtility,
+    BooleanUtility,
+    SchemaTypeError,
+    StaticInstanceError,
+    throwError
+} from '@blwatkins/utils';
 
 import { PaletteColor, paletteColorValidator } from './palette-color';
 
@@ -57,5 +63,64 @@ export class PaletteColorUtility {
         if (!PaletteColorUtility.isPaletteColor(input)) {
             throwError(SchemaTypeError, 'Expected input to be a well-formed PaletteColor.', message);
         }
+    }
+
+    /**
+     * Copies `colors`.
+     *
+     * @remarks When `optional` is `false`, `colors` must be a dense array of at least two well-formed {@link PaletteColor} objects.
+     * When `optional` is `true`, `colors` may be `undefined`.
+     *
+     * @see {@link BooleanUtility.assertBoolean}
+     * @see {@link ArrayUtility.assertDenseArray}
+     * @see {@link ArrayUtility.assertMinLength}
+     * @see {@link PaletteColorUtility.assertPaletteColor}
+     *
+     * @param {PaletteColor[] | undefined} colors
+     * @param {boolean} [optional]
+     *
+     * @returns {PaletteColor[] | undefined}
+     *
+     * @throws {PrimitiveTypeError} When `optional` is not a boolean.
+     * @throws {PrimitiveTypeError} When `colors` is not a dense array.
+     * @throws {LengthRangeError} When `colors` does not contain at least two elements.
+     * @throws {SchemaTypeError} When `colors` is not an array of well-formed {@link PaletteColor} objects.
+     *
+     * @public
+     */
+    public static copyPaletteColors(colors: PaletteColor[] | undefined, optional: boolean = false): PaletteColor[] | undefined {
+        BooleanUtility.assertBoolean(optional, 'optional must be a boolean.');
+
+        if (!optional || colors !== undefined) {
+            PaletteColorUtility.#assertPaletteColors(colors);
+            return [...colors];
+        }
+
+        return undefined;
+    }
+
+    /**
+     * Asserts that `colors` is a dense array of at least two well-formed {@link PaletteColor} objects.
+     *
+     * @see {@link ArrayUtility.assertDenseArray}
+     * @see {@link ArrayUtility.assertMinLength}
+     * @see {@link PaletteColorUtility.assertPaletteColor}
+     *
+     * @param {PaletteColor[] | undefined} colors
+     *
+     * @returns {asserts colors is PaletteColor[]}
+     *
+     * @throws {PrimitiveTypeError} When `colors` is not a dense array.
+     * @throws {LengthRangeError} When `colors` does not contain at least two elements.
+     * @throws {SchemaTypeError} When `colors` is not an array of well-formed {@link PaletteColor} objects.
+     *
+     * @private
+     */
+    static #assertPaletteColors(colors: PaletteColor[] | undefined): asserts colors is PaletteColor[] {
+        ArrayUtility.assertDenseArray(colors, 'colors must be a dense array.');
+        ArrayUtility.assertMinLength(colors, 2, 'colors must have at least two elements.');
+        colors.forEach((source: PaletteColor) => {
+            PaletteColorUtility.assertPaletteColor(source, 'Every element of colors must be a well-formed PaletteColor.');
+        });
     }
 }
