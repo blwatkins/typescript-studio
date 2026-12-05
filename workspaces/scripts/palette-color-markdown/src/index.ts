@@ -48,6 +48,8 @@ const colorCategories: ColorCollection[] = [
  * @param {string} directoryPath
  *
  * @returns {void}
+ *
+ * @throws {PrimitiveTypeError} When `directoryPath` is not a well-formed, single-line text string.
  */
 function buildDirectory(directoryPath: string): void {
     StringUtility.assertSingleLineText(directoryPath);
@@ -61,9 +63,13 @@ function buildDirectory(directoryPath: string): void {
 /**
  * Builds the directories for each category.
  *
+ * @see {@link buildDirectory}
+ *
  * @param {ColorCategory[]} categories
  *
  * @returns {void}
+ *
+ * @throws {PrimitiveTypeError} When a category directory path is not a well-formed, single-line text string.
  */
 function buildCategoryDirectories(categories: ColorCategory[]): void {
     for (const category of categories) {
@@ -77,6 +83,8 @@ function buildCategoryDirectories(categories: ColorCategory[]): void {
  * @param {PaletteColor} color
  *
  * @returns {ContrastCategory}
+ *
+ * @throws {UnsupportedTypeError} When the type of `color` is not supported by {@link ChromaAdapter}.
  */
 function getContrastCategory(color: PaletteColor): ContrastCategory {
     const blackContrast: number = ChromaAdapter.contrastRatio('#000000', color);
@@ -130,11 +138,13 @@ function buildFrontmatterData(color: PaletteColor): FrontmatterData {
  * Formats YAML by performing the following:
  * - Escapes single quotes in a string for use in YAML.
  *
+ * @see {@link StringUtility.assertSingleLineText}
+ *
  * @param {string} input
  *
  * @returns {string}
  *
- * @throws {PrimitiveTypeError} When input is not a well-formed, single line text string.
+ * @throws {PrimitiveTypeError} When `input` is not a well-formed, single-line text string.
  */
 function formatYAML(input: string): string {
     StringUtility.assertSingleLineText(input);
@@ -144,10 +154,16 @@ function formatYAML(input: string): string {
 /**
  * Builds the frontmatter for a {@link PaletteColor}.
  *
+ * @see {@link buildFrontmatterData}
+ * @see {@link formatYAML}
+ *
  * @param {PaletteColor} color
  * @param {ColorCategory} category
  *
  * @returns {string}
+ *
+ * @throws {SchemaTypeError} When `color` is not a well-formed {@link PaletteColor}.
+ * @throws {PrimitiveTypeError} When a frontmatter string value is not a well-formed, single-line text string.
  */
 function buildFrontmatter(color: PaletteColor, category: ColorCategory): string {
     const data: FrontmatterData = buildFrontmatterData(color);
@@ -166,10 +182,15 @@ function buildFrontmatter(color: PaletteColor, category: ColorCategory): string 
 /**
  * Builds the Markdown string for a {@link PaletteColor}.
  *
+ * @see {@link buildFrontmatter}
+ *
  * @param {PaletteColor} color
  * @param {ColorCategory} category
  *
  * @returns {string}
+ *
+ * @throws {SchemaTypeError} When `color` is not a well-formed {@link PaletteColor}.
+ * @throws {PrimitiveTypeError} When a frontmatter string value is not a well-formed, single-line text string.
  */
 function buildMarkdown(color: PaletteColor, category: ColorCategory): string {
     let markdown: string = '';
@@ -180,10 +201,15 @@ function buildMarkdown(color: PaletteColor, category: ColorCategory): string {
 /**
  * Saves the Markdown file for a {@link PaletteColor}.
  *
+ * @see {@link buildMarkdown}
+ *
  * @param {PaletteColor} color
  * @param {ColorCategory} category
  *
  * @returns {void}
+ *
+ * @throws {SchemaTypeError} When `color` is not a well-formed {@link PaletteColor}.
+ * @throws {PrimitiveTypeError} When a frontmatter string value is not a well-formed, single-line text string.
  */
 function savePaletteColorMarkdown(color: PaletteColor, category: ColorCategory): void {
     const markdown: string = buildMarkdown(color, category);
@@ -197,7 +223,14 @@ function savePaletteColorMarkdown(color: PaletteColor, category: ColorCategory):
 /**
  * Main method.
  *
+ * @see {@link buildDirectory}
+ * @see {@link buildCategoryDirectories}
+ * @see {@link savePaletteColorMarkdown}
+ *
  * @returns {void}
+ *
+ * @throws {PrimitiveTypeError} When a directory path or a frontmatter string value is not a well-formed, single-line text string.
+ * @throws {SchemaTypeError} When a color is not a well-formed {@link PaletteColor}.
  */
 function main(): void {
     console.debug('START');
