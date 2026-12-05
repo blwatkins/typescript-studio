@@ -1,0 +1,34 @@
+/*
+ * Copyright (c) 2026 Brittni Watkins. All rights reserved.
+ */
+
+import { PaletteColorMap } from '@blwatkins/color-utils';
+import { PaletteColor } from '@blwatkins/palette-schemas';
+
+import { registerPaletteColor } from '../all-palette-colors';
+
+/**
+ * Map of RGB hex colors to blue {@link PaletteColor} objects.
+ *
+ * @see {@link https://blwatkins.github.io/typescript-studio/colors/blue/index.html Brittni's TypeScript Studio - Blue Colors}
+ *
+ * @type {PaletteColorMap}
+ */
+export const bluePaletteColors: PaletteColorMap = new PaletteColorMap();
+
+/**
+ * Registers `color` to {@link bluePaletteColors}.
+ *
+ * @see {@link registerPaletteColor}
+ * @see {@link PaletteColorMap.add}
+ *
+ * @param {PaletteColor} color
+ *
+ * @returns {void}
+ *
+ * @throws {SchemaTypeError} When `color` is not a well-formed {@link PaletteColor}.
+ */
+export function registerBluePaletteColor(color: PaletteColor): void {
+    registerPaletteColor(color);
+    bluePaletteColors.add(color);
+}

@@ -3,7 +3,7 @@ title: 'Resources and References'
 description: 'Resources and references used to develop the projects in Brittni''s TypeScript Studio.'
 layout: 'custom-post'
 date: 2026-11-19
-modified_date: 2026-12-01
+modified_date: 2026-12-04
 toc: true
 read_time: false
 ---
@@ -17,6 +17,7 @@ read_time: false
 - [MDN Web Docs - delete](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/delete)
 - [MDN Web Docs - Error](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error)
 - [MDN Web Docs - Error() constructor](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error/Error)
+- [MDN Web Docs - Map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map)
 - [MDN Web Docs - Object.is()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/is)
 - [MDN Web Docs - typeof](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/typeof)
 
@@ -31,12 +32,13 @@ read_time: false
 
 ## Packages and Frameworks
 
-- [color-name-list](https://github.com/meodai/color-names)
-- [nearest-color](https://github.com/dtao/nearest-color)
-- [tsdown](https://tsdown.dev/)
+- [`chroma-js`](https://gka.github.io/chroma.js/)
+- [`color-name-list`](https://github.com/meodai/color-names)
+- [`nearest-color`](https://github.com/dtao/nearest-color)
+- [`tsdown`](https://tsdown.dev/)
 - [TypeDoc](https://typedoc.org/)
 - [Vitest](https://vitest.dev/)
-- [webpack](https://webpack.js.org/)
+- [`webpack`](https://webpack.js.org/)
 
 ### ESLint
 
@@ -71,6 +73,12 @@ read_time: false
 
 - [Node.js](https://nodejs.org/en)
 - [Node.js Releases](https://nodejs.org/en/about/previous-releases)
+
+#### Manipulating Files
+
+- [Node.js - Node.js File Paths](https://nodejs.org/learn/manipulating-files/nodejs-file-paths)
+- [Node.js - Writing files with Node.js](https://nodejs.org/learn/manipulating-files/writing-files-with-nodejs)
+- [Node.js - Working with folders in Node.js](https://nodejs.org/learn/manipulating-files/working-with-folders-in-nodejs)
 
 ## Development Tools
 

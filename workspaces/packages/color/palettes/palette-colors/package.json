@@ -1,0 +1,18 @@
+{
+  "name": "@blwatkins/palette-colors",
+  "private": true,
+  "description": "A collection of colors for palettes.",
+  "main": "src/index.ts",
+  "scripts": {
+    "lint": "eslint .",
+    "validate": "npm run lint && npx tsc --noEmit"
+  },
+  "dependencies": {
+    "@blwatkins/color-utils": "*",
+    "@blwatkins/palette-schemas": "*"
+  },
+  "devDependencies": {
+    "@blwatkins/eslint-config": "*",
+    "typescript": "^6.0.3"
+  }
+}
