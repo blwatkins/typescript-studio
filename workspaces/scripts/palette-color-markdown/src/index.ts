@@ -84,7 +84,7 @@ function buildCategoryDirectories(categories: ColorCategory[]): void {
  */
 function getContrastCategory(color: PaletteColor): ContrastCategory {
     const blackContrast: number = ChromaAdapter.contrastRatio('#000000', color);
-    const whiteContrast: number = ChromaAdapter.contrastRatio('#ffffff', color);
+    const whiteContrast: number = ChromaAdapter.contrastRatio('#FFFFFF', color);
 
     if (blackContrast > whiteContrast) {
         return 'black-text';
