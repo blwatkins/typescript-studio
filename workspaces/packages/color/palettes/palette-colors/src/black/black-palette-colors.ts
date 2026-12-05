@@ -29,5 +29,5 @@ export const blackPaletteColors: PaletteColorMap = new PaletteColorMap();
  */
 export function registerBlackPaletteColor(color: PaletteColor): void {
     registerPaletteColor(color);
-    blackPaletteColors.set(color.hex.toUpperCase(), color);
+    blackPaletteColors.add(color);
 }

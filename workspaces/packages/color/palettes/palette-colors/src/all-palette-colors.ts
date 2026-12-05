@@ -27,6 +27,6 @@ export const allPaletteColors: PaletteColorMap = new PaletteColorMap();
  */
 export function registerPaletteColor(color: PaletteColor): void {
     PaletteColorUtility.assertPaletteColor(color, 'color must be a well-formed PaletteColor.');
-    allPaletteColors.set(color.hex.toUpperCase(), color);
+    allPaletteColors.add(color);
     // TODO - Add to color names cache
 }
