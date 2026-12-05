@@ -17,3 +17,5 @@ read_time: false
 ### [Green](./green/index.md)
 
 ### [Pink](./pink/index.md)
+
+### [Purple](./purple/index.md)

@@ -6,5 +6,6 @@ export * from './black';
 export * from './blue';
 export * from './green';
 export * from './pink';
+export * from './purple';
 
 export * from './all-palette-colors';
