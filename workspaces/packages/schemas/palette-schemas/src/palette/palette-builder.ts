@@ -87,6 +87,7 @@ export class PaletteBuilder {
     /**
      * Sets the colors of the {@link Palette}.
      *
+     * @see {@link ArrayUtility.assertMinLength}
      * @see {@link PaletteColorUtility.copyPaletteColors}
      *
      * @param {PaletteColor[]} colors
@@ -173,7 +174,7 @@ export class PaletteBuilder {
      *
      * @returns {Palette}
      *
-     * @throws {LengthRangeError} When `colors` is an empty array.
+     * @throws {LengthRangeError} When the palette colors have not been set. See {@link PaletteBuilder.setColors}.
      * @throws {SchemaTypeError} When the built object is not a well-formed {@link Palette}.
      *
      * @public
