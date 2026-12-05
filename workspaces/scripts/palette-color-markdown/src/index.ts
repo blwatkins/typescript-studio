@@ -9,11 +9,11 @@ import { fileURLToPath } from 'url';
 
 import { HexColorRGB } from '@blwatkins/base-schemas';
 import { ChromaAdapter } from '@blwatkins/color-utils';
-import { blackPaletteColors } from '@blwatkins/palette-colors';
+import { blackPaletteColors, bluePaletteColors } from '@blwatkins/palette-colors';
 import { PaletteColorUtility, PaletteColor } from '@blwatkins/palette-schemas';
 import { StringUtility } from '@blwatkins/utils';
 
-type ColorCategory = 'black';
+type ColorCategory = 'black' | 'blue';
 
 type ContrastCategory = 'black-text' | 'white-text';
 
@@ -35,6 +35,10 @@ const colorCategories: ColorCollection[] = [
     {
         category: 'black',
         colors: Array.from(blackPaletteColors.values())
+    },
+    {
+        category: 'blue',
+        colors: Array.from(bluePaletteColors.values())
     }
 ];
 
