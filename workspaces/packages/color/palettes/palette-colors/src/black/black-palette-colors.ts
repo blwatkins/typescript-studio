@@ -20,6 +20,7 @@ export const blackPaletteColors: PaletteColorMap = new PaletteColorMap();
  * Registers `color` to {@link blackPaletteColors}.
  *
  * @see {@link registerPaletteColor}
+ * @see {@link PaletteColorMap.add}
  *
  * @param {PaletteColor} color
  *
