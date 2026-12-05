@@ -99,7 +99,7 @@ export class PaletteColorMap extends Map<string, PaletteColor> {
      * @see {@link PaletteColorUtility.assertPaletteColor}
      * @see {@link PaletteColorMap.set}
      *
-     * @param {PaletteColor} color - The palette color to store.
+     * @param {PaletteColor} color
      *
      * @returns {this}
      *
