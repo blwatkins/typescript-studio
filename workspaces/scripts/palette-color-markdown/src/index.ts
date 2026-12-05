@@ -7,9 +7,9 @@ import path from 'path';
 import { existsSync, mkdirSync, writeFileSync } from 'fs';
 import { fileURLToPath } from 'url';
 
-import { PaletteColorUtility, PaletteColor } from '@blwatkins/color-palette-schemas';
 import { ChromaAdapter } from '@blwatkins/color-utils';
-import { pc_000000, pc_121212 } from '@blwatkins/palette-colors';
+import { blackPaletteColors } from '@blwatkins/palette-colors';
+import { PaletteColorUtility, PaletteColor } from '@blwatkins/palette-schemas';
 import { StringUtility } from '@blwatkins/utils';
 
 type ColorCategory = 'black';
@@ -29,14 +29,10 @@ interface FrontmatterData {
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const outputDir = path.normalize(path.join(__dirname, '../_dist'));
 
-// TODO - Get colors from PaletteColor maps
 const colorCategories: ColorCollection[] = [
     {
         category: 'black',
-        colors: [
-            pc_121212,
-            pc_000000
-        ]
+        colors: Array.from(blackPaletteColors.values())
     }
 ];
 
@@ -88,7 +84,7 @@ function buildCategoryDirectories(categories: ColorCategory[]): void {
  */
 function getContrastCategory(color: PaletteColor): ContrastCategory {
     const blackContrast: number = ChromaAdapter.contrastRatio('#000000', color);
-    const whiteContrast: number = ChromaAdapter.contrastRatio('#ffffff', color);
+    const whiteContrast: number = ChromaAdapter.contrastRatio('#FFFFFF', color);
 
     if (blackContrast > whiteContrast) {
         return 'black-text';
