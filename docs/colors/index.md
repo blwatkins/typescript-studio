@@ -13,3 +13,5 @@ read_time: false
 ### [Black](./black/index.md)
 
 ### [Blue](./blue/index.md)
+
+### [Pink](./pink/index.md)
