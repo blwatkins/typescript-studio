@@ -9,7 +9,7 @@ import { Static, Type } from 'typebox';
 import { HexColorUtility } from '@blwatkins/utils';
 
 Format.Set('hex-color-rgb', (value): boolean => {
-    return HexColorUtility.isHexColorRGB(value);
+    return HexColorUtility.isHexColorRGB(value) && value.toUpperCase() === value;
 });
 
 /**
@@ -18,7 +18,7 @@ Format.Set('hex-color-rgb', (value): boolean => {
  * @remarks A well-formed RGB hex color string must fulfill the following requirements:
  * - Must be a string.
  * - Must be a well-formed RGB hex color (#RRGGBB).
- * - Must have consistent casing for all alphabetic characters.
+ * - Must not contain lowercase alphabetic characters.
  *
  * @see {@link HexColorUtility.isHexColorRGB}
  */
