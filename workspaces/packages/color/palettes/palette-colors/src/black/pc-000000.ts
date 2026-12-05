@@ -2,7 +2,7 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
-import { PaletteColor } from '@blwatkins/color-palette-schemas';
+import { PaletteColor } from '@blwatkins/palette-schemas';
 
 /**
  * <div class="color-block" style="background: #000000;">

@@ -1,5 +1,5 @@
 {
-  "name": "@blwatkins/color-palette-schemas",
+  "name": "@blwatkins/palette-schemas",
   "private": true,
   "description": "Schemas and utilities for creating, validating, and storing color palettes.",
   "main": "src/index.ts",
