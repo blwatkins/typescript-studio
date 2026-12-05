@@ -23,9 +23,11 @@
     "workspaces/apps/*",
     "workspaces/packages/*",
     "workspaces/packages/color/*",
+    "workspaces/packages/color/palettes/*",
     "workspaces/packages/configuration/*",
     "workspaces/packages/schemas/*",
     "workspaces/packages/utilities/*",
+    "workspaces/scripts/*",
     "workspaces/sketches/*",
     "workspaces/sketches/experiments/*"
   ],
