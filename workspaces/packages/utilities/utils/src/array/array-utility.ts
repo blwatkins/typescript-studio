@@ -2,7 +2,14 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
-import { IndexRangeError, LengthRangeError, PrimitiveTypeError, StaticInstanceError, throwError } from '../error';
+import {
+    IndexRangeError,
+    LengthRangeError,
+    PrimitiveTypeError,
+    StaticInstanceError,
+    throwError
+} from '../error';
+
 import { NumberUtility } from '../number';
 
 /**

@@ -2,13 +2,14 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
+import { HexColorRGB } from '@blwatkins/base-schemas';
 import { PaletteColorUtility, PaletteColor } from '@blwatkins/palette-schemas';
 import { HexColorUtility, ValueRangeError, throwError } from '@blwatkins/utils';
 
 /**
  * Map of RGB hex colors to {@link PaletteColor} objects.
  */
-export class PaletteColorMap extends Map<string, PaletteColor> {
+export class PaletteColorMap extends Map<HexColorRGB, PaletteColor> {
     /**
      * Removes the {@link PaletteColor} stored for `key`, if it exists.
      *
@@ -69,7 +70,7 @@ export class PaletteColorMap extends Map<string, PaletteColor> {
      * @see {@link HexColorUtility.assertHexColorRGB}
      * @see {@link PaletteColorUtility.assertPaletteColor}
      *
-     * @param {string} key
+     * @param {HexColorRGB} key
      * @param {PaletteColor} value
      *
      * @returns {this}
@@ -82,7 +83,7 @@ export class PaletteColorMap extends Map<string, PaletteColor> {
      * @public
      * @override
      */
-    public override set(key: string, value: PaletteColor): this {
+    public override set(key: HexColorRGB, value: PaletteColor): this {
         HexColorUtility.assertHexColorRGB(key, 'key must be a well-formed RGB hex color.');
         PaletteColorUtility.assertPaletteColor(value, 'value must be a well-formed PaletteColor.');
 
