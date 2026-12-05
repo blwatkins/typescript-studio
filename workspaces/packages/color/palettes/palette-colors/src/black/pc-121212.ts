@@ -4,6 +4,8 @@
 
 import { PaletteColor } from '@blwatkins/palette-schemas';
 
+import { allPaletteColors } from '../all-palette-colors';
+
 import { blackPaletteColors } from './black-palette-colors';
 
 /**
@@ -30,7 +32,7 @@ export const pc_121212: PaletteColor = {
     ]
 };
 
-// TODO - Add to all palette color map
+allPaletteColors.set(pc_121212.hex, pc_121212);
 blackPaletteColors.set(pc_121212.hex, pc_121212);
 
 // TODO - Add to color names cache
