@@ -68,6 +68,24 @@ export class PaletteColorUtility {
     /**
      * Copies `colors`.
      *
+     * @see {@link ArrayUtility.assertDenseArray}
+     * @see {@link ArrayUtility.assertMinLength}
+     * @see {@link PaletteColorUtility.assertPaletteColor}
+     *
+     * @param {PaletteColor[]} colors
+     *
+     * @returns {PaletteColor[]}
+     *
+     * @throws {PrimitiveTypeError} When `colors` is not a dense array.
+     * @throws {LengthRangeError} When `colors` does not contain at least two elements.
+     * @throws {SchemaTypeError} When `colors` is not an array of well-formed {@link PaletteColor} objects.
+     *
+     * @public
+     */
+    public static copyPaletteColors(colors: PaletteColor[]): PaletteColor[];
+    /**
+     * Copies `colors`.
+     *
      * @remarks When `optional` is `false`, `colors` must be a dense array of at least two well-formed {@link PaletteColor} objects.
      * When `optional` is `true`, `colors` may be `undefined`.
      *
@@ -88,6 +106,7 @@ export class PaletteColorUtility {
      *
      * @public
      */
+    public static copyPaletteColors(colors: PaletteColor[] | undefined, optional: boolean): PaletteColor[] | undefined
     public static copyPaletteColors(colors: PaletteColor[] | undefined, optional: boolean = false): PaletteColor[] | undefined {
         BooleanUtility.assertBoolean(optional, 'optional must be a boolean.');
 

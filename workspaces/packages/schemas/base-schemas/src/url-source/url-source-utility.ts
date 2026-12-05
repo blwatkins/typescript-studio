@@ -68,6 +68,24 @@ export class URLSourceUtility {
     /**
      * Copies `sources`.
      *
+     * @see {@link ArrayUtility.assertDenseArray}
+     * @see {@link ArrayUtility.assertMinLength}
+     * @see {@link URLSourceUtility.assertURLSource}
+     *
+     * @param {URLSource[]} sources
+     *
+     * @returns {URLSource[]}
+     *
+     * @throws {PrimitiveTypeError} When `sources` is not a dense array.
+     * @throws {LengthRangeError} When `sources` does not contain at least one element.
+     * @throws {SchemaTypeError} When `sources` is not an array of well-formed {@link URLSource} objects.
+     *
+     * @public
+     */
+    public static copyURLSources(sources: URLSource[]): URLSource[];
+    /**
+     * Copies `sources`.
+     *
      * @remarks When `optional` is `false`, `sources` must be a dense array of at least one well-formed {@link URLSource} object.
      * When `optional` is `true`, `sources` may be `undefined`.
      *
@@ -88,6 +106,7 @@ export class URLSourceUtility {
      *
      * @public
      */
+    public static copyURLSources(sources: URLSource[] | undefined, optional: boolean): URLSource[] | undefined;
     public static copyURLSources(sources: URLSource[] | undefined, optional: boolean = false): URLSource[] | undefined {
         BooleanUtility.assertBoolean(optional, 'optional must be a boolean.');
 
