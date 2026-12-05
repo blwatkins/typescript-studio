@@ -1,4 +1,4 @@
-# TypeScript Color Palette Schemas
+# TypeScript Palette Schemas
 
 ## About
 
