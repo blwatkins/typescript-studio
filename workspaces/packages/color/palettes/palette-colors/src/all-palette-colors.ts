@@ -3,7 +3,7 @@
  */
 
 import { HexColorRGB } from '@blwatkins/base-schemas';
-import { PaletteColor } from '@blwatkins/palette-schemas';
+import { PaletteColorUtility, PaletteColor } from '@blwatkins/palette-schemas';
 
 /**
  * Map of RGB hex colors to all {@link PaletteColor} objects.
@@ -13,3 +13,20 @@ import { PaletteColor } from '@blwatkins/palette-schemas';
  * @type {Map<HexColorRGB, PaletteColor>}
  */
 export const allPaletteColors: Map<HexColorRGB, PaletteColor> = new Map<HexColorRGB, PaletteColor>();
+
+/**
+ * Registers `color` to {@link allPaletteColors}.
+ *
+ * @see {@link PaletteColorUtility.assertPaletteColor}
+ *
+ * @param {PaletteColor} color
+ *
+ * @returns {void}
+ *
+ * @throws {SchemaTypeError} When `color` is not a well-formed {@link PaletteColor}.
+ */
+export function registerPaletteColor(color: PaletteColor): void {
+    PaletteColorUtility.assertPaletteColor(color, 'color must be a well-formed PaletteColor.');
+    allPaletteColors.set(color.hex.toUpperCase(), color);
+    // TODO - Add to color names cache
+}
