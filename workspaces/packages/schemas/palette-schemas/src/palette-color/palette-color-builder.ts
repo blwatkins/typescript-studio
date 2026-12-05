@@ -164,7 +164,7 @@ export class PaletteColorBuilder {
     }
 
     /**
-     * Asserts that `sources` is a dense array of well-formed {@link URLSource} objects.
+     * Asserts that `sources` is a dense, non-empty array of well-formed {@link URLSource} objects.
      *
      * @see {@link ArrayUtility.assertDenseArray}
      * @see {@link ArrayUtility.assertMinLength}
