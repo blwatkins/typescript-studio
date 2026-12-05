@@ -2,6 +2,184 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
-export class PaletteBuilder {
+import { NameUtility, URLSourceUtility, Name, URLSource } from '@blwatkins/base-schemas';
+import { BooleanUtility } from '@blwatkins/utils';
 
+import { PaletteColor, PaletteColorUtility } from '../palette-color';
+
+import { Palette } from "./palette";
+import { PaletteUtility } from "./palette-utility";
+
+/**
+ * Builder for {@link Palette} objects.
+ */
+export class PaletteBuilder {
+    /**
+     * The name of the {@link Palette}.
+     *
+     * @type {Name}
+     * @private
+     */
+    #name: Name = '';
+
+    /**
+     * The colors of the {@link Palette}.
+     *
+     * @type {PaletteColor[]}
+     * @private
+     */
+    #colors: PaletteColor[] = [];
+
+    /**
+     * Is the {@link Palette} a gradient?
+     *
+     * @type {boolean}
+     * @private
+     */
+    #isGradient: boolean = false;
+
+    /**
+     * The sources of the {@link Palette}.
+     *
+     * @type {URLSource[] | undefined}
+     * @private
+     */
+    #sources: URLSource[] | undefined = undefined;
+
+    /**
+     * Builds a {@link Palette}.
+     *
+     * @see {@link PaletteBuilder.setName}
+     * @see {@link PaletteBuilder.setColors}
+     * @see {@link PaletteBuilder.setIsGradient}
+     * @see {@link PaletteBuilder.setSources}
+     * @see {@link PaletteBuilder.build}
+     *
+     * @param {Name} name
+     * @param {PaletteColor[]} colors
+     * @param {boolean} isGradient
+     * @param {URLSource[]} [sources]
+     *
+     * @returns {Palette}
+     *
+     * @throws {SchemaTypeError} When `name` is not a well-formed {@link Name}.
+     * @throws {PrimitiveTypeError} When `colors` is not a dense array.
+     * @throws {LengthRangeError} When `colors` does not contain at least two elements.
+     * @throws {SchemaTypeError} When `colors` is not an array of well-formed {@link PaletteColor} objects.
+     * @throws {PrimitiveTypeError} When `isGradient` is not a boolean.
+     * @throws {PrimitiveTypeError} When `sources` is not a dense array.
+     * @throws {LengthRangeError} When `sources` does not contain at least one element.
+     * @throws {SchemaTypeError} When `sources` is not an array of well-formed {@link URLSource} objects.
+     *
+     * @public
+     */
+    public static buildFrom(name: Name, colors: PaletteColor[], isGradient: boolean, sources?: URLSource[]): Palette {
+        return new PaletteBuilder()
+            .setName(name)
+            .setColors(colors)
+            .setIsGradient(isGradient)
+            .setSources(sources)
+            .build();
+    }
+
+    /**
+     * Sets the colors of the {@link Palette}.
+     *
+     * @see {@link PaletteColorUtility.copyPaletteColors}
+     *
+     * @param {PaletteColor[]} colors
+     *
+     * @returns {this}
+     *
+     * @throws {PrimitiveTypeError} When `colors` is not a dense array.
+     * @throws {LengthRangeError} When `colors` does not contain at least two elements.
+     * @throws {SchemaTypeError} When `colors` is not an array of well-formed {@link PaletteColor} objects.
+     *
+     * @public
+     */
+    public setColors(colors: PaletteColor[]): this {
+        this.#colors = PaletteColorUtility.copyPaletteColors(colors);
+        return this;
+    }
+
+    /**
+     * Sets whether the {@link Palette} is a gradient.
+     *
+     * @see {@link BooleanUtility.assertBoolean}
+     *
+     * @param {boolean} isGradient
+     *
+     * @returns {this}
+     *
+     * @throws {PrimitiveTypeError} When `isGradient` is not a boolean.
+     *
+     * @public
+     */
+    public setIsGradient(isGradient: boolean): this {
+        BooleanUtility.assertBoolean(isGradient, 'isGradient must be a boolean.');
+        this.#isGradient = isGradient;
+        return this;
+    }
+
+    /**
+     * Sets the name of the {@link Palette}.
+     *
+     * @see {@link NameUtility.assertName}
+     *
+     * @param {Name} name
+     *
+     * @returns {this}
+     *
+     * @throws {SchemaTypeError} When `name` is not a well-formed {@link Name}.
+     *
+     * @public
+     */
+    public setName(name: Name): this {
+        NameUtility.assertName(name, 'name must be a well-formed Name.');
+        this.#name = name;
+        return this;
+    }
+
+    /**
+     * Sets the sources of the {@link Palette}.
+     *
+     * @see {@link URLSourceUtility.copyURLSources}
+     *
+     * @param {URLSource[] | undefined} sources
+     *
+     * @returns {this}
+     *
+     * @throws {PrimitiveTypeError} When `sources` is not a dense array.
+     * @throws {LengthRangeError} When `sources` does not contain at least one element.
+     * @throws {SchemaTypeError} When `sources` is not an array of well-formed {@link URLSource} objects.
+     *
+     * @public
+     */
+    public setSources(sources: URLSource[] | undefined): this {
+        this.#sources = URLSourceUtility.copyURLSources(sources, true);
+        return this;
+    }
+
+    /**
+     * Builds the {@link Palette}.
+     *
+     * @see {@link PaletteUtility.assertPalette}
+     *
+     * @returns {Palette}
+     *
+     * @throws {SchemaTypeError} When the built object is not a well-formed {@link Palette}.
+     *
+     * @public
+     */
+    public build(): Palette {
+        const palette: Palette = {
+            name: this.#name,
+            colors: PaletteColorUtility.copyPaletteColors(this.#colors),
+            isGradient: this.#isGradient,
+            sources: URLSourceUtility.copyURLSources(this.#sources, true),
+        }
+
+        PaletteUtility.assertPalette(palette);
+        return palette;
+    }
 }
