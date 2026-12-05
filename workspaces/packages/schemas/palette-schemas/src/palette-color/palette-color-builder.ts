@@ -10,7 +10,7 @@ import {
     URLSource
 } from '@blwatkins/base-schemas';
 
-import { ArrayUtility, HexColorUtility } from '@blwatkins/utils';
+import { HexColorUtility } from '@blwatkins/utils';
 
 import { PaletteColor } from './palette-color';
 import { PaletteColorUtility } from './palette-color-utility';
@@ -60,8 +60,8 @@ export class PaletteColorBuilder {
      * @throws {PrimitiveTypeError} When `hex` is not a well-formed {@link HexColorRGB}.
      * @throws {SchemaTypeError} When `name` is not a well-formed {@link Name}.
      * @throws {PrimitiveTypeError} When `sources` is not a dense array.
-     * @throws {LengthRangeError} When `sources` does not contain at least one element.
-     * @throws {SchemaTypeError} When `sources` is not an array of well-formed {@link URLSource} objects.
+     * @throws {LengthRangeError} When `sources` is an empty array.
+     * @throws {SchemaTypeError} When any element of `sources` is not a well-formed {@link URLSource}.
      * @throws {SchemaTypeError} When the built object is not a well-formed {@link PaletteColor}.
      *
      * @public
@@ -118,26 +118,20 @@ export class PaletteColorBuilder {
     /**
      * Sets the sources of the {@link PaletteColor}.
      *
-     * @see {@link ArrayUtility.assertDenseArray}
-     * @see {@link ArrayUtility.assertMinLength}
-     * @see {@link URLSourceUtility.assertURLSource}
+     * @see {@link URLSourceUtility.copyURLSources}
      *
      * @param {URLSource[] | undefined} sources
      *
      * @returns {this}
      *
      * @throws {PrimitiveTypeError} When `sources` is not a dense array.
-     * @throws {LengthRangeError} When `sources` does not contain at least one element.
-     * @throws {SchemaTypeError} When `sources` is not an array of well-formed {@link URLSource} objects.
+     * @throws {LengthRangeError} When `sources` is an empty array.
+     * @throws {SchemaTypeError} When any element of `sources` is not a well-formed {@link URLSource}.
      *
      * @public
      */
     public setSources(sources: URLSource[] | undefined): this {
-        if (sources !== undefined) {
-            PaletteColorBuilder.#assertSources(sources);
-        }
-
-        this.#sources = PaletteColorBuilder.#copySources(sources);
+        this.#sources = URLSourceUtility.copyURLSources(sources, true);
         return this;
     }
 
@@ -156,53 +150,10 @@ export class PaletteColorBuilder {
         const paletteColor: PaletteColor = {
             hex: this.#hex,
             name: this.#name,
-            sources: PaletteColorBuilder.#copySources(this.#sources)
+            sources: URLSourceUtility.copyURLSources(this.#sources, true)
         };
 
         PaletteColorUtility.assertPaletteColor(paletteColor);
         return paletteColor;
-    }
-
-    /**
-     * Asserts that `sources` is a dense, non-empty array of well-formed {@link URLSource} objects.
-     *
-     * @see {@link ArrayUtility.assertDenseArray}
-     * @see {@link ArrayUtility.assertMinLength}
-     * @see {@link URLSourceUtility.assertURLSource}
-     *
-     * @param {URLSource[]} sources
-     *
-     * @returns {void}
-     *
-     * @throws {PrimitiveTypeError} When `sources` is not a dense array.
-     * @throws {LengthRangeError} When `sources` does not contain at least one element.
-     * @throws {SchemaTypeError} When `sources` is not an array of well-formed {@link URLSource} objects.
-     *
-     * @private
-     */
-    static #assertSources(sources: URLSource[]): void {
-        ArrayUtility.assertDenseArray(sources, 'sources must be a dense array.');
-        ArrayUtility.assertMinLength(sources, 1, 'sources must have at least one element.');
-        sources.forEach((source: URLSource) => {
-            URLSourceUtility.assertURLSource(source, 'Every element of sources must be a well-formed URLSource.');
-        });
-    }
-
-    /**
-     * Copies `sources`.
-     *
-     * @param {URLSource[] | undefined} sources
-     *
-     * @returns {URLSource[] | undefined} If `sources` is defined, returns a shallow copy of `sources`.
-     * Otherwise, returns `undefined`.
-     *
-     * @private
-     */
-    static #copySources(sources: URLSource[] | undefined): URLSource[] | undefined {
-        if (sources) {
-            return [...sources];
-        }
-
-        return undefined;
     }
 }
