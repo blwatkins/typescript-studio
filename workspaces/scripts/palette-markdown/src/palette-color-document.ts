@@ -159,7 +159,7 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource> {
 
         return {
             frontmatter
-        }
+        };
     }
 
     /**

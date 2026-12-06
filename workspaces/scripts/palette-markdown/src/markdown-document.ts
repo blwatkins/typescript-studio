@@ -62,6 +62,7 @@ export abstract class MarkdownDocument<SourceType> {
      * @template SourceType
      *
      * @param {SourceType} source
+     *
      * @protected
      */
     protected constructor(source: SourceType) {

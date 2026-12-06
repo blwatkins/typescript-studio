@@ -56,7 +56,7 @@ const colorCategories: ColorCollection[] = [
     }
 ];
 
-const paletteColorDocuments: { hex: HexColorRGB, document: PaletteColorDocument }[] = [];
+const paletteColorDocuments: { hex: HexColorRGB; document: PaletteColorDocument; }[] = [];
 
 /**
  * Builds the directory at `directoryPath`.
@@ -89,7 +89,7 @@ function buildDirectory(directoryPath: string): void {
  *
  * @throws {PrimitiveTypeError} When a directory path is not a well-formed, single-line text string.
  */
-function buildDirectories(directories: string[], parentPath: string, ): void {
+function buildDirectories(directories: string[], parentPath: string): void {
     for (const directory of directories) {
         buildDirectory(path.join(parentPath, directory));
     }
@@ -106,7 +106,7 @@ function buildDirectories(directories: string[], parentPath: string, ): void {
  * @throws {PrimitiveTypeError} When a directory path is not a well-formed, single-line text string.
  */
 async function main(): Promise<void> {
-    console.debug('START');
+    console.debug('SCRIPT START');
 
     requiredDirectories.forEach((directory: string): void => {
         buildDirectory(directory);
@@ -135,15 +135,19 @@ async function main(): Promise<void> {
 
     const documentPromises: Promise<void>[] = [];
 
-    paletteColorDocuments.forEach(({ document }: { hex: string; document: PaletteColorDocument }): void => {
+    paletteColorDocuments.forEach(({ document }: { hex: string; document: PaletteColorDocument; }): void => {
         documentPromises.push(document.save(paletteColorsDir));
     });
 
     await Promise.all(documentPromises);
-
-    console.debug('COMPLETE');
 }
 
-(async (): Promise<void> => {
-    await main();
-})();
+main()
+    .then((): void => {
+        console.debug('SCRIPT COMPLETE');
+    })
+    .catch((error: unknown): never => {
+        console.error('SCRIPT FAILURE');
+        if (error instanceof Error) console.error(error);
+        process.exit(1);
+    });
