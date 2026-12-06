@@ -81,6 +81,8 @@ export class LogSettings {
     /**
      * Gets the formatted file path to show in log messages.
      *
+     * @see {@link StringUtility.assertSingleLineText}
+     *
      * @param {string} filePath
      *
      * @returns {string}

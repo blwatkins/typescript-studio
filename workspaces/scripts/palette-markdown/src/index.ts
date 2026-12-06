@@ -78,6 +78,7 @@ const paletteDocuments: Map<Name, PaletteDocument> = new Map<Name, PaletteDocume
  * Builds the directory at `directoryPath`.
  *
  * @see {@link StringUtility.assertSingleLineText}
+ * @see {@link LogSettings.getLogPath}
  *
  * @param {string} directoryPath
  *

@@ -112,6 +112,7 @@ export abstract class MarkdownDocument<SourceType, MarkdownType extends Markdown
      *
      * @see {@link StringUtility.assertSingleLineText}
      * @see {@link MarkdownDocument.toString}
+     * @see {@link LogSettings.getLogPath}
      *
      * @param {string} directoryPath
      *
@@ -141,6 +142,7 @@ export abstract class MarkdownDocument<SourceType, MarkdownType extends Markdown
      *
      * @see {@link StringUtility.assertSingleLineText}
      * @see {@link MarkdownDocument.toString}
+     * @see {@link LogSettings.getLogPath}
      *
      * @param {string} directoryPath
      *
