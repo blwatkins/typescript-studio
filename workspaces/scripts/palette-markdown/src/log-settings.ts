@@ -68,7 +68,7 @@ export class LogSettings {
      *
      * @public
      */
-    static getLogPath(filePath: string): string {
+    public static getLogPath(filePath: string): string {
         StringUtility.assertSingleLineText(filePath, 'filePath must be a well-formed, single-line text string.');
 
         if (LogSettings.baseNameOnly) {
