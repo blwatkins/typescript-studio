@@ -4,19 +4,19 @@
 
 import path from 'path';
 
-import { BooleanUtility, StaticInstanceError } from '@blwatkins/utils';
+import { BooleanUtility, StaticInstanceError, StringUtility } from '@blwatkins/utils';
 
 /**
  * Static settings for logging.
  */
 export class LogSettings {
     /**
-     * Should the log only print the base path?
+     * Should the log only print the base name?
      *
      * @type {boolean}
      * @private
      */
-    static #basePathOnly: boolean = false;
+    static #baseNameOnly: boolean = false;
 
     /**
      * Private constructor.
@@ -37,37 +37,41 @@ export class LogSettings {
      *
      * @public
      */
-    public static get basePathOnly(): boolean {
-        return this.#basePathOnly;
+    public static get baseNameOnly(): boolean {
+        return this.#baseNameOnly;
     }
 
     /**
      * Should the log only print the base path?
      *
-     * @param {boolean} basePathOnly
+     * @param {boolean} baseNameOnly
      *
-     * @throws {PrimitiveTypeError} When `basePathOnly` is not a boolean.
+     * @throws {PrimitiveTypeError} When `baseNameOnly` is not a boolean.
      *
      * @public
      */
-    public static set basePathOnly(basePathOnly: boolean) {
-        BooleanUtility.assertBoolean(basePathOnly, 'basePathOnly must be a boolean.');
-        this.#basePathOnly = basePathOnly;
+    public static set baseNameOnly(baseNameOnly: boolean) {
+        BooleanUtility.assertBoolean(baseNameOnly, 'baseNameOnly must be a boolean.');
+        this.#baseNameOnly = baseNameOnly;
     }
 
     /**
      * Gets the log path.
      *
-     * @remarks If `basePathOnly` is true, the log path will only print the base path.
+     * @remarks If `baseNameOnly` is true, the log path will only print the base path.
      *
      * @param {string} filePath
      *
      * @returns {string}
      *
+     * @throws {PrimitiveTypeError} When `filePath` is not a well-formed, single-line text string.
+     *
      * @public
      */
     static getLogPath(filePath: string): string {
-        if (LogSettings.basePathOnly) {
+        StringUtility.assertSingleLineText(filePath, 'filePath must be a well-formed, single-line text string.');
+
+        if (LogSettings.baseNameOnly) {
             return path.basename(filePath);
         }
 
