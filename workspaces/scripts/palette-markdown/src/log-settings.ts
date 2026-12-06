@@ -58,7 +58,7 @@ export class LogSettings {
      * @public
      */
     public static get pathType(): LogPathType {
-        return this.#pathType;
+        return LogSettings.#pathType;
     }
 
     /**
@@ -75,7 +75,7 @@ export class LogSettings {
             throwError(PrimitiveTypeError, 'pathType must be a valid LogPathType.');
         }
 
-        this.#pathType = pathType;
+        LogSettings.#pathType = pathType;
     }
 
     /**
