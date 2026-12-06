@@ -4,7 +4,7 @@
 
 import path from 'path';
 
-import { BooleanUtility } from '@blwatkins/utils';
+import { BooleanUtility, StaticInstanceError } from '@blwatkins/utils';
 
 /**
  * Static settings for logging.
@@ -17,6 +17,18 @@ export class LogSettings {
      * @private
      */
     static #basePathOnly: boolean = false;
+
+    /**
+     * Private constructor.
+     *
+     * @throws {StaticInstanceError} When the class is instantiated.
+     * {@link LogSettings} is a static class and cannot be instantiated.
+     *
+     * @private
+     */
+    private constructor() {
+        throw new StaticInstanceError('LogSettings is a static class and cannot be instantiated.');
+    }
 
     /**
      * Should the log only print the base path?
