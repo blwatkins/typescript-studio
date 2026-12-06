@@ -4,11 +4,10 @@
 
 import path from 'path';
 
-import { existsSync, mkdirSync, writeFileSync } from 'fs';
+import { existsSync, mkdirSync } from 'fs';
 import { fileURLToPath } from 'url';
 
 import { HexColorRGB } from '@blwatkins/base-schemas';
-import { ChromaAdapter } from '@blwatkins/color-utils';
 
 import {
     blackPaletteColors,
@@ -18,26 +17,21 @@ import {
     purplePaletteColors
 } from '@blwatkins/palette-colors';
 
-import { PaletteColorUtility, PaletteColor } from '@blwatkins/palette-schemas';
-import { StringUtility } from '@blwatkins/utils';
+import { PaletteColor } from '@blwatkins/palette-schemas';
+import { HexColorUtility, ObjectUtility, StringUtility } from '@blwatkins/utils';
 
-type ColorCategory = 'black' | 'blue' | 'green' | 'pink' | 'purple';
-
-type ContrastCategory = 'black-text' | 'white-text';
+import { PaletteColorDocument, ColorCategory } from './palette-color-document';
 
 interface ColorCollection { readonly category: ColorCategory; readonly colors: PaletteColor[]; }
 
-interface FrontmatterData {
-    readonly contrast: ContrastCategory;
-    readonly description: string;
-    readonly hex: HexColorRGB;
-    readonly luminance: number;
-    readonly name: string;
-    readonly title: string;
-}
+const __dirname: string = path.dirname(fileURLToPath(import.meta.url));
+const outputDir: string = path.normalize(path.join(__dirname, '../_dist'));
+const paletteColorsDir: string = path.join(outputDir, '_palette_colors');
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const outputDir = path.normalize(path.join(__dirname, '../_dist'));
+const requiredDirectories: string[] = [
+    outputDir,
+    paletteColorsDir
+];
 
 const colorCategories: ColorCollection[] = [
     {
@@ -62,6 +56,8 @@ const colorCategories: ColorCollection[] = [
     }
 ];
 
+const paletteColorDocuments: { hex: HexColorRGB; document: PaletteColorDocument; }[] = [];
+
 /**
  * Builds the directory at `directoryPath`.
  *
@@ -75,7 +71,6 @@ const colorCategories: ColorCollection[] = [
  */
 function buildDirectory(directoryPath: string): void {
     StringUtility.assertSingleLineText(directoryPath);
-    // TODO - assert directoryPath is well-formed directory name
     if (!existsSync(directoryPath)) {
         console.debug(`CREATING DIRECTORY: ${directoryPath}`);
         mkdirSync(directoryPath);
@@ -83,200 +78,84 @@ function buildDirectory(directoryPath: string): void {
 }
 
 /**
- * Builds the directories for each category.
+ * Builds `directories` in `parentPath`.
  *
  * @see {@link buildDirectory}
  *
- * @param {ColorCategory[]} categories
+ * @param {string[]} directories
+ * @param {string} parentPath
  *
  * @returns {void}
  *
- * @throws {PrimitiveTypeError} When a category directory path is not a well-formed, single-line text string.
+ * @throws {PrimitiveTypeError} When a directory path is not a well-formed, single-line text string.
  */
-function buildCategoryDirectories(categories: ColorCategory[]): void {
-    for (const category of categories) {
-        buildDirectory(path.join(outputDir, category));
+function buildDirectories(directories: string[], parentPath: string): void {
+    for (const directory of directories) {
+        buildDirectory(path.join(parentPath, directory));
     }
-}
-
-/**
- * Gets the contrast category for a {@link PaletteColor}.
- *
- * @param {PaletteColor} color
- *
- * @returns {ContrastCategory}
- *
- * @throws {UnsupportedTypeError} When the type of `color` is not supported by {@link ChromaAdapter}.
- */
-function getContrastCategory(color: PaletteColor): ContrastCategory {
-    const blackContrast: number = ChromaAdapter.contrastRatio('#000000', color);
-    const whiteContrast: number = ChromaAdapter.contrastRatio('#FFFFFF', color);
-
-    if (blackContrast > whiteContrast) {
-        return 'black-text';
-    } else {
-        return 'white-text';
-    }
-}
-
-/**
- * Builds the data for Markdown frontmatter from a {@link PaletteColor}.
- *
- * @see {@link PaletteColorUtility.assertPaletteColor}
- *
- * @param {PaletteColor} color
- * @param {ColorCategory} category
- *
- * @returns {FrontmatterData}
- *
- * @throws {SchemaTypeError} When `color` is not a well-formed {@link PaletteColor}.
- */
-function buildFrontmatterData(color: PaletteColor, category: ColorCategory): FrontmatterData {
-    PaletteColorUtility.assertPaletteColor(color, 'color must be a well-formed PaletteColor.');
-    const contrast: ContrastCategory = getContrastCategory(color);
-    const hex: HexColorRGB = color.hex;
-    const luminance: number = Number.parseFloat(ChromaAdapter.luminance(color).toFixed(10));
-    let name: string;
-    let title: string;
-
-    if (color.name) {
-        name = color.name;
-        title = `${color.name} (${color.hex})`;
-    } else {
-        // TODO - if color.name is undefined, request the name from the color names cache.
-        name = color.hex;
-        title = color.hex;
-    }
-
-    const description: string = `${title}, a ${category} color in TypeScript Studio.`;
-
-    return {
-        contrast,
-        description,
-        hex,
-        luminance,
-        name,
-        title
-    };
-}
-
-/**
- * Formats YAML by performing the following:
- * - Escapes single quotes in a string for use in YAML.
- *
- * @see {@link StringUtility.assertSingleLineText}
- *
- * @param {string} input
- *
- * @returns {string}
- *
- * @throws {PrimitiveTypeError} When `input` is not a well-formed, single-line text string.
- */
-function formatYAML(input: string): string {
-    StringUtility.assertSingleLineText(input);
-    return input.replaceAll("'", "''");
-}
-
-/**
- * Builds the frontmatter for a {@link PaletteColor}.
- *
- * @see {@link buildFrontmatterData}
- * @see {@link formatYAML}
- *
- * @param {PaletteColor} color
- * @param {ColorCategory} category
- *
- * @returns {string}
- *
- * @throws {SchemaTypeError} When `color` is not a well-formed {@link PaletteColor}.
- * @throws {PrimitiveTypeError} When a frontmatter string value is not a well-formed, single-line text string.
- */
-function buildFrontmatter(color: PaletteColor, category: ColorCategory): string {
-    const data: FrontmatterData = buildFrontmatterData(color, category);
-    let frontmatter: string = '---\n';
-    frontmatter += `title: '${formatYAML(data.title)}'\n`;
-    frontmatter += `description: '${formatYAML(data.description)}'\n`;
-    frontmatter += "layout: 'palette-color'\n";
-    frontmatter += `color_category: '${formatYAML(category)}'\n`;
-    frontmatter += `contrast: '${formatYAML(data.contrast)}'\n`;
-    frontmatter += `hex: '${formatYAML(data.hex)}'\n`;
-    frontmatter += `luminance: ${data.luminance}\n`;
-    frontmatter += `name: '${formatYAML(data.name)}'\n`;
-    frontmatter += '---\n';
-    return frontmatter;
-}
-
-/**
- * Builds the Markdown string for a {@link PaletteColor}.
- *
- * @see {@link buildFrontmatter}
- *
- * @param {PaletteColor} color
- * @param {ColorCategory} category
- *
- * @returns {string}
- *
- * @throws {SchemaTypeError} When `color` is not a well-formed {@link PaletteColor}.
- * @throws {PrimitiveTypeError} When a frontmatter string value is not a well-formed, single-line text string.
- */
-function buildMarkdown(color: PaletteColor, category: ColorCategory): string {
-    let markdown: string = '';
-    markdown += buildFrontmatter(color, category);
-    return markdown;
-}
-
-/**
- * Saves the Markdown file for a {@link PaletteColor}.
- *
- * @see {@link buildMarkdown}
- *
- * @param {PaletteColor} color
- * @param {ColorCategory} category
- *
- * @returns {void}
- *
- * @throws {SchemaTypeError} When `color` is not a well-formed {@link PaletteColor}.
- * @throws {PrimitiveTypeError} When a frontmatter string value is not a well-formed, single-line text string.
- */
-function savePaletteColorMarkdown(color: PaletteColor, category: ColorCategory): void {
-    const markdown: string = buildMarkdown(color, category);
-    const categoryDirectory: string = path.join(outputDir, category);
-    const filenameHex: string = color.hex.substring(1).toLowerCase();
-    const filePath: string = path.join(categoryDirectory, `pc-${filenameHex}.md`);
-    console.debug(`  - WRITING FILE: ${filePath}`);
-    writeFileSync(filePath, markdown);
 }
 
 /**
  * Main method.
  *
  * @see {@link buildDirectory}
- * @see {@link buildCategoryDirectories}
- * @see {@link savePaletteColorMarkdown}
+ * @see {@link buildDirectories}
+ * @see {@link PaletteColorDocument.constructor}
+ * @see {@link PaletteColorDocument.save}
  *
- * @returns {void}
+ * @returns {Promise<void>}
  *
- * @throws {PrimitiveTypeError} When a directory path or a frontmatter string value is not a well-formed, single-line text string.
- * @throws {SchemaTypeError} When a color is not a well-formed {@link PaletteColor}.
+ * @throws {PrimitiveTypeError} When a directory path is not a well-formed, single-line text string.
  */
-function main(): void {
-    console.debug('START');
+async function main(): Promise<void> {
+    console.debug('SCRIPT START');
 
-    buildDirectory(outputDir);
-    buildCategoryDirectories(colorCategories.map((paletteColor: ColorCollection): ColorCategory => paletteColor.category));
-
-    // TODO - Save palette color markdown categories asynchronously
-    colorCategories.forEach((colorCategory: ColorCollection): void => {
-        console.debug(`PROCESSING CATEGORY: ${colorCategory.category}`);
-
-        colorCategory.colors.forEach((color: PaletteColor): void => {
-            savePaletteColorMarkdown(color, colorCategory.category);
-        });
-
-        console.debug(`CATEGORY COMPLETE: ${colorCategory.category}`);
+    requiredDirectories.forEach((directory: string): void => {
+        buildDirectory(directory);
     });
 
-    console.debug('COMPLETE');
+    buildDirectories(
+        colorCategories.map((paletteColor: ColorCollection): ColorCategory => paletteColor.category),
+        paletteColorsDir
+    );
+
+    colorCategories.forEach((colorCategory: ColorCollection): void => {
+        colorCategory.colors.forEach((color: PaletteColor): void => {
+            try {
+                const document: PaletteColorDocument = new PaletteColorDocument({
+                    color,
+                    category: colorCategory.category
+                });
+                paletteColorDocuments.push({ hex: color.hex, document });
+            } catch {
+                if (ObjectUtility.isObject(color) && HexColorUtility.isHexColor(color.hex)) {
+                    console.error(`Failed to build a ${colorCategory.category} palette color document for ${color.hex}.`);
+                } else {
+                    console.error(`Failed to build a ${colorCategory.category} palette color document.`);
+                }
+
+                process.exitCode = 1;
+            }
+        });
+    });
+
+    // TODO - process each palette collection; if palette not in map, add it; if palette in map, add collection
+
+    const documentPromises: Promise<void>[] = [];
+
+    paletteColorDocuments.forEach(({ document }: { document: PaletteColorDocument; }): void => {
+        documentPromises.push(document.save(paletteColorsDir));
+    });
+
+    await Promise.all(documentPromises);
 }
 
-main();
+main()
+    .then((): void => {
+        console.debug('SCRIPT COMPLETE');
+    })
+    .catch((error: unknown): never => {
+        console.error('SCRIPT FAILURE');
+        if (error instanceof Error) console.error(error);
+        process.exit(1);
+    });
