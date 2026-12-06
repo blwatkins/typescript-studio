@@ -88,20 +88,32 @@ export abstract class MarkdownDocument<SourceType> {
     public abstract toString(): string;
 
     /**
+     * Builds the file path of the {@link MarkdownDocument}.
+     *
+     * @param {string} directoryPath
+     *
+     * @returns {string}
+     *
+     * @protected
+     */
+    protected abstract buildFilePath(directoryPath: string): string;
+
+    /**
      * Saves the {@link MarkdownDocument} to a file.
      *
      * @see {@link MarkdownDocument.toString}
      *
-     * @param {string} filePath
+     * @param {string} directoryPath
      *
      * @returns {Promise<void>}
      *
-     * @throws {PrimitiveTypeError} When `filePath` is not a well-formed, single-line text string.
+     * @throws {PrimitiveTypeError} When the file path is not a well-formed, single-line text string.
      *
      * @public
      */
-    public async save(filePath: string): Promise<void> {
-        StringUtility.assertSingleLineText(filePath, 'filePath must be a well-formed, single-line text string.');
+    public async save(directoryPath: string): Promise<void> {
+        const filePath: string = this.buildFilePath(directoryPath);
+        StringUtility.assertSingleLineText(filePath, 'File path must be a well-formed, single-line text string.');
         const markdown: string = this.toString();
 
         try {
@@ -118,16 +130,17 @@ export abstract class MarkdownDocument<SourceType> {
      *
      * @see {@link MarkdownDocument.toString}
      *
-     * @param {string} filePath
+     * @param {string} directoryPath
      *
      * @returns {void}
      *
-     * @throws {PrimitiveTypeError} When `filePath` is not a well-formed, single-line text string.
+     * @throws {PrimitiveTypeError} When the file path is not a well-formed, single-line text string.
      *
      * @public
      */
-    public saveSync(filePath: string): void {
-        StringUtility.assertSingleLineText(filePath);
+    public saveSync(directoryPath: string): void {
+        const filePath: string = this.buildFilePath(directoryPath);
+        StringUtility.assertSingleLineText(filePath, 'File path must be a well-formed, single-line text string.');
         const markdown: string = this.toString();
 
         try {

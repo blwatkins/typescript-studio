@@ -178,20 +178,34 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource> {
     }
 
     /**
+     * Builds the file path of the {@link PaletteColorDocument}.
+     *
+     * @param {string} directoryPath
+     *
+     * @returns {string}
+     *
+     * @protected
+     */
+    protected override buildFilePath(directoryPath: string): string {
+        const categoryDir: string = path.join(directoryPath, this.#category);
+        const filenameHex: string = this.#hex.substring(1).toLowerCase();
+        return path.join(categoryDir, `pc-${filenameHex}.md`);
+    }
+
+    /**
      * Saves the {@link PaletteColorDocument} to a file.
      *
      * @see {@link PaletteColorDocument.toString}
      *
-     * @param {string} paletteColorsDir
+     * @param {string} directoryPath
      *
      * @returns {Promise<void>}
      *
      * @public
      */
-    public override async save(paletteColorsDir: string): Promise<void> {
+    public override async save(directoryPath: string): Promise<void> {
         try {
-            const filePath: string = this.#buildFilePath(paletteColorsDir);
-            await super.save(filePath);
+            await super.save(directoryPath);
         } catch (error: unknown) {
             if (error instanceof PrimitiveTypeError) {
                 console.error(`${error.name} - File save failed: ${error.message}`);
@@ -208,16 +222,15 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource> {
      *
      * @see {@link PaletteColorDocument.toString}
      *
-     * @param {string} paletteColorsDir
+     * @param {string} directoryPath
      *
      * @returns {void}
      *
      * @public
      */
-    public override saveSync(paletteColorsDir: string): void {
+    public override saveSync(directoryPath: string): void {
         try {
-            const filePath: string = this.#buildFilePath(paletteColorsDir);
-            super.saveSync(filePath);
+            super.saveSync(directoryPath);
         } catch (error: unknown) {
             if (error instanceof PrimitiveTypeError) {
                 console.error(`${error.name} - File save failed: ${error.message}`);
@@ -320,21 +333,6 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource> {
         } else {
             return 'white-text';
         }
-    }
-
-    /**
-     * Builds the file path for the {@link PaletteColorDocument}.
-     *
-     * @param {string} paletteColorsDir
-     *
-     * @returns {string}
-     *
-     * @private
-     */
-    #buildFilePath(paletteColorsDir: string): string {
-        const categoryDir: string = path.join(paletteColorsDir, this.#category);
-        const filenameHex: string = this.#hex.substring(1).toLowerCase();
-        return path.join(categoryDir, `pc-${filenameHex}.md`);
     }
 
     /**
