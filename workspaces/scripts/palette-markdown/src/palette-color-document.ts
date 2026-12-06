@@ -4,7 +4,7 @@
 
 import path from 'path';
 
-import { NameUtility, HexColorRGB, Name } from '@blwatkins/base-schemas';
+import {NameUtility, HexColorRGB, Name, Title, TitleUtility} from '@blwatkins/base-schemas';
 import { ChromaAdapter } from '@blwatkins/color-utils';
 import { PaletteColorUtility, PaletteColor } from '@blwatkins/palette-schemas';
 import { PrimitiveTypeError } from '@blwatkins/utils';
@@ -134,6 +134,7 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource, P
      * @param {PaletteColorSource} source
      *
      * @throws {SchemaTypeError} When `source.color` is not a well-formed {@link PaletteColor}.
+     * @throws {SchemaTypeError} When the title is not a well-formed {@link Title}.
      *
      * @public
      */
@@ -186,6 +187,7 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource, P
      * @returns {PaletteColorMarkdown}
      *
      * @throws {SchemaTypeError} When `source.color` is not a well-formed {@link PaletteColor}.
+     * @throws {SchemaTypeError} When the title is not a well-formed {@link Title}.
      *
      * @protected
      * @override
@@ -281,6 +283,7 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource, P
      * @returns {PaletteColorFrontmatter}
      *
      * @throws {SchemaTypeError} When `color` is not a well-formed {@link PaletteColor}.
+     * @throws {SchemaTypeError} When the title is not a well-formed {@link Title}.
      *
      * @private
      */
@@ -290,7 +293,7 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource, P
         const hex: HexColorRGB = color.hex;
         const luminance: number = Number.parseFloat(ChromaAdapter.luminance(color).toFixed(10));
         let name: string;
-        let title: string;
+        let title: Title;
 
         if (color.name) {
             name = color.name;
@@ -302,6 +305,8 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource, P
         }
 
         const description: string = `${title}, a ${category} color in TypeScript Studio.`;
+
+        TitleUtility.assertTitle(title, 'Title must be a well-formed Title.');
 
         return {
             contrast,
