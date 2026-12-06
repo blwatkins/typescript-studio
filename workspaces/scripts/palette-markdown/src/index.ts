@@ -219,7 +219,7 @@ async function main(): Promise<void> {
                     category: colorCategory.category
                 });
 
-                paletteColorDocuments.set(color.hex, document);
+                paletteColorDocuments.set(color.hex.toUpperCase(), document);
             } catch {
                 if (ObjectUtility.isObject(color) && HexColorUtility.isHexColor(color.hex)) {
                     console.error(`Failed to build a ${colorCategory.category} palette color document for ${color.hex}.`);
