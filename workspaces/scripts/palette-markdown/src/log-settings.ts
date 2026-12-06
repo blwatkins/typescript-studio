@@ -4,19 +4,39 @@
 
 import path from 'path';
 
-import { BooleanUtility, StaticInstanceError, StringUtility } from '@blwatkins/utils';
+import { PrimitiveTypeError, StaticInstanceError, StringUtility, throwError } from '@blwatkins/utils';
+
+/**
+ * The type of path to use when logging.
+ */
+export enum LogPathType {
+    /**
+     * Use the absolute path.
+     */
+    Absolute = 'absolute',
+
+    /**
+     * Use the path relative to {@link process.cwd}.
+     */
+    Relative = 'relative',
+
+    /**
+     * Use the base name of the path.
+     */
+    Base = 'base'
+}
 
 /**
  * Static settings for logging.
  */
 export class LogSettings {
     /**
-     * Should the log only print the base name?
+     * The {@link LogPathType}.
      *
-     * @type {boolean}
+     * @type {LogPathType}
      * @private
      */
-    static #baseNameOnly: boolean = false;
+    static #pathType: LogPathType = LogPathType.Relative;
 
     /**
      * Private constructor.
@@ -31,34 +51,35 @@ export class LogSettings {
     }
 
     /**
-     * Should the log only print the base path?
+     * Gets the {@link LogPathType}.
      *
-     * @returns {boolean}
-     *
-     * @public
-     */
-    public static get baseNameOnly(): boolean {
-        return this.#baseNameOnly;
-    }
-
-    /**
-     * Should the log only print the base path?
-     *
-     * @param {boolean} baseNameOnly
-     *
-     * @throws {PrimitiveTypeError} When `baseNameOnly` is not a boolean.
+     * @returns {LogPathType}
      *
      * @public
      */
-    public static set baseNameOnly(baseNameOnly: boolean) {
-        BooleanUtility.assertBoolean(baseNameOnly, 'baseNameOnly must be a boolean.');
-        this.#baseNameOnly = baseNameOnly;
+    public static get pathType(): LogPathType {
+        return this.#pathType;
     }
 
     /**
-     * Gets the log path.
+     * Sets the {@link LogPathType}.
      *
-     * @remarks If `baseNameOnly` is true, the log path will only print the base path.
+     * @param {LogPathType} pathType
+     *
+     * @throws {PrimitiveTypeError} When `pathType` is not a valid {@link LogPathType}.
+     *
+     * @public
+     */
+    public static set pathType(pathType: LogPathType) {
+        if (!Object.values(LogPathType).includes(pathType)) {
+            throwError(PrimitiveTypeError, 'pathType must be a valid LogPathType.');
+        }
+
+        this.#pathType = pathType;
+    }
+
+    /**
+     * Gets the formatted file path to show in log messages.
      *
      * @param {string} filePath
      *
@@ -71,10 +92,14 @@ export class LogSettings {
     public static getLogPath(filePath: string): string {
         StringUtility.assertSingleLineText(filePath, 'filePath must be a well-formed, single-line text string.');
 
-        if (LogSettings.baseNameOnly) {
-            return path.basename(filePath);
+        switch (LogSettings.pathType) {
+            case LogPathType.Base:
+                return path.basename(filePath);
+            case LogPathType.Absolute:
+                return path.resolve(filePath);
+            case LogPathType.Relative:
+            default:
+                return path.relative(process.cwd(), filePath);
         }
-
-        return path.resolve(filePath);
     }
 }
