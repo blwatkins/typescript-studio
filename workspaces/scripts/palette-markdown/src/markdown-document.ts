@@ -123,9 +123,9 @@ export abstract class MarkdownDocument<SourceType, MarkdownType extends Markdown
      */
     public async save(directoryPath: string): Promise<void> {
         const filePath: string = this.buildFilePath(directoryPath);
-        const logPath: string = LogSettings.getLogPath(filePath);
         StringUtility.assertSingleLineText(filePath, 'File path must be a well-formed, single-line text string.');
         const markdown: string = this.toString();
+        const logPath: string = LogSettings.getLogPath(filePath);
 
         try {
             await writeFile(filePath, markdown);
@@ -152,9 +152,9 @@ export abstract class MarkdownDocument<SourceType, MarkdownType extends Markdown
      */
     public saveSync(directoryPath: string): void {
         const filePath: string = this.buildFilePath(directoryPath);
-        const logPath: string = LogSettings.getLogPath(filePath);
         StringUtility.assertSingleLineText(filePath, 'File path must be a well-formed, single-line text string.');
         const markdown: string = this.toString();
+        const logPath: string = LogSettings.getLogPath(filePath);
 
         try {
             writeFileSync(filePath, markdown);
