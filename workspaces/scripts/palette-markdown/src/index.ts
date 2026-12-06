@@ -78,19 +78,20 @@ function buildDirectory(directoryPath: string): void {
 }
 
 /**
- * Builds the directories for each category.
+ * Builds `directories` in `parentPath`.
  *
  * @see {@link buildDirectory}
  *
- * @param {ColorCategory[]} categories
+ * @param {string[]} directories
+ * @param {string} parentPath
  *
  * @returns {void}
  *
- * @throws {PrimitiveTypeError} When a category directory path is not a well-formed, single-line text string.
+ * @throws {PrimitiveTypeError} When a directory path is not a well-formed, single-line text string.
  */
-function buildCategoryDirectories(categories: ColorCategory[]): void {
-    for (const category of categories) {
-        buildDirectory(path.join(paletteColorsDir, category));
+function buildDirectories(directories: string[], parentPath: string, ): void {
+    for (const directory of directories) {
+        buildDirectory(path.join(parentPath, directory));
     }
 }
 
@@ -98,12 +99,11 @@ function buildCategoryDirectories(categories: ColorCategory[]): void {
  * Main method.
  *
  * @see {@link buildDirectory}
- * @see {@link buildCategoryDirectories}
+ * @see {@link buildDirectories}
  *
  * @returns {void}
  *
- * @throws {PrimitiveTypeError} When a directory path or a frontmatter string value is not a well-formed, single-line text string.
- * @throws {SchemaTypeError} When a color is not a well-formed {@link PaletteColor}.
+ * @throws {PrimitiveTypeError} When a directory path is not a well-formed, single-line text string.
  */
 async function main(): Promise<void> {
     console.debug('START');
@@ -112,8 +112,10 @@ async function main(): Promise<void> {
         buildDirectory(directory);
     });
 
-    // TODO - build list of directories in given subdirectory
-    buildCategoryDirectories(colorCategories.map((paletteColor: ColorCollection): ColorCategory => paletteColor.category));
+    buildDirectories(
+        colorCategories.map((paletteColor: ColorCollection): ColorCategory => paletteColor.category),
+        paletteColorsDir
+    );
 
     colorCategories.forEach((colorCategory: ColorCollection): void => {
         colorCategory.colors.forEach((color: PaletteColor): void => {
