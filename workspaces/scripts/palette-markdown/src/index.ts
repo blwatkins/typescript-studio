@@ -100,6 +100,7 @@ function buildDirectories(directories: string[], parentPath: string): void {
  *
  * @see {@link buildDirectory}
  * @see {@link buildDirectories}
+ * @see {@link PaletteColorDocument.constructor}
  * @see {@link PaletteColorDocument.save}
  *
  * @returns {Promise<void>}
