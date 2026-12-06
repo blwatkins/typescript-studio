@@ -74,7 +74,7 @@ const paletteCategories: PaletteCollection[] = [
 const paletteColorDocuments: Map<HexColorRGB, PaletteColorDocument> = new Map<HexColorRGB, PaletteColorDocument>();
 const paletteDocuments: Map<Name, PaletteDocument> = new Map<Name, PaletteDocument>();
 
-LogSettings.absolutePath = false;
+LogSettings.basePathOnly = true;
 
 /**
  * Builds the directory at `directoryPath`.

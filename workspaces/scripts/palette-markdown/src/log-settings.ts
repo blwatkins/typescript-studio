@@ -7,22 +7,28 @@ import path from 'path';
 import { BooleanUtility } from '@blwatkins/utils';
 
 export class LogSettings {
-    static #absolutePath: boolean = true;
+    /**
+     * Should the log only print the base path?
+     *
+     * @type {boolean}
+     * @private
+     */
+    static #basePathOnly: boolean = false;
 
-    static get absolutePath(): boolean {
-        return this.#absolutePath;
+    static get basePathOnly(): boolean {
+        return this.#basePathOnly;
     }
 
-    static set absolutePath(absolutePath: boolean) {
-        BooleanUtility.assertBoolean(absolutePath, 'absolutePath must be a boolean.');
-        this.#absolutePath = absolutePath;
+    static set basePathOnly(basePathOnly: boolean) {
+        BooleanUtility.assertBoolean(basePathOnly, 'basePathOnly must be a boolean.');
+        this.#basePathOnly = basePathOnly;
     }
 
     static getLogPath(filePath: string): string {
-        if (LogSettings.absolutePath) {
-            return path.resolve(filePath);
+        if (LogSettings.basePathOnly) {
+            return path.basename(filePath);
         }
 
-        return path.basename(filePath);
+        return path.resolve(filePath);
     }
 }
