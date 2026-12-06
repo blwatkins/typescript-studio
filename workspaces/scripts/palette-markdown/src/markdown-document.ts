@@ -8,6 +8,8 @@ import { writeFile } from 'fs/promises';
 import { Title } from '@blwatkins/base-schemas';
 import { StringUtility } from '@blwatkins/utils';
 
+import { LogSettings } from './log-settings';
+
 /**
  * Markdown document frontmatter data.
  */
@@ -121,14 +123,15 @@ export abstract class MarkdownDocument<SourceType, MarkdownType extends Markdown
      */
     public async save(directoryPath: string): Promise<void> {
         const filePath: string = this.buildFilePath(directoryPath);
+        const logPath: string = LogSettings.getLogPath(filePath);
         StringUtility.assertSingleLineText(filePath, 'File path must be a well-formed, single-line text string.');
         const markdown: string = this.toString();
 
         try {
             await writeFile(filePath, markdown);
-            console.debug(`Saved markdown document to ${filePath}.`);
+            console.debug(`Saved markdown document to ${logPath}.`);
         } catch {
-            console.error(`Failed to save markdown document to ${filePath}.`);
+            console.error(`Failed to save markdown document to ${logPath}.`);
             process.exitCode = 1;
         }
     }
@@ -149,14 +152,15 @@ export abstract class MarkdownDocument<SourceType, MarkdownType extends Markdown
      */
     public saveSync(directoryPath: string): void {
         const filePath: string = this.buildFilePath(directoryPath);
+        const logPath: string = LogSettings.getLogPath(filePath);
         StringUtility.assertSingleLineText(filePath, 'File path must be a well-formed, single-line text string.');
         const markdown: string = this.toString();
 
         try {
             writeFileSync(filePath, markdown);
-            console.debug(`Saved markdown document to ${filePath}.`);
+            console.debug(`Saved markdown document to ${logPath}.`);
         } catch {
-            console.error(`Failed to save markdown document to ${filePath}.`);
+            console.error(`Failed to save markdown document to ${logPath}.`);
             process.exitCode = 1;
         }
     }

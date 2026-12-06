@@ -7,7 +7,7 @@ import path from 'path';
 import { existsSync, mkdirSync } from 'fs';
 import { fileURLToPath } from 'url';
 
-import { NameUtility, HexColorRGB } from '@blwatkins/base-schemas';
+import { NameUtility, HexColorRGB, Name } from '@blwatkins/base-schemas';
 
 import {
     blackPaletteColors,
@@ -70,7 +70,8 @@ const paletteCategories: PaletteCollection[] = [
     }
 ];
 
-const paletteColorDocuments: { hex: HexColorRGB; document: PaletteColorDocument; }[] = [];
+const paletteColorDocuments: Map<HexColorRGB, PaletteColorDocument> = new Map<HexColorRGB, PaletteColorDocument>();
+const paletteDocuments: Map<Name, PaletteDocument> = new Map<Name, PaletteDocument>();
 
 /**
  * Builds the directory at `directoryPath`.
@@ -86,8 +87,8 @@ const paletteColorDocuments: { hex: HexColorRGB; document: PaletteColorDocument;
 function buildDirectory(directoryPath: string): void {
     StringUtility.assertSingleLineText(directoryPath);
     if (!existsSync(directoryPath)) {
-        console.debug(`CREATING DIRECTORY: ${directoryPath}`);
         mkdirSync(directoryPath);
+        console.debug(`Directory created: ${directoryPath}`);
     }
 }
 
@@ -124,9 +125,9 @@ function buildDirectories(directories: string[], parentPath: string): void {
 async function main(): Promise<void> {
     console.debug('SCRIPT START');
 
-    requiredDirectories.forEach((directory: string): void => {
-        buildDirectory(directory);
-    });
+    for (const dir of requiredDirectories) {
+        buildDirectory(dir);
+    }
 
     buildDirectories(
         colorCategories.map((paletteColor: ColorCollection): ColorCategory => paletteColor.category),
@@ -216,7 +217,8 @@ async function main(): Promise<void> {
                     color,
                     category: colorCategory.category
                 });
-                paletteColorDocuments.push({ hex: color.hex, document });
+
+                paletteColorDocuments.set(color.hex, document);
             } catch {
                 if (ObjectUtility.isObject(color) && HexColorUtility.isHexColor(color.hex)) {
                     console.error(`Failed to build a ${colorCategory.category} palette color document for ${color.hex}.`);
@@ -253,9 +255,13 @@ async function main(): Promise<void> {
 
     const documentPromises: Promise<void>[] = [];
 
-    paletteColorDocuments.forEach(({ document }: { document: PaletteColorDocument; }): void => {
+    for (const document of paletteDocuments.values()) {
+        documentPromises.push(document.save(palettesDir));
+    }
+
+    for (const document of paletteColorDocuments.values()) {
         documentPromises.push(document.save(paletteColorsDir));
-    });
+    }
 
     await Promise.all(documentPromises);
 }
