@@ -198,6 +198,8 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource> {
             } else {
                 console.error(`Unknown Error - File save failed.`);
             }
+
+            process.exitCode = 1;
         }
     }
 
@@ -222,6 +224,8 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource> {
             } else {
                 console.error(`Unknown Error - File save failed.`);
             }
+
+            process.exitCode = 1;
         }
     }
 

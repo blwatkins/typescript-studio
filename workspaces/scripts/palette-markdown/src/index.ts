@@ -127,6 +127,7 @@ async function main(): Promise<void> {
                 paletteColorDocuments.push({ hex: color.hex, document });
             } catch {
                 console.error(`Failed to serialize palette color document for ${color.hex}`);
+                process.exitCode = 1;
             }
         });
     });

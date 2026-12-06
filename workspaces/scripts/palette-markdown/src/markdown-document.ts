@@ -108,6 +108,7 @@ export abstract class MarkdownDocument<SourceType> {
             console.debug(`Saved markdown document to ${filePath}.`);
         } catch {
             console.error(`Failed to save markdown document to ${filePath}.`);
+            process.exitCode = 1;
         }
     }
 
@@ -129,6 +130,7 @@ export abstract class MarkdownDocument<SourceType> {
             writeFileSync(filePath, this.toString());
         } catch {
             console.error(`Failed to save markdown document to ${filePath}.`);
+            process.exitCode = 1;
         }
     }
 
