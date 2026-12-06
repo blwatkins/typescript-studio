@@ -178,6 +178,9 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource, P
     /**
      * Builds the {@link PaletteColorMarkdown} of the {@link PaletteColorDocument}.
      *
+     * @remarks This method is called during the construction of the {@link PaletteColorDocument}.
+     * Never access instance properties during this method.
+     *
      * @param {PaletteColorSource} source
      *
      * @returns {PaletteColorMarkdown}
@@ -269,6 +272,9 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource, P
 
     /**
      * Builds the data for Markdown frontmatter from a {@link PaletteColor}.
+     *
+     * @remarks This method is called during the construction of the {@link PaletteColorDocument}.
+     * Never access instance properties during this method.
      *
      * @see {@link PaletteColorUtility.assertPaletteColor}
      *

@@ -93,6 +93,9 @@ export abstract class MarkdownDocument<SourceType, MarkdownType extends Markdown
     /**
      * Builds the {@link MarkdownType} of the {@link MarkdownDocument}.
      *
+     * @remarks This method is called during the construction of the {@link MarkdownDocument}.
+     * Never access instance properties during this method.
+     *
      * @param {SourceType} source
      *
      * @returns {MarkdownType}

@@ -100,6 +100,7 @@ function buildDirectories(directories: string[], parentPath: string): void {
  *
  * @see {@link buildDirectory}
  * @see {@link buildDirectories}
+ * @see {@link PaletteColorDocument}
  * @see {@link PaletteColorDocument.save}
  *
  * @returns {Promise<void>}
@@ -128,9 +129,9 @@ async function main(): Promise<void> {
                 paletteColorDocuments.push({ hex: color.hex, document });
             } catch {
                 if (ObjectUtility.isObject(color) && HexColorUtility.isHexColor(color.hex)) {
-                    console.error(`Failed to build a ${colorCategory.category} color palette document for ${color.hex}.`);
+                    console.error(`Failed to build a ${colorCategory.category} palette color document for ${color.hex}.`);
                 } else {
-                    console.error(`Failed to build a ${colorCategory.category} color palette document.`);
+                    console.error(`Failed to build a ${colorCategory.category} palette color document.`);
                 }
 
                 process.exitCode = 1;
