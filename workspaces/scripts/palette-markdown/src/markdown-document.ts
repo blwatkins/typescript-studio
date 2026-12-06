@@ -1,0 +1,161 @@
+/*
+ * Copyright (c) 2026 Brittni Watkins. All rights reserved.
+ */
+
+import { writeFileSync } from 'fs';
+import { writeFile } from 'fs/promises';
+
+import { StringUtility } from '@blwatkins/utils';
+
+/**
+ * Markdown document frontmatter data.
+ */
+export interface Frontmatter {
+    /**
+     * The title of the document.
+     *
+     * @type {string}
+     * @readonly
+     */
+    readonly title: string;
+
+    /**
+     * The description of the document.
+     *
+     * @type {string}
+     * @readonly
+     */
+    readonly description: string;
+}
+
+/**
+ * Markdown document data.
+ */
+export interface Markdown {
+    /**
+     * The frontmatter data of the document.
+     *
+     * @type {Frontmatter}
+     * @readonly
+     */
+    readonly frontmatter: Frontmatter;
+}
+
+/**
+ * A Markdown document built from a source.
+ */
+export abstract class MarkdownDocument<SourceType> {
+    /**
+     * The markdown data of the document.
+     *
+     * @type {Markdown}
+     * @readonly
+     * @private
+     */
+    readonly #markdown: Markdown;
+
+    /**
+     * Protected constructor.
+     *
+     * @see {@link MarkdownDocument.buildMarkdown}
+     *
+     * @template SourceType
+     *
+     * @param {SourceType} source
+     * @protected
+     */
+    protected constructor(source: SourceType) {
+        this.#markdown = this.buildMarkdown(source);
+    }
+
+    /**
+     * Builds the {@link Markdown} of the {@link MarkdownDocument}.
+     *
+     * @param {SourceType} source
+     *
+     * @public
+     */
+    public abstract buildMarkdown(source: SourceType): Markdown;
+
+    /**
+     * Converts the {@link MarkdownDocument} to a string.
+     *
+     * @returns {string}
+     *
+     * @public
+     */
+    public abstract toString(): string;
+
+    /**
+     * Saves the {@link MarkdownDocument} to a file.
+     *
+     * @see {@link MarkdownDocument.toString}
+     *
+     * @param {string} filePath
+     *
+     * @returns {Promise<void>}
+     *
+     * @throws {PrimitiveTypeError} When `filePath` is not a well-formed, single-line text string.
+     *
+     * @public
+     */
+    public async save(filePath: string): Promise<void> {
+        StringUtility.assertSingleLineText(filePath, 'filePath must be a well-formed, single-line text string.');
+
+        try {
+            await writeFile(filePath, this.toString());
+            console.debug(`Saved markdown document to ${filePath}.`);
+        } catch {
+            console.error(`Failed to save markdown document to ${filePath}.`);
+        }
+    }
+
+    /**
+     * Saves the {@link MarkdownDocument} to a file synchronously.
+     *
+     * @see {@link MarkdownDocument.toString}
+     *
+     * @param {string} filePath
+     *
+     * @returns {void}
+     *
+     * @public
+     */
+    public saveSync(filePath: string): void {
+        StringUtility.assertSingleLineText(filePath);
+
+        try {
+            writeFileSync(filePath, this.toString());
+        } catch {
+            console.error(`Failed to save markdown document to ${filePath}.`);
+        }
+    }
+
+    /**
+     * Formats YAML by performing the following:
+     * - Escapes single quotes in a string for use in YAML.
+     *
+     * @see {@link StringUtility.assertSingleLineText}
+     *
+     * @param {string} input
+     *
+     * @returns {string}
+     *
+     * @throws {PrimitiveTypeError} When `input` is not a well-formed, single-line text string.
+     */
+    protected static formatYAML(input: string): string {
+        StringUtility.assertSingleLineText(input);
+        return input.replaceAll("'", "''");
+    }
+
+    /**
+     * Gets the {@link Markdown} instance.
+     *
+     * @returns {Markdown}
+     *
+     * @protected
+     */
+    protected get markdown(): Markdown {
+        return this.#markdown;
+    }
+}
