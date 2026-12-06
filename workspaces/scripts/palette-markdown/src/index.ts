@@ -213,8 +213,8 @@ async function main(): Promise<void> {
         path.join(palettesDir, 'n-z', 't-z', 'w-z')
     );
 
-    colorCategories.forEach((colorCategory: ColorCollection): void => {
-        colorCategory.colors.forEach((color: PaletteColor): void => {
+    for (const colorCategory of colorCategories) {
+        for (const color of colorCategory.colors) {
             try {
                 const document: PaletteColorDocument = new PaletteColorDocument({
                     color,
@@ -231,11 +231,11 @@ async function main(): Promise<void> {
 
                 process.exitCode = 1;
             }
-        });
-    });
+        }
+    }
 
-    paletteCategories.forEach((paletteCategory: PaletteCollection): void => {
-        paletteCategory.palettes.forEach((palette: Palette): void => {
+    for (const paletteCategory of paletteCategories) {
+        for (const palette of paletteCategory.palettes) {
             try {
                 // TODO - look up if palette document exists
                 const document: PaletteDocument = new PaletteDocument(palette);
@@ -253,8 +253,8 @@ async function main(): Promise<void> {
 
                 process.exitCode = 1;
             }
-        });
-    });
+        }
+    }
 
     const documentPromises: Promise<void>[] = [];
 
