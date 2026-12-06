@@ -21,6 +21,7 @@ import { Palette, PaletteColor } from '@blwatkins/palette-schemas';
 import { p_brittni } from '@blwatkins/palettes';
 import { HexColorUtility, ObjectUtility, StringUtility } from '@blwatkins/utils';
 
+import { LogSettings } from './log-settings';
 import { PaletteColorDocument, ColorCategory } from './palette-color-document';
 import { PaletteCategory, PaletteDocument } from './palette-document';
 
@@ -73,6 +74,8 @@ const paletteCategories: PaletteCollection[] = [
 const paletteColorDocuments: Map<HexColorRGB, PaletteColorDocument> = new Map<HexColorRGB, PaletteColorDocument>();
 const paletteDocuments: Map<Name, PaletteDocument> = new Map<Name, PaletteDocument>();
 
+LogSettings.absolutePath = false;
+
 /**
  * Builds the directory at `directoryPath`.
  *
@@ -88,7 +91,7 @@ function buildDirectory(directoryPath: string): void {
     StringUtility.assertSingleLineText(directoryPath);
     if (!existsSync(directoryPath)) {
         mkdirSync(directoryPath);
-        console.debug(`Directory created: ${directoryPath}`);
+        console.debug(`Directory created: ${LogSettings.getLogPath(directoryPath)}`);
     }
 }
 
