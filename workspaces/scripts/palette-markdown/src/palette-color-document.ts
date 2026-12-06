@@ -144,25 +144,6 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource> {
     }
 
     /**
-     * Builds the {@link PaletteColorMarkdown} of the {@link PaletteColorDocument}.
-     *
-     * @param {PaletteColorSource} source
-     *
-     * @returns {PaletteColorMarkdown}
-     *
-     * @throws {SchemaTypeError} When source color is not a well-formed {@link PaletteColor}.
-     *
-     * @public
-     */
-    public override buildMarkdown(source: PaletteColorSource): PaletteColorMarkdown {
-        const frontmatter: PaletteColorFrontmatter = PaletteColorDocument.#buildFrontmatter(source.color, source.category);
-
-        return {
-            frontmatter
-        };
-    }
-
-    /**
      * Converts the {@link PaletteColorDocument} to a string.
      *
      * @returns {string}
@@ -190,6 +171,25 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource> {
         const categoryDir: string = path.join(directoryPath, this.#category);
         const filenameHex: string = this.#hex.substring(1).toLowerCase();
         return path.join(categoryDir, `pc-${filenameHex}.md`);
+    }
+
+    /**
+     * Builds the {@link PaletteColorMarkdown} of the {@link PaletteColorDocument}.
+     *
+     * @param {PaletteColorSource} source
+     *
+     * @returns {PaletteColorMarkdown}
+     *
+     * @throws {SchemaTypeError} When source color is not a well-formed {@link PaletteColor}.
+     *
+     * @protected
+     */
+    protected override buildMarkdown(source: PaletteColorSource): PaletteColorMarkdown {
+        const frontmatter: PaletteColorFrontmatter = PaletteColorDocument.#buildFrontmatter(source.color, source.category);
+
+        return {
+            frontmatter
+        };
     }
 
     /**

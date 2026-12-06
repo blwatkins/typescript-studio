@@ -70,15 +70,6 @@ export abstract class MarkdownDocument<SourceType> {
     }
 
     /**
-     * Builds the {@link Markdown} of the {@link MarkdownDocument}.
-     *
-     * @param {SourceType} source
-     *
-     * @public
-     */
-    public abstract buildMarkdown(source: SourceType): Markdown;
-
-    /**
      * Converts the {@link MarkdownDocument} to a string.
      *
      * @returns {string}
@@ -97,6 +88,15 @@ export abstract class MarkdownDocument<SourceType> {
      * @protected
      */
     protected abstract buildFilePath(directoryPath: string): string;
+
+    /**
+     * Builds the {@link Markdown} of the {@link MarkdownDocument}.
+     *
+     * @param {SourceType} source
+     *
+     * @protected
+     */
+    protected abstract buildMarkdown(source: SourceType): Markdown;
 
     /**
      * Saves the {@link MarkdownDocument} to a file.
