@@ -7,7 +7,7 @@ import path from 'path';
 import { existsSync, mkdirSync } from 'fs';
 import { fileURLToPath } from 'url';
 
-import { NameUtility, HexColorRGB } from '@blwatkins/base-schemas';
+import { NameUtility, HexColorRGB, Name } from '@blwatkins/base-schemas';
 
 import {
     blackPaletteColors,
@@ -21,6 +21,7 @@ import { Palette, PaletteColor } from '@blwatkins/palette-schemas';
 import { p_brittni } from '@blwatkins/palettes';
 import { HexColorUtility, ObjectUtility, StringUtility } from '@blwatkins/utils';
 
+import { LogSettings } from './log-settings';
 import { PaletteColorDocument, ColorCategory } from './palette-color-document';
 import { PaletteCategory, PaletteDocument } from './palette-document';
 
@@ -70,12 +71,14 @@ const paletteCategories: PaletteCollection[] = [
     }
 ];
 
-const paletteColorDocuments: { hex: HexColorRGB; document: PaletteColorDocument; }[] = [];
+const paletteColorDocuments: Map<HexColorRGB, PaletteColorDocument> = new Map<HexColorRGB, PaletteColorDocument>();
+const paletteDocuments: Map<Name, PaletteDocument> = new Map<Name, PaletteDocument>();
 
 /**
  * Builds the directory at `directoryPath`.
  *
  * @see {@link StringUtility.assertSingleLineText}
+ * @see {@link LogSettings.getLogPath}
  *
  * @param {string} directoryPath
  *
@@ -86,8 +89,8 @@ const paletteColorDocuments: { hex: HexColorRGB; document: PaletteColorDocument;
 function buildDirectory(directoryPath: string): void {
     StringUtility.assertSingleLineText(directoryPath);
     if (!existsSync(directoryPath)) {
-        console.debug(`CREATING DIRECTORY: ${directoryPath}`);
         mkdirSync(directoryPath);
+        console.debug(`Directory created: ${LogSettings.getLogPath(directoryPath)}`);
     }
 }
 
@@ -124,9 +127,9 @@ function buildDirectories(directories: string[], parentPath: string): void {
 async function main(): Promise<void> {
     console.debug('SCRIPT START');
 
-    requiredDirectories.forEach((directory: string): void => {
+    for (const directory of requiredDirectories) {
         buildDirectory(directory);
-    });
+    }
 
     buildDirectories(
         colorCategories.map((paletteColor: ColorCollection): ColorCategory => paletteColor.category),
@@ -209,14 +212,15 @@ async function main(): Promise<void> {
         path.join(palettesDir, 'n-z', 't-z', 'w-z')
     );
 
-    colorCategories.forEach((colorCategory: ColorCollection): void => {
-        colorCategory.colors.forEach((color: PaletteColor): void => {
+    for (const colorCategory of colorCategories) {
+        for (const color of colorCategory.colors) {
             try {
                 const document: PaletteColorDocument = new PaletteColorDocument({
                     color,
                     category: colorCategory.category
                 });
-                paletteColorDocuments.push({ hex: color.hex, document });
+
+                paletteColorDocuments.set(color.hex.toUpperCase(), document);
             } catch {
                 if (ObjectUtility.isObject(color) && HexColorUtility.isHexColor(color.hex)) {
                     console.error(`Failed to build a ${colorCategory.category} palette color document for ${color.hex}.`);
@@ -226,11 +230,11 @@ async function main(): Promise<void> {
 
                 process.exitCode = 1;
             }
-        });
-    });
+        }
+    }
 
-    paletteCategories.forEach((paletteCategory: PaletteCollection): void => {
-        paletteCategory.palettes.forEach((palette: Palette): void => {
+    for (const paletteCategory of paletteCategories) {
+        for (const palette of paletteCategory.palettes) {
             try {
                 // TODO - look up if palette document exists
                 const document: PaletteDocument = new PaletteDocument(palette);
@@ -248,14 +252,18 @@ async function main(): Promise<void> {
 
                 process.exitCode = 1;
             }
-        });
-    });
+        }
+    }
 
     const documentPromises: Promise<void>[] = [];
 
-    paletteColorDocuments.forEach(({ document }: { document: PaletteColorDocument; }): void => {
+    for (const document of paletteDocuments.values()) {
+        documentPromises.push(document.save(palettesDir));
+    }
+
+    for (const document of paletteColorDocuments.values()) {
         documentPromises.push(document.save(paletteColorsDir));
-    });
+    }
 
     await Promise.all(documentPromises);
 }

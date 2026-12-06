@@ -8,6 +8,8 @@ import { writeFile } from 'fs/promises';
 import { Title } from '@blwatkins/base-schemas';
 import { StringUtility } from '@blwatkins/utils';
 
+import { LogSettings } from './log-settings';
+
 /**
  * Markdown document frontmatter data.
  */
@@ -110,6 +112,7 @@ export abstract class MarkdownDocument<SourceType, MarkdownType extends Markdown
      *
      * @see {@link StringUtility.assertSingleLineText}
      * @see {@link MarkdownDocument.toString}
+     * @see {@link LogSettings.getLogPath}
      *
      * @param {string} directoryPath
      *
@@ -123,12 +126,13 @@ export abstract class MarkdownDocument<SourceType, MarkdownType extends Markdown
         const filePath: string = this.buildFilePath(directoryPath);
         StringUtility.assertSingleLineText(filePath, 'File path must be a well-formed, single-line text string.');
         const markdown: string = this.toString();
+        const logPath: string = LogSettings.getLogPath(filePath);
 
         try {
             await writeFile(filePath, markdown);
-            console.debug(`Saved markdown document to ${filePath}.`);
+            console.debug(`Saved markdown document to ${logPath}.`);
         } catch {
-            console.error(`Failed to save markdown document to ${filePath}.`);
+            console.error(`Failed to save markdown document to ${logPath}.`);
             process.exitCode = 1;
         }
     }
@@ -138,6 +142,7 @@ export abstract class MarkdownDocument<SourceType, MarkdownType extends Markdown
      *
      * @see {@link StringUtility.assertSingleLineText}
      * @see {@link MarkdownDocument.toString}
+     * @see {@link LogSettings.getLogPath}
      *
      * @param {string} directoryPath
      *
@@ -151,12 +156,13 @@ export abstract class MarkdownDocument<SourceType, MarkdownType extends Markdown
         const filePath: string = this.buildFilePath(directoryPath);
         StringUtility.assertSingleLineText(filePath, 'File path must be a well-formed, single-line text string.');
         const markdown: string = this.toString();
+        const logPath: string = LogSettings.getLogPath(filePath);
 
         try {
             writeFileSync(filePath, markdown);
-            console.debug(`Saved markdown document to ${filePath}.`);
+            console.debug(`Saved markdown document to ${logPath}.`);
         } catch {
-            console.error(`Failed to save markdown document to ${filePath}.`);
+            console.error(`Failed to save markdown document to ${logPath}.`);
             process.exitCode = 1;
         }
     }
