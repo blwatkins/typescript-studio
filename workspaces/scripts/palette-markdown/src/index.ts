@@ -18,7 +18,7 @@ import {
 } from '@blwatkins/palette-colors';
 
 import { PaletteColor } from '@blwatkins/palette-schemas';
-import { StringUtility } from '@blwatkins/utils';
+import { HexColorUtility, ObjectUtility, StringUtility } from '@blwatkins/utils';
 
 import { PaletteColorDocument, ColorCategory } from './palette-color-document';
 
@@ -126,7 +126,12 @@ async function main(): Promise<void> {
                 });
                 paletteColorDocuments.push({ hex: color.hex, document });
             } catch {
-                console.error(`Failed to serialize palette color document for ${color.hex}`);
+                if (ObjectUtility.isObject(color) && HexColorUtility.isHexColor(color.hex)) {
+                    console.error(`Failed to build a ${colorCategory.category} color palette document for ${color.hex}.`);
+                } else {
+                    console.error(`Failed to build a ${colorCategory.category} color palette document.`);
+                }
+
                 process.exitCode = 1;
             }
         });
