@@ -126,8 +126,8 @@ function buildDirectories(directories: string[], parentPath: string): void {
 async function main(): Promise<void> {
     console.debug('SCRIPT START');
 
-    for (const dir of requiredDirectories) {
-        buildDirectory(dir);
+    for (const directory of requiredDirectories) {
+        buildDirectory(directory);
     }
 
     buildDirectories(
