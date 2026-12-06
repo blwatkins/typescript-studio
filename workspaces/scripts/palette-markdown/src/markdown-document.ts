@@ -102,9 +102,10 @@ export abstract class MarkdownDocument<SourceType> {
      */
     public async save(filePath: string): Promise<void> {
         StringUtility.assertSingleLineText(filePath, 'filePath must be a well-formed, single-line text string.');
+        const markdown: string = this.toString();
 
         try {
-            await writeFile(filePath, this.toString());
+            await writeFile(filePath, markdown);
             console.debug(`Saved markdown document to ${filePath}.`);
         } catch {
             console.error(`Failed to save markdown document to ${filePath}.`);
@@ -121,13 +122,16 @@ export abstract class MarkdownDocument<SourceType> {
      *
      * @returns {void}
      *
+     * @throws {PrimitiveTypeError} When `filePath` is not a well-formed, single-line text string.
+     *
      * @public
      */
     public saveSync(filePath: string): void {
         StringUtility.assertSingleLineText(filePath);
+        const markdown: string = this.toString();
 
         try {
-            writeFileSync(filePath, this.toString());
+            writeFileSync(filePath, markdown);
         } catch {
             console.error(`Failed to save markdown document to ${filePath}.`);
             process.exitCode = 1;
