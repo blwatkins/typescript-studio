@@ -100,8 +100,9 @@ function buildDirectories(directories: string[], parentPath: string): void {
  *
  * @see {@link buildDirectory}
  * @see {@link buildDirectories}
+ * @see {@link PaletteColorDocument.save}
  *
- * @returns {void}
+ * @returns {Promise<void>}
  *
  * @throws {PrimitiveTypeError} When a directory path is not a well-formed, single-line text string.
  */
@@ -141,7 +142,7 @@ async function main(): Promise<void> {
 
     const documentPromises: Promise<void>[] = [];
 
-    paletteColorDocuments.forEach(({ document }: { hex: string; document: PaletteColorDocument; }): void => {
+    paletteColorDocuments.forEach(({ document }: { document: PaletteColorDocument; }): void => {
         documentPromises.push(document.save(paletteColorsDir));
     });
 

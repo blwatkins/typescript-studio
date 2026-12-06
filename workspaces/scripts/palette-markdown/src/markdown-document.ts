@@ -43,23 +43,24 @@ export interface Markdown {
 
 /**
  * A Markdown document built from a source.
+ *
+ * @template SourceType
+ * @template MarkdownType
  */
-export abstract class MarkdownDocument<SourceType> {
+export abstract class MarkdownDocument<SourceType, MarkdownType extends Markdown = Markdown> {
     /**
      * The markdown data of the document.
      *
-     * @type {Markdown}
+     * @type {MarkdownType}
      * @readonly
      * @private
      */
-    readonly #markdown: Markdown;
+    readonly #markdown: MarkdownType;
 
     /**
      * Protected constructor.
      *
      * @see {@link MarkdownDocument.buildMarkdown}
-     *
-     * @template SourceType
      *
      * @param {SourceType} source
      *
@@ -90,17 +91,20 @@ export abstract class MarkdownDocument<SourceType> {
     protected abstract buildFilePath(directoryPath: string): string;
 
     /**
-     * Builds the {@link Markdown} of the {@link MarkdownDocument}.
+     * Builds the {@link MarkdownType} of the {@link MarkdownDocument}.
      *
      * @param {SourceType} source
      *
+     * @returns {MarkdownType}
+     *
      * @protected
      */
-    protected abstract buildMarkdown(source: SourceType): Markdown;
+    protected abstract buildMarkdown(source: SourceType): MarkdownType;
 
     /**
      * Saves the {@link MarkdownDocument} to a file.
      *
+     * @see {@link StringUtility.assertSingleLineText}
      * @see {@link MarkdownDocument.toString}
      *
      * @param {string} directoryPath
@@ -128,6 +132,7 @@ export abstract class MarkdownDocument<SourceType> {
     /**
      * Saves the {@link MarkdownDocument} to a file synchronously.
      *
+     * @see {@link StringUtility.assertSingleLineText}
      * @see {@link MarkdownDocument.toString}
      *
      * @param {string} directoryPath
@@ -145,6 +150,7 @@ export abstract class MarkdownDocument<SourceType> {
 
         try {
             writeFileSync(filePath, markdown);
+            console.debug(`Saved markdown document to ${filePath}.`);
         } catch {
             console.error(`Failed to save markdown document to ${filePath}.`);
             process.exitCode = 1;
@@ -162,6 +168,8 @@ export abstract class MarkdownDocument<SourceType> {
      * @returns {string}
      *
      * @throws {PrimitiveTypeError} When `input` is not a well-formed, single-line text string.
+     *
+     * @protected
      */
     protected static formatYAML(input: string): string {
         StringUtility.assertSingleLineText(input);
@@ -169,13 +177,13 @@ export abstract class MarkdownDocument<SourceType> {
     }
 
     /**
-     * Gets the {@link Markdown} instance.
+     * Gets the {@link MarkdownType} instance.
      *
-     * @returns {Markdown}
+     * @returns {MarkdownType}
      *
      * @protected
      */
-    protected get markdown(): Markdown {
+    protected get markdown(): MarkdownType {
         return this.#markdown;
     }
 }

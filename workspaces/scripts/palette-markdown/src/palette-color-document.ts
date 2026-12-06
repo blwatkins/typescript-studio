@@ -109,7 +109,7 @@ export interface PaletteColorSource {
  *
  * @see {@link MarkdownDocument}
  */
-export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource> {
+export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource, PaletteColorMarkdown> {
     /**
      * The color category of the document.
      *
@@ -133,7 +133,7 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource> {
      *
      * @param {PaletteColorSource} source
      *
-     * @throws {SchemaTypeError} When source color is not a well-formed {@link PaletteColor}.
+     * @throws {SchemaTypeError} When `source.color` is not a well-formed {@link PaletteColor}.
      *
      * @public
      */
@@ -151,6 +151,7 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource> {
      * @throws {PrimitiveTypeError} When a frontmatter string value is not a well-formed, single-line text string.
      *
      * @public
+     * @override
      */
     public override toString(): string {
         let markdown: string = '';
@@ -166,6 +167,7 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource> {
      * @returns {string}
      *
      * @protected
+     * @override
      */
     protected override buildFilePath(directoryPath: string): string {
         const categoryDir: string = path.join(directoryPath, this.#category);
@@ -180,9 +182,10 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource> {
      *
      * @returns {PaletteColorMarkdown}
      *
-     * @throws {SchemaTypeError} When source color is not a well-formed {@link PaletteColor}.
+     * @throws {SchemaTypeError} When `source.color` is not a well-formed {@link PaletteColor}.
      *
      * @protected
+     * @override
      */
     protected override buildMarkdown(source: PaletteColorSource): PaletteColorMarkdown {
         const frontmatter: PaletteColorFrontmatter = PaletteColorDocument.#buildFrontmatter(source.color, source.category);
@@ -195,6 +198,7 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource> {
     /**
      * Saves the {@link PaletteColorDocument} to a file.
      *
+     * @see {@link MarkdownDocument.save}
      * @see {@link PaletteColorDocument.toString}
      *
      * @param {string} directoryPath
@@ -202,6 +206,7 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource> {
      * @returns {Promise<void>}
      *
      * @public
+     * @override
      */
     public override async save(directoryPath: string): Promise<void> {
         try {
@@ -220,6 +225,7 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource> {
     /**
      * Saves the {@link PaletteColorDocument} to a file synchronously.
      *
+     * @see {@link MarkdownDocument.saveSync}
      * @see {@link PaletteColorDocument.toString}
      *
      * @param {string} directoryPath
@@ -227,6 +233,7 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource> {
      * @returns {void}
      *
      * @public
+     * @override
      */
     public override saveSync(directoryPath: string): void {
         try {
@@ -235,7 +242,7 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource> {
             if (error instanceof PrimitiveTypeError) {
                 console.error(`${error.name} - File save failed: ${error.message}`);
             } else {
-                console.error(`Unknown Error - File save failed.`);
+                console.error('Unknown Error - File save failed.');
             }
 
             process.exitCode = 1;
@@ -251,24 +258,13 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource> {
      *
      * @returns {void}
      *
-     * @throws {SchemaTypeError} When name is not a well-formed Name.
+     * @throws {SchemaTypeError} When `name` is not a well-formed {@link Name}.
      *
      * @public
      */
     public addPalette(name: Name): void {
         NameUtility.assertName(name, 'name must be a well-formed Name.');
         this.markdown.frontmatter.palettes.add(name);
-    }
-
-    /**
-     * Gets the {@link PaletteColorMarkdown} instance.
-     *
-     * @returns {PaletteColorMarkdown}
-     *
-     * @protected
-     */
-    protected override get markdown(): PaletteColorMarkdown {
-        return super.markdown as PaletteColorMarkdown;
     }
 
     /**
@@ -323,6 +319,8 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource> {
      * @returns {ColorContrastCategory}
      *
      * @throws {UnsupportedTypeError} When the type of `color` is not supported by {@link ChromaAdapter}.
+     *
+     * @private
      */
     static #getContrastCategory(color: PaletteColor): ColorContrastCategory {
         const blackContrast: number = ChromaAdapter.contrastRatio('#000000', color);
@@ -338,7 +336,7 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource> {
     /**
      * Builds the frontmatter string.
      *
-     * @see {@link formatYAML}
+     * @see {@link MarkdownDocument.formatYAML}
      *
      * @returns {string}
      *
