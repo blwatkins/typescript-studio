@@ -24,6 +24,7 @@ interface PaletteMarkdown extends Markdown {
     readonly frontmatter: PaletteFrontmatter;
 }
 
+// TODO - build palette name directories iteratively
 const paletteDirectories: Record<string, string> = {
     a: 'a-m/a-f/a-c/a',
     b: 'a-m/a-f/a-c/b',

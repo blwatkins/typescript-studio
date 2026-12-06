@@ -133,6 +133,7 @@ async function main(): Promise<void> {
         paletteColorsDir
     );
 
+    // TODO - build palette name directories iteratively
     buildDirectories(
         ['a-m', 'n-z'],
         palettesDir
