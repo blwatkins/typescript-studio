@@ -220,7 +220,7 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource, P
             if (error instanceof PrimitiveTypeError) {
                 console.error(`${error.name} - File save failed: ${error.message}`);
             } else {
-                console.error(`Unknown Error - File save failed.`);
+                console.error('Unknown Error - File save failed.');
             }
 
             process.exitCode = 1;

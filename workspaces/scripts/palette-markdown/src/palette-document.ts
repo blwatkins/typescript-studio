@@ -4,6 +4,7 @@
 
 import { HexColorRGB, Name, Title, TitleUtility, URLSource } from '@blwatkins/base-schemas';
 import { Palette, PaletteColor, PaletteUtility } from '@blwatkins/palette-schemas';
+import { PrimitiveTypeError } from '@blwatkins/utils';
 
 import { MarkdownDocument, Frontmatter, Markdown } from './markdown-document';
 
@@ -67,6 +68,60 @@ export class PaletteDocument extends MarkdownDocument<Palette, PaletteMarkdown> 
         return {
             frontmatter
         };
+    }
+
+    /**
+     * Saves the {@link PaletteDocument} to a file.
+     *
+     * @see {@link MarkdownDocument.save}
+     * @see {@link PaletteDocument.toString}
+     *
+     * @param {string} directoryPath
+     *
+     * @returns {Promise<void>}
+     *
+     * @public
+     * @override
+     */
+    public override async save(directoryPath: string): Promise<void> {
+        try {
+            await super.save(directoryPath);
+        } catch (error: unknown) {
+            if (error instanceof PrimitiveTypeError) {
+                console.error(`${error.name} - File save failed: ${error.message}`);
+            } else {
+                console.error('Unknown Error - File save failed.');
+            }
+
+            process.exitCode = 1;
+        }
+    }
+
+    /**
+     * Saves the {@link PaletteDocument} to a file synchronously.
+     *
+     * @see {@link MarkdownDocument.saveSync}
+     * @see {@link PaletteDocument.toString}
+     *
+     * @param {string} directoryPath
+     *
+     * @returns {void}
+     *
+     * @public
+     * @override
+     */
+    public override saveSync(directoryPath: string): void {
+        try {
+            super.saveSync(directoryPath);
+        } catch (error: unknown) {
+            if (error instanceof PrimitiveTypeError) {
+                console.error(`${error.name} - File save failed: ${error.message}`);
+            } else {
+                console.error('Unknown Error - File save failed.');
+            }
+
+            process.exitCode = 1;
+        }
     }
 
     public get colors(): HexColorRGB[] {
