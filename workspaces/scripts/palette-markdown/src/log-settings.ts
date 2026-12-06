@@ -66,13 +66,13 @@ export class LogSettings {
      *
      * @param {LogPathType} pathType
      *
-     * @throws {PrimitiveTypeError} When `pathType` is not a valid {@link LogPathType}.
+     * @throws {PrimitiveTypeError} When `pathType` is not a {@link LogPathType} value.
      *
      * @public
      */
     public static set pathType(pathType: LogPathType) {
         if (!Object.values(LogPathType).includes(pathType)) {
-            throwError(PrimitiveTypeError, 'pathType must be a valid LogPathType.');
+            throwError(PrimitiveTypeError, 'pathType must be a LogPathType value.');
         }
 
         LogSettings.#pathType = pathType;
@@ -99,6 +99,10 @@ export class LogSettings {
                 return path.resolve(filePath);
             case LogPathType.Relative:
             default:
+                if (process.cwd() === filePath) {
+                    return '.';
+                }
+
                 return path.relative(process.cwd(), filePath);
         }
     }
