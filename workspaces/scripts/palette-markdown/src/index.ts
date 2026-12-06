@@ -7,7 +7,7 @@ import path from 'path';
 import { existsSync, mkdirSync } from 'fs';
 import { fileURLToPath } from 'url';
 
-import { HexColorRGB } from '@blwatkins/base-schemas';
+import { NameUtility, HexColorRGB } from '@blwatkins/base-schemas';
 
 import {
     blackPaletteColors,
@@ -17,20 +17,26 @@ import {
     purplePaletteColors
 } from '@blwatkins/palette-colors';
 
-import { PaletteColor } from '@blwatkins/palette-schemas';
+import { Palette, PaletteColor } from '@blwatkins/palette-schemas';
+import { p_brittni } from '@blwatkins/palettes';
 import { HexColorUtility, ObjectUtility, StringUtility } from '@blwatkins/utils';
 
 import { PaletteColorDocument, ColorCategory } from './palette-color-document';
+import { PaletteCategory, PaletteDocument } from './palette-document';
 
 interface ColorCollection { readonly category: ColorCategory; readonly colors: PaletteColor[]; }
+
+interface PaletteCollection { readonly category: PaletteCategory; readonly palettes: Palette[]; }
 
 const __dirname: string = path.dirname(fileURLToPath(import.meta.url));
 const outputDir: string = path.normalize(path.join(__dirname, '../_dist'));
 const paletteColorsDir: string = path.join(outputDir, '_palette_colors');
+const palettesDir: string = path.join(outputDir, '_palettes');
 
 const requiredDirectories: string[] = [
     outputDir,
-    paletteColorsDir
+    paletteColorsDir,
+    palettesDir
 ];
 
 const colorCategories: ColorCollection[] = [
@@ -53,6 +59,14 @@ const colorCategories: ColorCollection[] = [
     {
         category: 'purple',
         colors: Array.from(purplePaletteColors.values())
+    }
+];
+
+// TODO - Get palettes from collection maps
+const paletteCategories: PaletteCollection[] = [
+    {
+        category: 'miscellaneous',
+        palettes: [p_brittni]
     }
 ];
 
@@ -119,6 +133,81 @@ async function main(): Promise<void> {
         paletteColorsDir
     );
 
+    buildDirectories(
+        ['a-m', 'n-z'],
+        palettesDir
+    );
+
+    buildDirectories(
+        ['a-f', 'g-m'],
+        path.join(palettesDir, 'a-m')
+    );
+
+    buildDirectories(
+        ['a-c', 'd-f'],
+        path.join(palettesDir, 'a-m', 'a-f')
+    );
+
+    buildDirectories(
+        ['a', 'b', 'c'],
+        path.join(palettesDir, 'a-m', 'a-f', 'a-c')
+    );
+
+    buildDirectories(
+        ['d', 'e', 'f'],
+        path.join(palettesDir, 'a-m', 'a-f', 'd-f')
+    );
+
+    buildDirectories(
+        ['g-i', 'j-m'],
+        path.join(palettesDir, 'a-m', 'g-m')
+    );
+
+    buildDirectories(
+        ['g', 'h', 'i'],
+        path.join(palettesDir, 'a-m', 'g-m', 'g-i')
+    );
+
+    buildDirectories(
+        ['j', 'k', 'l', 'm'],
+        path.join(palettesDir, 'a-m', 'g-m', 'j-m')
+    );
+
+    buildDirectories(
+        ['n-s', 't-z'],
+        path.join(palettesDir, 'n-z')
+    );
+
+    buildDirectories(
+        ['n-p', 'q-s'],
+        path.join(palettesDir, 'n-z', 'n-s')
+    );
+
+    buildDirectories(
+        ['n', 'o', 'p'],
+        path.join(palettesDir, 'n-z', 'n-s', 'n-p')
+    );
+
+    buildDirectories(
+        ['q', 'r', 's'],
+        path.join(palettesDir, 'n-z', 'n-s', 'q-s')
+    );
+
+    buildDirectories(
+        ['t-v', 'w-z'],
+        path.join(palettesDir, 'n-z', 't-z')
+    );
+
+    buildDirectories(
+        ['t', 'u', 'v'],
+        path.join(palettesDir, 'n-z', 't-z', 't-v')
+    );
+
+    buildDirectories(
+        ['w', 'x', 'y', 'z'],
+        path.join(palettesDir, 'n-z', 't-z', 'w-z')
+    );
+
     colorCategories.forEach((colorCategory: ColorCollection): void => {
         colorCategory.colors.forEach((color: PaletteColor): void => {
             try {
@@ -139,7 +228,27 @@ async function main(): Promise<void> {
         });
     });
 
-    // TODO - process each palette collection; if palette not in map, add it; if palette in map, add collection
+    paletteCategories.forEach((paletteCategory: PaletteCollection): void => {
+        paletteCategory.palettes.forEach((palette: Palette): void => {
+            try {
+                // TODO - look up if palette document exists
+                const document: PaletteDocument = new PaletteDocument(palette);
+                console.log(document.toString());
+
+                // TODO - Store each palette document for saving
+                // TODO - For each color in a palette, add the palette to the color
+                // TODO - process each palette collection; if palette not in map, add it; if palette in map, add collection
+            } catch {
+                if (ObjectUtility.isObject(palette) && NameUtility.isName(palette.name)) {
+                    console.error(`Failed to build a ${paletteCategory.category} palette document for ${palette.name}.`);
+                } else {
+                    console.error(`Failed to build a ${paletteCategory.category} palette document.`);
+                }
+
+                process.exitCode = 1;
+            }
+        });
+    });
 
     const documentPromises: Promise<void>[] = [];
 

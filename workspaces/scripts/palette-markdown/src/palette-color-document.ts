@@ -4,7 +4,7 @@
 
 import path from 'path';
 
-import {NameUtility, HexColorRGB, Name, Title, TitleUtility} from '@blwatkins/base-schemas';
+import { NameUtility, TitleUtility, HexColorRGB, Name, Title } from '@blwatkins/base-schemas';
 import { ChromaAdapter } from '@blwatkins/color-utils';
 import { PaletteColorUtility, PaletteColor } from '@blwatkins/palette-schemas';
 import { PrimitiveTypeError } from '@blwatkins/utils';
@@ -273,7 +273,7 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource, P
     }
 
     /**
-     * Builds the data for Markdown frontmatter from a {@link PaletteColor}.
+     * Builds the data for {@link PaletteColorFrontmatter} from a {@link PaletteColor}.
      *
      * @see {@link PaletteColorUtility.assertPaletteColor}
      *
@@ -364,6 +364,8 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource, P
         frontmatter += `luminance: ${data.luminance}\n`;
         frontmatter += `name: '${PaletteColorDocument.formatYAML(data.name)}'\n`;
         frontmatter += '---\n';
+        // TODO - process palette names
+        // TODO - process URL sources
         return frontmatter;
     }
 }
