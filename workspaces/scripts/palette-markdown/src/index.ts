@@ -78,7 +78,7 @@ const paletteDocuments: Map<Name, PaletteDocument> = new Map<Name, PaletteDocume
  *
  * @returns {Promise<void>}
  *
- * @throws {PrimitiveTypeError} When `processPath` is not a well-formed, single-line text string.
+ * @throws {PrimitiveTypeError} When the process path is not a well-formed, single-line text string.
  */
 async function main(): Promise<void> {
     console.debug('SCRIPT START');

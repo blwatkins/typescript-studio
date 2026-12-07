@@ -176,7 +176,7 @@ export const paletteDirectory: Directory = {
  *
  * @throws {SchemaTypeError} When `name` is not a well-formed {@link Name}.
  * @throws {PrimitiveTypeError} When `subdirectories` is not an array.
- * @throws {PrimitiveTypeError} When `subdirectories` is an empty array.
+ * @throws {LengthRangeError} When `subdirectories` is an empty array.
  */
 export function buildDirectory(name: Name, subdirectories?: Directory[]): Directory {
     NameUtility.assertName(name);

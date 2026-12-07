@@ -98,7 +98,7 @@ export class LogSettings {
             case LogPathType.Base:
                 return path.basename(filePath);
             case LogPathType.Absolute:
-                return path.normalize(filePath);
+                return path.resolve(filePath);
             case LogPathType.Relative:
             default: {
                 return path.normalize(path.relative(process.cwd(), filePath));
