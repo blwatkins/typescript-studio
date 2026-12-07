@@ -8,18 +8,24 @@ import { fileURLToPath } from 'url';
 
 import { NameUtility, Name } from '@blwatkins/base-schemas';
 import { ArrayUtility, StringUtility } from '@blwatkins/utils';
-import {existsSync, mkdirSync} from "fs";
-import {LogSettings} from "./log-settings";
+import { existsSync, mkdirSync } from "fs";
+import { LogSettings } from "./log-settings";
 
-interface Directory { readonly name: Name; readonly subdirectories?: readonly Directory[]; }
+export interface Directory { readonly name: Name; readonly subdirectories?: readonly Directory[]; }
 
-const __dirname: string = path.dirname(fileURLToPath(import.meta.url));
-export const outputDir: string = path.normalize(path.join(__dirname, '../_dist'));
-export const paletteColorsDir: string = path.normalize(path.join(outputDir, '_palette_colors'));
-export const palettesDir: string = path.normalize(path.join(outputDir, '_palettes'));
+export const outputBaseName: Name = '../_dist';
+export const paletteColorsBaseName: Name = '_palette_colors';
+export const palettesBaseName: Name = '_palettes';
 
-const paletteDirectory: Directory = {
-    name: '_palettes',
+export const processPath: string = path.dirname(fileURLToPath(import.meta.url));
+export const outputPath: string = path.normalize(path.join(processPath, outputBaseName));
+export const paletteColorsPath: string = path.normalize(path.join(outputPath, paletteColorsBaseName));
+export const palettesPath: string = path.normalize(path.join(outputPath, palettesBaseName));
+
+export const paletteDirectoryMap: Map<Name, string> = new Map<Name, string>();
+
+export const paletteDirectory: Directory = {
+    name: palettesBaseName,
     subdirectories: [
         {
             name: 'a-m',
@@ -86,7 +92,23 @@ const paletteDirectory: Directory = {
     ]
 };
 
-function makeDirectory(workingPath: string, directory: Directory): void {
+export function buildDirectory(name: Name, subdirectories?: Directory[]): Directory {
+    NameUtility.assertName(name);
+
+    // TODO - validate array with at least one element
+    if (subdirectories) {
+        return {
+            name,
+            subdirectories
+        };
+    }
+
+    return {
+        name
+    };
+}
+
+export function makeDirectory(workingPath: string, directory: Directory): void {
     StringUtility.assertSingleLineText(workingPath);
     NameUtility.assertName(directory.name);
     const directoryPath: string = path.normalize(path.join(workingPath, directory.name));
@@ -103,7 +125,7 @@ function makeDirectory(workingPath: string, directory: Directory): void {
     }
 }
 
-function populateDirectoryPathMap(workingPath: string, directory: Directory, map: Map<Name, string>): void {
+export function populateDirectoryPathMap(workingPath: string, directory: Directory, map: Map<Name, string>): void {
     const directoryPath: string = path.normalize(path.join(workingPath, directory.name));
 
     if (ArrayUtility.isArray(directory.subdirectories) && ArrayUtility.hasMinLength(directory.subdirectories, 1)) {
@@ -114,8 +136,3 @@ function populateDirectoryPathMap(workingPath: string, directory: Directory, map
         map.set(directory.name, directoryPath);
     }
 }
-
-export const paletteDirectoryMap: Map<Name, string> = new Map<Name, string>();
-populateDirectoryPathMap('', paletteDirectory, paletteDirectoryMap);
-
-makeDirectory(outputDir, paletteDirectory);
