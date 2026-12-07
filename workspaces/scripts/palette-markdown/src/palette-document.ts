@@ -8,6 +8,7 @@ import { HexColorRGB, TitleUtility, Name, Title, URLSource } from '@blwatkins/ba
 import { Palette, PaletteColor, PaletteUtility } from '@blwatkins/palette-schemas';
 import { PrimitiveTypeError } from '@blwatkins/utils';
 
+import { paletteDirectoryMap } from './directories';
 import { MarkdownDocument, Frontmatter, Markdown } from './markdown-document';
 
 export type PaletteCategory = 'all' | 'miscellaneous';
@@ -23,36 +24,6 @@ interface PaletteFrontmatter extends Frontmatter {
 interface PaletteMarkdown extends Markdown {
     readonly frontmatter: PaletteFrontmatter;
 }
-
-// TODO - build palette name directories iteratively
-const paletteDirectories: Record<string, string> = {
-    a: 'a-m/a-f/a-c/a',
-    b: 'a-m/a-f/a-c/b',
-    c: 'a-m/a-f/a-c/c',
-    d: 'a-m/a-f/d-f/d',
-    e: 'a-m/a-f/d-f/e',
-    f: 'a-m/a-f/d-f/f',
-    g: 'a-m/g-m/g-i/g',
-    h: 'a-m/g-m/g-i/h',
-    i: 'a-m/g-m/g-i/i',
-    j: 'a-m/g-m/j-m/j',
-    k: 'a-m/g-m/j-m/k',
-    l: 'a-m/g-m/j-m/l',
-    m: 'a-m/g-m/j-m/m',
-    n: 'n-z/n-s/n-p/n',
-    o: 'n-z/n-s/n-p/o',
-    p: 'n-z/n-s/n-p/p',
-    q: 'n-z/n-s/q-s/q',
-    r: 'n-z/n-s/q-s/r',
-    s: 'n-z/n-s/q-s/s',
-    t: 'n-z/t-z/t-v/t',
-    u: 'n-z/t-z/t-v/u',
-    v: 'n-z/t-z/t-v/v',
-    w: 'n-z/t-z/w-z/w',
-    x: 'n-z/t-z/w-z/x',
-    y: 'n-z/t-z/w-z/y',
-    z: 'n-z/t-z/w-z/z'
-};
 
 export class PaletteDocument extends MarkdownDocument<Palette, PaletteMarkdown> {
     static readonly #ids: Map<string, number> = new Map<string, number>();
@@ -108,10 +79,10 @@ export class PaletteDocument extends MarkdownDocument<Palette, PaletteMarkdown> 
      * @override
      */
     protected override buildFilePath(directoryPath: string): string {
-        const paletteNameDir: string = paletteDirectories[this.#name.charAt(0)] ?? '';
-        const paletteDir: string = path.join(directoryPath, paletteNameDir);
+        const paletteNameDir: string = paletteDirectoryMap.get(this.#name.charAt(0)) ?? '';
+        const paletteDir: string = path.normalize(path.join(directoryPath, paletteNameDir));
         const filename: string = this.#name.toLowerCase().replace(' ', '-').replace(/[^A-Za-z0-9-]/g, '');
-        return path.join(paletteDir, `p-${filename}.md`);
+        return path.normalize(path.join(paletteDir, `p-${filename}.md`));
     }
 
     /**
