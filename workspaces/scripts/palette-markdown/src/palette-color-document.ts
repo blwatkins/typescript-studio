@@ -23,8 +23,6 @@ type ColorContrastCategory = 'black-text' | 'white-text';
 
 /**
  * Frontmatter data for a {@link PaletteColorDocument}.
- *
- * @see {@link Frontmatter}
  */
 interface PaletteColorFrontmatter extends Frontmatter {
     /**
@@ -70,8 +68,6 @@ interface PaletteColorFrontmatter extends Frontmatter {
 
 /**
  * Markdown data for a {@link PaletteColor}.
- *
- * @see {@link Markdown}
  */
 interface PaletteColorMarkdown extends Markdown {
     /**
@@ -106,8 +102,6 @@ export interface PaletteColorSource {
 
 /**
  * Markdown document for a {@link PaletteColor}.
- *
- * @see {@link MarkdownDocument}
  */
 export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource, PaletteColorMarkdown> {
     /**
