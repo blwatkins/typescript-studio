@@ -64,6 +64,10 @@ export class PaletteDocument extends MarkdownDocument<Palette, PaletteMarkdown> 
         return markdown;
     }
 
+    public addCategory(category: PaletteCategory): void {
+        this.markdown.frontmatter.categories.add(category);
+    }
+
     /**
      * Builds the file path of the {@link PaletteDocument}.
      *

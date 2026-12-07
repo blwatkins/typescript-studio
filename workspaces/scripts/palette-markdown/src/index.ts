@@ -61,7 +61,7 @@ const colorCollections: ColorCollection[] = [
 ];
 
 // TODO - Get palettes from collection maps
-const paletteCategories: PaletteCollection[] = [
+const paletteCollections: PaletteCollection[] = [
     {
         category: 'miscellaneous',
         palettes: [p_brittni]
@@ -98,12 +98,13 @@ async function main(): Promise<void> {
     for (const colorCategory of colorCollections) {
         for (const color of colorCategory.colors) {
             try {
+                const key: string = color.hex.toUpperCase();
                 const document: PaletteColorDocument = new PaletteColorDocument({
                     color,
                     category: colorCategory.category
                 });
 
-                paletteColorDocuments.set(color.hex.toUpperCase(), document);
+                paletteColorDocuments.set(key, document);
             } catch {
                 if (ObjectUtility.isObject(color) && HexColorUtility.isHexColor(color.hex)) {
                     console.error(`Failed to build a ${colorCategory.category} palette color document for ${color.hex}.`);
@@ -116,21 +117,34 @@ async function main(): Promise<void> {
         }
     }
 
-    for (const paletteCategory of paletteCategories) {
-        for (const palette of paletteCategory.palettes) {
+    for (const paletteCollection of paletteCollections) {
+        for (const palette of paletteCollection.palettes) {
             try {
-                // TODO - look up if palette document exists
-                const document: PaletteDocument = new PaletteDocument(palette);
-                document.saveSync(palettesPath);
+                const key: string = palette.name.toLowerCase();
+                let document: PaletteDocument | undefined;
 
-                // TODO - Store each palette document for saving
-                // TODO - For each color in a palette, add the palette to the color
-                // TODO - process each palette collection; if palette not in map, add it; if palette in map, add collection
+                if (paletteDocuments.has(key)) {
+                    document = paletteDocuments.get(key);
+                } else {
+                    document = new PaletteDocument(palette);
+                    paletteDocuments.set(key, document);
+                }
+
+                document?.addCategory(paletteCollection.category);
+
+                for (const color of palette.colors) {
+                    const colorKey: string = color.hex.toUpperCase();
+
+                    if (paletteColorDocuments.has(colorKey)) {
+                        const colorDocument: PaletteColorDocument | undefined = paletteColorDocuments.get(colorKey);
+                        colorDocument?.addPalette(palette.name);
+                    }
+                }
             } catch {
                 if (ObjectUtility.isObject(palette) && NameUtility.isName(palette.name)) {
-                    console.error(`Failed to build a ${paletteCategory.category} palette document for ${palette.name}.`);
+                    console.error(`Failed to build a ${paletteCollection.category} palette document for ${palette.name}.`);
                 } else {
-                    console.error(`Failed to build a ${paletteCategory.category} palette document.`);
+                    console.error(`Failed to build a ${paletteCollection.category} palette document.`);
                 }
 
                 process.exitCode = 1;
