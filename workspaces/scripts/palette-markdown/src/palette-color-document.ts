@@ -134,7 +134,6 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource, P
      * @param {PaletteColorSource} source
      *
      * @throws {SchemaTypeError} When `source.color` is not a well-formed {@link PaletteColor}.
-     * @throws {SchemaTypeError} When the title is not a well-formed {@link Title}.
      *
      * @public
      */
@@ -146,6 +145,8 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource, P
 
     /**
      * Converts the {@link PaletteColorDocument} to a string.
+     *
+     * @see {@link MarkdownDocument.formatYAML}
      *
      * @returns {string}
      *
@@ -182,12 +183,13 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource, P
      * @remarks This method is called during the construction of the {@link PaletteColorDocument}.
      * Never access instance properties during this method.
      *
+     * @see {@link PaletteColorUtility.assertPaletteColor}
+     *
      * @param {PaletteColorSource} source
      *
      * @returns {PaletteColorMarkdown}
      *
      * @throws {SchemaTypeError} When `source.color` is not a well-formed {@link PaletteColor}.
-     * @throws {SchemaTypeError} When the title is not a well-formed {@link Title}.
      *
      * @protected
      * @override
@@ -202,9 +204,6 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource, P
 
     /**
      * Saves the {@link PaletteColorDocument} to a file.
-     *
-     * @see {@link MarkdownDocument.save}
-     * @see {@link PaletteColorDocument.toString}
      *
      * @param {string} directoryPath
      *
@@ -229,9 +228,6 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource, P
 
     /**
      * Saves the {@link PaletteColorDocument} to a file synchronously.
-     *
-     * @see {@link MarkdownDocument.saveSync}
-     * @see {@link PaletteColorDocument.toString}
      *
      * @param {string} directoryPath
      *
@@ -283,7 +279,6 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource, P
      * @returns {PaletteColorFrontmatter}
      *
      * @throws {SchemaTypeError} When `color` is not a well-formed {@link PaletteColor}.
-     * @throws {SchemaTypeError} When the title is not a well-formed {@link Title}.
      *
      * @private
      */
@@ -325,8 +320,6 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource, P
      * @param {PaletteColor} color
      *
      * @returns {ColorContrastCategory}
-     *
-     * @throws {UnsupportedTypeError} When the type of `color` is not supported by {@link ChromaAdapter}.
      *
      * @private
      */

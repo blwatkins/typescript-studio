@@ -63,8 +63,6 @@ export abstract class MarkdownDocument<SourceType, MarkdownType extends Markdown
     /**
      * Protected constructor.
      *
-     * @see {@link MarkdownDocument.buildMarkdown}
-     *
      * @param {SourceType} source
      *
      * @protected
@@ -111,8 +109,6 @@ export abstract class MarkdownDocument<SourceType, MarkdownType extends Markdown
      * Saves the {@link MarkdownDocument} to a file.
      *
      * @see {@link StringUtility.assertSingleLineText}
-     * @see {@link MarkdownDocument.toString}
-     * @see {@link LogSettings.getLogPath}
      *
      * @param {string} directoryPath
      *
@@ -141,8 +137,6 @@ export abstract class MarkdownDocument<SourceType, MarkdownType extends Markdown
      * Saves the {@link MarkdownDocument} to a file synchronously.
      *
      * @see {@link StringUtility.assertSingleLineText}
-     * @see {@link MarkdownDocument.toString}
-     * @see {@link LogSettings.getLogPath}
      *
      * @param {string} directoryPath
      *

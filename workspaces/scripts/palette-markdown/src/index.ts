@@ -74,10 +74,11 @@ const paletteDocuments: Map<Name, PaletteDocument> = new Map<Name, PaletteDocume
 /**
  * Main method.
  *
- * @see {@link PaletteColorDocument.constructor}
- * @see {@link PaletteColorDocument.save}
+ * @see {@link makeDirectory}
  *
  * @returns {Promise<void>}
+ *
+ * @throws {PrimitiveTypeError} When `processPath` is not a well-formed, single-line text string.
  */
 async function main(): Promise<void> {
     console.debug('SCRIPT START');
