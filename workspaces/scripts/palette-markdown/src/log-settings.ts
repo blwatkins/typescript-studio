@@ -101,13 +101,7 @@ export class LogSettings {
                 return path.resolve(filePath);
             case LogPathType.Relative:
             default: {
-                const relative: string = path.relative(process.cwd(), filePath);
-
-                if (relative === '') {
-                    return '.';
-                }
-
-                return relative;
+                return path.normalize(path.relative(process.cwd(), filePath));
             }
         }
     }

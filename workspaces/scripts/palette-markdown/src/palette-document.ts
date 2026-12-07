@@ -8,6 +8,7 @@ import { HexColorRGB, TitleUtility, Name, Title, URLSource } from '@blwatkins/ba
 import { Palette, PaletteColor, PaletteUtility } from '@blwatkins/palette-schemas';
 import { PrimitiveTypeError } from '@blwatkins/utils';
 
+import { palettePathMap } from './directories';
 import { MarkdownDocument, Frontmatter, Markdown } from './markdown-document';
 
 export type PaletteCategory = 'all' | 'miscellaneous';
@@ -24,36 +25,6 @@ interface PaletteMarkdown extends Markdown {
     readonly frontmatter: PaletteFrontmatter;
 }
 
-// TODO - build palette name directories iteratively
-const paletteDirectories: Record<string, string> = {
-    a: 'a-m/a-f/a-c/a',
-    b: 'a-m/a-f/a-c/b',
-    c: 'a-m/a-f/a-c/c',
-    d: 'a-m/a-f/d-f/d',
-    e: 'a-m/a-f/d-f/e',
-    f: 'a-m/a-f/d-f/f',
-    g: 'a-m/g-m/g-i/g',
-    h: 'a-m/g-m/g-i/h',
-    i: 'a-m/g-m/g-i/i',
-    j: 'a-m/g-m/j-m/j',
-    k: 'a-m/g-m/j-m/k',
-    l: 'a-m/g-m/j-m/l',
-    m: 'a-m/g-m/j-m/m',
-    n: 'n-z/n-s/n-p/n',
-    o: 'n-z/n-s/n-p/o',
-    p: 'n-z/n-s/n-p/p',
-    q: 'n-z/n-s/q-s/q',
-    r: 'n-z/n-s/q-s/r',
-    s: 'n-z/n-s/q-s/s',
-    t: 'n-z/t-z/t-v/t',
-    u: 'n-z/t-z/t-v/u',
-    v: 'n-z/t-z/t-v/v',
-    w: 'n-z/t-z/w-z/w',
-    x: 'n-z/t-z/w-z/x',
-    y: 'n-z/t-z/w-z/y',
-    z: 'n-z/t-z/w-z/z'
-};
-
 export class PaletteDocument extends MarkdownDocument<Palette, PaletteMarkdown> {
     static readonly #ids: Map<string, number> = new Map<string, number>();
 
@@ -68,7 +39,6 @@ export class PaletteDocument extends MarkdownDocument<Palette, PaletteMarkdown> 
      * @param {Palette} source
      *
      * @throws {SchemaTypeError} When `palette` is not a well-formed {@link Palette}.
-     * @throws {SchemaTypeError} When the title is not a well-formed {@link Title}.
      *
      * @public
      */
@@ -86,8 +56,6 @@ export class PaletteDocument extends MarkdownDocument<Palette, PaletteMarkdown> 
      *
      * @returns {string}
      *
-     * @throws {PrimitiveTypeError} When a frontmatter string value is not a well-formed, single-line text string.
-     *
      * @public
      * @override
      */
@@ -98,7 +66,7 @@ export class PaletteDocument extends MarkdownDocument<Palette, PaletteMarkdown> 
     }
 
     /**
-     * Builds the file path of the {@link PaletteColorDocument}.
+     * Builds the file path of the {@link PaletteDocument}.
      *
      * @param {string} directoryPath
      *
@@ -108,9 +76,9 @@ export class PaletteDocument extends MarkdownDocument<Palette, PaletteMarkdown> 
      * @override
      */
     protected override buildFilePath(directoryPath: string): string {
-        const paletteNameDir: string = paletteDirectories[this.#name.charAt(0)] ?? '';
+        const paletteNameDir: string = palettePathMap.get(this.#name.toLowerCase().charAt(0)) ?? '';
         const paletteDir: string = path.join(directoryPath, paletteNameDir);
-        const filename: string = this.#name.toLowerCase().replace(' ', '-').replace(/[^A-Za-z0-9-]/g, '');
+        const filename: string = this.#name.toLowerCase().replace(/\s+/g, '-').replace(/[^A-Za-z0-9-]/g, '');
         return path.join(paletteDir, `p-${filename}.md`);
     }
 
@@ -120,12 +88,13 @@ export class PaletteDocument extends MarkdownDocument<Palette, PaletteMarkdown> 
      * @remarks This method is called during the construction of the {@link PaletteDocument}.
      * Never access instance properties during this method.
      *
+     * @see {@link PaletteUtility.assertPalette}
+     *
      * @param {Palette} source
      *
      * @returns {PaletteMarkdown}
      *
      * @throws {SchemaTypeError} When `palette` is not a well-formed {@link Palette}.
-     * @throws {SchemaTypeError} When the title is not a well-formed {@link Title}.
      *
      * @protected
      * @override
@@ -140,9 +109,6 @@ export class PaletteDocument extends MarkdownDocument<Palette, PaletteMarkdown> 
 
     /**
      * Saves the {@link PaletteDocument} to a file.
-     *
-     * @see {@link MarkdownDocument.save}
-     * @see {@link PaletteDocument.toString}
      *
      * @param {string} directoryPath
      *
@@ -167,9 +133,6 @@ export class PaletteDocument extends MarkdownDocument<Palette, PaletteMarkdown> 
 
     /**
      * Saves the {@link PaletteDocument} to a file synchronously.
-     *
-     * @see {@link MarkdownDocument.saveSync}
-     * @see {@link PaletteDocument.toString}
      *
      * @param {string} directoryPath
      *
@@ -206,7 +169,6 @@ export class PaletteDocument extends MarkdownDocument<Palette, PaletteMarkdown> 
      * @returns {PaletteFrontmatter}
      *
      * @throws {SchemaTypeError} When `palette` is not a well-formed {@link Palette}.
-     * @throws {SchemaTypeError} When the title is not a well-formed {@link Title}.
      *
      * @private
      */
@@ -253,11 +215,7 @@ export class PaletteDocument extends MarkdownDocument<Palette, PaletteMarkdown> 
     /**
      * Builds the frontmatter string.
      *
-     * @see {@link MarkdownDocument.formatYAML}
-     *
      * @returns {string}
-     *
-     * @throws {PrimitiveTypeError} When a frontmatter string value is not a well-formed, single-line text string.
      *
      * @private
      */
