@@ -4,7 +4,7 @@
 
 import path from 'path';
 
-import { NameUtility, TitleUtility, HexColorRGB, Name, Title } from '@blwatkins/base-schemas';
+import { NameUtility, TitleUtility, HexColorRGB, Name, Title, URLSource } from '@blwatkins/base-schemas';
 import { ChromaAdapter } from '@blwatkins/color-utils';
 import { PaletteColorUtility, PaletteColor } from '@blwatkins/palette-schemas';
 import { PrimitiveTypeError } from '@blwatkins/utils';
@@ -64,6 +64,14 @@ interface PaletteColorFrontmatter extends Frontmatter {
      * @readonly
      */
     readonly palettes: Set<Name>;
+
+    /**
+     * The sources of this color.
+     *
+     * @type {URLSource[] | undefined}
+     * @readonly
+     */
+    readonly sources: URLSource[] | undefined;
 }
 
 /**
@@ -281,6 +289,7 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource, P
         const contrast: ColorContrastCategory = PaletteColorDocument.#getContrastCategory(color);
         const hex: HexColorRGB = color.hex;
         const luminance: number = Number.parseFloat(ChromaAdapter.luminance(color).toFixed(10));
+        const sources: URLSource[] | undefined = color.sources;
         let name: string;
         let title: Title;
 
@@ -304,7 +313,8 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource, P
             luminance,
             name,
             title,
-            palettes: new Set<Name>()
+            palettes: new Set<Name>(),
+            sources
         };
     }
 
@@ -350,9 +360,9 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource, P
         frontmatter += `hex: '${PaletteColorDocument.formatYAML(data.hex)}'\n`;
         frontmatter += `luminance: ${data.luminance}\n`;
         frontmatter += `name: '${PaletteColorDocument.formatYAML(data.name)}'\n`;
+        frontmatter += PaletteColorDocument.buildArrayYAML(Array.from(data.palettes).sort(), 'palettes');
+        frontmatter += PaletteColorDocument.buildURLSourcesYAML(data.sources);
         frontmatter += '---\n';
-        // TODO - process palette names
-        // TODO - process URL sources
         return frontmatter;
     }
 }
