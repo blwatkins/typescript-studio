@@ -39,7 +39,6 @@ export class PaletteDocument extends MarkdownDocument<Palette, PaletteMarkdown> 
      * @param {Palette} source
      *
      * @throws {SchemaTypeError} When `palette` is not a well-formed {@link Palette}.
-     * @throws {SchemaTypeError} When the title is not a well-formed {@link Title}.
      *
      * @public
      */
@@ -56,8 +55,6 @@ export class PaletteDocument extends MarkdownDocument<Palette, PaletteMarkdown> 
      * Converts the {@link PaletteDocument} to a string.
      *
      * @returns {string}
-     *
-     * @throws {PrimitiveTypeError} When a frontmatter string value is not a well-formed, single-line text string.
      *
      * @public
      * @override
@@ -91,12 +88,13 @@ export class PaletteDocument extends MarkdownDocument<Palette, PaletteMarkdown> 
      * @remarks This method is called during the construction of the {@link PaletteDocument}.
      * Never access instance properties during this method.
      *
+     * @see {@link PaletteUtility.assertPalette}
+     *
      * @param {Palette} source
      *
      * @returns {PaletteMarkdown}
      *
      * @throws {SchemaTypeError} When `palette` is not a well-formed {@link Palette}.
-     * @throws {SchemaTypeError} When the title is not a well-formed {@link Title}.
      *
      * @protected
      * @override
@@ -111,9 +109,6 @@ export class PaletteDocument extends MarkdownDocument<Palette, PaletteMarkdown> 
 
     /**
      * Saves the {@link PaletteDocument} to a file.
-     *
-     * @see {@link MarkdownDocument.save}
-     * @see {@link PaletteDocument.toString}
      *
      * @param {string} directoryPath
      *
@@ -138,9 +133,6 @@ export class PaletteDocument extends MarkdownDocument<Palette, PaletteMarkdown> 
 
     /**
      * Saves the {@link PaletteDocument} to a file synchronously.
-     *
-     * @see {@link MarkdownDocument.saveSync}
-     * @see {@link PaletteDocument.toString}
      *
      * @param {string} directoryPath
      *
@@ -177,7 +169,6 @@ export class PaletteDocument extends MarkdownDocument<Palette, PaletteMarkdown> 
      * @returns {PaletteFrontmatter}
      *
      * @throws {SchemaTypeError} When `palette` is not a well-formed {@link Palette}.
-     * @throws {SchemaTypeError} When the title is not a well-formed {@link Title}.
      *
      * @private
      */
@@ -224,11 +215,7 @@ export class PaletteDocument extends MarkdownDocument<Palette, PaletteMarkdown> 
     /**
      * Builds the frontmatter string.
      *
-     * @see {@link MarkdownDocument.formatYAML}
-     *
      * @returns {string}
-     *
-     * @throws {PrimitiveTypeError} When a frontmatter string value is not a well-formed, single-line text string.
      *
      * @private
      */
