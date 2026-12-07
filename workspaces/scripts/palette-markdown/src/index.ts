@@ -2,6 +2,8 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
+import path from 'path';
+
 import { NameUtility, HexColorRGB, Name } from '@blwatkins/base-schemas';
 
 import {
@@ -18,20 +20,20 @@ import { HexColorUtility, ObjectUtility } from '@blwatkins/utils';
 
 import {
     Directory,
+    buildDirectory,
+    makeDirectory,
+    populateDirectoryPathMap,
     outputBaseName,
     paletteColorsBaseName,
     paletteColorsPath,
     paletteDirectory,
     palettePathMap,
     palettesPath,
-    processPath,
-    buildDirectory,
-    makeDirectory,
-    populateDirectoryPathMap
+    sourcePath
 } from './directories';
 
-import { ColorCategory, PaletteColorDocument } from './palette-color-document';
-import { PaletteCategory, PaletteDocument } from './palette-document';
+import { PaletteColorDocument, ColorCategory } from './palette-color-document';
+import { PaletteDocument, PaletteCategory } from './palette-document';
 
 interface ColorCollection { readonly category: ColorCategory; readonly colors: PaletteColor[]; }
 
@@ -78,7 +80,7 @@ const paletteDocuments: Map<Name, PaletteDocument> = new Map<Name, PaletteDocume
  *
  * @returns {Promise<void>}
  *
- * @throws {PrimitiveTypeError} When the process path is not a well-formed, single-line text string.
+ * @throws {PrimitiveTypeError} When {@link sourcePath} is not a well-formed, single-line text string.
  */
 async function main(): Promise<void> {
     console.debug('SCRIPT START');
@@ -89,7 +91,7 @@ async function main(): Promise<void> {
 
     const paletteColorsDirectory: Directory = buildDirectory(paletteColorsBaseName, colorCategoryDirectories);
     const outputDirectory: Directory = buildDirectory(outputBaseName, [paletteColorsDirectory, paletteDirectory]);
-    makeDirectory(processPath, outputDirectory);
+    makeDirectory(path.join(sourcePath, '..'), outputDirectory);
 
     for (const directory of paletteDirectory.subdirectories ?? []) {
         populateDirectoryPathMap('', directory, palettePathMap);

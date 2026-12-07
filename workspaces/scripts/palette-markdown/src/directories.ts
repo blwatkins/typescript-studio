@@ -36,7 +36,7 @@ export interface Directory {
  *
  * @type {Name}
  */
-export const outputBaseName: Name = '../_dist';
+export const outputBaseName: Name = '_dist';
 
 /**
  * Base name for the palette colors directory.
@@ -53,18 +53,18 @@ export const paletteColorsBaseName: Name = '_palette_colors';
 export const palettesBaseName: Name = '_palettes';
 
 /**
- * Absolute path to the process.
+ * Absolute path to the directory containing this script's source files.
  *
  * @type {string}
  */
-export const processPath: string = path.dirname(fileURLToPath(import.meta.url));
+export const sourcePath: string = path.dirname(fileURLToPath(import.meta.url));
 
 /**
  * Absolute path to the output directory.
  *
  * @type {string}
  */
-export const outputPath: string = path.normalize(path.join(processPath, outputBaseName));
+export const outputPath: string = path.normalize(path.join(sourcePath, '..', outputBaseName));
 
 /**
  * Absolute path to the palette colors directory.
@@ -199,7 +199,7 @@ export function buildDirectory(name: Name, subdirectories?: Directory[]): Direct
 /**
  * Makes a directory.
  *
- * @remarks This method will recursively create a {@link Directory} and all its subdirectories.
+ * @remarks This method recursively creates a {@link Directory} and all its subdirectories.
  *
  * @see {@link StringUtility.assertSingleLineText}
  * @see {@link ObjectUtility.assertObject}
@@ -233,9 +233,9 @@ export function makeDirectory(workingPath: string, directory: Directory): void {
 }
 
 /**
- * Populate a {@link Map} with the paths of all leaf directories in a {@link Directory}.
+ * Populates a {@link Map} with the paths of all leaf directories in a {@link Directory}.
  *
- * @remarks This method will recursively populate a {@link Map} with the paths of all leaf directories in a {@link Directory}.
+ * @remarks This method` recursively populates a {@link Map} with the paths of all leaf directories in a {@link Directory}.
  * A leaf directory is a directory that does not have any subdirectories.
  *
  * @see {@link StringUtility.assertSingleLineText}
@@ -248,12 +248,13 @@ export function makeDirectory(workingPath: string, directory: Directory): void {
  *
  * @returns {void}
  *
- * @throws {PrimitiveTypeError} When `workingPath` is not a well-formed, single-line text string or an empty string.
+ * @throws {PrimitiveTypeError} When `workingPath` is neither an empty string nor a well-formed, single-line text string.
  * @throws {PrimitiveTypeError} When `directory` or one of its subdirectories is not an object.
  * @throws {SchemaTypeError} When the name of `directory` or one of its subdirectories is not a well-formed {@link Name}.
  */
 export function populateDirectoryPathMap(workingPath: string, directory: Directory, map: Map<Name, string>): void {
-    if (!StringUtility.isEmpty(workingPath)) StringUtility.assertSingleLineText(workingPath);
+    // TODO - Update to !StringUtility.isEmpty(workingPath) after isEmpty is updated
+    if (workingPath !== '') StringUtility.assertSingleLineText(workingPath);
     ObjectUtility.assertObject(directory);
     NameUtility.assertName(directory.name);
     const directoryPath: string = path.normalize(path.join(workingPath, directory.name));
