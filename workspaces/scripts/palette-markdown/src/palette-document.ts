@@ -6,7 +6,6 @@ import path from 'path';
 
 import { HexColorRGB, TitleUtility, Name, Title, URLSource } from '@blwatkins/base-schemas';
 import { Palette, PaletteColor, PaletteUtility } from '@blwatkins/palette-schemas';
-import { PrimitiveTypeError } from '@blwatkins/utils';
 
 import { palettePathMap } from './directories';
 import { MarkdownDocument, Frontmatter, Markdown } from './markdown-document';
@@ -78,7 +77,7 @@ export class PaletteDocument extends MarkdownDocument<Palette, PaletteMarkdown> 
     protected override buildFilePath(directoryPath: string): string {
         const paletteNameDir: string = palettePathMap.get(this.#name.toLowerCase().charAt(0)) ?? '';
         const paletteDir: string = path.join(directoryPath, paletteNameDir);
-        const filename: string = this.#name.toLowerCase().replaceAll(/\s+/, '-').replaceAll(/[^A-Za-z0-9-]/, '');
+        const filename: string = this.#name.toLowerCase().replaceAll(/\s+/g, '-').replaceAll(/[^A-Za-z0-9-]/g, '');
         return path.join(paletteDir, `p-${filename}.md`);
     }
 
@@ -121,7 +120,7 @@ export class PaletteDocument extends MarkdownDocument<Palette, PaletteMarkdown> 
         try {
             await super.save(directoryPath);
         } catch (error: unknown) {
-            if (error instanceof PrimitiveTypeError) {
+            if (error instanceof Error) {
                 console.error(`${error.name} - File save failed: ${error.message}`);
             } else {
                 console.error('Unknown Error - File save failed.');
@@ -145,7 +144,7 @@ export class PaletteDocument extends MarkdownDocument<Palette, PaletteMarkdown> 
         try {
             super.saveSync(directoryPath);
         } catch (error: unknown) {
-            if (error instanceof PrimitiveTypeError) {
+            if (error instanceof Error) {
                 console.error(`${error.name} - File save failed: ${error.message}`);
             } else {
                 console.error('Unknown Error - File save failed.');

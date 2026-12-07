@@ -198,7 +198,7 @@ export abstract class MarkdownDocument<SourceType, MarkdownType extends Markdown
      *
      * @returns {string}
      *
-     * @throws {PrimitiveTypeError} When `sources` is not a dense array of well-formed {@link URLSource} objects.
+     * @throws {SchemaTypeError} When `sources` is not a dense array of well-formed {@link URLSource} objects.
      *
      * @protected
      */

@@ -7,7 +7,6 @@ import path from 'path';
 import { NameUtility, TitleUtility, HexColorRGB, Name, Title, URLSource } from '@blwatkins/base-schemas';
 import { ChromaAdapter } from '@blwatkins/color-utils';
 import { PaletteColorUtility, PaletteColor } from '@blwatkins/palette-schemas';
-import { PrimitiveTypeError } from '@blwatkins/utils';
 
 import { MarkdownDocument, Frontmatter, Markdown } from './markdown-document';
 
@@ -218,7 +217,7 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource, P
         try {
             await super.save(directoryPath);
         } catch (error: unknown) {
-            if (error instanceof PrimitiveTypeError) {
+            if (error instanceof Error) {
                 console.error(`${error.name} - File save failed: ${error.message}`);
             } else {
                 console.error('Unknown Error - File save failed.');
@@ -242,7 +241,7 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource, P
         try {
             super.saveSync(directoryPath);
         } catch (error: unknown) {
-            if (error instanceof PrimitiveTypeError) {
+            if (error instanceof Error) {
                 console.error(`${error.name} - File save failed: ${error.message}`);
             } else {
                 console.error('Unknown Error - File save failed.');
