@@ -208,6 +208,8 @@ export function buildDirectory(name: Name, subdirectories?: Directory[]): Direct
  * @param {string} workingPath
  * @param {Directory} directory
  *
+ * @returns {void}
+ *
  * @throws {PrimitiveTypeError} When `workingPath` is not a well-formed, single-line text string.
  * @throws {PrimitiveTypeError} When `directory` is not an object.
  * @throws {SchemaTypeError} When `directory.name` is not a well-formed {@link Name}.
@@ -244,12 +246,14 @@ export function makeDirectory(workingPath: string, directory: Directory): void {
  * @param {Directory} directory
  * @param {Map<Name, string>} map
  *
- * @throws {PrimitiveTypeError} When `workingPath` is not a well-formed, single-line text string.
+ * @returns {void}
+ *
+ * @throws {PrimitiveTypeError} When `workingPath` is not a well-formed, single-line text string or an empty string.
  * @throws {PrimitiveTypeError} When `directory` is not an object.
  * @throws {SchemaTypeError} When `directory.name` is not a well-formed {@link Name}.
  */
 export function populateDirectoryPathMap(workingPath: string, directory: Directory, map: Map<Name, string>): void {
-    StringUtility.assertSingleLineText(workingPath);
+    if (!StringUtility.isEmpty(workingPath)) StringUtility.assertSingleLineText(workingPath);
     ObjectUtility.assertObject(directory);
     NameUtility.assertName(directory.name);
     const directoryPath: string = path.normalize(path.join(workingPath, directory.name));
