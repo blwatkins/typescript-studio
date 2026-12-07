@@ -225,9 +225,11 @@ export class PaletteDocument extends MarkdownDocument<Palette, PaletteMarkdown> 
         frontmatter += `title: '${PaletteDocument.formatYAML(data.title)}'\n`;
         frontmatter += `description: '${PaletteDocument.formatYAML(data.description)}'\n`;
         frontmatter += "layout: 'palette'\n";
+        frontmatter += PaletteDocument.buildArrayYAML(Array.from(data.categories).sort(), 'categories');
+        frontmatter += PaletteDocument.buildArrayYAML(data.colors, 'colors');
+        frontmatter += `coolors_id: '${PaletteDocument.formatYAML(data.coolorsID)}'\n`;
         frontmatter += `name: '${PaletteDocument.formatYAML(data.name)}'\n`;
-        // TODO - process all palette properties
-        // TODO - process URL sources
+        frontmatter += PaletteDocument.buildURLSourcesYAML(data.sources);
         frontmatter += '---\n';
         return frontmatter;
     }
