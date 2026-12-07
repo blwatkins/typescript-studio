@@ -12,9 +12,6 @@ import {
 
 import { URLSource, urlSourceValidator } from './url-source';
 
-// TODO - public isURLSources(input: unknown): input is URLSource[];
-// TODO - public assertURLSources(input: unknown): asserts input is URLSource[];
-
 /**
  * Static properties and methods for validating {@link URLSource} objects.
  *
