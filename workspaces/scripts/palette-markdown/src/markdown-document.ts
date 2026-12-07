@@ -5,8 +5,8 @@
 import { writeFileSync } from 'fs';
 import { writeFile } from 'fs/promises';
 
-import { Title } from '@blwatkins/base-schemas';
-import { StringUtility } from '@blwatkins/utils';
+import { URLSourceUtility, Title, URLSource } from '@blwatkins/base-schemas';
+import { ArrayUtility, StringUtility } from '@blwatkins/utils';
 
 import { LogSettings } from './log-settings';
 
@@ -162,6 +162,68 @@ export abstract class MarkdownDocument<SourceType, MarkdownType extends Markdown
     }
 
     /**
+     * Builds YAML for an array of strings.
+     *
+     * @see {@link StringUtility.assertSingleLineLowercaseText}
+     * @see {@link MarkdownDocument.formatYAML}
+     *
+     * @param {string[]} elements
+     * @param {string} name
+     *
+     * @returns {string}
+     *
+     * @throws {PrimitiveTypeError} When `elements` is not a dense array of well-formed, single-line text strings.
+     *
+     * @protected
+     */
+    protected static buildArrayYAML(elements: string[], name: string): string {
+        if (ArrayUtility.isDenseArray(elements) && ArrayUtility.hasMinLength(elements, 1)) {
+            StringUtility.assertSingleLineLowercaseText(name, 'name must be a well-formed, single-line, lowercase text string.');
+            let yaml: string = `${name}:\n`;
+
+            for (const element of elements) {
+                yaml += `  - '${MarkdownDocument.formatYAML(element)}'\n`;
+            }
+
+            return yaml;
+        }
+
+        return '';
+    }
+
+    /**
+     * Builds YAML for an array of {@link URLSource} objects.
+     *
+     * @param {URLSource[]} sources
+     *
+     * @returns {string}
+     *
+     * @throws {PrimitiveTypeError} When `sources` is not a dense array of well-formed {@link URLSource} objects.
+     *
+     * @protected
+     */
+    protected static buildURLSourcesYAML(sources: URLSource[] | undefined): string {
+        if (ArrayUtility.isDenseArray(sources) && ArrayUtility.hasMinLength(sources, 1)) {
+            let yaml: string = 'sources:\n';
+
+            for (const source of sources) {
+                URLSourceUtility.assertURLSource(source, 'Every element of sources must be well-formed URLSource.');
+
+                if (source.title) {
+                    yaml += `  - title: '${MarkdownDocument.formatYAML(source.title)}'\n`;
+                    yaml += `    url: '${MarkdownDocument.formatYAML(source.url)}'\n`;
+                } else {
+                    yaml += `  - url: '${MarkdownDocument.formatYAML(source.url)}'\n`;
+                }
+            }
+
+            return yaml;
+        }
+
+        return '';
+    }
+
+    /**
      * Formats YAML by performing the following:
      * - Escapes single quotes in a string for use in YAML.
      *
@@ -176,7 +238,7 @@ export abstract class MarkdownDocument<SourceType, MarkdownType extends Markdown
      * @protected
      */
     protected static formatYAML(input: string): string {
-        StringUtility.assertSingleLineText(input);
+        StringUtility.assertSingleLineText(input,  'YAML input must be a well-formed, single-line text string.');
         return input.replaceAll("'", "''");
     }
 
