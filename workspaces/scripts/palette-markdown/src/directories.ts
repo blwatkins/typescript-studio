@@ -60,11 +60,18 @@ export const palettesBaseName: Name = '_palettes';
 export const sourcePath: string = path.dirname(fileURLToPath(import.meta.url));
 
 /**
+ * Absolute path to the package directory.
+ *
+ * @type {string}
+ */
+export const packagePath: string = path.join(sourcePath, '..');
+
+/**
  * Absolute path to the output directory.
  *
  * @type {string}
  */
-export const outputPath: string = path.join(sourcePath, '..', outputBaseName);
+export const outputPath: string = path.join(packagePath, outputBaseName);
 
 /**
  * Absolute path to the palette colors directory.
@@ -235,7 +242,7 @@ export function makeDirectory(workingPath: string, directory: Directory): void {
 /**
  * Populates a {@link Map} with the paths of all leaf directories in a {@link Directory}.
  *
- * @remarks This method` recursively populates a {@link Map} with the paths of all leaf directories in a {@link Directory}.
+ * @remarks This method recursively populates a {@link Map} with the paths of all leaf directories in a {@link Directory}.
  * A leaf directory is a directory that does not have any subdirectories.
  *
  * @see {@link StringUtility.assertSingleLineText}

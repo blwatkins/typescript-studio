@@ -2,8 +2,6 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
-import path from 'path';
-
 import { NameUtility, HexColorRGB, Name } from '@blwatkins/base-schemas';
 
 import {
@@ -24,12 +22,12 @@ import {
     makeDirectory,
     populateDirectoryPathMap,
     outputBaseName,
+    packagePath,
     paletteColorsBaseName,
     paletteColorsPath,
     paletteDirectory,
     palettePathMap,
-    palettesPath,
-    sourcePath
+    palettesPath
 } from './directories';
 
 import { PaletteColorDocument, ColorCategory } from './palette-color-document';
@@ -80,7 +78,7 @@ const paletteDocuments: Map<Name, PaletteDocument> = new Map<Name, PaletteDocume
  *
  * @returns {Promise<void>}
  *
- * @throws {PrimitiveTypeError} When {@link sourcePath} is not a well-formed, single-line text string.
+ * @throws {PrimitiveTypeError} When {@link packagePath} is not a well-formed, single-line text string.
  */
 async function main(): Promise<void> {
     console.debug('SCRIPT START');
@@ -91,7 +89,7 @@ async function main(): Promise<void> {
 
     const paletteColorsDirectory: Directory = buildDirectory(paletteColorsBaseName, colorCategoryDirectories);
     const outputDirectory: Directory = buildDirectory(outputBaseName, [paletteColorsDirectory, paletteDirectory]);
-    makeDirectory(path.join(sourcePath, '..'), outputDirectory);
+    makeDirectory(packagePath, outputDirectory);
 
     for (const directory of paletteDirectory.subdirectories ?? []) {
         populateDirectoryPathMap('', directory, palettePathMap);
