@@ -4,26 +4,96 @@
 
 import path from 'path';
 
+import { existsSync, mkdirSync } from 'fs';
 import { fileURLToPath } from 'url';
 
 import { NameUtility, Name } from '@blwatkins/base-schemas';
-import { ArrayUtility, StringUtility } from '@blwatkins/utils';
-import { existsSync, mkdirSync } from "fs";
-import { LogSettings } from "./log-settings";
+import { ArrayUtility, ObjectUtility, StringUtility } from '@blwatkins/utils';
 
-export interface Directory { readonly name: Name; readonly subdirectories?: readonly Directory[]; }
+import { LogSettings } from './log-settings';
 
+/**
+ * Directory data.
+ */
+export interface Directory {
+    /**
+     * Directory name.
+     *
+     * @type {Name}
+     */
+    readonly name: Name;
+
+    /**
+     * Subdirectories.
+     *
+     * @type {readonly Directory[]}
+     */
+    readonly subdirectories?: readonly Directory[];
+}
+
+/**
+ * Base name for the output directory.
+ *
+ * @type {Name}
+ */
 export const outputBaseName: Name = '../_dist';
+
+/**
+ * Base name for the palette colors directory.
+ *
+ * @type {Name}
+ */
 export const paletteColorsBaseName: Name = '_palette_colors';
+
+/**
+ * Base name for the palettes directory.
+ *
+ * @type {Name}
+ */
 export const palettesBaseName: Name = '_palettes';
 
+/**
+ * Absolute path to the process.
+ *
+ * @type {string}
+ */
 export const processPath: string = path.dirname(fileURLToPath(import.meta.url));
+
+/**
+ * Absolute path to the output directory.
+ *
+ * @type {string}
+ */
 export const outputPath: string = path.normalize(path.join(processPath, outputBaseName));
+
+/**
+ * Absolute path to the palette colors directory.
+ *
+ * @type {string}
+ */
 export const paletteColorsPath: string = path.normalize(path.join(outputPath, paletteColorsBaseName));
+
+/**
+ * Absolute path to the palettes directory.
+ *
+ * @type {string}
+ */
 export const palettesPath: string = path.normalize(path.join(outputPath, palettesBaseName));
 
-export const paletteDirectoryMap: Map<Name, string> = new Map<Name, string>();
+/**
+ * Map of characters to palette paths in {@link paletteDirectory}.
+ *
+ * @remarks All paths in this map are relative to {@link palettesPath}.
+ *
+ * @type {Map<Name, string>}
+ */
+export const palettePathMap: Map<Name, string> = new Map<Name, string>();
 
+/**
+ * Full palette directory structure.
+ *
+ * @type {Directory}
+ */
 export const paletteDirectory: Directory = {
     name: palettesBaseName,
     subdirectories: [
@@ -92,11 +162,29 @@ export const paletteDirectory: Directory = {
     ]
 };
 
+/**
+ * Builds a {@link Directory}.
+ *
+ * @see {@link NameUtility.assertName}
+ * @see {@link ArrayUtility.assertArray}
+ * @see {@link ArrayUtility.assertMinLength}
+ *
+ * @param {Name} name
+ * @param {Directory[]} [subdirectories]
+ *
+ * @returns {Directory}
+ *
+ * @throws {SchemaTypeError} When `name` is not a well-formed {@link Name}.
+ * @throws {PrimitiveTypeError} When `subdirectories` is not an array.
+ * @throws {PrimitiveTypeError} When `subdirectories` is an empty array.
+ */
 export function buildDirectory(name: Name, subdirectories?: Directory[]): Directory {
     NameUtility.assertName(name);
 
-    // TODO - validate array with at least one element
     if (subdirectories) {
+        ArrayUtility.assertArray(subdirectories);
+        ArrayUtility.assertMinLength(subdirectories, 1);
+
         return {
             name,
             subdirectories
@@ -108,8 +196,25 @@ export function buildDirectory(name: Name, subdirectories?: Directory[]): Direct
     };
 }
 
+/**
+ * Makes a directory.
+ *
+ * @remarks This method will recursively create a {@link Directory} and all its subdirectories.
+ *
+ * @see {@link StringUtility.assertSingleLineText}
+ * @see {@link ObjectUtility.assertObject}
+ * @see {@link NameUtility.assertName}
+ *
+ * @param {string} workingPath
+ * @param {Directory} directory
+ *
+ * @throws {PrimitiveTypeError} When `workingPath` is not a well-formed, single-line text string.
+ * @throws {PrimitiveTypeError} When `directory` is not an object.
+ * @throws {SchemaTypeError} When `directory.name` is not a well-formed {@link Name}.
+ */
 export function makeDirectory(workingPath: string, directory: Directory): void {
     StringUtility.assertSingleLineText(workingPath);
+    ObjectUtility.assertObject(directory);
     NameUtility.assertName(directory.name);
     const directoryPath: string = path.normalize(path.join(workingPath, directory.name));
 
@@ -125,7 +230,28 @@ export function makeDirectory(workingPath: string, directory: Directory): void {
     }
 }
 
+/**
+ * Populate a {@link Map} with the paths of all leaf directories in a {@link Directory}.
+ *
+ * @remarks This method will recursively populate a {@link Map} with the paths of all leaf directories in a {@link Directory}.
+ * A leaf directory is a directory that does not have any subdirectories.
+ *
+ * @see {@link StringUtility.assertSingleLineText}
+ * @see {@link ObjectUtility.assertObject}
+ * @see {@link NameUtility.assertName}
+ *
+ * @param {string} workingPath
+ * @param {Directory} directory
+ * @param {Map<Name, string>} map
+ *
+ * @throws {PrimitiveTypeError} When `workingPath` is not a well-formed, single-line text string.
+ * @throws {PrimitiveTypeError} When `directory` is not an object.
+ * @throws {SchemaTypeError} When `directory.name` is not a well-formed {@link Name}.
+ */
 export function populateDirectoryPathMap(workingPath: string, directory: Directory, map: Map<Name, string>): void {
+    StringUtility.assertSingleLineText(workingPath);
+    ObjectUtility.assertObject(directory);
+    NameUtility.assertName(directory.name);
     const directoryPath: string = path.normalize(path.join(workingPath, directory.name));
 
     if (ArrayUtility.isArray(directory.subdirectories) && ArrayUtility.hasMinLength(directory.subdirectories, 1)) {
