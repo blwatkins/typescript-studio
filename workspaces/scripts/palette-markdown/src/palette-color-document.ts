@@ -171,9 +171,9 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource, P
      * @override
      */
     protected override buildFilePath(directoryPath: string): string {
-        const categoryDir: string = path.join(directoryPath, this.#category);
+        const categoryDir: string = path.normalize(path.join(directoryPath, this.#category));
         const filenameHex: string = this.#hex.substring(1).toLowerCase();
-        return path.join(categoryDir, `pc-${filenameHex}.md`);
+        return path.normalize(path.join(categoryDir, `pc-${filenameHex}.md`));
     }
 
     /**
