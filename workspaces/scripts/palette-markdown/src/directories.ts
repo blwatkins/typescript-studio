@@ -64,21 +64,21 @@ export const sourcePath: string = path.dirname(fileURLToPath(import.meta.url));
  *
  * @type {string}
  */
-export const outputPath: string = path.normalize(path.join(sourcePath, '..', outputBaseName));
+export const outputPath: string = path.join(sourcePath, '..', outputBaseName);
 
 /**
  * Absolute path to the palette colors directory.
  *
  * @type {string}
  */
-export const paletteColorsPath: string = path.normalize(path.join(outputPath, paletteColorsBaseName));
+export const paletteColorsPath: string = path.join(outputPath, paletteColorsBaseName);
 
 /**
  * Absolute path to the palettes directory.
  *
  * @type {string}
  */
-export const palettesPath: string = path.normalize(path.join(outputPath, palettesBaseName));
+export const palettesPath: string = path.join(outputPath, palettesBaseName);
 
 /**
  * Map of characters to palette paths in {@link paletteDirectory}.
@@ -218,7 +218,7 @@ export function makeDirectory(workingPath: string, directory: Directory): void {
     StringUtility.assertSingleLineText(workingPath);
     ObjectUtility.assertObject(directory);
     NameUtility.assertName(directory.name);
-    const directoryPath: string = path.normalize(path.join(workingPath, directory.name));
+    const directoryPath: string = path.join(workingPath, directory.name);
 
     if (!existsSync(directoryPath)) {
         mkdirSync(directoryPath);
@@ -257,7 +257,7 @@ export function populateDirectoryPathMap(workingPath: string, directory: Directo
     if (workingPath !== '') StringUtility.assertSingleLineText(workingPath);
     ObjectUtility.assertObject(directory);
     NameUtility.assertName(directory.name);
-    const directoryPath: string = path.normalize(path.join(workingPath, directory.name));
+    const directoryPath: string = path.join(workingPath, directory.name);
 
     if (ArrayUtility.isArray(directory.subdirectories) && ArrayUtility.hasMinLength(directory.subdirectories, 1)) {
         for (const subdirectory of directory.subdirectories) {

@@ -77,9 +77,9 @@ export class PaletteDocument extends MarkdownDocument<Palette, PaletteMarkdown> 
      */
     protected override buildFilePath(directoryPath: string): string {
         const paletteNameDir: string = palettePathMap.get(this.#name.toLowerCase().charAt(0)) ?? '';
-        const paletteDir: string = path.normalize(path.join(directoryPath, paletteNameDir));
+        const paletteDir: string = path.join(directoryPath, paletteNameDir);
         const filename: string = this.#name.toLowerCase().replace(/\s+/g, '-').replace(/[^A-Za-z0-9-]/g, '');
-        return path.normalize(path.join(paletteDir, `p-${filename}.md`));
+        return path.join(paletteDir, `p-${filename}.md`);
     }
 
     /**
