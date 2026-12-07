@@ -2,7 +2,7 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
-import {HexColorRGB, Name, NameUtility} from '@blwatkins/base-schemas';
+import { NameUtility, HexColorRGB, Name } from '@blwatkins/base-schemas';
 
 import {
     blackPaletteColors,
@@ -12,26 +12,26 @@ import {
     purplePaletteColors
 } from '@blwatkins/palette-colors';
 
-import {Palette, PaletteColor} from '@blwatkins/palette-schemas';
-import {p_brittni} from '@blwatkins/palettes';
-import {HexColorUtility, ObjectUtility} from '@blwatkins/utils';
-
-import {ColorCategory, PaletteColorDocument} from './palette-color-document';
-import {PaletteCategory, PaletteDocument} from './palette-document';
+import { Palette, PaletteColor } from '@blwatkins/palette-schemas';
+import { p_brittni } from '@blwatkins/palettes';
+import { HexColorUtility, ObjectUtility } from '@blwatkins/utils';
 
 import {
-    buildDirectory,
     Directory,
-    makeDirectory,
     outputBaseName,
     paletteColorsBaseName,
     paletteColorsPath,
     paletteDirectory,
     paletteDirectoryMap,
     palettesPath,
-    populateDirectoryPathMap,
-    processPath
-} from "./directories";
+    processPath,
+    buildDirectory,
+    makeDirectory,
+    populateDirectoryPathMap
+} from './directories';
+
+import { ColorCategory, PaletteColorDocument } from './palette-color-document';
+import { PaletteCategory, PaletteDocument } from './palette-document';
 
 interface ColorCollection { readonly category: ColorCategory; readonly colors: PaletteColor[]; }
 
@@ -83,7 +83,7 @@ async function main(): Promise<void> {
     console.debug('SCRIPT START');
 
     const colorCategoryDirectories: Directory[] = colorCollections.map((colorCollection: ColorCollection): Directory => {
-        return buildDirectory(colorCollection.category)
+        return buildDirectory(colorCollection.category);
     });
 
     const paletteColorsDirectory: Directory = buildDirectory(paletteColorsBaseName, colorCategoryDirectories);
