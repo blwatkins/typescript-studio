@@ -66,7 +66,7 @@ export class PaletteDocument extends MarkdownDocument<Palette, PaletteMarkdown> 
     }
 
     /**
-     * Builds the file path of the {@link PaletteColorDocument}.
+     * Builds the file path of the {@link PaletteDocument}.
      *
      * @param {string} directoryPath
      *
