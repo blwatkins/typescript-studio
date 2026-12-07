@@ -120,7 +120,6 @@ async function main(): Promise<void> {
             try {
                 // TODO - look up if palette document exists
                 const document: PaletteDocument = new PaletteDocument(palette);
-                console.log(document.toString());
                 document.saveSync(palettesPath);
 
                 // TODO - Store each palette document for saving
