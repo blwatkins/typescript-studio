@@ -57,7 +57,7 @@ interface PaletteColorFrontmatter extends Frontmatter {
     readonly name: Name;
 
     /**
-     * The palettes that use this color.
+     * The palettes that use the color.
      *
      * @type {Set<Name>}
      * @readonly
@@ -65,7 +65,7 @@ interface PaletteColorFrontmatter extends Frontmatter {
     readonly palettes: Set<Name>;
 
     /**
-     * The sources of this color.
+     * The sources of the color.
      *
      * @type {URLSource[] | undefined}
      * @readonly

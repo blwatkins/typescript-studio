@@ -10,24 +10,87 @@ import { Palette, PaletteColor, PaletteUtility } from '@blwatkins/palette-schema
 import { palettePathMap } from './directories';
 import { MarkdownDocument, Frontmatter, Markdown } from './markdown-document';
 
+/**
+ * Accepted palette categories.
+ */
 export type PaletteCategory = 'all' | 'miscellaneous';
 
+/**
+ * Frontmatter data for a {@link PaletteDocument}.
+ */
 interface PaletteFrontmatter extends Frontmatter {
+    /**
+     * The categories of the palette.
+     *
+     * @type {Set<PaletteCategory>}
+     * @readonly
+     */
     readonly categories: Set<PaletteCategory>;
+
+    /**
+     * The colors of the palette.
+     *
+     * @type {HexColorRGB[]}
+     * @readonly
+     */
     readonly colors: HexColorRGB[];
+
+    /**
+     * The Coolors widget ID of the palette.
+     *
+     * @type {string}
+     * @readonly
+     */
     readonly coolorsID: string;
+
+    /**
+     * The name of the palette.
+     *
+     * @type {Name}
+     * @readonly
+     */
     readonly name: Name;
+
+    /**
+     * The sources of the palette.
+     *
+     * @type {URLSource[] | undefined}
+     * @readonly
+     */
     readonly sources: URLSource[] | undefined;
 }
 
+/**
+ * Markdown data for a {@link Palette}.
+ */
 interface PaletteMarkdown extends Markdown {
+    /**
+     * The frontmatter data of the document.
+     *
+     * @type {PaletteFrontmatter}
+     * @readonly
+     */
     readonly frontmatter: PaletteFrontmatter;
 }
 
+/**
+ * Markdown document for a {@link Palette}.
+ */
 export class PaletteDocument extends MarkdownDocument<Palette, PaletteMarkdown> {
-    static readonly #ids: Map<string, number> = new Map<string, number>();
+    /**
+     * Coolors widget IDs.
+     *
+     * @type {Map<string, number>}
+     * @private
+     */
+    static readonly #coolorsIDs: Map<string, number> = new Map<string, number>();
 
-    readonly #colors: Set<HexColorRGB> = new Set<HexColorRGB>();
+    /**
+     * The name of the palette.
+     *
+     * @type {Name}
+     * @private
+     */
     readonly #name: Name;
 
     /**
@@ -44,16 +107,16 @@ export class PaletteDocument extends MarkdownDocument<Palette, PaletteMarkdown> 
     public constructor(source: Palette) {
         super(source);
         this.#name = source.name;
-
-        source.colors.forEach((color: PaletteColor): void => {
-            this.#colors.add(color.hex);
-        });
     }
 
     /**
      * Converts the {@link PaletteDocument} to a string.
      *
+     * @see {@link MarkdownDocument.formatYAML}
+     *
      * @returns {string}
+     *
+     * @throws {PrimitiveTypeError} When a frontmatter string value is not a well-formed, single-line text string.
      *
      * @public
      * @override
@@ -62,10 +125,6 @@ export class PaletteDocument extends MarkdownDocument<Palette, PaletteMarkdown> 
         let markdown: string = '';
         markdown += this.#buildFrontmatterString();
         return markdown;
-    }
-
-    public addCategory(category: PaletteCategory): void {
-        this.markdown.frontmatter.categories.add(category);
     }
 
     /**
@@ -158,8 +217,17 @@ export class PaletteDocument extends MarkdownDocument<Palette, PaletteMarkdown> 
         }
     }
 
-    public get colors(): HexColorRGB[] {
-        return Array.from(this.#colors);
+    /**
+     * Adds a {@link PaletteCategory} to the {@link PaletteDocument}.
+     *
+     * @param {PaletteCategory} category
+     *
+     * @returns {void}
+     *
+     * @public
+     */
+    public addCategory(category: PaletteCategory): void {
+        this.markdown.frontmatter.categories.add(category);
     }
 
     /**
@@ -202,6 +270,15 @@ export class PaletteDocument extends MarkdownDocument<Palette, PaletteMarkdown> 
         };
     }
 
+    /**
+     * Builds a Coolors widget ID from a list of colors.
+     *
+     * @param {HexColorRGB[]} colors
+     *
+     * @returns {string}
+     *
+     * @private
+     */
     static #buildCoolorsId(colors: HexColorRGB[]): string {
         let id = 'palette-';
 
@@ -209,16 +286,20 @@ export class PaletteDocument extends MarkdownDocument<Palette, PaletteMarkdown> 
             id += color.substring(1).toLowerCase() + '-';
         });
 
-        const idCount: number = PaletteDocument.#ids.get(id) ?? 0;
+        const idCount: number = PaletteDocument.#coolorsIDs.get(id) ?? 0;
         id += idCount.toString();
-        PaletteDocument.#ids.set(id, idCount + 1);
+        PaletteDocument.#coolorsIDs.set(id, idCount + 1);
         return id;
     }
 
     /**
      * Builds the frontmatter string.
      *
+     * @see {@link MarkdownDocument.formatYAML}
+     *
      * @returns {string}
+     *
+     * @throws {PrimitiveTypeError} When a frontmatter string value is not a well-formed, single-line text string.
      *
      * @private
      */
