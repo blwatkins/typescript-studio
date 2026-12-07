@@ -22,7 +22,7 @@ import {
     paletteColorsBaseName,
     paletteColorsPath,
     paletteDirectory,
-    paletteDirectoryMap,
+    palettePathMap,
     palettesPath,
     processPath,
     buildDirectory,
@@ -91,7 +91,7 @@ async function main(): Promise<void> {
     makeDirectory(processPath, outputDirectory);
 
     for (const directory of paletteDirectory.subdirectories ?? []) {
-        populateDirectoryPathMap('', directory, paletteDirectoryMap);
+        populateDirectoryPathMap('', directory, palettePathMap);
     }
 
     for (const colorCategory of colorCollections) {

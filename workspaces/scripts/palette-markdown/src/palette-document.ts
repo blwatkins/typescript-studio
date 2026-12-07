@@ -8,7 +8,7 @@ import { HexColorRGB, TitleUtility, Name, Title, URLSource } from '@blwatkins/ba
 import { Palette, PaletteColor, PaletteUtility } from '@blwatkins/palette-schemas';
 import { PrimitiveTypeError } from '@blwatkins/utils';
 
-import { paletteDirectoryMap } from './directories';
+import { palettePathMap } from './directories';
 import { MarkdownDocument, Frontmatter, Markdown } from './markdown-document';
 
 export type PaletteCategory = 'all' | 'miscellaneous';
@@ -79,7 +79,7 @@ export class PaletteDocument extends MarkdownDocument<Palette, PaletteMarkdown> 
      * @override
      */
     protected override buildFilePath(directoryPath: string): string {
-        const paletteNameDir: string = paletteDirectoryMap.get(this.#name.toLowerCase().charAt(0)) ?? '';
+        const paletteNameDir: string = palettePathMap.get(this.#name.toLowerCase().charAt(0)) ?? '';
         const paletteDir: string = path.normalize(path.join(directoryPath, paletteNameDir));
         const filename: string = this.#name.toLowerCase().replace(' ', '-').replace(/[^A-Za-z0-9-]/g, '');
         return path.normalize(path.join(paletteDir, `p-${filename}.md`));
