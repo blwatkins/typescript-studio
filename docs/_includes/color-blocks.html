@@ -1,3 +1,4 @@
+{% if include.colors.size > 0 %}
 {% for color_hex in include.colors %}
 {% for color in site.palette_colors %}
 {%- if color_hex == color.hex -%}
@@ -6,3 +7,4 @@
 {%- endif -%}
 {% endfor %}
 {% endfor %}
+{% endif %}
