@@ -1,8 +1,9 @@
+{% if include.hex %}
 {%- if include.color_url -%}
 <a href="{{ include.color_url | relative_url }}">
 {%- endif -%}
 
-<div class="color-block" style="background: {{ include.hex }};">
+<div id="{{ include.hex | remove_first: '#' | downcase | append: '-color-block' }}" class="color-block" style="background: {{ include.hex }};">
     {%- if include.block == 'h3' -%}
     <h3 class="color-block {{ include.contrast }}">{{ include.text }}</h3>
     {%- else -%}
@@ -12,4 +13,5 @@
 
 {%- if include.color_url -%}
 </a>
+{%- endif -%}
 {%- endif -%}
