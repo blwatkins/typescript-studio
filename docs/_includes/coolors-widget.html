@@ -3,7 +3,7 @@
 {% assign coolors_colors = [] %}
 
 {% for color_hex in include.colors %}
-{% assign coolors_hex = color_hex | remove_first: '#' | downcase | prepend: '"' | append: '"'  %}
+{% assign coolors_hex = color_hex | slugify | prepend: '"' | append: '"'  %}
 {% assign temp = coolors_hex | split: ',' %}
 {% assign coolors_colors = coolors_colors | concat: temp %}
 {% endfor %}

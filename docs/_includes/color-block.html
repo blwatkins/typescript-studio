@@ -3,7 +3,7 @@
 <a href="{{ include.color_url | relative_url }}">
 {%- endif -%}
 
-<div id="{{ include.hex | remove_first: '#' | downcase | append: '-color-block' }}" class="color-block" style="background: {{ include.hex }};">
+<div id="{{ include.hex | slugify | append: '-color-block' }}" class="color-block" style="background: {{ include.hex }};">
     {%- if include.block == 'h3' -%}
     <h3 class="color-block {{ include.contrast }}">{{ include.text }}</h3>
     {%- else -%}
