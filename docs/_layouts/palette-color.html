@@ -7,27 +7,29 @@ layout: 'base'
     <h1 class="post-title p-name" itemprop="name headline">{{ page.title }}</h1>
 </header>
 
-<div class="color-block" style="background: {{ page.hex }};">
-    <h2 class="color-block {{ page.contrast }}">{{ page.title }}</h2>
-</div>
+{%- include color-block.html hex=page.hex contrast=page.contrast text=page.title -%}
 
 {% if page.palettes.size > 0 %}
 <hr/>
-
 <h2>Featured Palettes</h2>
-
+<!-- TODO - palette blocks includes -->
+<!-- TODO - palette block includes -->
+<!-- TODO - build coolors widgets with palette links -->
 <ul>
     {% for palette in site.palettes %}
-    {%- for palette_name in page.palettes -%}
+    {% for palette_name in page.palettes %}
     {%- if palette.name == palette_name -%}
     <li>
         <h3><a href="{{ palette.url | relative_url }}">{{ palette.name }}</a></h3>
     </li>
     {%- break -%}
     {%- endif -%}
-    {%- endfor -%}
+    {% endfor %}
     {% endfor %}
 </ul>
+<hr/>
 {% endif %}
 
 {{ content }}
+
+{%- include sources.html -%}
