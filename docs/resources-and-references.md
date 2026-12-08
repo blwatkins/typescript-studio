@@ -10,6 +10,17 @@ read_time: false
 
 ## Languages
 
+### HTML & CSS
+
+#### HTML
+
+- [MDN Web Docs - HTML: HyperText Markup Language](https://developer.mozilla.org/en-US/docs/Web/HTML)
+- [Mimo Coding Tutorials - How to Open a Link in a New Tab in HTML](https://mimo.org/tutorials/html/how-to-open-a-link-in-a-new-tab-in-html)
+
+#### CSS
+
+-[MDN Web Docs - CSS: Cascading Style Sheets](https://developer.mozilla.org/en-US/docs/Web/CSS)
+
 ### JavaScript
 
 - [MDN Web Docs - JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
