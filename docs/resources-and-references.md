@@ -3,7 +3,7 @@ title: 'Resources and References'
 description: 'Resources and references used to develop the projects in Brittni''s TypeScript Studio.'
 layout: 'custom-post'
 date: 2026-11-19
-modified_date: 2026-12-04
+modified_date: 2026-12-08
 toc: true
 read_time: false
 ---
@@ -91,6 +91,20 @@ read_time: false
 #### Dependabot
 
 - [GitHub Docs - Dependabot options reference](https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference)
+
+#### Pages
+
+- [Jekyll](https://jekyllrb.com)
+
+##### Liquid
+
+- [Jekyll - Liquid](https://jekyllrb.com/docs/liquid/)
+- [Jekyll - Liquid Filters](https://jekyllrb.com/docs/liquid/filters/)
+- [Liquid](https://shopify.github.io/liquid/)
+- [Liquid - append](https://shopify.github.io/liquid/filters/append/)
+- [Liquid - concat](https://shopify.github.io/liquid/filters/concat/)
+- [Liquid - join](https://shopify.github.io/liquid/filters/join/)
+- [Liquid - prepend](https://shopify.github.io/liquid/filters/prepend/)
 
 ### npm
 
