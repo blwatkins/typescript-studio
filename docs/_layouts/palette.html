@@ -15,14 +15,7 @@ layout: 'base'
 <hr/>
 <h2>Featured Colors</h2>
 <div>
-    {% for color_hex in page.colors %}
-    {% for color in site.palette_colors %}
-    {%- if color_hex == color.hex -%}
-    {%- include color-block.html hex=color_hex contrast=color.contrast text=color.title block='h3' color_url=color.url -%}
-    {%- break -%}
-    {%- endif -%}
-    {% endfor %}
-    {% endfor %}
+    {%- include color-blocks.html block='h3' colors=page.colors -%}
 </div>
 <hr/>
 {% endif %}
