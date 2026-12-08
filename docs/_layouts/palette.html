@@ -13,7 +13,7 @@ layout: 'base'
 {{ content }}
 
 {% if page.colors.size > 0 %}
-<div id="{{ page.name | slugify | append: '-colors' }}">
+<div id="{{ page.name | slugify | append: '-colors' }}" style="margin: 1em 0;">
 <h2>Featured Colors</h2>
 <div id="{{ page.name | slugify | append: '-color-blocks' }}">
     {%- include color-blocks.html block='h3' colors=page.colors -%}
@@ -21,4 +21,4 @@ layout: 'base'
 </div>
 {% endif %}
 
-{%- include sources.html -%}
+{%- include sources.html sources=page.sources -%}

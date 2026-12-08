@@ -1,1 +1,17 @@
-<!-- TODO - URL Sources -->
+{% if include.sources.size > 0 %}
+<div id="sources" style="margin: 1em 0;">
+    <h2>Sources</h2>
+    <ul>
+        {% for source in include.sources %}
+        {% assign page_url = page.url | absolute_url %}
+        {% if source.url != page_url %}
+        {% if source.title %}
+        <li><a href="{{ source.url }}" target="_blank" rel="noopener noreferrer">{{ source.title }}</a></li>
+        {% else %}
+        <li><a href="{{ source.url }}" target="_blank" rel="noopener noreferrer">{{ source.url }}</a></li>
+        {% endif %}
+        {% endif %}
+        {% endfor %}
+    </ul>
+</div>
+{% endif %}

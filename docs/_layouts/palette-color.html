@@ -7,10 +7,11 @@ layout: 'base'
     <h1 class="post-title p-name" itemprop="name headline">{{ page.title }}</h1>
 </header>
 
-{%- include color-block.html hex=page.hex contrast=page.contrast text=page.title -%}
+<div style="margin: 1em 0;">
+    {%- include color-block.html hex=page.hex contrast=page.contrast text=page.title -%}
+</div>
 
 {% if page.palettes.size > 0 %}
-<hr/>
 <h2>Featured Palettes</h2>
 <!-- TODO - palette blocks includes -->
 <!-- TODO - palette block includes -->
@@ -27,9 +28,8 @@ layout: 'base'
     {% endfor %}
     {% endfor %}
 </ul>
-<hr/>
 {% endif %}
 
 {{ content }}
 
-{%- include sources.html -%}
+{%- include sources.html sources=page.sources -%}
