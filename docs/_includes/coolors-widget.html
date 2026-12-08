@@ -1,1 +1,14 @@
-{%- include coolors-widget-script.html -%}
+{% if include.colors.size > 0 %}
+
+{% assign coolors_colors = [] %}
+
+{% for color_hex in include.colors %}
+{% assign coolors_hex = color_hex | remove_first: '#' | downcase | prepend: '"' | append: '"'  %}
+{% assign temp = coolors_hex | split: ',' %}
+{% assign coolors_colors = coolors_colors | concat: temp %}
+{% endfor %}
+
+<div id="{{ include.name | slugify | append: '-coolors-widget' }}" style="margin: 1em 0;">
+    <script data-id="{{ include.coolors_id }}">new CoolorsPaletteWidget("{{ include.coolors_id }}", [{{ coolors_colors | join: ',' }}],"{{ include.name }}"); </script>
+</div>
+{% endif %}

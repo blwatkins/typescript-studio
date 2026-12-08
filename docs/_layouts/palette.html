@@ -2,22 +2,23 @@
 layout: 'base'
 ---
 {%- include color-block-style.html -%}
+{%- include coolors-widget-script.html -%}
 
 <header id="post-header" class="post-header">
     <h1 class="post-title p-name" itemprop="name headline">{{ page.title }}</h1>
 </header>
 
-{%- include coolors-widget.html -%}
+{%- include coolors-widget.html coolors_id=page.coolors_id colors=page.colors name=page.name -%}
 
 {{ content }}
 
 {% if page.colors.size > 0 %}
-<hr/>
+<div id="{{ page.name | slugify | append: '-colors' }}">
 <h2>Featured Colors</h2>
-<div>
+<div id="{{ page.name | slugify | append: '-color-blocks' }}">
     {%- include color-blocks.html block='h3' colors=page.colors -%}
 </div>
-<hr/>
+</div>
 {% endif %}
 
 {%- include sources.html -%}
