@@ -1,10 +1,10 @@
 {% if include.colors.size > 0 %}
 {% for color_hex in include.colors %}
 {% for color in site.palette_colors %}
-{%- if color_hex == color.hex -%}
+{% if color_hex == color.hex %}
 {%- include color-block.html hex=color_hex contrast=color.contrast text=color.title block=include.block color_url=color.url -%}
-{%- break -%}
-{%- endif -%}
+{% break %}
+{% endif %}
 {% endfor %}
 {% endfor %}
 {% endif %}

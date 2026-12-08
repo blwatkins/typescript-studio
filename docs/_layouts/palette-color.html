@@ -1,35 +1,26 @@
 ---
 layout: 'base'
 ---
+{%- include general-style.html -%}
 {%- include color-block-style.html -%}
+{%- include coolors-widget-script.html -%}
 
 <header id="post-header" class="post-header">
     <h1 class="post-title p-name" itemprop="name headline">{{ page.title }}</h1>
 </header>
 
-<div style="margin: 1em 0;">
+<div class="section">
     {%- include color-block.html hex=page.hex contrast=page.contrast text=page.title -%}
 </div>
 
-{% if page.palettes.size > 0 %}
-<h2>Featured Palettes</h2>
-<!-- TODO - palette blocks includes -->
-<!-- TODO - palette block includes -->
-<!-- TODO - build coolors widgets with palette links -->
-<ul>
-    {% for palette in site.palettes %}
-    {% for palette_name in page.palettes %}
-    {%- if palette.name == palette_name -%}
-    <li>
-        <h3><a href="{{ palette.url | relative_url }}">{{ palette.name }}</a></h3>
-    </li>
-    {%- break -%}
-    {%- endif -%}
-    {% endfor %}
-    {% endfor %}
-</ul>
-{% endif %}
-
 {{ content }}
 
+{% if page.palettes.size > 0 %}
+<div class="section" id="{{ page.hex | slugify | append: '-palettes' }}">
+    <h2>Featured Palettes</h2>
+    {%- include palette-link-and-widgets.html palettes=page.palettes block='h3' -%}
+</div>
+{% endif %}
+
 {%- include sources.html sources=page.sources -%}
+{%- include back-to-top.html -%}

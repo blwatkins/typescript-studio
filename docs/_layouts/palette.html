@@ -1,6 +1,7 @@
 ---
 layout: 'base'
 ---
+{%- include general-style.html -%}
 {%- include color-block-style.html -%}
 {%- include coolors-widget-script.html -%}
 
@@ -13,7 +14,7 @@ layout: 'base'
 {{ content }}
 
 {% if page.colors.size > 0 %}
-<div id="{{ page.name | slugify | append: '-colors' }}" style="margin: 1em 0;">
+<div class="section" id="{{ page.name | slugify | append: '-colors' }}">
 <h2>Featured Colors</h2>
 <div id="{{ page.name | slugify | append: '-color-blocks' }}">
     {%- include color-blocks.html block='h3' colors=page.colors -%}
@@ -22,3 +23,4 @@ layout: 'base'
 {% endif %}
 
 {%- include sources.html sources=page.sources -%}
+{%- include back-to-top.html -%}
