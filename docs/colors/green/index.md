@@ -1,6 +1,6 @@
 ---
 title: 'Green Colors'
 description: 'Green colors in TypeScript Studio.'
-layout: 'colors-by-luminance'
+layout: 'category-colors'
 color_category: 'green'
 ---
