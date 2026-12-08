@@ -49,6 +49,7 @@ minima:
   nav_pages:
     - 'index.md'
     - 'colors/index.md'
+    - 'palettes/index.md'
 
 title: 'Brittni''s TypeScript Studio'
 description: 'A home for all of Brittni''s TypeScript projects.'

@@ -1,0 +1,27 @@
+---
+layout: 'base'
+---
+{%- include general-style.html -%}
+{%- include coolors-widget-script.html -%}
+
+<header id="post-header" class="post-header">
+    <h1 class="post-title p-name" itemprop="name headline">{{ page.title }}</h1>
+</header>
+
+{{ content }}
+
+<div class="section">
+    {% for palette in site.palettes %}
+    {% for category in palette.categories %}
+    {% if category == page.palette_category %}
+    <div class="section" id="{{ palette.name | slugify | append: '-link-and-widget' }}">
+        <h2><a href="{{ palette.url | relative_url }}">{{ palette.name }}</a></h2>
+        {%- include coolors-widget.html coolors_id=palette.coolors_id colors=palette.colors name=palette.name -%}
+    </div>
+    {% break %}
+    {% endif %}
+    {% endfor %}
+    {% endfor %}
+</div>
+
+{%- include back-to-top.html -%}
