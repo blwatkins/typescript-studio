@@ -8,8 +8,6 @@ import { HexColorUtility, UnsupportedTypeError, ValueRangeError, throwError } fr
 /**
  * Accepted key types for {@link PaletteColorMap}.
  * A {@link HexColorRGB} or a {@link PaletteColorSlug}.
- *
- * @type {string}
  */
 export type PaletteColorMapKey = string;
 

@@ -115,7 +115,7 @@ export class PaletteColorUtility {
      *
      * @returns {PaletteColorSlug}
      *
-     * @throws {PrimitiveTypeError} When `color` is a string that is not a well-formed {@link HexColorRGB}
+     * @throws {PrimitiveTypeError} When `color` is a string that is not a well-formed {@link HexColorRGB}.
      * @throws {SchemaTypeError} When `color` is not a string and not a well-formed {@link PaletteColor}.
      *
      * @public
