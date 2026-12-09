@@ -1,0 +1,77 @@
+/*
+ * Copyright (c) 2026 Brittni Watkins. All rights reserved.
+ */
+
+import { SchemaTypeError, StaticInstanceError, throwError } from '@blwatkins/utils';
+
+import { NameUtility, nameMaxLength } from '../name';
+
+import { Slug, invalidSlugCharacterGlobal, slugValidator } from './slug';
+
+const globalSpaces = /\s+/g;
+
+export class SlugUtility {
+    /**
+     * Private constructor.
+     *
+     * @throws {StaticInstanceError} When the class is instantiated.
+     * {@link SlugUtility} is a static class and cannot be instantiated.
+     *
+     * @private
+     */
+    private constructor() {
+        throw new StaticInstanceError('SlugUtility is a static class and cannot be instantiated.');
+    }
+
+    /**
+     * Is `input` a well-formed {@link Slug}?
+     *
+     * @see {@link slugValidator}
+     *
+     * @param {unknown} input
+     *
+     * @returns {input is Slug}
+     *
+     * @public
+     */
+    public static isSlug(input: unknown): input is Slug {
+        return slugValidator.Check(input);
+    }
+
+    /**
+     * Asserts that `input` is a well-formed {@link Slug}.
+     *
+     * @see {@link SlugUtility.isSlug}
+     *
+     * @param {unknown} input
+     * @param {string} [message]
+     *
+     * @returns {asserts input is Slug}
+     *
+     * @throws {SchemaTypeError} When `input` is not a well-formed {@link Slug}.
+     *
+     * @public
+     */
+    public static assertSlug(input: unknown, message?: string): asserts input is Slug {
+        if (!SlugUtility.isSlug(input)) {
+            throwError(SchemaTypeError, 'Expected input to be a well-formed Slug.', message);
+        }
+    }
+
+    /**
+     * Builds a {@link Slug} from `input`.
+     *
+     * @see {@link NameUtility.assertName}
+     *
+     * @param {string} input
+     *
+     * @throws {SchemaTypeError} When the input is not a well-formed single-line text string with less than {@link nameMaxLength} characters.
+     * @throws {SchemaTypeError} When the built slug is not a well-formed {@link Slug}.
+     */
+    public static buildSlug(input: string): Slug {
+        NameUtility.assertName(input, `Expected input to be a well-formed, single-line text string with less than ${nameMaxLength} characters.`);
+        const slug: Slug = input.toLowerCase().replaceAll(globalSpaces, '-').replaceAll(invalidSlugCharacterGlobal, '');
+        SlugUtility.assertSlug(slug);
+        return slug;
+    }
+}
