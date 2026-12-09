@@ -2,7 +2,7 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
-import { HexColorRGB, SlugUtility } from '@blwatkins/base-schemas';
+import { SlugUtility, HexColorRGB } from '@blwatkins/base-schemas';
 
 import {
     ArrayUtility,
@@ -110,15 +110,13 @@ export class PaletteColorUtility {
      *
      * @see {@link HexColorUtility.assertHexColorRGB}
      * @see {@link PaletteColorUtility.assertPaletteColor}
-     * @see {@link PaletteColorUtility.assertPaletteColorSlug}
      *
      * @param {HexColorRGB | PaletteColor} color
      *
      * @returns {PaletteColorSlug}
      *
-     * @throws {PrimitiveTypeError} When `color` is not a well-formed {@link HexColorRGB}.
-     * @throws {SchemaTypeError} When `color` is not a well-formed {@link PaletteColor}.
-     * @throws {SchemaTypeError} When the built slug is not a well-formed {@link PaletteColorSlug}.
+     * @throws {PrimitiveTypeError} When `color` is a string that is not a well-formed {@link HexColorRGB}
+     * @throws {SchemaTypeError} When `color` is not a string and not a well-formed {@link PaletteColor}.
      *
      * @public
      */
@@ -133,9 +131,7 @@ export class PaletteColorUtility {
             hexString = color.hex;
         }
 
-        const slug: PaletteColorSlug = SlugUtility.buildSlug(hexString);
-        PaletteColorUtility.assertPaletteColorSlug(slug);
-        return slug;
+        return SlugUtility.buildSlug(hexString);
     }
 
     /**

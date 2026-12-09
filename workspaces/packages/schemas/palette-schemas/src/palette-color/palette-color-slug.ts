@@ -20,6 +20,8 @@ Format.Set('palette-color-slug', (value): boolean => {
  * @remarks A well-formed {@link PaletteColorSlug} must fulfill the following requirements:
  * - Must be a well-formed {@link Slug}.
  * - Must be a well-formed {@link HexColorRGB} when prepended with a hash symbol (`#`).
+ *
+ * @see {@link slugSchema}
  */
 export const paletteColorSlugSchema = Type.Intersect([
     slugSchema,

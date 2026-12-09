@@ -106,7 +106,7 @@ export class PaletteColorMap extends Map<PaletteColorSlug, PaletteColor> {
     }
 
     /**
-     * Adds or replaces `color`, stored under its own `hex`.
+     * Adds or replaces `color`, stored under the slug of its `hex`.
      *
      * @see {@link PaletteColorUtility.assertPaletteColor}
      *
