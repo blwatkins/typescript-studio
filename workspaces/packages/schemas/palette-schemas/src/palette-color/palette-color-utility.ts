@@ -2,15 +2,20 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
+import { SlugUtility, HexColorRGB } from '@blwatkins/base-schemas';
+
 import {
     ArrayUtility,
     BooleanUtility,
+    HexColorUtility,
     SchemaTypeError,
     StaticInstanceError,
+    StringUtility,
     throwError
 } from '@blwatkins/utils';
 
 import { PaletteColor, paletteColorValidator } from './palette-color';
+import { PaletteColorSlug, paletteColorSlugValidator } from './palette-color-slug';
 
 /**
  * Static properties and methods for validating {@link PaletteColor} objects.
@@ -63,6 +68,70 @@ export class PaletteColorUtility {
         if (!PaletteColorUtility.isPaletteColor(input)) {
             throwError(SchemaTypeError, 'Expected input to be a well-formed PaletteColor.', message);
         }
+    }
+
+    /**
+     * Is `input` a well-formed {@link PaletteColorSlug}?
+     *
+     * @see {@link paletteColorSlugValidator}
+     *
+     * @param {unknown} input
+     *
+     * @returns {input is PaletteColorSlug}
+     *
+     * @public
+     */
+    public static isPaletteColorSlug(input: unknown): input is PaletteColorSlug {
+        return paletteColorSlugValidator.Check(input);
+    }
+
+    /**
+     * Asserts that `input` is a well-formed {@link PaletteColorSlug}.
+     *
+     * @see {@link PaletteColorUtility.isPaletteColorSlug}
+     *
+     * @param {unknown} input
+     * @param {string} [message]
+     *
+     * @returns {asserts input is PaletteColorSlug}
+     *
+     * @throws {SchemaTypeError} When `input` is not a well-formed {@link PaletteColorSlug}.
+     *
+     * @public
+     */
+    public static assertPaletteColorSlug(input: unknown, message?: string): asserts input is PaletteColorSlug {
+        if (!PaletteColorUtility.isPaletteColorSlug(input)) {
+            throwError(SchemaTypeError, 'Expected input to be a well-formed PaletteColorSlug.', message);
+        }
+    }
+
+    /**
+     * Builds the slug of `color`.
+     *
+     * @see {@link HexColorUtility.assertHexColorRGB}
+     * @see {@link PaletteColorUtility.assertPaletteColor}
+     *
+     * @param {HexColorRGB | PaletteColor} color
+     *
+     * @returns {PaletteColorSlug}
+     *
+     * @throws {PrimitiveTypeError} When `color` is a string that is not a well-formed {@link HexColorRGB}.
+     * @throws {SchemaTypeError} When `color` is not a string and not a well-formed {@link PaletteColor}.
+     *
+     * @public
+     */
+    public static buildSlug(color: HexColorRGB | PaletteColor): PaletteColorSlug {
+        let hexString: string;
+
+        if (StringUtility.isString(color)) {
+            HexColorUtility.assertHexColorRGB(color, 'color must be a well-formed HexColorRGB.');
+            hexString = color;
+        } else {
+            PaletteColorUtility.assertPaletteColor(color, 'color must be a well-formed PaletteColor.');
+            hexString = color.hex;
+        }
+
+        return SlugUtility.buildSlug(hexString);
     }
 
     /**
