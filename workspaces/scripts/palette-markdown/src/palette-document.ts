@@ -36,14 +36,6 @@ interface PaletteFrontmatter extends Frontmatter {
     readonly colors: HexColorRGB[];
 
     /**
-     * The Coolors widget ID of the palette.
-     *
-     * @type {string}
-     * @readonly
-     */
-    readonly coolorsID: string;
-
-    /**
      * The name of the palette.
      *
      * @type {Name}
@@ -77,14 +69,6 @@ interface PaletteMarkdown extends Markdown {
  * Markdown document for a {@link Palette}.
  */
 export class PaletteDocument extends MarkdownDocument<Palette, PaletteMarkdown> {
-    /**
-     * Coolors widget IDs.
-     *
-     * @type {Map<string, number>}
-     * @private
-     */
-    static readonly #coolorsIDs: Map<string, number> = new Map<string, number>();
-
     /**
      * The name of the palette.
      *
@@ -255,41 +239,16 @@ export class PaletteDocument extends MarkdownDocument<Palette, PaletteMarkdown> 
             return color.hex;
         });
 
-        const coolorsID: string = PaletteDocument.#buildCoolorsId(colors);
-
         TitleUtility.assertTitle(title);
 
         return {
             categories,
             colors,
-            coolorsID,
             description,
             name,
             sources,
             title
         };
-    }
-
-    /**
-     * Builds a Coolors widget ID from a list of colors.
-     *
-     * @param {HexColorRGB[]} colors
-     *
-     * @returns {string}
-     *
-     * @private
-     */
-    static #buildCoolorsId(colors: HexColorRGB[]): string {
-        let id = 'palette-';
-
-        colors.forEach((color: HexColorRGB): void => {
-            id += color.substring(1).toLowerCase() + '-';
-        });
-
-        const idCount: number = PaletteDocument.#coolorsIDs.get(id) ?? 0;
-        id += idCount.toString();
-        PaletteDocument.#coolorsIDs.set(id, idCount + 1);
-        return id;
     }
 
     /**
@@ -311,7 +270,6 @@ export class PaletteDocument extends MarkdownDocument<Palette, PaletteMarkdown> 
         frontmatter += "layout: 'palette'\n";
         frontmatter += PaletteDocument.buildArrayYAML(Array.from(data.categories).sort(), 'categories');
         frontmatter += PaletteDocument.buildArrayYAML(data.colors, 'colors');
-        frontmatter += `coolors_id: '${PaletteDocument.formatYAML(data.coolorsID)}'\n`;
         frontmatter += `name: '${PaletteDocument.formatYAML(data.name)}'\n`;
         frontmatter += PaletteDocument.buildURLSourcesYAML(data.sources);
         frontmatter += '---\n';
