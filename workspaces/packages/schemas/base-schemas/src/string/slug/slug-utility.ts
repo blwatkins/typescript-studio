@@ -4,7 +4,7 @@
 
 import { SchemaTypeError, StaticInstanceError, throwError } from '@blwatkins/utils';
 
-import { NameUtility, nameMaxLength } from '../name';
+import { NameUtility } from '../name';
 
 import { Slug, invalidSlugCharacter, slugValidator } from './slug';
 
@@ -18,6 +18,11 @@ const spacesGlobal = /\s+/g;
  */
 const invalidSlugCharacterGlobal: RegExp = new RegExp(invalidSlugCharacter, 'g');
 
+/**
+ * Static properties and methods for validating and building {@link Slug} strings.
+ *
+ * This class is static and cannot be instantiated.
+ */
 export class SlugUtility {
     /**
      * Private constructor.
@@ -70,18 +75,19 @@ export class SlugUtility {
      * Builds a {@link Slug} from `input`.
      *
      * @see {@link NameUtility.assertName}
+     * @see {@link SlugUtility.assertSlug}
      *
      * @param {string} input
      *
      * @returns {Slug}
      *
-     * @throws {SchemaTypeError} When the input is not a well-formed single-line text string with less than {@link nameMaxLength} characters.
+     * @throws {SchemaTypeError} When the input is not a well-formed Name.
      * @throws {SchemaTypeError} When the built slug is not a well-formed {@link Slug}.
      *
      * @public
      */
     public static buildSlug(input: string): Slug {
-        NameUtility.assertName(input, `Expected input to be a well-formed, single-line text string with less than ${nameMaxLength} characters.`);
+        NameUtility.assertName(input, `Expected input to be a well-formed Name.`);
         const slug: Slug = input.toLowerCase().normalize('NFD').replaceAll(spacesGlobal, '-').replaceAll(invalidSlugCharacterGlobal, '');
         SlugUtility.assertSlug(slug);
         return slug;

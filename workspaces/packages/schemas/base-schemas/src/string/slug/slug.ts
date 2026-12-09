@@ -22,7 +22,7 @@ Format.Set('slug', (value): boolean => {
  * TypeBox schema for a {@link Slug}.
  *
  * @remarks A well-formed {@link Slug} must fulfill the following requirements:
- * - Must be a valid Name.
+ * - Must be a wel-formed Name.
  * - Must only contain lowercase letters, numbers, and hyphens.
  *
  * @see {@link nameSchema}
