@@ -6,9 +6,17 @@ import { SchemaTypeError, StaticInstanceError, throwError } from '@blwatkins/uti
 
 import { NameUtility, nameMaxLength } from '../name';
 
-import { Slug, invalidSlugCharacterGlobal, slugValidator } from './slug';
+import { Slug, invalidSlugCharacter, slugValidator } from './slug';
 
-const globalSpaces = /\s+/g;
+/**
+ * Global regular expression for whitespace.
+ */
+const spacesGlobal = /\s+/g;
+
+/**
+ * Global regular expression for invalid slug characters.
+ */
+const invalidSlugCharacterGlobal: RegExp = new RegExp(invalidSlugCharacter, 'g');
 
 export class SlugUtility {
     /**
@@ -65,12 +73,14 @@ export class SlugUtility {
      *
      * @param {string} input
      *
+     * @returns {Slug}
+     *
      * @throws {SchemaTypeError} When the input is not a well-formed single-line text string with less than {@link nameMaxLength} characters.
      * @throws {SchemaTypeError} When the built slug is not a well-formed {@link Slug}.
      */
     public static buildSlug(input: string): Slug {
         NameUtility.assertName(input, `Expected input to be a well-formed, single-line text string with less than ${nameMaxLength} characters.`);
-        const slug: Slug = input.toLowerCase().replaceAll(globalSpaces, '-').replaceAll(invalidSlugCharacterGlobal, '');
+        const slug: Slug = input.toLowerCase().normalize('NFD').replaceAll(spacesGlobal, '-').replaceAll(invalidSlugCharacterGlobal, '');
         SlugUtility.assertSlug(slug);
         return slug;
     }

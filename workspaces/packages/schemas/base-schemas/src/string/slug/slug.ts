@@ -14,11 +14,6 @@ import { nameSchema } from '../name';
  */
 export const invalidSlugCharacter: RegExp = /[^a-z0-9-]/;
 
-/**
- * Global regular expression for invalid slug characters.
- */
-export const invalidSlugCharacterGlobal: RegExp = new RegExp(invalidSlugCharacter, 'g');
-
 Format.Set('slug', (value): boolean => {
     return !invalidSlugCharacter.test(value);
 });
