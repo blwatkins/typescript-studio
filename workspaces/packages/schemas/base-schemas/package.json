@@ -8,7 +8,9 @@
     "validate": "npm run lint && npx tsc --noEmit"
   },
   "dependencies": {
-    "@blwatkins/utils": "*",
+    "@blwatkins/utils": "*"
+  },
+  "peerDependencies": {
     "typebox": "^1.4.7"
   },
   "devDependencies": {
