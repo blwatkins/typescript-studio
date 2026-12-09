@@ -25,7 +25,7 @@ Format.Set('palette-color-slug', (value): boolean => {
  */
 export const paletteColorSlugSchema = Type.Intersect([
     slugSchema,
-    Type.String({format: 'palette-color-slug'})
+    Type.String({ format: 'palette-color-slug' })
 ]);
 
 /**

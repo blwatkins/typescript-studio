@@ -4,7 +4,15 @@
 
 import path from 'path';
 
-import { NameUtility, TitleUtility, HexColorRGB, Name, Title, URLSource } from '@blwatkins/base-schemas';
+import {
+    NameUtility,
+    TitleUtility,
+    HexColorRGB,
+    Name,
+    Title,
+    URLSource
+} from '@blwatkins/base-schemas';
+
 import { ChromaAdapter } from '@blwatkins/color-utils';
 import { PaletteColorUtility, PaletteColor } from '@blwatkins/palette-schemas';
 

@@ -238,7 +238,7 @@ export abstract class MarkdownDocument<SourceType, MarkdownType extends Markdown
      * @protected
      */
     protected static formatYAML(input: string): string {
-        StringUtility.assertSingleLineText(input,  'YAML input must be a well-formed, single-line text string.');
+        StringUtility.assertSingleLineText(input, 'YAML input must be a well-formed, single-line text string.');
         return input.replaceAll("'", "''");
     }
 

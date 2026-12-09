@@ -100,7 +100,7 @@ export class PaletteColorUtility {
      * @public
      */
     public static assertPaletteColorSlug(input: unknown, message?: string): asserts input is PaletteColorSlug {
-         if (!PaletteColorUtility.isPaletteColorSlug(input)) {
+        if (!PaletteColorUtility.isPaletteColorSlug(input)) {
             throwError(SchemaTypeError, 'Expected input to be a well-formed PaletteColorSlug.', message);
         }
     }
