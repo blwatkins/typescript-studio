@@ -3,7 +3,7 @@ title: 'Resources and References'
 description: 'Resources and references used to develop the projects in Brittni''s TypeScript Studio.'
 layout: 'custom-post'
 date: 2026-11-19
-modified_date: 2026-12-08
+modified_date: 2026-12-09
 toc: true
 read_time: false
 ---
