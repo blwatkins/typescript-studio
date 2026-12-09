@@ -2,7 +2,7 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
-import { NameUtility, HexColorRGB, Name } from '@blwatkins/base-schemas';
+import { NameUtility, SlugUtility, Slug } from '@blwatkins/base-schemas';
 
 import {
     blackPaletteColors,
@@ -12,7 +12,7 @@ import {
     purplePaletteColors
 } from '@blwatkins/palette-colors';
 
-import { Palette, PaletteColor } from '@blwatkins/palette-schemas';
+import { PaletteColorUtility, Palette, PaletteColor, PaletteColorSlug } from '@blwatkins/palette-schemas';
 import { p_brittni } from '@blwatkins/palettes';
 import { HexColorUtility, ObjectUtility } from '@blwatkins/utils';
 
@@ -68,8 +68,8 @@ const paletteCollections: PaletteCollection[] = [
     }
 ];
 
-const paletteColorDocuments: Map<HexColorRGB, PaletteColorDocument> = new Map<HexColorRGB, PaletteColorDocument>();
-const paletteDocuments: Map<Name, PaletteDocument> = new Map<Name, PaletteDocument>();
+const paletteColorDocuments: Map<PaletteColorSlug, PaletteColorDocument> = new Map<PaletteColorSlug, PaletteColorDocument>();
+const paletteDocuments: Map<Slug, PaletteDocument> = new Map<Slug, PaletteDocument>();
 
 /**
  * Main method.
@@ -98,13 +98,13 @@ async function main(): Promise<void> {
     for (const colorCategory of colorCollections) {
         for (const color of colorCategory.colors) {
             try {
-                const key: string = color.hex.toUpperCase();
+                const colorKey: PaletteColorSlug = PaletteColorUtility.buildSlug(color);
                 const document: PaletteColorDocument = new PaletteColorDocument({
                     color,
                     category: colorCategory.category
                 });
 
-                paletteColorDocuments.set(key, document);
+                paletteColorDocuments.set(colorKey, document);
             } catch {
                 if (ObjectUtility.isObject(color) && HexColorUtility.isHexColor(color.hex)) {
                     console.error(`Failed to build a ${colorCategory.category} palette color document for ${color.hex}.`);
@@ -120,20 +120,20 @@ async function main(): Promise<void> {
     for (const paletteCollection of paletteCollections) {
         for (const palette of paletteCollection.palettes) {
             try {
-                const key: string = palette.name.toLowerCase();
+                const paletteKey: Slug = SlugUtility.buildSlug(palette.name);
                 let document: PaletteDocument | undefined;
 
-                if (paletteDocuments.has(key)) {
-                    document = paletteDocuments.get(key);
+                if (paletteDocuments.has(paletteKey)) {
+                    document = paletteDocuments.get(paletteKey);
                 } else {
                     document = new PaletteDocument(palette);
-                    paletteDocuments.set(key, document);
+                    paletteDocuments.set(paletteKey, document);
                 }
 
                 document?.addCategory(paletteCollection.category);
 
                 for (const color of palette.colors) {
-                    const colorKey: string = color.hex.toUpperCase();
+                    const colorKey: PaletteColorSlug = PaletteColorUtility.buildSlug(color.hex);
 
                     if (paletteColorDocuments.has(colorKey)) {
                         const colorDocument: PaletteColorDocument | undefined = paletteColorDocuments.get(colorKey);

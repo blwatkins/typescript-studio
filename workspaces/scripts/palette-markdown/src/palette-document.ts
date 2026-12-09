@@ -4,8 +4,17 @@
 
 import path from 'path';
 
-import { HexColorRGB, TitleUtility, Name, Title, URLSource } from '@blwatkins/base-schemas';
-import { Palette, PaletteColor, PaletteUtility } from '@blwatkins/palette-schemas';
+import {
+    SlugUtility,
+    TitleUtility,
+    HexColorRGB,
+    Name,
+    Slug,
+    Title,
+    URLSource
+} from '@blwatkins/base-schemas';
+
+import { PaletteUtility, Palette, PaletteColor } from '@blwatkins/palette-schemas';
 
 import { palettePathMap } from './directories';
 import { MarkdownDocument, Frontmatter, Markdown } from './markdown-document';
@@ -122,10 +131,10 @@ export class PaletteDocument extends MarkdownDocument<Palette, PaletteMarkdown> 
      * @override
      */
     protected override buildFilePath(directoryPath: string): string {
-        const paletteNameDir: string = palettePathMap.get(this.#name.toLowerCase().charAt(0)) ?? '';
+        const paletteSlug: Slug = SlugUtility.buildSlug(this.#name);
+        const paletteNameDir: string = palettePathMap.get(paletteSlug.charAt(0)) ?? '';
         const paletteDir: string = path.join(directoryPath, paletteNameDir);
-        const filename: string = this.#name.toLowerCase().replaceAll(/\s+/g, '-').replaceAll(/[^A-Za-z0-9-]/g, '');
-        return path.join(paletteDir, `p-${filename}.md`);
+        return path.join(paletteDir, `p-${paletteSlug}.md`);
     }
 
     /**
