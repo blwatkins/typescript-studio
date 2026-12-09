@@ -81,7 +81,7 @@ export class SlugUtility {
      *
      * @returns {Slug}
      *
-     * @throws {SchemaTypeError} When `input` is not a well-formed Name.
+     * @throws {SchemaTypeError} When `input` is not a well-formed {@link Name}.
      * @throws {SchemaTypeError} When the built slug is not a well-formed {@link Slug}.
      *
      * @public
