@@ -77,6 +77,8 @@ export class SlugUtility {
      *
      * @throws {SchemaTypeError} When the input is not a well-formed single-line text string with less than {@link nameMaxLength} characters.
      * @throws {SchemaTypeError} When the built slug is not a well-formed {@link Slug}.
+     *
+     * @public
      */
     public static buildSlug(input: string): Slug {
         NameUtility.assertName(input, `Expected input to be a well-formed, single-line text string with less than ${nameMaxLength} characters.`);
