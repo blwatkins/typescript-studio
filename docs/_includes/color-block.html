@@ -1,17 +1,19 @@
-{% if include.hex %}
-{% if include.color_url %}
-<a href="{{ include.color_url | relative_url }}">
+{% if include.slug and include.hex and include.contrast and include.text %}
+{% if include.url %}
+<a href="{{ include.url | relative_url }}">
 {% endif %}
 
-    <div id="{{ include.hex | slugify | append: '-color-block' }}" class="color-block" style="background: {{ include.hex }};">
-        {% if include.block == 'h3' %}
-        <h3 class="color-block {{ include.contrast }}">{{ include.text }}</h3>
+    <div id="{{ include.slug | append: '-color-block' }}" class="color-block" style="background: {{ include.hex }};">
+        {% if include.block == 'h2' %}
+        <h2 class="color-block {{ include.contrast }}">{{ include.text | escape }}</h2>
+        {% elsif include.block == 'h3' %}
+        <h3 class="color-block {{ include.contrast }}">{{ include.text | escape }}</h3>
         {% else %}
-        <h2 class="color-block {{ include.contrast }}">{{ include.text }}</h2>
+        <p class="color-block {{ include.contrast }}">{{ include.text | escape }}</p>
         {% endif %}
     </div>
 
-{% if include.color_url %}
+{% if include.url %}
 </a>
 {% endif %}
 {% endif %}
