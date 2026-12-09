@@ -2,15 +2,18 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
+import {HexColorRGB, SlugUtility} from '@blwatkins/base-schemas';
+
 import {
     ArrayUtility,
-    BooleanUtility,
+    BooleanUtility, HexColorUtility,
     SchemaTypeError,
-    StaticInstanceError,
+    StaticInstanceError, StringUtility,
     throwError
 } from '@blwatkins/utils';
 
 import { PaletteColor, paletteColorValidator } from './palette-color';
+import {PaletteColorSlug, paletteColorSlugValidator} from "./palette-color-slug";
 
 /**
  * Static properties and methods for validating {@link PaletteColor} objects.
@@ -63,6 +66,48 @@ export class PaletteColorUtility {
         if (!PaletteColorUtility.isPaletteColor(input)) {
             throwError(SchemaTypeError, 'Expected input to be a well-formed PaletteColor.', message);
         }
+    }
+
+    public static isPaletteColorSlug(input: unknown): input is PaletteColorSlug {
+        return paletteColorSlugValidator.Check(input);
+    }
+
+    public static assertPaletteColorSlug(input: unknown, message?: string): asserts input is PaletteColorSlug {
+         if (!PaletteColorUtility.isPaletteColorSlug(input)) {
+            throwError(SchemaTypeError, 'Expected input to be a well-formed PaletteColorSlug.', message);
+        }
+    }
+
+    /**
+     * Builds the slug of `color`.
+     *
+     * @see {@link HexColorUtility.assertHexColorRGB}
+     * @see {@link PaletteColorUtility.assertPaletteColor}
+     *
+     * @param {HexColorRGB | PaletteColor} color
+     *
+     * @returns {PaletteColorSlug}
+     *
+     * @throws {PrimitiveTypeError} When `color` is not a well-formed {@link HexColorRGB}.
+     * @throws {SchemaTypeError} When `color` is not a well-formed {@link PaletteColor}.
+     * @throws {SchemaTypeError} When the built slug is not a well-formed {@link PaletteColorSlug}.
+     *
+     * @public
+     */
+    public static buildSlug(color: HexColorRGB | PaletteColor): PaletteColorSlug {
+        let hexString: string;
+
+        if (StringUtility.isString(color)) {
+            HexColorUtility.assertHexColorRGB(color, 'color must be a well-formed HexColorRGB.');
+            hexString = color;
+        } else {
+            PaletteColorUtility.assertPaletteColor(color, 'color must be a well-formed PaletteColor.');
+            hexString = color.hex;
+        }
+
+        const slug: PaletteColorSlug = SlugUtility.buildSlug(hexString);
+        PaletteColorUtility.assertPaletteColorSlug(slug);
+        return slug;
     }
 
     /**
