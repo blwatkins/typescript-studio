@@ -1,6 +1,7 @@
-{% if include.colors.size > 0 and include.slug and include.coolors_id and include.name %}
+{% if include.colors.size > 0 and include.slug and include.name %}
 {% assign coolors_colors = include.colors | join: ',' | remove: '#' | downcase | split: ',' %}
+{% assign coolors_id = include.slug | append: '-coolors-widget-script' %}
 <div id="{{ include.slug | append: '-coolors-widget' }}" class="section">
-    <script data-id="{{ include.coolors_id }}">new CoolorsPaletteWidget({{ include.coolors_id | jsonify }}, {{ coolors_colors | jsonify }}, {{ include.name | jsonify }}); </script>
+    <script data-id="{{ coolors_id }}">new CoolorsPaletteWidget({{ coolors_id | jsonify }}, {{ coolors_colors | jsonify }}, {{ include.name | jsonify }}); </script>
 </div>
 {% endif %}

@@ -6,9 +6,9 @@
         {% for source in include.sources %}
         {% if source.url and source.url != page_url %}
         {% if source.title %}
-        <li><a href="{{ source.url }}" target="_blank" rel="noopener noreferrer">{{ source.title }}</a></li>
+        <li><a href="{{ source.url }}" target="_blank" rel="noopener noreferrer">{{ source.title | escape }}</a></li>
         {% else %}
-        <li><a href="{{ source.url }}" target="_blank" rel="noopener noreferrer">{{ source.url }}</a></li>
+        <li><a href="{{ source.url }}" target="_blank" rel="noopener noreferrer">{{ source.url | escape }}</a></li>
         {% endif %}
         {% endif %}
         {% endfor %}

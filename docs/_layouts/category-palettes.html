@@ -14,7 +14,7 @@ layout: 'base'
     {% for palette in site.palettes %}
     {% for category in palette.categories %}
     {% if category == page.palette_category %}
-    {%- include palette-link-and-widget.html slug=palette.slug name=palette.name url=palette.url block='h2' coolors_id=palette.coolors_id colors=palette.colors -%}
+    {%- include palette-link-and-widget.html slug=palette.slug name=palette.name url=palette.url block='h2' colors=palette.colors -%}
     {% break %}
     {% endif %}
     {% endfor %}
