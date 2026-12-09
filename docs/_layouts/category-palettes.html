@@ -14,10 +14,7 @@ layout: 'base'
     {% for palette in site.palettes %}
     {% for category in palette.categories %}
     {% if category == page.palette_category %}
-    <div class="section" id="{{ palette.name | slugify | append: '-link-and-widget' }}">
-        <h2><a href="{{ palette.url | relative_url }}">{{ palette.name }}</a></h2>
-        {%- include coolors-widget.html coolors_id=palette.coolors_id colors=palette.colors name=palette.name -%}
-    </div>
+    {%- include palette-link-and-widget.html slug=palette.slug name=palette.name url=palette.url block='h2' coolors_id=palette.coolors_id colors=palette.colors -%}
     {% break %}
     {% endif %}
     {% endfor %}

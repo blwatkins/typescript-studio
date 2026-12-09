@@ -9,14 +9,14 @@ layout: 'base'
     <h1 class="post-title p-name" itemprop="name headline">{{ page.title }}</h1>
 </header>
 
-{%- include coolors-widget.html coolors_id=page.coolors_id colors=page.colors name=page.name -%}
+{%- include coolors-widget.html slug=page.slug coolors_id=page.coolors_id colors=page.colors name=page.name -%}
 
 {{ content }}
 
 {% if page.colors.size > 0 %}
-<div class="section" id="{{ page.name | slugify | append: '-colors' }}">
+<div class="section" id="{{ page.slug | append: '-colors' }}">
     <h2>Featured Colors</h2>
-    <div id="{{ page.name | slugify | append: '-color-blocks' }}">
+    <div id="{{ page.slug | append: '-color-blocks' }}">
         {%- include color-blocks.html block='h3' colors=page.colors -%}
     </div>
 </div>

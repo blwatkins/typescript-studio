@@ -13,7 +13,7 @@ layout: 'base'
 <div class="section">
     {% for color in site.palette_colors %}
     {% if color.color_category == page.color_category %}
-    {%- include color-block.html hex=color.hex contrast=color.contrast text=color.title color_url=color.url -%}
+    {%- include color-block.html slug=color.slug hex=color.hex contrast=color.contrast text=color.title url=color.url block='h2' -%}
     {% endif %}
     {% endfor %}
 </div>

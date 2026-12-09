@@ -10,13 +10,13 @@ layout: 'base'
 </header>
 
 <div class="section">
-    {%- include color-block.html hex=page.hex contrast=page.contrast text=page.title -%}
+    {%- include color-block.html slug=page.slug hex=page.hex contrast=page.contrast text=page.title -%}
 </div>
 
 {{ content }}
 
 {% if page.palettes.size > 0 %}
-<div class="section" id="{{ page.hex | slugify | append: '-palettes' }}">
+<div class="section" id="{{ page.slug | append: '-palettes' }}">
     <h2>Featured Palettes</h2>
     {%- include palette-link-and-widgets.html palettes=page.palettes block='h3' -%}
 </div>
