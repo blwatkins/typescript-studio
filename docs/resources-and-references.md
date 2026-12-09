@@ -114,6 +114,7 @@ read_time: false
 - [Liquid](https://shopify.github.io/liquid/)
 - [Liquid - append](https://shopify.github.io/liquid/filters/append/)
 - [Liquid - concat](https://shopify.github.io/liquid/filters/concat/)
+- [Liquid - escape](https://shopify.github.io/liquid/filters/escape/)
 - [Liquid - join](https://shopify.github.io/liquid/filters/join/)
 - [Liquid - prepend](https://shopify.github.io/liquid/filters/prepend/)
 
