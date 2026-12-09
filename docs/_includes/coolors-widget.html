@@ -1,13 +1,6 @@
 {% if include.colors.size > 0 %}
-{% assign coolors_colors = [] %}
-
-{% for color_hex in include.colors %}
-{% assign coolors_hex = color_hex | slugify | prepend: '"' | append: '"'  %}
-{% assign temp = coolors_hex | split: ',' %}
-{% assign coolors_colors = coolors_colors | concat: temp %}
-{% endfor %}
-
+{% assign coolors_colors = include.colors | join: ',' | remove: '#' | downcase | split: ',' %}
 <div id="{{ include.name | slugify | append: '-coolors-widget' }}" style="margin: 1em 0;">
-    <script data-id="{{ include.coolors_id }}">new CoolorsPaletteWidget("{{ include.coolors_id }}", [{{ coolors_colors | join: ',' }}],"{{ include.name }}"); </script>
+    <script data-id="{{ include.coolors_id }}">new CoolorsPaletteWidget({{ include.coolors_id | jsonify }}, {{ coolors_colors | jsonify }}, {{ include.name | jsonify }}); </script>
 </div>
 {% endif %}
