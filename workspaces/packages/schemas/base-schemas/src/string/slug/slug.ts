@@ -10,12 +10,12 @@ import { Compile } from 'typebox/compile';
 import { nameSchema } from '../name';
 
 /**
- * Regular expression for invalid slug characters.
+ * Regular expression for a well-formed slug.
  */
-export const invalidSlugCharacter: RegExp = /[^a-z0-9-]/;
+const slug: RegExp = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 Format.Set('slug', (value): boolean => {
-    return !invalidSlugCharacter.test(value);
+    return slug.test(value);
 });
 
 /**
@@ -24,6 +24,8 @@ Format.Set('slug', (value): boolean => {
  * @remarks A well-formed {@link Slug} must fulfill the following requirements:
  * - Must be a well-formed {@link Name}.
  * - Must only contain lowercase letters, numbers, and hyphens.
+ * - Must not start or end with a hyphen.
+ * - Must not contain consecutive hyphens.
  *
  * @see {@link nameSchema}
  */

@@ -6,17 +6,27 @@ import { SchemaTypeError, StaticInstanceError, throwError } from '@blwatkins/uti
 
 import { NameUtility } from '../name';
 
-import { Slug, invalidSlugCharacter, slugValidator } from './slug';
+import { Slug, slugValidator } from './slug';
 
 /**
  * Global regular expression for whitespace.
  */
-const spacesGlobal = /\s+/g;
+const spacesGlobal: RegExp = /\s+/g;
 
 /**
  * Global regular expression for invalid slug characters.
  */
-const invalidSlugCharacterGlobal: RegExp = new RegExp(invalidSlugCharacter, 'g');
+const invalidSlugCharacterGlobal: RegExp = /[^a-z0-9-]/g;
+
+/**
+ * Global regular expression for consecutive hyphens.
+ */
+const hyphensGlobal: RegExp = /-{2,}/g;
+
+/**
+ * Global regular expression for leading and trailing hyphens.
+ */
+const edgeHyphensGlobal: RegExp = /^-+|-+$/g;
 
 /**
  * Static properties and methods for validating and building {@link Slug} strings.
@@ -88,7 +98,12 @@ export class SlugUtility {
      */
     public static buildSlug(input: string): Slug {
         NameUtility.assertName(input);
-        const slug: Slug = input.toLowerCase().normalize('NFD').replaceAll(spacesGlobal, '-').replaceAll(invalidSlugCharacterGlobal, '');
+        const slug: Slug = input.toLowerCase()
+            .normalize('NFD')
+            .replaceAll(spacesGlobal, '-')
+            .replaceAll(invalidSlugCharacterGlobal, '')
+            .replaceAll(hyphensGlobal, '-')
+            .replaceAll(edgeHyphensGlobal, '');
         SlugUtility.assertSlug(slug);
         return slug;
     }
