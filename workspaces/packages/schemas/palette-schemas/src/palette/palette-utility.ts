@@ -5,6 +5,7 @@
 import { SchemaTypeError, StaticInstanceError, throwError } from '@blwatkins/utils';
 
 import { Palette, paletteValidator } from './palette';
+import { PaletteColorUtility, PaletteColor } from '../palette-color';
 
 /**
  * Static properties and methods for validating {@link Palette} objects.
@@ -27,6 +28,10 @@ export class PaletteUtility {
     /**
      * Is `input` a well-formed {@link Palette}?
      *
+     * @remarks A well-formed {@link Palette} must fulfill the following requirements:
+     * - Must fulfill all requirements of {@link paletteValidator}.
+     * - Must have unique color slugs.
+     *
      * @see {@link paletteValidator}
      *
      * @param {unknown} input
@@ -36,7 +41,12 @@ export class PaletteUtility {
      * @public
      */
     public static isPalette(input: unknown): input is Palette {
-        return paletteValidator.Check(input);
+        if (paletteValidator.Check(input)) {
+            const colorSlugs: Set<string> = new Set<string>(input.colors.map((color: PaletteColor): string => PaletteColorUtility.buildSlug(color)));
+            return colorSlugs.size === input.colors.length;
+        }
+
+        return false;
     }
 
     /**
