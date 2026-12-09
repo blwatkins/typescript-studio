@@ -81,13 +81,13 @@ export class SlugUtility {
      *
      * @returns {Slug}
      *
-     * @throws {SchemaTypeError} When the input is not a well-formed Name.
+     * @throws {SchemaTypeError} When `input` is not a well-formed Name.
      * @throws {SchemaTypeError} When the built slug is not a well-formed {@link Slug}.
      *
      * @public
      */
     public static buildSlug(input: string): Slug {
-        NameUtility.assertName(input, `Expected input to be a well-formed Name.`);
+        NameUtility.assertName(input);
         const slug: Slug = input.toLowerCase().normalize('NFD').replaceAll(spacesGlobal, '-').replaceAll(invalidSlugCharacterGlobal, '');
         SlugUtility.assertSlug(slug);
         return slug;
