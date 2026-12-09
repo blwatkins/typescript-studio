@@ -2,18 +2,20 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
-import {HexColorRGB, SlugUtility} from '@blwatkins/base-schemas';
+import { HexColorRGB, SlugUtility } from '@blwatkins/base-schemas';
 
 import {
     ArrayUtility,
-    BooleanUtility, HexColorUtility,
+    BooleanUtility,
+    HexColorUtility,
     SchemaTypeError,
-    StaticInstanceError, StringUtility,
+    StaticInstanceError,
+    StringUtility,
     throwError
 } from '@blwatkins/utils';
 
 import { PaletteColor, paletteColorValidator } from './palette-color';
-import {PaletteColorSlug, paletteColorSlugValidator} from "./palette-color-slug";
+import { PaletteColorSlug, paletteColorSlugValidator } from './palette-color-slug';
 
 /**
  * Static properties and methods for validating {@link PaletteColor} objects.
@@ -68,10 +70,35 @@ export class PaletteColorUtility {
         }
     }
 
+    /**
+     * Is `input` a well-formed {@link PaletteColorSlug}?
+     *
+     * @see {@link paletteColorSlugValidator}
+     *
+     * @param {unknown} input
+     *
+     * @returns {input is PaletteColorSlug}
+     *
+     * @public
+     */
     public static isPaletteColorSlug(input: unknown): input is PaletteColorSlug {
         return paletteColorSlugValidator.Check(input);
     }
 
+    /**
+     * Asserts that `input` is a well-formed {@link PaletteColorSlug}.
+     *
+     * @see {@link PaletteColorUtility.isPaletteColorSlug}
+     *
+     * @param {unknown} input
+     * @param {string} [message]
+     *
+     * @returns {asserts input is PaletteColorSlug}
+     *
+     * @throws {SchemaTypeError} When `input` is not a well-formed {@link PaletteColorSlug}.
+     *
+     * @public
+     */
     public static assertPaletteColorSlug(input: unknown, message?: string): asserts input is PaletteColorSlug {
          if (!PaletteColorUtility.isPaletteColorSlug(input)) {
             throwError(SchemaTypeError, 'Expected input to be a well-formed PaletteColorSlug.', message);
@@ -83,6 +110,7 @@ export class PaletteColorUtility {
      *
      * @see {@link HexColorUtility.assertHexColorRGB}
      * @see {@link PaletteColorUtility.assertPaletteColor}
+     * @see {@link PaletteColorUtility.assertPaletteColorSlug}
      *
      * @param {HexColorRGB | PaletteColor} color
      *
