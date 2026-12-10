@@ -122,7 +122,7 @@ function buildPaletteDocuments(): void {
                     document = paletteDocuments.get(paletteKey);
 
                     if (document?.paletteName !== palette.name) {
-                        console.error(`Failed to build a ${paletteCollection.category} palette color document for ${palette.name}. PaletteDocument already exists under a different name.`);
+                        console.error(`Failed to build a ${paletteCollection.category} palette document for ${palette.name}. PaletteDocument already exists under a different name.`);
                         document = undefined;
                         process.exitCode = 1;
                     }
@@ -131,14 +131,16 @@ function buildPaletteDocuments(): void {
                     paletteDocuments.set(paletteKey, document);
                 }
 
-                document?.addCategory(paletteCollection.category);
+                if (document) {
+                    document.addCategory(paletteCollection.category);
 
-                for (const color of palette.colors) {
-                    const colorKey: PaletteColorSlug = PaletteColorUtility.buildSlug(color.hex);
+                    for (const color of palette.colors) {
+                        const colorKey: PaletteColorSlug = PaletteColorUtility.buildSlug(color.hex);
 
-                    if (paletteColorDocuments.has(colorKey)) {
-                        const colorDocument: PaletteColorDocument | undefined = paletteColorDocuments.get(colorKey);
-                        colorDocument?.addPalette(palette.name);
+                        if (paletteColorDocuments.has(colorKey)) {
+                            const colorDocument: PaletteColorDocument | undefined = paletteColorDocuments.get(colorKey);
+                            colorDocument?.addPalette(palette.name);
+                        }
                     }
                 }
             } catch {

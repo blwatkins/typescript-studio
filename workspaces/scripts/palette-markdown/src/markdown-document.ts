@@ -185,6 +185,7 @@ export abstract class MarkdownDocument<SourceType, MarkdownType extends Markdown
                     yaml += `  - '${MarkdownDocument.formatYAML(element)}'\n`;
                 } catch {
                     console.error(`YAML formatting failed for element of ${name} array.`);
+                    process.exitCode = 1;
                 }
             }
 
@@ -209,7 +210,7 @@ export abstract class MarkdownDocument<SourceType, MarkdownType extends Markdown
 
             for (const source of sources) {
                 try {
-                    URLSourceUtility.assertURLSource(source, 'Every element of sources must be well-formed URLSource.');
+                    URLSourceUtility.assertURLSource(source, 'Every element of sources must be a well-formed URLSource.');
 
                     if (source.title) {
                         yaml += `  - title: '${MarkdownDocument.formatYAML(source.title)}'\n`;
@@ -219,6 +220,7 @@ export abstract class MarkdownDocument<SourceType, MarkdownType extends Markdown
                     }
                 } catch {
                     console.error('YAML formatting failed for element of sources array.');
+                    process.exitCode = 1;
                 }
             }
 
