@@ -4,6 +4,7 @@
 
 import { PaletteMap } from '@blwatkins/palette-models';
 import { Palette } from '@blwatkins/palette-schemas';
+import { ValueRangeError, throwError } from '@blwatkins/utils';
 
 /**
  * Map of all {@link Palette} objects.
@@ -26,5 +27,9 @@ export const allPalettes: PaletteMap = new PaletteMap();
  * @throws {SchemaTypeError} When `palette` is not a well-formed {@link Palette}.
  */
 export function registerPalette(palette: Palette): void {
-    allPalettes.add(palette);
+    const success: boolean = allPalettes.add(palette);
+
+    if (!success) {
+        throwError(ValueRangeError, `Failed to register Palette: ${palette.name}. Palette already exists in all palettes map.`);
+    }
 }

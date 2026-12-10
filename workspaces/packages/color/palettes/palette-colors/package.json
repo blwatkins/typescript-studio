@@ -9,7 +9,8 @@
   },
   "dependencies": {
     "@blwatkins/palette-models": "*",
-    "@blwatkins/palette-schemas": "*"
+    "@blwatkins/palette-schemas": "*",
+    "@blwatkins/utils": "*"
   },
   "devDependencies": {
     "@blwatkins/eslint-config": "*",

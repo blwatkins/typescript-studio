@@ -4,6 +4,7 @@
 
 import { PaletteColorMap } from '@blwatkins/palette-models';
 import { PaletteColor } from '@blwatkins/palette-schemas';
+import { ValueRangeError, throwError } from '@blwatkins/utils';
 
 /**
  * Map of all {@link PaletteColor} objects.
@@ -26,6 +27,11 @@ export const allPaletteColors: PaletteColorMap = new PaletteColorMap();
  * @throws {SchemaTypeError} When `color` is not a well-formed {@link PaletteColor}.
  */
 export function registerPaletteColor(color: PaletteColor): void {
-    allPaletteColors.add(color);
+    const success: boolean = allPaletteColors.add(color);
+
+    if (!success) {
+        throwError(ValueRangeError, `Failed to register PaletteColor: ${color.hex}. PaletteColor already exists in all colors map.`);
+    }
+
     // TODO - Add to color names cache
 }
