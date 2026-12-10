@@ -2,7 +2,7 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
-import { SlugUtility, HexColorRGB } from '@blwatkins/base-schemas';
+import { NameUtility, SlugUtility, HexColorRGB } from '@blwatkins/base-schemas';
 
 import {
     ArrayUtility,
@@ -38,6 +38,10 @@ export class PaletteColorUtility {
     /**
      * Is `input` a well-formed {@link PaletteColor}?
      *
+     * @remarks A well-formed {@link PaletteColor} must fulfill the following requirements:
+     * - Must satisfy {@link paletteColorSchema}.
+     * - Must have a well-formed {@link Name}, if provided.
+     *
      * @see {@link paletteColorValidator}
      *
      * @param {unknown} input
@@ -47,7 +51,15 @@ export class PaletteColorUtility {
      * @public
      */
     public static isPaletteColor(input: unknown): input is PaletteColor {
-        return paletteColorValidator.Check(input);
+        if (paletteColorValidator.Check(input)) {
+            if (input.name !== undefined) {
+                return NameUtility.isName(input.name);
+            }
+
+            return true;
+        }
+
+        return false;
     }
 
     /**
