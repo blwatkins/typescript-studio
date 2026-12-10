@@ -39,7 +39,7 @@ export class PaletteMap extends SlugMap<Slug, Palette> {
      *
      * @throws {SchemaTypeError} When `input` is not a well-formed {@link Name} or a well-formed {@link Slug}.
      *
-     * @private
+     * @protected
      * @override
      */
     protected override buildKey(input: string): Slug {

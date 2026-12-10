@@ -168,7 +168,6 @@ export abstract class SlugMap<SlugType extends Slug, ValueType> extends Map<Slug
      * @throws {ValueRangeError} When the keys built from `input` and `value` do not match.
      *
      * @public
-     * @override
      */
     public setIfAbsent(input: string, value: ValueType): boolean {
         if (this.has(input)) {
