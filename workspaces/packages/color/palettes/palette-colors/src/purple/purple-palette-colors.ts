@@ -2,7 +2,7 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
-import { PaletteColorMap } from '@blwatkins/color-utils';
+import { PaletteColorMap } from '@blwatkins/palette-models';
 import { PaletteColor } from '@blwatkins/palette-schemas';
 
 import { registerPaletteColor } from '../all-palette-colors';
