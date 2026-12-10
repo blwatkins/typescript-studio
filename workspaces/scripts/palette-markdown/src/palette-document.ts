@@ -216,6 +216,17 @@ export class PaletteDocument extends MarkdownDocument<Palette, PaletteMarkdown> 
     }
 
     /**
+     * Gets the name of the palette.
+     *
+     * @returns {Name}
+     *
+     * @public
+     */
+    public get paletteName(): Name {
+        return this.#name;
+    }
+
+    /**
      * Adds a {@link PaletteCategory} to the {@link PaletteDocument}.
      *
      * @param {PaletteCategory} category
