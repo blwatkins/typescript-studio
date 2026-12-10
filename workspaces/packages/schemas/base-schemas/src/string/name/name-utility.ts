@@ -4,8 +4,6 @@
 
 import { SchemaTypeError, StaticInstanceError, throwError } from '@blwatkins/utils';
 
-import { SlugUtility } from '../slug';
-
 import { Name, nameValidator } from './name';
 
 /**
@@ -29,12 +27,7 @@ export class NameUtility {
     /**
      * Is `input` a well-formed {@link Name}?
      *
-     * @remarks A well-formed {@link Name} must fulfill the following requirements:
-     * - Must satisfy {@link nameValidator}.
-     * - Must convert to a well-formed {@link Slug}.
-     *
      * @see {@link nameValidator}
-     * @see {@link SlugUtility.buildSlug}
      *
      * @param {unknown} input
      *
@@ -43,16 +36,7 @@ export class NameUtility {
      * @public
      */
     public static isName(input: unknown): input is Name {
-        if (nameValidator.Check(input)) {
-            try {
-                SlugUtility.buildSlug(input);
-                return true;
-            } catch {
-                return false;
-            }
-        }
-
-        return false;
+        return nameValidator.Check(input);
     }
 
     /**
