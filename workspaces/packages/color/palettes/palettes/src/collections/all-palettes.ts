@@ -25,11 +25,12 @@ export const allPalettes: PaletteMap = new PaletteMap();
  * @returns {void}
  *
  * @throws {SchemaTypeError} When `palette` is not a well-formed {@link Palette}.
+ * @throws {ValueRangeError} When `palette` already exists in {@link allPalettes}.
  */
 export function registerPalette(palette: Palette): void {
     const success: boolean = allPalettes.add(palette);
 
     if (!success) {
-        throwError(ValueRangeError, `Failed to register Palette: ${palette.name}. Palette already exists in all palettes map.`);
+        throwError(ValueRangeError, `palette already exists in allPalettes: ${palette.name}.`);
     }
 }
