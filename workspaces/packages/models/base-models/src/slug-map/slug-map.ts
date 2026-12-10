@@ -26,26 +26,37 @@ export abstract class SlugMap<SlugType extends Slug, ValueType> extends Map<Slug
     /**
      * Builds a key from `input`.
      *
-     * @param {string | ValueType} input
+     * @param {string} input
      *
      * @returns {SlugType}
      *
      * @protected
      */
-    protected abstract buildKey(input: string | ValueType): SlugType;
+    protected abstract buildKey(input: string): SlugType;
 
     /**
-     * Asserts that `input` is a well-formed {@link ValueType}.
+     * Builds a key from `value`.
      *
-     * @param {unknown} input
+     * @param {string} value
      *
-     * @returns {asserts input is ValueType}
-     *
-     * @throws {Error} When `input` is not a well-formed {@link ValueType}.
+     * @returns {SlugType}
      *
      * @protected
      */
-    protected abstract assertValueType(input: unknown): asserts input is ValueType;
+    protected abstract buildValueKey(value: ValueType): SlugType;
+
+    /**
+     * Asserts that `value` is a well-formed {@link ValueType}.
+     *
+     * @param {unknown} value
+     *
+     * @returns {asserts value is ValueType}
+     *
+     * @throws {Error} When `value` is not a well-formed {@link ValueType}.
+     *
+     * @protected
+     */
+    protected abstract assertValue(value: unknown): asserts value is ValueType;
 
     /**
      * Deletes the value associated with the key built from `input`, if it exists.
@@ -104,30 +115,35 @@ export abstract class SlugMap<SlugType extends Slug, ValueType> extends Map<Slug
     /**
      * Sets the value associated with the key built from `input`.
      *
-     * @see {@link SlugMap.assertValueType}
+     * @see {@link SlugMap.isAcceptedInput}
+     * @see {@link SlugMap.assertValue}
+     * @see {@link SlugMap.buildKey}
+     * @see {@link SlugMap.buildValueKey}
      *
      * @param {string} input
      * @param {ValueType} value
      *
      * @returns {this}
      *
+     * @throws {UnsupportedTypeError} When `input` is not an accepted input.
      * @throws {Error} When `value` is not a well-formed {@link ValueType}.
+     * @throws {ValueRangeError} When the keys built from `input` and `value` do not match.
      *
      * @public
      * @override
      */
     public override set(input: string, value: ValueType): this {
         if (!this.isAcceptedInput(input)) {
-            throwError(UnsupportedTypeError, 'input must be well-formed.');
+            throwError(UnsupportedTypeError, 'input must be an accepted input.');
         }
 
-        this.assertValueType(value);
+        this.assertValue(value);
 
         const key: SlugType = this.buildKey(input);
-        const valueKey: SlugType = this.buildKey(value);
+        const valueKey: SlugType = this.buildValueKey(value);
 
         if (key !== valueKey) {
-            throwError(ValueRangeError, 'Keys built from input and value must match.');
+            throwError(ValueRangeError, 'input and value must build matching keys.');
         }
 
         return super.set(key, value);
