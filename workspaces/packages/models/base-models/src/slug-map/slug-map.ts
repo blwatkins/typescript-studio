@@ -1,0 +1,155 @@
+/*
+ * Copyright (c) 2026 Brittni Watkins. All rights reserved.
+ */
+
+import { Slug } from '@blwatkins/base-schemas';
+import { UnsupportedTypeError, ValueRangeError, throwError } from '@blwatkins/utils';
+
+/**
+ * A map of {@link Slug} strings to {@link ValueType} values.
+ *
+ * @template SlugType
+ * @template ValueType
+ */
+export abstract class SlugMap<SlugType extends Slug, ValueType> extends Map<SlugType, ValueType> {
+    /**
+     * Asserts that `value` is a well-formed {@link ValueType}.
+     *
+     * @param {unknown} value
+     *
+     * @returns {asserts value is ValueType}
+     *
+     * @throws {Error} When `value` is not a well-formed {@link ValueType}.
+     *
+     * @protected
+     */
+    protected abstract assertValue(value: unknown): asserts value is ValueType;
+
+    /**
+     * Builds a key from `input`.
+     *
+     * @remarks Never throws for an input that {@link SlugMap.isAcceptedInput} accepts.
+     *
+     * @param {string} input
+     *
+     * @returns {SlugType}
+     *
+     * @protected
+     */
+    protected abstract buildKey(input: string): SlugType;
+
+    /**
+     * Builds a key from `value`.
+     *
+     * @param {ValueType} value
+     *
+     * @returns {SlugType}
+     *
+     * @protected
+     */
+    protected abstract buildValueKey(value: ValueType): SlugType;
+
+    /**
+     * Is `input` an accepted input for {@link SlugMap}?
+     *
+     * @remarks Returns `true` only when {@link SlugMap.buildKey} can build a key from `input`.
+     *
+     * @param {unknown} input
+     *
+     * @returns {input is string}
+     *
+     * @protected
+     */
+    protected abstract isAcceptedInput(input: unknown): input is string;
+
+    /**
+     * Deletes the value associated with the key built from `input`, if it exists.
+     *
+     * @param {string} input
+     *
+     * @returns {boolean}
+     *
+     * @public
+     * @override
+     */
+    public override delete(input: string): boolean {
+        if (!this.isAcceptedInput(input)) {
+            return false;
+        }
+
+        return super.delete(this.buildKey(input));
+    }
+
+    /**
+     * Gets the value associated with the key built from `input`, if it exists.
+     *
+     * @param {string} input
+     *
+     * @returns {ValueType | undefined}
+     *
+     * @public
+     * @override
+     */
+    public override get(input: string): ValueType | undefined {
+        if (!this.isAcceptedInput(input)) {
+            return undefined;
+        }
+
+        return super.get(this.buildKey(input));
+    }
+
+    /**
+     * Is there a value associated with the key built from `input`?
+     *
+     * @param {string} input
+     *
+     * @returns {boolean}
+     *
+     * @public
+     * @override
+     */
+    public override has(input: string): boolean {
+        if (!this.isAcceptedInput(input)) {
+            return false;
+        }
+
+        return super.has(this.buildKey(input));
+    }
+
+    /**
+     * Sets the value associated with the key built from `input`.
+     *
+     * @see {@link SlugMap.isAcceptedInput}
+     * @see {@link SlugMap.assertValue}
+     * @see {@link SlugMap.buildKey}
+     * @see {@link SlugMap.buildValueKey}
+     *
+     * @param {string} input
+     * @param {ValueType} value
+     *
+     * @returns {this}
+     *
+     * @throws {UnsupportedTypeError} When `input` is not an accepted input.
+     * @throws {Error} When `value` is not a well-formed {@link ValueType}.
+     * @throws {ValueRangeError} When the keys built from `input` and `value` do not match.
+     *
+     * @public
+     * @override
+     */
+    public override set(input: string, value: ValueType): this {
+        if (!this.isAcceptedInput(input)) {
+            throwError(UnsupportedTypeError, 'input must be an accepted input.');
+        }
+
+        this.assertValue(value);
+
+        const key: SlugType = this.buildKey(input);
+        const valueKey: SlugType = this.buildValueKey(value);
+
+        if (key !== valueKey) {
+            throwError(ValueRangeError, 'input and value must build matching keys.');
+        }
+
+        return super.set(key, value);
+    }
+}
