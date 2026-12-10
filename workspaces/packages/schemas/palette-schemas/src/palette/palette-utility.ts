@@ -33,9 +33,10 @@ export class PaletteUtility {
      * @remarks A well-formed {@link Palette} must fulfill the following requirements:
      * - Must satisfy {@link paletteSchema}.
      * - Must have a name that can be converted to a well-formed {@link Slug}.
-     * - Must not contain two colors with the same hex color, compared case-insensitively.
+     * - Must only contain well-formed {@link PaletteColor} objects with unique hex colors.
      *
      * @see {@link paletteValidator}
+     * @see {@link PaletteColorUtility.assertPaletteColor}
      * @see {@link PaletteColorUtility.buildSlug}
      * @see {@link SlugUtility.buildSlug}
      *
@@ -47,9 +48,12 @@ export class PaletteUtility {
      */
     public static isPalette(input: unknown): input is Palette {
         if (paletteValidator.Check(input)) {
-            const colorSlugs: Set<PaletteColorSlug> = new Set<PaletteColorSlug>(input.colors.map((color: PaletteColor): PaletteColorSlug => PaletteColorUtility.buildSlug(color.hex)));
-
             try {
+                const colorSlugs: Set<PaletteColorSlug> = new Set<PaletteColorSlug>(input.colors.map((color: PaletteColor): PaletteColorSlug => {
+                    PaletteColorUtility.assertPaletteColor(color);
+                    return PaletteColorUtility.buildSlug(color.hex)
+                }));
+
                 SlugUtility.buildSlug(input.name);
                 return colorSlugs.size === input.colors.length;
             } catch {
