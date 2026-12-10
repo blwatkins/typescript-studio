@@ -5,4 +5,3 @@
 export * from './chroma';
 export * from './color-names';
 export * from './palette-color-map';
-export * from './palette-map';
