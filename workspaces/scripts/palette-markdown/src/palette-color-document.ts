@@ -313,7 +313,7 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource, P
 
         const description: string = `${title}, a ${category} color in TypeScript Studio.`;
 
-        TitleUtility.assertTitle(title, 'Title must be a well-formed Title.');
+        TitleUtility.assertTitle(title, 'title must be a well-formed Title.');
 
         return {
             contrast,

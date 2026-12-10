@@ -264,7 +264,7 @@ export class PaletteDocument extends MarkdownDocument<Palette, PaletteMarkdown> 
             return color.hex;
         });
 
-        TitleUtility.assertTitle(title);
+        TitleUtility.assertTitle(title, 'title must be a well-formed Title.');
 
         return {
             categories,
