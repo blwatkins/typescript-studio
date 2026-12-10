@@ -13,18 +13,22 @@ import { UnsupportedTypeError, ValueRangeError, throwError } from '@blwatkins/ut
  */
 export abstract class SlugMap<SlugType extends Slug, ValueType> extends Map<SlugType, ValueType> {
     /**
-     * Is `input` an accepted input for {@link SlugMap}?
+     * Asserts that `value` is a well-formed {@link ValueType}.
      *
-     * @param {unknown} input
+     * @param {unknown} value
      *
-     * @returns {input is string}
+     * @returns {asserts value is ValueType}
+     *
+     * @throws {Error} When `value` is not a well-formed {@link ValueType}.
      *
      * @protected
      */
-    protected abstract isAcceptedInput(input: unknown): input is string;
+    protected abstract assertValue(value: unknown): asserts value is ValueType;
 
     /**
      * Builds a key from `input`.
+     *
+     * @remarks Never throws for an input that {@link SlugMap.isAcceptedInput} accepts.
      *
      * @param {string} input
      *
@@ -37,7 +41,7 @@ export abstract class SlugMap<SlugType extends Slug, ValueType> extends Map<Slug
     /**
      * Builds a key from `value`.
      *
-     * @param {string} value
+     * @param {ValueType} value
      *
      * @returns {SlugType}
      *
@@ -46,17 +50,17 @@ export abstract class SlugMap<SlugType extends Slug, ValueType> extends Map<Slug
     protected abstract buildValueKey(value: ValueType): SlugType;
 
     /**
-     * Asserts that `value` is a well-formed {@link ValueType}.
+     * Is `input` an accepted input for {@link SlugMap}?
      *
-     * @param {unknown} value
+     * @remarks Returns `true` only when {@link SlugMap.buildKey} can build a key from `input`.
      *
-     * @returns {asserts value is ValueType}
+     * @param {unknown} input
      *
-     * @throws {Error} When `value` is not a well-formed {@link ValueType}.
+     * @returns {input is string}
      *
      * @protected
      */
-    protected abstract assertValue(value: unknown): asserts value is ValueType;
+    protected abstract isAcceptedInput(input: unknown): input is string;
 
     /**
      * Deletes the value associated with the key built from `input`, if it exists.
