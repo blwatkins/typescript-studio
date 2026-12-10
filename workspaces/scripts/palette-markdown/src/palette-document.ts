@@ -123,9 +123,13 @@ export class PaletteDocument extends MarkdownDocument<Palette, PaletteMarkdown> 
     /**
      * Builds the file path of the {@link PaletteDocument}.
      *
+     * @see {@link SlugUtility.buildSlug}
+     *
      * @param {string} directoryPath
      *
      * @returns {string}
+     *
+     * @throws {SchemaTypeError} When the slug built from the palette name is not a well-formed {@link Slug}.
      *
      * @protected
      * @override
