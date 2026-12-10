@@ -2,7 +2,7 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
-import { NameUtility } from '@blwatkins/base-schemas';
+import { SlugUtility } from '@blwatkins/base-schemas';
 import { SchemaTypeError, StaticInstanceError, throwError } from '@blwatkins/utils';
 
 import { PaletteColorUtility, PaletteColor, PaletteColorSlug } from '../palette-color';
@@ -32,12 +32,12 @@ export class PaletteUtility {
      *
      * @remarks A well-formed {@link Palette} must fulfill the following requirements:
      * - Must satisfy {@link paletteSchema}.
-     * - Must have a well-formed {@link Name}.
+     * - Must have a name that can be converted to a well-formed {@link Slug}.
      * - Must not contain two colors with the same hex color, compared case-insensitively.
      *
      * @see {@link paletteValidator}
-     * @see {@link NameUtility.isName}
      * @see {@link PaletteColorUtility.buildSlug}
+     * @see {@link SlugUtility.buildSlug}
      *
      * @param {unknown} input
      *
@@ -46,9 +46,15 @@ export class PaletteUtility {
      * @public
      */
     public static isPalette(input: unknown): input is Palette {
-        if (paletteValidator.Check(input) && NameUtility.isName(input.name)) {
+        if (paletteValidator.Check(input)) {
             const colorSlugs: Set<PaletteColorSlug> = new Set<PaletteColorSlug>(input.colors.map((color: PaletteColor): PaletteColorSlug => PaletteColorUtility.buildSlug(color.hex)));
-            return colorSlugs.size === input.colors.length;
+
+            try {
+                SlugUtility.buildSlug(input.name);
+                return colorSlugs.size === input.colors.length;
+            } catch {
+                return false;
+            }
         }
 
         return false;
