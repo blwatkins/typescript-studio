@@ -9,7 +9,9 @@
   },
   "dependencies": {
     "@blwatkins/base-schemas": "*",
-    "@blwatkins/utils": "*",
+    "@blwatkins/utils": "*"
+  },
+  "peerDependencies": {
     "typebox": "^1.4.7"
   },
   "devDependencies": {

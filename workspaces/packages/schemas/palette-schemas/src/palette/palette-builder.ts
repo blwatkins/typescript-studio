@@ -5,7 +5,7 @@
 import { NameUtility, URLSourceUtility, Name, URLSource } from '@blwatkins/base-schemas';
 import { ArrayUtility, BooleanUtility } from '@blwatkins/utils';
 
-import { PaletteColor, PaletteColorUtility } from '../palette-color';
+import { PaletteColorUtility, PaletteColor } from '../palette-color';
 
 import { Palette } from './palette';
 import { PaletteUtility } from './palette-utility';

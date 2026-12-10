@@ -4,10 +4,17 @@
 
 import path from 'path';
 
-import { NameUtility, HexColorRGB, Name } from '@blwatkins/base-schemas';
+import {
+    NameUtility,
+    TitleUtility,
+    HexColorRGB,
+    Name,
+    Title,
+    URLSource
+} from '@blwatkins/base-schemas';
+
 import { ChromaAdapter } from '@blwatkins/color-utils';
 import { PaletteColorUtility, PaletteColor } from '@blwatkins/palette-schemas';
-import { PrimitiveTypeError } from '@blwatkins/utils';
 
 import { MarkdownDocument, Frontmatter, Markdown } from './markdown-document';
 
@@ -23,8 +30,6 @@ type ColorContrastCategory = 'black-text' | 'white-text';
 
 /**
  * Frontmatter data for a {@link PaletteColorDocument}.
- *
- * @see {@link Frontmatter}
  */
 interface PaletteColorFrontmatter extends Frontmatter {
     /**
@@ -60,18 +65,24 @@ interface PaletteColorFrontmatter extends Frontmatter {
     readonly name: Name;
 
     /**
-     * The palettes that use this color.
+     * The palettes that use the color.
      *
      * @type {Set<Name>}
      * @readonly
      */
     readonly palettes: Set<Name>;
+
+    /**
+     * The sources of the color.
+     *
+     * @type {URLSource[] | undefined}
+     * @readonly
+     */
+    readonly sources: URLSource[] | undefined;
 }
 
 /**
  * Markdown data for a {@link PaletteColor}.
- *
- * @see {@link Markdown}
  */
 interface PaletteColorMarkdown extends Markdown {
     /**
@@ -106,14 +117,13 @@ export interface PaletteColorSource {
 
 /**
  * Markdown document for a {@link PaletteColor}.
- *
- * @see {@link MarkdownDocument}
  */
 export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource, PaletteColorMarkdown> {
     /**
      * The color category of the document.
      *
      * @type {ColorCategory}
+     * @readonly
      * @private
      */
     readonly #category: ColorCategory;
@@ -122,6 +132,7 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource, P
      * The hex color of the document.
      *
      * @type {HexColorRGB}
+     * @readonly
      * @private
      */
     readonly #hex: HexColorRGB;
@@ -145,6 +156,8 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource, P
 
     /**
      * Converts the {@link PaletteColorDocument} to a string.
+     *
+     * @see {@link MarkdownDocument.formatYAML}
      *
      * @returns {string}
      *
@@ -171,8 +184,8 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource, P
      */
     protected override buildFilePath(directoryPath: string): string {
         const categoryDir: string = path.join(directoryPath, this.#category);
-        const filenameHex: string = this.#hex.substring(1).toLowerCase();
-        return path.join(categoryDir, `pc-${filenameHex}.md`);
+        const filenameSlug: string = PaletteColorUtility.buildSlug(this.#hex);
+        return path.join(categoryDir, `pc-${filenameSlug}.md`);
     }
 
     /**
@@ -180,6 +193,8 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource, P
      *
      * @remarks This method is called during the construction of the {@link PaletteColorDocument}.
      * Never access instance properties during this method.
+     *
+     * @see {@link PaletteColorUtility.assertPaletteColor}
      *
      * @param {PaletteColorSource} source
      *
@@ -201,9 +216,6 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource, P
     /**
      * Saves the {@link PaletteColorDocument} to a file.
      *
-     * @see {@link MarkdownDocument.save}
-     * @see {@link PaletteColorDocument.toString}
-     *
      * @param {string} directoryPath
      *
      * @returns {Promise<void>}
@@ -215,10 +227,10 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource, P
         try {
             await super.save(directoryPath);
         } catch (error: unknown) {
-            if (error instanceof PrimitiveTypeError) {
+            if (error instanceof Error) {
                 console.error(`${error.name} - File save failed: ${error.message}`);
             } else {
-                console.error(`Unknown Error - File save failed.`);
+                console.error('Unknown Error - File save failed.');
             }
 
             process.exitCode = 1;
@@ -227,9 +239,6 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource, P
 
     /**
      * Saves the {@link PaletteColorDocument} to a file synchronously.
-     *
-     * @see {@link MarkdownDocument.saveSync}
-     * @see {@link PaletteColorDocument.toString}
      *
      * @param {string} directoryPath
      *
@@ -242,7 +251,7 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource, P
         try {
             super.saveSync(directoryPath);
         } catch (error: unknown) {
-            if (error instanceof PrimitiveTypeError) {
+            if (error instanceof Error) {
                 console.error(`${error.name} - File save failed: ${error.message}`);
             } else {
                 console.error('Unknown Error - File save failed.');
@@ -271,7 +280,7 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource, P
     }
 
     /**
-     * Builds the data for Markdown frontmatter from a {@link PaletteColor}.
+     * Builds the data for {@link PaletteColorFrontmatter} from a {@link PaletteColor}.
      *
      * @see {@link PaletteColorUtility.assertPaletteColor}
      *
@@ -289,8 +298,9 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource, P
         const contrast: ColorContrastCategory = PaletteColorDocument.#getContrastCategory(color);
         const hex: HexColorRGB = color.hex;
         const luminance: number = Number.parseFloat(ChromaAdapter.luminance(color).toFixed(10));
+        const sources: URLSource[] | undefined = color.sources;
         let name: string;
-        let title: string;
+        let title: Title;
 
         if (color.name) {
             name = color.name;
@@ -303,6 +313,8 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource, P
 
         const description: string = `${title}, a ${category} color in TypeScript Studio.`;
 
+        TitleUtility.assertTitle(title, 'title must be a well-formed Title.');
+
         return {
             contrast,
             description,
@@ -310,7 +322,8 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource, P
             luminance,
             name,
             title,
-            palettes: new Set<Name>()
+            palettes: new Set<Name>(),
+            sources
         };
     }
 
@@ -320,8 +333,6 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource, P
      * @param {PaletteColor} color
      *
      * @returns {ColorContrastCategory}
-     *
-     * @throws {UnsupportedTypeError} When the type of `color` is not supported by {@link ChromaAdapter}.
      *
      * @private
      */
@@ -358,6 +369,8 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource, P
         frontmatter += `hex: '${PaletteColorDocument.formatYAML(data.hex)}'\n`;
         frontmatter += `luminance: ${data.luminance}\n`;
         frontmatter += `name: '${PaletteColorDocument.formatYAML(data.name)}'\n`;
+        frontmatter += PaletteColorDocument.buildArrayYAML(Array.from(data.palettes).sort(), 'palettes');
+        frontmatter += PaletteColorDocument.buildURLSourcesYAML(data.sources);
         frontmatter += '---\n';
         return frontmatter;
     }

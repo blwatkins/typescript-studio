@@ -2,12 +2,7 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
-import path from 'path';
-
-import { existsSync, mkdirSync } from 'fs';
-import { fileURLToPath } from 'url';
-
-import { HexColorRGB } from '@blwatkins/base-schemas';
+import { NameUtility, SlugUtility, Slug } from '@blwatkins/base-schemas';
 
 import {
     blackPaletteColors,
@@ -17,23 +12,32 @@ import {
     purplePaletteColors
 } from '@blwatkins/palette-colors';
 
-import { PaletteColor } from '@blwatkins/palette-schemas';
-import { HexColorUtility, ObjectUtility, StringUtility } from '@blwatkins/utils';
+import { PaletteColorUtility, Palette, PaletteColor, PaletteColorSlug } from '@blwatkins/palette-schemas';
+import { p_brittni } from '@blwatkins/palettes';
+import { HexColorUtility, ObjectUtility } from '@blwatkins/utils';
+
+import {
+    Directory,
+    buildDirectory,
+    makeDirectory,
+    populateDirectoryPathMap,
+    outputBaseName,
+    packagePath,
+    paletteColorsBaseName,
+    paletteColorsPath,
+    paletteDirectory,
+    palettePathMap,
+    palettesPath
+} from './directories';
 
 import { PaletteColorDocument, ColorCategory } from './palette-color-document';
+import { PaletteDocument, PaletteCategory } from './palette-document';
 
 interface ColorCollection { readonly category: ColorCategory; readonly colors: PaletteColor[]; }
 
-const __dirname: string = path.dirname(fileURLToPath(import.meta.url));
-const outputDir: string = path.normalize(path.join(__dirname, '../_dist'));
-const paletteColorsDir: string = path.join(outputDir, '_palette_colors');
+interface PaletteCollection { readonly category: PaletteCategory; readonly palettes: Palette[]; }
 
-const requiredDirectories: string[] = [
-    outputDir,
-    paletteColorsDir
-];
-
-const colorCategories: ColorCollection[] = [
+const colorCollections: ColorCollection[] = [
     {
         category: 'black',
         colors: Array.from(blackPaletteColors.values())
@@ -56,96 +60,138 @@ const colorCategories: ColorCollection[] = [
     }
 ];
 
-const paletteColorDocuments: { hex: HexColorRGB; document: PaletteColorDocument; }[] = [];
+// TODO - Get palettes from collection maps
+const paletteCollections: PaletteCollection[] = [
+    {
+        category: 'miscellaneous',
+        palettes: [p_brittni]
+    }
+];
+
+const paletteColorDocuments: Map<PaletteColorSlug, PaletteColorDocument> = new Map<PaletteColorSlug, PaletteColorDocument>();
+const paletteDocuments: Map<Slug, PaletteDocument> = new Map<Slug, PaletteDocument>();
 
 /**
- * Builds the directory at `directoryPath`.
- *
- * @see {@link StringUtility.assertSingleLineText}
- *
- * @param {string} directoryPath
+ * Builds {@link PaletteColorDocument} objects and populates {@link paletteColorDocuments}.
  *
  * @returns {void}
- *
- * @throws {PrimitiveTypeError} When `directoryPath` is not a well-formed, single-line text string.
  */
-function buildDirectory(directoryPath: string): void {
-    StringUtility.assertSingleLineText(directoryPath);
-    if (!existsSync(directoryPath)) {
-        console.debug(`CREATING DIRECTORY: ${directoryPath}`);
-        mkdirSync(directoryPath);
+function buildPaletteColorDocuments(): void {
+    for (const colorCollection of colorCollections) {
+        for (const color of colorCollection.colors) {
+            try {
+                const colorKey: PaletteColorSlug = PaletteColorUtility.buildSlug(color.hex);
+
+                if (paletteColorDocuments.has(colorKey)) {
+                    console.error(`Failed to build a ${colorCollection.category} palette color document for ${color.hex}. PaletteColorDocument already exists.`);
+                    process.exitCode = 1;
+                } else {
+                    const document: PaletteColorDocument = new PaletteColorDocument({
+                        color,
+                        category: colorCollection.category
+                    });
+
+                    paletteColorDocuments.set(colorKey, document);
+                }
+            } catch {
+                if (ObjectUtility.isObject(color) && HexColorUtility.isHexColor(color.hex)) {
+                    console.error(`Failed to build a ${colorCollection.category} palette color document for ${color.hex}.`);
+                } else {
+                    console.error(`Failed to build a ${colorCollection.category} palette color document.`);
+                }
+
+                process.exitCode = 1;
+            }
+        }
     }
 }
 
 /**
- * Builds `directories` in `parentPath`.
- *
- * @see {@link buildDirectory}
- *
- * @param {string[]} directories
- * @param {string} parentPath
+ * Builds {@link PaletteDocument} objects and populates {@link paletteDocuments}.
  *
  * @returns {void}
- *
- * @throws {PrimitiveTypeError} When a directory path is not a well-formed, single-line text string.
  */
-function buildDirectories(directories: string[], parentPath: string): void {
-    for (const directory of directories) {
-        buildDirectory(path.join(parentPath, directory));
+function buildPaletteDocuments(): void {
+    for (const paletteCollection of paletteCollections) {
+        for (const palette of paletteCollection.palettes) {
+            try {
+                const paletteKey: Slug = SlugUtility.buildSlug(palette.name);
+                let document: PaletteDocument | undefined;
+
+                if (paletteDocuments.has(paletteKey)) {
+                    document = paletteDocuments.get(paletteKey);
+
+                    if (document?.paletteName !== palette.name) {
+                        console.error(`Failed to build a ${paletteCollection.category} palette document for ${palette.name}. PaletteDocument already exists under a different name.`);
+                        document = undefined;
+                        process.exitCode = 1;
+                    }
+                } else {
+                    document = new PaletteDocument(palette);
+                    paletteDocuments.set(paletteKey, document);
+                }
+
+                if (document) {
+                    document.addCategory(paletteCollection.category);
+
+                    for (const color of palette.colors) {
+                        const colorKey: PaletteColorSlug = PaletteColorUtility.buildSlug(color.hex);
+
+                        if (paletteColorDocuments.has(colorKey)) {
+                            const colorDocument: PaletteColorDocument | undefined = paletteColorDocuments.get(colorKey);
+                            colorDocument?.addPalette(palette.name);
+                        }
+                    }
+                }
+            } catch {
+                if (ObjectUtility.isObject(palette) && NameUtility.isName(palette.name)) {
+                    console.error(`Failed to build a ${paletteCollection.category} palette document for ${palette.name}.`);
+                } else {
+                    console.error(`Failed to build a ${paletteCollection.category} palette document.`);
+                }
+
+                process.exitCode = 1;
+            }
+        }
     }
 }
 
 /**
  * Main method.
  *
- * @see {@link buildDirectory}
- * @see {@link buildDirectories}
- * @see {@link PaletteColorDocument.constructor}
- * @see {@link PaletteColorDocument.save}
+ * @see {@link makeDirectory}
  *
  * @returns {Promise<void>}
  *
- * @throws {PrimitiveTypeError} When a directory path is not a well-formed, single-line text string.
+ * @throws {PrimitiveTypeError} When {@link packagePath} is not a well-formed, single-line text string.
  */
 async function main(): Promise<void> {
     console.debug('SCRIPT START');
 
-    requiredDirectories.forEach((directory: string): void => {
-        buildDirectory(directory);
+    const colorCategoryDirectories: Directory[] = colorCollections.map((colorCollection: ColorCollection): Directory => {
+        return buildDirectory(colorCollection.category);
     });
 
-    buildDirectories(
-        colorCategories.map((paletteColor: ColorCollection): ColorCategory => paletteColor.category),
-        paletteColorsDir
-    );
+    const paletteColorsDirectory: Directory = buildDirectory(paletteColorsBaseName, colorCategoryDirectories);
+    const outputDirectory: Directory = buildDirectory(outputBaseName, [paletteColorsDirectory, paletteDirectory]);
+    makeDirectory(packagePath, outputDirectory);
 
-    colorCategories.forEach((colorCategory: ColorCollection): void => {
-        colorCategory.colors.forEach((color: PaletteColor): void => {
-            try {
-                const document: PaletteColorDocument = new PaletteColorDocument({
-                    color,
-                    category: colorCategory.category
-                });
-                paletteColorDocuments.push({ hex: color.hex, document });
-            } catch {
-                if (ObjectUtility.isObject(color) && HexColorUtility.isHexColor(color.hex)) {
-                    console.error(`Failed to build a ${colorCategory.category} palette color document for ${color.hex}.`);
-                } else {
-                    console.error(`Failed to build a ${colorCategory.category} palette color document.`);
-                }
+    for (const directory of paletteDirectory.subdirectories ?? []) {
+        populateDirectoryPathMap('', directory, palettePathMap);
+    }
 
-                process.exitCode = 1;
-            }
-        });
-    });
-
-    // TODO - process each palette collection; if palette not in map, add it; if palette in map, add collection
+    buildPaletteColorDocuments();
+    buildPaletteDocuments();
 
     const documentPromises: Promise<void>[] = [];
 
-    paletteColorDocuments.forEach(({ document }: { document: PaletteColorDocument; }): void => {
-        documentPromises.push(document.save(paletteColorsDir));
-    });
+    for (const document of paletteDocuments.values()) {
+        documentPromises.push(document.save(palettesPath));
+    }
+
+    for (const document of paletteColorDocuments.values()) {
+        documentPromises.push(document.save(paletteColorsPath));
+    }
 
     await Promise.all(documentPromises);
 }

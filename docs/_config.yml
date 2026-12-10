@@ -48,6 +48,7 @@ minima:
       url: 'https://ko-fi.com/brittniwatkins'
   nav_pages:
     - 'index.md'
+    - 'palettes/index.md'
     - 'colors/index.md'
 
 title: 'Brittni''s TypeScript Studio'

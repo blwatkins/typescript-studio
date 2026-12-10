@@ -4,6 +4,8 @@
 
 import { SchemaTypeError, StaticInstanceError, throwError } from '@blwatkins/utils';
 
+import { PaletteColorUtility, PaletteColor, PaletteColorSlug } from '../palette-color';
+
 import { Palette, paletteValidator } from './palette';
 
 /**
@@ -27,7 +29,12 @@ export class PaletteUtility {
     /**
      * Is `input` a well-formed {@link Palette}?
      *
+     * @remarks A well-formed {@link Palette} must fulfill the following requirements:
+     * - Must satisfy {@link paletteSchema}.
+     * - Must not contain two colors with the same hex color, compared case-insensitively.
+     *
      * @see {@link paletteValidator}
+     * @see {@link PaletteColorUtility.buildSlug}
      *
      * @param {unknown} input
      *
@@ -36,7 +43,12 @@ export class PaletteUtility {
      * @public
      */
     public static isPalette(input: unknown): input is Palette {
-        return paletteValidator.Check(input);
+        if (paletteValidator.Check(input)) {
+            const colorSlugs: Set<PaletteColorSlug> = new Set<PaletteColorSlug>(input.colors.map((color: PaletteColor): PaletteColorSlug => PaletteColorUtility.buildSlug(color.hex)));
+            return colorSlugs.size === input.colors.length;
+        }
+
+        return false;
     }
 
     /**

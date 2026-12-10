@@ -5,7 +5,10 @@
 import { writeFileSync } from 'fs';
 import { writeFile } from 'fs/promises';
 
-import { StringUtility } from '@blwatkins/utils';
+import { URLSourceUtility, Title, URLSource } from '@blwatkins/base-schemas';
+import { ArrayUtility, StringUtility } from '@blwatkins/utils';
+
+import { LogSettings } from './log-settings';
 
 /**
  * Markdown document frontmatter data.
@@ -14,10 +17,10 @@ export interface Frontmatter {
     /**
      * The title of the document.
      *
-     * @type {string}
+     * @type {Title}
      * @readonly
      */
-    readonly title: string;
+    readonly title: Title;
 
     /**
      * The description of the document.
@@ -59,8 +62,6 @@ export abstract class MarkdownDocument<SourceType, MarkdownType extends Markdown
 
     /**
      * Protected constructor.
-     *
-     * @see {@link MarkdownDocument.buildMarkdown}
      *
      * @param {SourceType} source
      *
@@ -108,7 +109,6 @@ export abstract class MarkdownDocument<SourceType, MarkdownType extends Markdown
      * Saves the {@link MarkdownDocument} to a file.
      *
      * @see {@link StringUtility.assertSingleLineText}
-     * @see {@link MarkdownDocument.toString}
      *
      * @param {string} directoryPath
      *
@@ -122,12 +122,13 @@ export abstract class MarkdownDocument<SourceType, MarkdownType extends Markdown
         const filePath: string = this.buildFilePath(directoryPath);
         StringUtility.assertSingleLineText(filePath, 'File path must be a well-formed, single-line text string.');
         const markdown: string = this.toString();
+        const logPath: string = LogSettings.getLogPath(filePath);
 
         try {
             await writeFile(filePath, markdown);
-            console.debug(`Saved markdown document to ${filePath}.`);
+            console.debug(`Saved markdown document to ${logPath}.`);
         } catch {
-            console.error(`Failed to save markdown document to ${filePath}.`);
+            console.error(`Failed to save markdown document to ${logPath}.`);
             process.exitCode = 1;
         }
     }
@@ -136,7 +137,6 @@ export abstract class MarkdownDocument<SourceType, MarkdownType extends Markdown
      * Saves the {@link MarkdownDocument} to a file synchronously.
      *
      * @see {@link StringUtility.assertSingleLineText}
-     * @see {@link MarkdownDocument.toString}
      *
      * @param {string} directoryPath
      *
@@ -150,14 +150,84 @@ export abstract class MarkdownDocument<SourceType, MarkdownType extends Markdown
         const filePath: string = this.buildFilePath(directoryPath);
         StringUtility.assertSingleLineText(filePath, 'File path must be a well-formed, single-line text string.');
         const markdown: string = this.toString();
+        const logPath: string = LogSettings.getLogPath(filePath);
 
         try {
             writeFileSync(filePath, markdown);
-            console.debug(`Saved markdown document to ${filePath}.`);
+            console.debug(`Saved markdown document to ${logPath}.`);
         } catch {
-            console.error(`Failed to save markdown document to ${filePath}.`);
+            console.error(`Failed to save markdown document to ${logPath}.`);
             process.exitCode = 1;
         }
+    }
+
+    /**
+     * Builds YAML for an array of strings.
+     *
+     * @see {@link StringUtility.assertSingleLineLowercaseText}
+     *
+     * @param {string[]} elements
+     * @param {string} name
+     *
+     * @returns {string}
+     *
+     * @throws {PrimitiveTypeError} When `name` is not a well-formed, single-line, lowercase text string.
+     *
+     * @protected
+     */
+    protected static buildArrayYAML(elements: string[], name: string): string {
+        if (ArrayUtility.isDenseArray(elements) && ArrayUtility.hasMinLength(elements, 1)) {
+            StringUtility.assertSingleLineLowercaseText(name, 'name must be a well-formed, single-line, lowercase text string.');
+            let yaml: string = `${name}:\n`;
+
+            for (const element of elements) {
+                try {
+                    yaml += `  - '${MarkdownDocument.formatYAML(element)}'\n`;
+                } catch {
+                    console.error(`YAML formatting failed for element of ${name} array.`);
+                    process.exitCode = 1;
+                }
+            }
+
+            return yaml;
+        }
+
+        return '';
+    }
+
+    /**
+     * Builds YAML for an array of {@link URLSource} objects.
+     *
+     * @param {URLSource[] | undefined} sources
+     *
+     * @returns {string}
+     *
+     * @protected
+     */
+    protected static buildURLSourcesYAML(sources: URLSource[] | undefined): string {
+        if (ArrayUtility.isDenseArray(sources) && ArrayUtility.hasMinLength(sources, 1)) {
+            let yaml: string = 'sources:\n';
+
+            for (const source of sources) {
+                try {
+                    URLSourceUtility.assertURLSource(source, 'Every element of sources must be a well-formed URLSource.');
+
+                    if (source.title) {
+                        yaml += `  - title: '${MarkdownDocument.formatYAML(source.title)}'\n`;
+                        yaml += `    url: '${MarkdownDocument.formatYAML(source.url)}'\n`;
+                    } else {
+                        yaml += `  - url: '${MarkdownDocument.formatYAML(source.url)}'\n`;
+                    }
+                } catch {
+                    console.error('YAML formatting failed for element of sources array.');
+                    process.exitCode = 1;
+                }
+            }
+
+            return yaml;
+        }
+
+        return '';
     }
 
     /**
@@ -175,7 +245,7 @@ export abstract class MarkdownDocument<SourceType, MarkdownType extends Markdown
      * @protected
      */
     protected static formatYAML(input: string): string {
-        StringUtility.assertSingleLineText(input);
+        StringUtility.assertSingleLineText(input, 'YAML input must be a well-formed, single-line text string.');
         return input.replaceAll("'", "''");
     }
 

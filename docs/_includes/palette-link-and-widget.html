@@ -1,0 +1,13 @@
+{% if include.slug and include.name and include.url %}
+<div class="section" id="{{ include.slug | append: '-link-and-widget' }}">
+    {% if include.block == 'h2' %}
+    <h2><a href="{{ include.url | relative_url }}">{{ include.name | escape }}</a></h2>
+    {% elsif include.block == 'h3' %}
+    <h3><a href="{{ include.url | relative_url }}">{{ include.name | escape }}</a></h3>
+    {% else %}
+    <p><a href="{{ include.url | relative_url }}">{{ include.name | escape }}</a></p>
+    {% endif %}
+
+    {%- include coolors-widget.html colors=include.colors name=include.name slug=include.slug -%}
+</div>
+{% endif %}
