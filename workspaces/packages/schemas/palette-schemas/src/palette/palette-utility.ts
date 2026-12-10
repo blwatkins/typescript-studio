@@ -51,7 +51,7 @@ export class PaletteUtility {
             try {
                 const colorSlugs: Set<PaletteColorSlug> = new Set<PaletteColorSlug>(input.colors.map((color: PaletteColor): PaletteColorSlug => {
                     PaletteColorUtility.assertPaletteColor(color);
-                    return PaletteColorUtility.buildSlug(color.hex)
+                    return PaletteColorUtility.buildSlug(color.hex);
                 }));
 
                 SlugUtility.buildSlug(input.name);
