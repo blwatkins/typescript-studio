@@ -1,0 +1,17 @@
+{
+  "name": "@blwatkins/base-models",
+  "private": true,
+  "description": "",
+  "main": "src/index.ts",
+  "scripts": {
+    "lint": "eslint .",
+    "validate": "npm run lint && npx tsc --noEmit"
+  },
+  "dependencies": {
+    "@blwatkins/base-schemas": "*"
+  },
+  "devDependencies": {
+    "@blwatkins/eslint-config": "*",
+    "typescript": "^6.0.3"
+  }
+}
