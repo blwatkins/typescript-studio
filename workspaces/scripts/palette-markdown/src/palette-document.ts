@@ -93,7 +93,7 @@ export class PaletteDocument extends MarkdownDocument<Palette, PaletteMarkdown> 
      *
      * @param {Palette} source
      *
-     * @throws {SchemaTypeError} When `palette` is not a well-formed {@link Palette}.
+     * @throws {SchemaTypeError} When `source` is not a well-formed {@link Palette}.
      *
      * @public
      */
@@ -149,7 +149,7 @@ export class PaletteDocument extends MarkdownDocument<Palette, PaletteMarkdown> 
      *
      * @returns {PaletteMarkdown}
      *
-     * @throws {SchemaTypeError} When `palette` is not a well-formed {@link Palette}.
+     * @throws {SchemaTypeError} When `source` is not a well-formed {@link Palette}.
      *
      * @protected
      * @override
