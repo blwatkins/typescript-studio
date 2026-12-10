@@ -27,6 +27,7 @@ export const greenPaletteColors: PaletteColorMap = new PaletteColorMap();
  * @returns {void}
  *
  * @throws {SchemaTypeError} When `color` is not a well-formed {@link PaletteColor}.
+ * @throws {ValueRangeError} When `color` already exists in {@link allPaletteColors}.
  */
 export function registerGreenPaletteColor(color: PaletteColor): void {
     registerPaletteColor(color);
