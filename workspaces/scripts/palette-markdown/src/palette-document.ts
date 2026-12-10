@@ -82,6 +82,7 @@ export class PaletteDocument extends MarkdownDocument<Palette, PaletteMarkdown> 
      * The name of the palette.
      *
      * @type {Name}
+     * @readonly
      * @private
      */
     readonly #name: Name;

@@ -218,7 +218,7 @@ export abstract class MarkdownDocument<SourceType, MarkdownType extends Markdown
                         yaml += `  - url: '${MarkdownDocument.formatYAML(source.url)}'\n`;
                     }
                 } catch {
-                    console.error('YAML formatting failed for element of sources array.')
+                    console.error('YAML formatting failed for element of sources array.');
                 }
             }
 

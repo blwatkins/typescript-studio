@@ -20,6 +20,7 @@ export interface Directory {
      * Directory name.
      *
      * @type {Name}
+     * @readonly
      */
     readonly name: Name;
 
@@ -27,6 +28,7 @@ export interface Directory {
      * Subdirectories.
      *
      * @type {readonly Directory[]}
+     * @readonly
      */
     readonly subdirectories?: readonly Directory[];
 }

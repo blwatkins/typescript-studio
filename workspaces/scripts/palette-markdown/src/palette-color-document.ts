@@ -123,6 +123,7 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource, P
      * The color category of the document.
      *
      * @type {ColorCategory}
+     * @readonly
      * @private
      */
     readonly #category: ColorCategory;
@@ -131,6 +132,7 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource, P
      * The hex color of the document.
      *
      * @type {HexColorRGB}
+     * @readonly
      * @private
      */
     readonly #hex: HexColorRGB;
