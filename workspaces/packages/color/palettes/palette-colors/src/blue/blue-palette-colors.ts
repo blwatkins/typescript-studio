@@ -8,7 +8,7 @@ import { PaletteColor } from '@blwatkins/palette-schemas';
 import { registerPaletteColor } from '../all-palette-colors';
 
 /**
- * Map of RGB hex colors to blue {@link PaletteColor} objects.
+ * Map of blue {@link PaletteColor} objects.
  *
  * @see {@link https://blwatkins.github.io/typescript-studio/colors/blue/index.html Brittni's TypeScript Studio - Blue Colors}
  *

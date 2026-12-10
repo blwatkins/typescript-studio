@@ -8,7 +8,7 @@ import { PaletteColor } from '@blwatkins/palette-schemas';
 import { registerPaletteColor } from '../all-palette-colors';
 
 /**
- * Map of RGB hex colors to pink {@link PaletteColor} objects.
+ * Map of pink {@link PaletteColor} objects.
  *
  * @see {@link https://blwatkins.github.io/typescript-studio/colors/pink/index.html Brittni's TypeScript Studio - Pink Colors}
  *

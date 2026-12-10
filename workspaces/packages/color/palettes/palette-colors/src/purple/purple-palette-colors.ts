@@ -8,7 +8,7 @@ import { PaletteColor } from '@blwatkins/palette-schemas';
 import { registerPaletteColor } from '../all-palette-colors';
 
 /**
- * Map of RGB hex colors to purple {@link PaletteColor} objects.
+ * Map of purple {@link PaletteColor} objects.
  *
  * @see {@link https://blwatkins.github.io/typescript-studio/colors/purple/index.html Brittni's TypeScript Studio - Purple Colors}
  *

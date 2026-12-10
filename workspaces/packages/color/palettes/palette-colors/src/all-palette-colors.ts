@@ -6,7 +6,7 @@ import { PaletteColorMap } from '@blwatkins/palette-models';
 import { PaletteColor } from '@blwatkins/palette-schemas';
 
 /**
- * Map of RGB hex colors to all {@link PaletteColor} objects.
+ * Map of all {@link PaletteColor} objects.
  *
  * @see {@link https://blwatkins.github.io/typescript-studio/colors/index.html Brittni's TypeScript Studio - Colors}
  *

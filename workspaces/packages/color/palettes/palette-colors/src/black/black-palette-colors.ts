@@ -8,7 +8,7 @@ import { PaletteColor } from '@blwatkins/palette-schemas';
 import { registerPaletteColor } from '../all-palette-colors';
 
 /**
- * Map of RGB hex colors to black {@link PaletteColor} objects.
+ * Map of black {@link PaletteColor} objects.
  *
  * @see {@link https://blwatkins.github.io/typescript-studio/colors/black/index.html Brittni's TypeScript Studio - Black Colors}
  *
