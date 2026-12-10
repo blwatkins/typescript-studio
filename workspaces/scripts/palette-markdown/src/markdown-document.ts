@@ -165,14 +165,13 @@ export abstract class MarkdownDocument<SourceType, MarkdownType extends Markdown
      * Builds YAML for an array of strings.
      *
      * @see {@link StringUtility.assertSingleLineLowercaseText}
-     * @see {@link MarkdownDocument.formatYAML}
      *
      * @param {string[]} elements
      * @param {string} name
      *
      * @returns {string}
      *
-     * @throws {PrimitiveTypeError} When `elements` is not a dense array of well-formed, single-line text strings.
+     * @throws {PrimitiveTypeError} When `name` is not a well-formed, single-line, lowercase text string.
      *
      * @protected
      */
@@ -182,7 +181,11 @@ export abstract class MarkdownDocument<SourceType, MarkdownType extends Markdown
             let yaml: string = `${name}:\n`;
 
             for (const element of elements) {
-                yaml += `  - '${MarkdownDocument.formatYAML(element)}'\n`;
+                try {
+                    yaml += `  - '${MarkdownDocument.formatYAML(element)}'\n`;
+                } catch {
+                    console.error(`YAML formatting failed for element of ${name} array.`);
+                }
             }
 
             return yaml;
@@ -194,11 +197,9 @@ export abstract class MarkdownDocument<SourceType, MarkdownType extends Markdown
     /**
      * Builds YAML for an array of {@link URLSource} objects.
      *
-     * @param {URLSource[]} sources
+     * @param {URLSource[] | undefined} sources
      *
      * @returns {string}
-     *
-     * @throws {SchemaTypeError} When `sources` is not a dense array of well-formed {@link URLSource} objects.
      *
      * @protected
      */
@@ -207,13 +208,17 @@ export abstract class MarkdownDocument<SourceType, MarkdownType extends Markdown
             let yaml: string = 'sources:\n';
 
             for (const source of sources) {
-                URLSourceUtility.assertURLSource(source, 'Every element of sources must be well-formed URLSource.');
+                try {
+                    URLSourceUtility.assertURLSource(source, 'Every element of sources must be well-formed URLSource.');
 
-                if (source.title) {
-                    yaml += `  - title: '${MarkdownDocument.formatYAML(source.title)}'\n`;
-                    yaml += `    url: '${MarkdownDocument.formatYAML(source.url)}'\n`;
-                } else {
-                    yaml += `  - url: '${MarkdownDocument.formatYAML(source.url)}'\n`;
+                    if (source.title) {
+                        yaml += `  - title: '${MarkdownDocument.formatYAML(source.title)}'\n`;
+                        yaml += `    url: '${MarkdownDocument.formatYAML(source.url)}'\n`;
+                    } else {
+                        yaml += `  - url: '${MarkdownDocument.formatYAML(source.url)}'\n`;
+                    }
+                } catch {
+                    console.error('YAML formatting failed for element of sources array.')
                 }
             }
 
