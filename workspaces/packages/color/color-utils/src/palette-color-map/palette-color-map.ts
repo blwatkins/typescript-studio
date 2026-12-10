@@ -6,105 +6,105 @@ import { PaletteColorUtility, PaletteColor, PaletteColorSlug } from '@blwatkins/
 import { HexColorUtility, UnsupportedTypeError, ValueRangeError, throwError } from '@blwatkins/utils';
 
 /**
- * Accepted key types for {@link PaletteColorMap}.
+ * Accepted key inputs for {@link PaletteColorMap}.
  * A {@link HexColorRGB} or a {@link PaletteColorSlug}.
  */
-export type PaletteColorMapKey = string;
+export type PaletteColorMapInput = string;
 
 /**
  * Map of {@link PaletteColorSlug} strings to {@link PaletteColor} objects.
  */
 export class PaletteColorMap extends Map<PaletteColorSlug, PaletteColor> {
     /**
-     * Removes the {@link PaletteColor} stored for `key`, if it exists.
+     * Removes the {@link PaletteColor} stored for `input`, if it exists.
      *
-     * @param {PaletteColorMapKey} key
+     * @param {PaletteColorMapInput} input
      *
      * @returns {boolean}
      *
      * @public
      * @override
      */
-    public override delete(key: PaletteColorMapKey): boolean {
-        if (!PaletteColorMap.#isAcceptedKey(key)) {
+    public override delete(input: PaletteColorMapInput): boolean {
+        if (!PaletteColorMap.#isAcceptedInput(input)) {
             return false;
         }
 
-        return super.delete(PaletteColorMap.#buildKeySlug(key));
+        return super.delete(PaletteColorMap.#buildKey(input));
     }
 
     /**
-     * Gets the {@link PaletteColor} stored for `key`, if it exists.
+     * Gets the {@link PaletteColor} stored for `input`, if it exists.
      *
-     * @param {PaletteColorMapKey} key
+     * @param {PaletteColorMapInput} input
      *
-     * @returns {PaletteColor | undefined} The {@link PaletteColor} stored for `key`, or `undefined` if it does not exist.
+     * @returns {PaletteColor | undefined} The {@link PaletteColor} stored for `input`, or `undefined` if it does not exist.
      *
      * @public
      * @override
      */
-    public override get(key: PaletteColorMapKey): PaletteColor | undefined {
-        if (!PaletteColorMap.#isAcceptedKey(key)) {
+    public override get(input: PaletteColorMapInput): PaletteColor | undefined {
+        if (!PaletteColorMap.#isAcceptedInput(input)) {
             return undefined;
         }
 
-        return super.get(PaletteColorMap.#buildKeySlug(key));
+        return super.get(PaletteColorMap.#buildKey(input));
     }
 
     /**
-     * Is there a {@link PaletteColor} stored for `key`?
+     * Is there a {@link PaletteColor} stored for `input`?
      *
-     * @param {PaletteColorMapKey} key
+     * @param {PaletteColorMapInput} input
      *
      * @returns {boolean}
      *
      * @public
      * @override
      */
-    public override has(key: PaletteColorMapKey): boolean {
-        if (!PaletteColorMap.#isAcceptedKey(key)) {
+    public override has(input: PaletteColorMapInput): boolean {
+        if (!PaletteColorMap.#isAcceptedInput(input)) {
             return false;
         }
 
-        return super.has(PaletteColorMap.#buildKeySlug(key));
+        return super.has(PaletteColorMap.#buildKey(input));
     }
 
     /**
-     * Adds or replaces the {@link PaletteColor} stored for `key`.
+     * Adds or replaces the {@link PaletteColor} stored for `input`.
      *
      * @see {@link PaletteColorUtility.assertPaletteColor}
      *
-     * @param {PaletteColorMapKey} key
+     * @param {PaletteColorMapInput} input
      * @param {PaletteColor} value
      *
      * @returns {this}
      *
-     * @throws {UnsupportedTypeError} When `key` is not a well-formed {@link PaletteColorMapKey}.
+     * @throws {UnsupportedTypeError} When `input` is not a well-formed {@link PaletteColorMapInput}.
      * @throws {SchemaTypeError} When `value` is not a well-formed {@link PaletteColor}.
-     * @throws {ValueRangeError} When the slug of `key` does not match the slug of `value`.
+     * @throws {ValueRangeError} When `input` and `value.hex` do not produce equivalent {@link Slug} strings.
      *
      * @public
      * @override
      */
-    public override set(key: PaletteColorMapKey, value: PaletteColor): this {
-        if (!PaletteColorMap.#isAcceptedKey(key)) {
-            throwError(UnsupportedTypeError, 'key must be a well-formed PaletteColorMapKey.');
+    public override set(input: PaletteColorMapInput, value: PaletteColor): this {
+        if (!PaletteColorMap.#isAcceptedInput(input)) {
+            throwError(UnsupportedTypeError, 'input must be a well-formed PaletteColorMapInput.');
         }
 
         PaletteColorUtility.assertPaletteColor(value, 'value must be a well-formed PaletteColor.');
 
-        const keySlug: PaletteColorSlug = PaletteColorMap.#buildKeySlug(key);
-        const valueSlug: PaletteColorSlug = PaletteColorUtility.buildSlug(value);
+        const key: PaletteColorSlug = PaletteColorMap.#buildKey(input);
+        const valueSlug: PaletteColorSlug = PaletteColorUtility.buildSlug(value.hex);
 
-        if (keySlug !== valueSlug) {
-            throwError(ValueRangeError, 'key slug and value slug must match.');
+        if (key !== valueSlug) {
+            throwError(ValueRangeError, 'input and value.hex must produce equivalent Slug strings.');
         }
 
-        return super.set(keySlug, value);
+        return super.set(key, value);
     }
 
     /**
-     * Adds or replaces `color`, stored under the slug of its `hex`.
+     * Adds or replaces `color`, stored under its {@link PaletteColorSlug}.
      *
      * @see {@link PaletteColorUtility.assertPaletteColor}
      *
@@ -122,27 +122,27 @@ export class PaletteColorMap extends Map<PaletteColorSlug, PaletteColor> {
     }
 
     /**
-     * Is `input` an accepted key for {@link PaletteColorMap}?
+     * Is `input` an accepted input for {@link PaletteColorMap}?
      *
      * @see {@link HexColorUtility.isHexColorRGB}
      * @see {@link PaletteColorUtility.isPaletteColorSlug}
      *
      * @param {unknown} input
      *
-     * @returns {input is PaletteColorMapKey}
+     * @returns {input is PaletteColorMapInput}
      *
      * @private
      */
-    static #isAcceptedKey(input: unknown): input is PaletteColorMapKey {
+    static #isAcceptedInput(input: unknown): input is PaletteColorMapInput {
         return HexColorUtility.isHexColorRGB(input) || PaletteColorUtility.isPaletteColorSlug(input);
     }
 
     /**
-     * Builds the slug from `input`.
+     * Builds a key from `input`.
      *
      * @see {@link HexColorUtility.assertHexColorRGB}
      *
-     * @param {PaletteColorMapKey} input
+     * @param {PaletteColorMapInput} input
      *
      * @returns {PaletteColorSlug}
      *
@@ -150,12 +150,12 @@ export class PaletteColorMap extends Map<PaletteColorSlug, PaletteColor> {
      *
      * @private
      */
-    static #buildKeySlug(input: PaletteColorMapKey): PaletteColorSlug {
+    static #buildKey(input: PaletteColorMapInput): PaletteColorSlug {
         if (PaletteColorUtility.isPaletteColorSlug(input)) {
             return input;
-        } else {
-            HexColorUtility.assertHexColorRGB(input, 'input must be a well-formed HexColorRGB.');
-            return PaletteColorUtility.buildSlug(input);
         }
+
+        HexColorUtility.assertHexColorRGB(input, 'input must be a well-formed HexColorRGB.');
+        return PaletteColorUtility.buildSlug(input);
     }
 }
