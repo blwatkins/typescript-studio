@@ -8,7 +8,8 @@
     "validate": "npm run lint && npx tsc --noEmit"
   },
   "dependencies": {
-    "@blwatkins/base-schemas": "*"
+    "@blwatkins/base-schemas": "*",
+    "@blwatkins/utils": "*"
   },
   "devDependencies": {
     "@blwatkins/eslint-config": "*",
