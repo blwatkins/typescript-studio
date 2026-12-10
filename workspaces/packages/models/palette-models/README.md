@@ -2,7 +2,7 @@
 
 ## About
 
-General classes and data structures built on palette schemas.
+Classes and data structures built on palette schemas.
 
 ---
 

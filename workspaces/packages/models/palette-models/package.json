@@ -1,7 +1,7 @@
 {
   "name": "@blwatkins/palette-models",
   "private": true,
-  "description": "General classes and data structures built on palette schemas.",
+  "description": "Classes and data structures built on palette schemas.",
   "main": "src/index.ts",
   "scripts": {
     "lint": "eslint .",
