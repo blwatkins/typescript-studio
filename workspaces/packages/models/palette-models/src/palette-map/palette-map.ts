@@ -91,14 +91,14 @@ export class PaletteMap extends SlugMap<Slug, Palette> {
      *
      * @param {Palette} value
      *
-     * @returns {this}
+     * @returns {boolean}
      *
      * @throws {SchemaTypeError} When `value` is not a well-formed {@link Palette}.
      *
      * @public
      */
-    public add(value: Palette): this {
+    public add(value: Palette): boolean {
         this.assertValue(value);
-        return this.set(value.name, value);
+        return this.setIfAbsent(value.name, value);
     }
 }

@@ -152,4 +152,30 @@ export abstract class SlugMap<SlugType extends Slug, ValueType> extends Map<Slug
 
         return super.set(key, value);
     }
+
+    /**
+     * Sets the value associated with the key built from `input` only if the key does not exist in the map.
+     *
+     * @see {@link SlugMap.set}
+     *
+     * @param {string} input
+     * @param {ValueType} value
+     *
+     * @returns {boolean}
+     *
+     * @throws {UnsupportedTypeError} When `input` is not an accepted input.
+     * @throws {Error} When `value` is not a well-formed {@link ValueType}.
+     * @throws {ValueRangeError} When the keys built from `input` and `value` do not match.
+     *
+     * @public
+     * @override
+     */
+    public setIfAbsent(input: string, value: ValueType): boolean {
+        if (this.has(input)) {
+            return false;
+        }
+
+        this.set(input, value);
+        return true;
+    }
 }

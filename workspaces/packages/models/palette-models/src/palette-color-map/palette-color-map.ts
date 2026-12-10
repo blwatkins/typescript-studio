@@ -91,14 +91,14 @@ export class PaletteColorMap extends SlugMap<PaletteColorSlug, PaletteColor> {
      *
      * @param {PaletteColor} value
      *
-     * @returns {this}
+     * @returns {boolean}
      *
      * @throws {SchemaTypeError} When `value` is not a well-formed {@link PaletteColor}.
      *
      * @public
      */
-    public add(value: PaletteColor): this {
+    public add(value: PaletteColor): boolean {
         this.assertValue(value);
-        return this.set(value.hex, value);
+        return this.setIfAbsent(value.hex, value);
     }
 }
