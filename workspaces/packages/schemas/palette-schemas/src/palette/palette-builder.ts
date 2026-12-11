@@ -2,7 +2,7 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
-import { URLSourceUtility, URLSource, Sluggable, SluggableUtility } from '@blwatkins/base-schemas';
+import { SluggableUtility, URLSourceUtility, Sluggable, URLSource } from '@blwatkins/base-schemas';
 import { ArrayUtility, BooleanUtility } from '@blwatkins/utils';
 
 import { PaletteColorUtility, PaletteColor } from '../palette-color';
