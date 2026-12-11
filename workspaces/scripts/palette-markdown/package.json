@@ -1,7 +1,7 @@
 {
-  "name": "@blwatkins/palette-color-markdown-script",
+  "name": "@blwatkins/palette-markdown-script",
   "private": true,
-  "description": "A script for generating palette color Markdown.",
+  "description": "A script for generating palette and palette color Markdown.",
   "main": "src/index.ts",
   "scripts": {
     "lint": "eslint .",
@@ -13,6 +13,7 @@
     "@blwatkins/color-utils": "*",
     "@blwatkins/palette-colors": "*",
     "@blwatkins/palette-schemas": "*",
+    "@blwatkins/palettes": "*",
     "@blwatkins/utils": "*"
   },
   "devDependencies": {

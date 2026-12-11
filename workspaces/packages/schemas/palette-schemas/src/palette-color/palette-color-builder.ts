@@ -3,10 +3,10 @@
  */
 
 import {
-    NameUtility,
+    SluggableUtility,
     URLSourceUtility,
     HexColorRGB,
-    Name,
+    Sluggable,
     URLSource
 } from '@blwatkins/base-schemas';
 
@@ -30,10 +30,10 @@ export class PaletteColorBuilder {
     /**
      * The name of the {@link PaletteColor}.
      *
-     * @type {Name | undefined}
+     * @type {Sluggable | undefined}
      * @private
      */
-    #name: Name | undefined = undefined;
+    #name: Sluggable | undefined = undefined;
 
     /**
      * The sources of the {@link PaletteColor}.
@@ -52,13 +52,13 @@ export class PaletteColorBuilder {
      * @see {@link PaletteColorBuilder.build}
      *
      * @param {HexColorRGB} hex
-     * @param {Name} [name]
+     * @param {Sluggable} [name]
      * @param {URLSource[]} [sources]
      *
      * @returns {PaletteColor}
      *
      * @throws {PrimitiveTypeError} When `hex` is not a well-formed {@link HexColorRGB}.
-     * @throws {SchemaTypeError} When `name` is not a well-formed {@link Name}.
+     * @throws {SchemaTypeError} When `name` is not a well-formed {@link Sluggable}.
      * @throws {PrimitiveTypeError} When `sources` is not a dense array.
      * @throws {LengthRangeError} When `sources` is an empty array.
      * @throws {SchemaTypeError} When any element of `sources` is not a well-formed {@link URLSource}.
@@ -66,7 +66,7 @@ export class PaletteColorBuilder {
      *
      * @public
      */
-    public static buildFrom(hex: HexColorRGB, name?: Name, sources?: URLSource[]): PaletteColor {
+    public static buildFrom(hex: HexColorRGB, name?: Sluggable, sources?: URLSource[]): PaletteColor {
         return new PaletteColorBuilder()
             .setHex(hex)
             .setName(name)
@@ -96,19 +96,19 @@ export class PaletteColorBuilder {
     /**
      * Sets the name of the {@link PaletteColor}.
      *
-     * @see {@link NameUtility.assertName}
+     * @see {@link SluggableUtility.assertSluggable}
      *
-     * @param {Name | undefined} name
+     * @param {Sluggable | undefined} name
      *
      * @returns {this}
      *
-     * @throws {SchemaTypeError} When `name` is not a well-formed {@link Name}.
+     * @throws {SchemaTypeError} When `name` is not a well-formed {@link Sluggable}.
      *
      * @public
      */
-    public setName(name: Name | undefined): this {
+    public setName(name: Sluggable | undefined): this {
         if (name !== undefined) {
-            NameUtility.assertName(name, 'name must be a well-formed Name.');
+            SluggableUtility.assertSluggable(name, 'name must be a well-formed Sluggable.');
         }
 
         this.#name = name;

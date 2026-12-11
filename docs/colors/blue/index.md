@@ -1,6 +1,6 @@
 ---
 title: 'Blue Colors'
 description: 'Blue colors in TypeScript Studio.'
-layout: 'colors-by-luminance'
+layout: 'category-colors'
 color_category: 'blue'
 ---

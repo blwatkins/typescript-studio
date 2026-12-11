@@ -1,0 +1,210 @@
+/*
+ * Copyright (c) 2026 Brittni Watkins. All rights reserved.
+ */
+
+import { NameUtility, SlugUtility, Slug } from '@blwatkins/base-schemas';
+
+import {
+    blackPaletteColors,
+    bluePaletteColors,
+    greenPaletteColors,
+    pinkPaletteColors,
+    purplePaletteColors
+} from '@blwatkins/palette-colors';
+
+import { PaletteColorUtility, Palette, PaletteColor, PaletteColorSlug } from '@blwatkins/palette-schemas';
+import { allPalettes, miscellaneousPalettes } from '@blwatkins/palettes';
+import { HexColorUtility, ObjectUtility } from '@blwatkins/utils';
+
+import {
+    Directory,
+    buildDirectory,
+    makeDirectory,
+    populateDirectoryPathMap,
+    outputBaseName,
+    packagePath,
+    paletteColorsBaseName,
+    paletteColorsPath,
+    paletteDirectory,
+    palettePathMap,
+    palettesPath
+} from './directories';
+
+import { PaletteColorDocument, ColorCategory } from './palette-color-document';
+import { PaletteDocument, PaletteCategory } from './palette-document';
+
+interface ColorCollection { readonly category: ColorCategory; readonly colors: PaletteColor[]; }
+
+interface PaletteCollection { readonly category: PaletteCategory; readonly palettes: Palette[]; }
+
+const colorCollections: ColorCollection[] = [
+    {
+        category: 'black',
+        colors: Array.from(blackPaletteColors.values())
+    },
+    {
+        category: 'blue',
+        colors: Array.from(bluePaletteColors.values())
+    },
+    {
+        category: 'green',
+        colors: Array.from(greenPaletteColors.values())
+    },
+    {
+        category: 'pink',
+        colors: Array.from(pinkPaletteColors.values())
+    },
+    {
+        category: 'purple',
+        colors: Array.from(purplePaletteColors.values())
+    }
+];
+
+const paletteCollections: PaletteCollection[] = [
+    {
+        category: 'all',
+        palettes: Array.from(allPalettes.values())
+    },
+    {
+        category: 'miscellaneous',
+        palettes: Array.from(miscellaneousPalettes.values())
+    }
+];
+
+const paletteColorDocuments: Map<PaletteColorSlug, PaletteColorDocument> = new Map<PaletteColorSlug, PaletteColorDocument>();
+const paletteDocuments: Map<Slug, PaletteDocument> = new Map<Slug, PaletteDocument>();
+
+/**
+ * Builds {@link PaletteColorDocument} objects and populates {@link paletteColorDocuments}.
+ *
+ * @returns {void}
+ */
+function buildPaletteColorDocuments(): void {
+    for (const colorCollection of colorCollections) {
+        for (const color of colorCollection.colors) {
+            try {
+                const colorKey: PaletteColorSlug = PaletteColorUtility.buildSlug(color.hex);
+
+                if (paletteColorDocuments.has(colorKey)) {
+                    console.error(`Failed to build a ${colorCollection.category} palette color document for ${color.hex}. PaletteColorDocument already exists.`);
+                    process.exitCode = 1;
+                } else {
+                    const document: PaletteColorDocument = new PaletteColorDocument({
+                        color,
+                        category: colorCollection.category
+                    });
+
+                    paletteColorDocuments.set(colorKey, document);
+                }
+            } catch {
+                if (ObjectUtility.isObject(color) && HexColorUtility.isHexColor(color.hex)) {
+                    console.error(`Failed to build a ${colorCollection.category} palette color document for ${color.hex}.`);
+                } else {
+                    console.error(`Failed to build a ${colorCollection.category} palette color document.`);
+                }
+
+                process.exitCode = 1;
+            }
+        }
+    }
+}
+
+/**
+ * Builds {@link PaletteDocument} objects and populates {@link paletteDocuments}.
+ *
+ * @returns {void}
+ */
+function buildPaletteDocuments(): void {
+    for (const paletteCollection of paletteCollections) {
+        for (const palette of paletteCollection.palettes) {
+            try {
+                const paletteKey: Slug = SlugUtility.buildSlug(palette.name);
+                let document: PaletteDocument | undefined;
+
+                if (paletteDocuments.has(paletteKey)) {
+                    document = paletteDocuments.get(paletteKey);
+
+                    if (document?.paletteName !== palette.name) {
+                        console.error(`Failed to build a ${paletteCollection.category} palette document for ${palette.name}. PaletteDocument already exists under a different name.`);
+                        document = undefined;
+                        process.exitCode = 1;
+                    }
+                } else {
+                    document = new PaletteDocument(palette);
+                    paletteDocuments.set(paletteKey, document);
+
+                    for (const color of palette.colors) {
+                        const colorKey: PaletteColorSlug = PaletteColorUtility.buildSlug(color.hex);
+
+                        if (paletteColorDocuments.has(colorKey)) {
+                            const colorDocument: PaletteColorDocument | undefined = paletteColorDocuments.get(colorKey);
+                            colorDocument?.addPalette(palette.name);
+                        }
+                    }
+                }
+
+                if (document) {
+                    document.addCategory(paletteCollection.category);
+                }
+            } catch {
+                if (ObjectUtility.isObject(palette) && NameUtility.isName(palette.name)) {
+                    console.error(`Failed to build a ${paletteCollection.category} palette document for ${palette.name}.`);
+                } else {
+                    console.error(`Failed to build a ${paletteCollection.category} palette document.`);
+                }
+
+                process.exitCode = 1;
+            }
+        }
+    }
+}
+
+/**
+ * Main method.
+ *
+ * @see {@link makeDirectory}
+ *
+ * @returns {Promise<void>}
+ *
+ * @throws {PrimitiveTypeError} When {@link packagePath} is not a well-formed, single-line text string.
+ */
+async function main(): Promise<void> {
+    console.debug('SCRIPT START');
+
+    const colorCategoryDirectories: Directory[] = colorCollections.map((colorCollection: ColorCollection): Directory => {
+        return buildDirectory(colorCollection.category);
+    });
+
+    const paletteColorsDirectory: Directory = buildDirectory(paletteColorsBaseName, colorCategoryDirectories);
+    const outputDirectory: Directory = buildDirectory(outputBaseName, [paletteColorsDirectory, paletteDirectory]);
+    makeDirectory(packagePath, outputDirectory);
+
+    for (const directory of paletteDirectory.subdirectories ?? []) {
+        populateDirectoryPathMap('', directory, palettePathMap);
+    }
+
+    buildPaletteColorDocuments();
+    buildPaletteDocuments();
+
+    const documentPromises: Promise<void>[] = [];
+
+    for (const document of paletteDocuments.values()) {
+        documentPromises.push(document.save(palettesPath));
+    }
+
+    for (const document of paletteColorDocuments.values()) {
+        documentPromises.push(document.save(paletteColorsPath));
+    }
+
+    await Promise.all(documentPromises);
+}
+
+main()
+    .then((): void => {
+        console.debug('SCRIPT COMPLETE');
+    })
+    .catch((error: unknown): never => {
+        console.error('SCRIPT FAILURE');
+        if (error instanceof Error) console.error(error);
+        process.exit(1);
+    });

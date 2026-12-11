@@ -1,6 +1,6 @@
 ---
 title: 'Pink Colors'
 description: 'Pink colors in TypeScript Studio.'
-layout: 'colors-by-luminance'
+layout: 'category-colors'
 color_category: 'pink'
 ---

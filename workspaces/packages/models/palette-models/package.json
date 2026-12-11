@@ -1,0 +1,20 @@
+{
+  "name": "@blwatkins/palette-models",
+  "private": true,
+  "description": "Classes and data structures built on palette schemas.",
+  "main": "src/index.ts",
+  "scripts": {
+    "lint": "eslint .",
+    "validate": "npm run lint && npx tsc --noEmit"
+  },
+  "dependencies": {
+    "@blwatkins/base-models": "*",
+    "@blwatkins/base-schemas": "*",
+    "@blwatkins/palette-schemas": "*",
+    "@blwatkins/utils": "*"
+  },
+  "devDependencies": {
+    "@blwatkins/eslint-config": "*",
+    "typescript": "^6.0.3"
+  }
+}
