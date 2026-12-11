@@ -13,7 +13,7 @@ import {
 } from '@blwatkins/palette-colors';
 
 import { PaletteColorUtility, Palette, PaletteColor, PaletteColorSlug } from '@blwatkins/palette-schemas';
-import { p_brittni } from '@blwatkins/palettes';
+import { allPalettes, miscellaneousPalettes } from '@blwatkins/palettes';
 import { HexColorUtility, ObjectUtility } from '@blwatkins/utils';
 
 import {
@@ -60,11 +60,14 @@ const colorCollections: ColorCollection[] = [
     }
 ];
 
-// TODO - Get palettes from collection maps
 const paletteCollections: PaletteCollection[] = [
     {
+        category: 'all',
+        palettes: Array.from(allPalettes.values())
+    },
+    {
         category: 'miscellaneous',
-        palettes: [p_brittni]
+        palettes: Array.from(miscellaneousPalettes.values())
     }
 ];
 
