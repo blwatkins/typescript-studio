@@ -2,7 +2,7 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
-import { NameUtility, URLSourceUtility, Name, URLSource } from '@blwatkins/base-schemas';
+import { URLSourceUtility, URLSource, Sluggable, SluggableUtility } from '@blwatkins/base-schemas';
 import { ArrayUtility, BooleanUtility } from '@blwatkins/utils';
 
 import { PaletteColorUtility, PaletteColor } from '../palette-color';
@@ -17,10 +17,10 @@ export class PaletteBuilder {
     /**
      * The name of the {@link Palette}.
      *
-     * @type {Name}
+     * @type {Sluggable}
      * @private
      */
-    #name: Name = '';
+    #name: Sluggable = '';
 
     /**
      * The colors of the {@link Palette}.
@@ -55,14 +55,14 @@ export class PaletteBuilder {
      * @see {@link PaletteBuilder.setSources}
      * @see {@link PaletteBuilder.build}
      *
-     * @param {Name} name
+     * @param {Sluggable} name
      * @param {PaletteColor[]} colors
      * @param {boolean} isGradient
      * @param {URLSource[]} [sources]
      *
      * @returns {Palette}
      *
-     * @throws {SchemaTypeError} When `name` is not a well-formed {@link Name}.
+     * @throws {SchemaTypeError} When `name` is not a well-formed {@link Sluggable}.
      * @throws {PrimitiveTypeError} When `colors` is not an array.
      * @throws {LengthRangeError} When `colors` does not contain at least two elements.
      * @throws {PrimitiveTypeError} When `colors` is not a dense array.
@@ -75,7 +75,7 @@ export class PaletteBuilder {
      *
      * @public
      */
-    public static buildFrom(name: Name, colors: PaletteColor[], isGradient: boolean, sources?: URLSource[]): Palette {
+    public static buildFrom(name: Sluggable, colors: PaletteColor[], isGradient: boolean, sources?: URLSource[]): Palette {
         return new PaletteBuilder()
             .setName(name)
             .setColors(colors)
@@ -129,18 +129,18 @@ export class PaletteBuilder {
     /**
      * Sets the name of the {@link Palette}.
      *
-     * @see {@link NameUtility.assertName}
+     * @see {@link SluggableUtility.assertSluggable}
      *
-     * @param {Name} name
+     * @param {Sluggable} name
      *
      * @returns {this}
      *
-     * @throws {SchemaTypeError} When `name` is not a well-formed {@link Name}.
+     * @throws {SchemaTypeError} When `name` is not a well-formed {@link Sluggable}.
      *
      * @public
      */
-    public setName(name: Name): this {
-        NameUtility.assertName(name, 'name must be a well-formed Name.');
+    public setName(name: Sluggable): this {
+        SluggableUtility.assertSluggable(name, 'name must be a well-formed Sluggable.');
         this.#name = name;
         return this;
     }
