@@ -3,7 +3,7 @@
  */
 
 import { SlugMap } from '@blwatkins/base-models';
-import { SlugUtility, SluggableUtility, Slug, Sluggable } from '@blwatkins/base-schemas';
+import { SlugUtility, SluggableUtility, Slug } from '@blwatkins/base-schemas';
 import { Palette, PaletteUtility } from '@blwatkins/palette-schemas';
 
 /**

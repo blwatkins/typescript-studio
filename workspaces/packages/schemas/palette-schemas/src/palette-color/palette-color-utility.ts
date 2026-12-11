@@ -47,7 +47,7 @@ export class PaletteColorUtility {
      * @public
      */
     public static isPaletteColor(input: unknown): input is PaletteColor {
-        return paletteColorValidator.Check(input)
+        return paletteColorValidator.Check(input);
     }
 
     /**
