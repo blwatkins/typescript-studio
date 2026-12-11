@@ -32,5 +32,5 @@ export const p_brittni: Palette = {
     ]
 };
 
-registerMiscellaneousPalette(p_brittni);
 registerPalette(p_brittni);
+registerMiscellaneousPalette(p_brittni);
