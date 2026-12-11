@@ -132,10 +132,6 @@ function buildPaletteDocuments(): void {
                 } else {
                     document = new PaletteDocument(palette);
                     paletteDocuments.set(paletteKey, document);
-                }
-
-                if (document) {
-                    document.addCategory(paletteCollection.category);
 
                     for (const color of palette.colors) {
                         const colorKey: PaletteColorSlug = PaletteColorUtility.buildSlug(color.hex);
@@ -145,6 +141,10 @@ function buildPaletteDocuments(): void {
                             colorDocument?.addPalette(palette.name);
                         }
                     }
+                }
+
+                if (document) {
+                    document.addCategory(paletteCollection.category);
                 }
             } catch {
                 if (ObjectUtility.isObject(palette) && NameUtility.isName(palette.name)) {
