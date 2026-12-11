@@ -13,6 +13,8 @@ export type ErrorConstructor = new (message?: string) => Error;
 /**
  * Throws an {@link Error}.
  *
+ * @see {@link FunctionUtility.assertFunction}
+ *
  * @param {ErrorConstructor} ErrorType
  * @param {string} [defaultMessage]
  * @param {string} [customMessage]
