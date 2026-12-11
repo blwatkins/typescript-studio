@@ -1,6 +1,6 @@
 ---
-title: 'Brittni Palette'
-description: 'Brittni, a palette in TypeScript Studio.'
+title: 'Brittni, v2 Palette'
+description: 'Brittni, v2, a palette in TypeScript Studio.'
 layout: 'palette'
 categories:
   - 'all'
@@ -11,5 +11,5 @@ colors:
   - '#FC49A3'
   - '#0FFF4F'
   - '#7A00F5'
-name: 'Brittni'
+name: 'Brittni, v2'
 ---

@@ -8,7 +8,7 @@ hex: '#FC49A3'
 luminance: 0.2810487775
 name: 'Barbie Pink'
 palettes:
-  - 'Brittni'
+  - 'Brittni, v2'
 sources:
   - title: 'Coolors - Dragonfruit'
     url: 'https://coolors.co/fc49a3'
