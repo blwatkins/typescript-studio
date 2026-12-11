@@ -2,9 +2,8 @@
 <div id="sources" class="section">
     <h2>Sources</h2>
     <ul>
-        {% assign page_url = page.url | absolute_url %}
         {% for source in include.sources %}
-        {% if source.url and source.url != page_url %}
+        {% if source.url %}
         {% if source.title %}
         <li><a href="{{ source.url }}" target="_blank" rel="noopener noreferrer">{{ source.title | escape }}</a></li>
         {% else %}

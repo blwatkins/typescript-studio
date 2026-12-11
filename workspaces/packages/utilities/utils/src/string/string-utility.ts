@@ -12,7 +12,7 @@ const regularExpressions = {
     singleLineLowercase: /^[^\s\p{Lu}]+(?:\u0020[^\s\p{Lu}]+)*$/u,
     singleLineUppercase: /^[^\s\p{Ll}]+(?:\u0020[^\s\p{Ll}]+)*$/u,
     singleLine: /^\S+(?:\u0020\S+)*$/,
-    textCharacters: /^(?:[\t\n\r\u0020-\u007E\u00A1-\u00FF\u2022]|\p{RGI_Emoji})+$/v,
+    textCharacters: /^(?:[\t\n\r\u0020-\u007E\u00A1-\u00FF\u011A-\u011B\u2022]|\p{RGI_Emoji})+$/v,
     rejectedTextCharacters: /[\u00A6\u00A8\u00AA\u00AC-\u00AD\u00AF\u00B2-\u00BA\u00BC-\u00BE\u00C6\u00D0\u00D7\u00D8\u00DE\u00DF\u00E6\u00F0\u00F8\u00FE]|\r(?!\n)/
 };
 
@@ -162,7 +162,7 @@ export class StringUtility {
      *
      * @remarks A well-formed text string must fulfill the following requirements:
      * - Must be a non-empty string.
-     * - Must contain only tabs, line feeds, carriage returns, printable Basic Latin (U+0020 to U+007E), printable Latin-1 Supplement (U+00A1 to U+00FF), the bullet `•` (U+2022), or parts of emoji sequences recommended for general interchange (RGI).
+     * - Must contain only tabs, line feeds, carriage returns, printable Basic Latin (U+0020 to U+007E), printable Latin-1 Supplement (U+00A1 to U+00FF), `Ě` and `ě` (U+011A and U+011B), the bullet `•` (U+2022), or parts of emoji sequences recommended for general interchange (RGI).
      * - Must follow every carriage return with a line feed.
      * - Must not contain any of the following Latin-1 Supplement characters: the soft hyphen (U+00AD), or `¦ ¨ ª ¬ ¯ ² ³ ´ µ ¶ · ¸ ¹ º ¼ ½ ¾ × Æ Ð Ø Þ ß æ ð ø þ`.
      *
@@ -185,7 +185,7 @@ export class StringUtility {
      *
      * @remarks A well-formed text string must fulfill the following requirements:
      * - Must be a non-empty string.
-     * - Must contain only tabs, line feeds, carriage returns, printable Basic Latin (U+0020 to U+007E), printable Latin-1 Supplement (U+00A1 to U+00FF), the bullet `•` (U+2022), or parts of emoji sequences recommended for general interchange (RGI).
+     * - Must contain only tabs, line feeds, carriage returns, printable Basic Latin (U+0020 to U+007E), printable Latin-1 Supplement (U+00A1 to U+00FF), `Ě` and `ě` (U+011A and U+011B), the bullet `•` (U+2022), or parts of emoji sequences recommended for general interchange (RGI).
      * - Must follow every carriage return with a line feed.
      * - Must not contain any of the following Latin-1 Supplement characters: the soft hyphen (U+00AD), or `¦ ¨ ª ¬ ¯ ² ³ ´ µ ¶ · ¸ ¹ º ¼ ½ ¾ × Æ Ð Ø Þ ß æ ð ø þ`.
      *

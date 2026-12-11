@@ -3,5 +3,6 @@
  */
 
 export * from './pc-fc49a3';
+export * from './pc-ff6bb5';
 
 export * from './pink-palette-colors';
