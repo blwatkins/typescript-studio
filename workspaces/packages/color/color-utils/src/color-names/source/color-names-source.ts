@@ -6,6 +6,8 @@ import { HexColorUtility } from '@blwatkins/utils';
 
 /**
  * A source of color names.
+ *
+ * @abstract
  */
 export abstract class ColorNamesSource {
     /**
@@ -26,7 +28,7 @@ export abstract class ColorNamesSource {
      *
      * @returns {string}
      *
-     * @throws {PrimitiveTypeError} When `color` is not a well-formatted hex color string.
+     * @throws {PrimitiveTypeError} When `color` is not a well-formed hex color string.
      *
      * @public
      */
@@ -43,6 +45,7 @@ export abstract class ColorNamesSource {
      * @returns {string}
      *
      * @protected
+     * @abstract
      */
     protected abstract getNameFromHex(color: string): string;
 }
