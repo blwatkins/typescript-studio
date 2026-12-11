@@ -5,6 +5,8 @@
 import { pc_0437f1, pc_0fff4f, pc_121212, pc_7a00f5, pc_fc49a3 } from '@blwatkins/palette-colors';
 import { Palette } from '@blwatkins/palette-schemas';
 
+import { registerMiscellaneousPalette, registerPalette } from '../../../../../collections';
+
 /**
  * <!-- Coolors Palette Widget -->
  * <script src="https://coolors.co/palette-widget/widget.js"></script>
@@ -29,3 +31,6 @@ export const p_brittni: Palette = {
         pc_7a00f5
     ]
 };
+
+registerMiscellaneousPalette(p_brittni);
+registerPalette(p_brittni);

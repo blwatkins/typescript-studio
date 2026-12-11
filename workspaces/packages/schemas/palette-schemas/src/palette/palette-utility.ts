@@ -31,7 +31,7 @@ export class PaletteUtility {
      *
      * @remarks A well-formed {@link Palette} must fulfill the following requirements:
      * - Must satisfy {@link paletteSchema}.
-     * - Must not contain two colors with the same hex color, compared case-insensitively.
+     * - Must only contain unique hex colors, compared case-insensitively.
      *
      * @see {@link paletteValidator}
      * @see {@link PaletteColorUtility.buildSlug}
