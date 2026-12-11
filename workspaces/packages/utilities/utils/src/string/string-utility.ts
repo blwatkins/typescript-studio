@@ -162,7 +162,7 @@ export class StringUtility {
      *
      * @remarks A well-formed text string must fulfill the following requirements:
      * - Must be a non-empty string.
-     * - Must contain only tabs, line feeds, carriage returns, printable Basic Latin (U+0020 to U+007E), printable Latin-1 Supplement (U+00A1 to U+00FF), the bullet `•` (U+2022), or parts of emoji sequences recommended for general interchange (RGI).
+     * - Must contain only tabs, line feeds, carriage returns, printable Basic Latin (U+0020 to U+007E), printable Latin-1 Supplement (U+00A1 to U+00FF), `Ě` and `ě` (U+011A and U+011B), the bullet `•` (U+2022), or parts of emoji sequences recommended for general interchange (RGI).
      * - Must follow every carriage return with a line feed.
      * - Must not contain any of the following Latin-1 Supplement characters: the soft hyphen (U+00AD), or `¦ ¨ ª ¬ ¯ ² ³ ´ µ ¶ · ¸ ¹ º ¼ ½ ¾ × Æ Ð Ø Þ ß æ ð ø þ`.
      *
@@ -185,7 +185,7 @@ export class StringUtility {
      *
      * @remarks A well-formed text string must fulfill the following requirements:
      * - Must be a non-empty string.
-     * - Must contain only tabs, line feeds, carriage returns, printable Basic Latin (U+0020 to U+007E), printable Latin-1 Supplement (U+00A1 to U+00FF), the bullet `•` (U+2022), or parts of emoji sequences recommended for general interchange (RGI).
+     * - Must contain only tabs, line feeds, carriage returns, printable Basic Latin (U+0020 to U+007E), printable Latin-1 Supplement (U+00A1 to U+00FF), `Ě` and `ě` (U+011A and U+011B), the bullet `•` (U+2022), or parts of emoji sequences recommended for general interchange (RGI).
      * - Must follow every carriage return with a line feed.
      * - Must not contain any of the following Latin-1 Supplement characters: the soft hyphen (U+00AD), or `¦ ¨ ª ¬ ¯ ² ³ ´ µ ¶ · ¸ ¹ º ¼ ½ ¾ × Æ Ð Ø Þ ß æ ð ø þ`.
      *
