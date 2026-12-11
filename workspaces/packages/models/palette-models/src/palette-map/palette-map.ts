@@ -4,7 +4,7 @@
 
 import { SlugMap } from '@blwatkins/base-models';
 import { SlugUtility, SluggableUtility, Slug } from '@blwatkins/base-schemas';
-import { Palette, PaletteUtility } from '@blwatkins/palette-schemas';
+import { PaletteUtility, Palette } from '@blwatkins/palette-schemas';
 
 /**
  * Map of {@link Slug} strings to {@link Palette} objects.
