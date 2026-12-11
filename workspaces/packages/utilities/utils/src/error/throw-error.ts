@@ -19,7 +19,7 @@ export type ErrorConstructor = new (message?: string) => Error;
  *
  * @returns {never}
  *
- * @throws {PrimitiveTypeError} If {@link ErrorType} is not a function.
+ * @throws {PrimitiveTypeError} When `ErrorType` is not a function.
  */
 export function throwError(ErrorType: ErrorConstructor, defaultMessage?: string, customMessage?: string): never {
     FunctionUtility.assertFunction(ErrorType, 'ErrorType must be a function.');
