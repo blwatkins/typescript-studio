@@ -12,6 +12,7 @@ import { ValueRangeError, throwError } from '@blwatkins/utils';
  * @see {@link https://blwatkins.github.io/typescript-studio/palettes/miscellaneous/index.html Brittni's TypeScript Studio - Miscellaneous Palettes}
  *
  * @type {PaletteMap}
+ * @category Miscellaneous
  */
 export const miscellaneousPalettes: PaletteMap = new PaletteMap();
 
@@ -26,6 +27,8 @@ export const miscellaneousPalettes: PaletteMap = new PaletteMap();
  *
  * @throws {SchemaTypeError} When `palette` is not a well-formed {@link Palette}.
  * @throws {ValueRangeError} When `palette` already exists in {@link miscellaneousPalettes}.
+ *
+ * @category Miscellaneous
  */
 export function registerMiscellaneousPalette(palette: Palette): void {
     const success: boolean = miscellaneousPalettes.add(palette);

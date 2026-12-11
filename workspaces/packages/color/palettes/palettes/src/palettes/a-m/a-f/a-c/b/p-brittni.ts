@@ -12,6 +12,7 @@ import { registerMiscellaneousPalette, registerPalette } from '../../../../../co
  * <script src="https://coolors.co/palette-widget/widget.js"></script>
  * <script data-id="04418631381255794">new CoolorsPaletteWidget("04418631381255794", ["121212","0437f1","fc49a3","0fff4f","7a00f5"],"Brittni"); </script>
  *
+ * @see {@link https://blwatkins.github.io/typescript-studio/palettes/a-m/a-f/a-c/b/p-brittni.html Brittni's TypeScript Studio - Brittni Palette}
  * @see {@link pc_121212}
  * @see {@link pc_0437f1}
  * @see {@link pc_fc49a3}

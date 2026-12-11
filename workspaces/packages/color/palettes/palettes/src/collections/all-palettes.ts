@@ -12,6 +12,7 @@ import { ValueRangeError, throwError } from '@blwatkins/utils';
  * @see {@link https://blwatkins.github.io/typescript-studio/palettes/all.html Brittni's TypeScript Studio - All Palettes}
  *
  * @type {PaletteMap}
+ * @category All Palettes
  */
 export const allPalettes: PaletteMap = new PaletteMap();
 
@@ -26,6 +27,8 @@ export const allPalettes: PaletteMap = new PaletteMap();
  *
  * @throws {SchemaTypeError} When `palette` is not a well-formed {@link Palette}.
  * @throws {ValueRangeError} When `palette` already exists in {@link allPalettes}.
+ *
+ * @category All Palettes
  */
 export function registerPalette(palette: Palette): void {
     const success: boolean = allPalettes.add(palette);
