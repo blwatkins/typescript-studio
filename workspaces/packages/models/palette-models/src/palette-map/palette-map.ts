@@ -70,7 +70,6 @@ export class PaletteMap extends SlugMap<Slug, Palette> {
      *
      * @remarks Returns `true` only when {@link PaletteMap.buildKey} can build a key from `input`.
      *
-     * @see {@link SlugUtility.isSlug}
      * @see {@link SluggableUtility.isSluggable}
      *
      * @param {unknown} input
@@ -81,7 +80,7 @@ export class PaletteMap extends SlugMap<Slug, Palette> {
      * @override
      */
     protected override isAcceptedInput(input: unknown): input is string {
-        return SlugUtility.isSlug(input) || SluggableUtility.isSluggable(input);
+        return SluggableUtility.isSluggable(input);
     }
 
     /**
