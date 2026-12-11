@@ -44,9 +44,7 @@ export class PaletteUtility {
      */
     public static isPalette(input: unknown): input is Palette {
         if (paletteValidator.Check(input)) {
-            const colorSlugs: Set<PaletteColorSlug> = new Set<PaletteColorSlug>(input.colors.map((color: PaletteColor): PaletteColorSlug => {
-                return PaletteColorUtility.buildSlug(color.hex);
-            }));
+            const colorSlugs: Set<PaletteColorSlug> = new Set<PaletteColorSlug>(input.colors.map((color: PaletteColor): PaletteColorSlug => PaletteColorUtility.buildSlug(color.hex)));
             return colorSlugs.size === input.colors.length;
         }
 
