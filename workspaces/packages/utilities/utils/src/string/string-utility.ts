@@ -360,7 +360,7 @@ export class StringUtility {
     /**
      * Does `input` have a length greater than or equal to `minLength`?
      *
-     * @see {StringUtility.assertString}
+     * @see {@link StringUtility.assertString}
      * @see {@link NumberUtility.assertPositiveInteger}
      *
      * @param {string} input
@@ -382,7 +382,7 @@ export class StringUtility {
     /**
      * Asserts that `input` has a length greater than or equal to `minLength`.
      *
-     * @see {StringUtility.hasMinLength}
+     * @see {@link StringUtility.hasMinLength}
      *
      * @param {string} input
      * @param {number} minLength
