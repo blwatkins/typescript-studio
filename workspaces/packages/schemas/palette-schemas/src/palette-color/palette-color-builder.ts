@@ -49,7 +49,6 @@ export class PaletteColorBuilder {
      * @see {@link PaletteColorBuilder.setHex}
      * @see {@link PaletteColorBuilder.setName}
      * @see {@link PaletteColorBuilder.setSources}
-     * @see {@link PaletteColorBuilder.build}
      *
      * @param {HexColorRGB} hex
      * @param {Sluggable} [name]
@@ -62,7 +61,6 @@ export class PaletteColorBuilder {
      * @throws {PrimitiveTypeError} When `sources` is not a dense array.
      * @throws {LengthRangeError} When `sources` is an empty array.
      * @throws {SchemaTypeError} When any element of `sources` is not a well-formed {@link URLSource}.
-     * @throws {SchemaTypeError} When the built object is not a well-formed {@link PaletteColor}.
      *
      * @public
      */
@@ -138,11 +136,7 @@ export class PaletteColorBuilder {
     /**
      * Builds the {@link PaletteColor}.
      *
-     * @see {@link PaletteColorUtility.assertPaletteColor}
-     *
      * @returns {PaletteColor}
-     *
-     * @throws {SchemaTypeError} When the built object is not a well-formed {@link PaletteColor}.
      *
      * @public
      */

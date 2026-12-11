@@ -32,7 +32,6 @@ export class URLSourceBuilder {
      *
      * @see {@link URLSourceBuilder.setURL}
      * @see {@link URLSourceBuilder.setTitle}
-     * @see {@link URLSourceBuilder.build}
      *
      * @param {string} url
      * @param {Title} [title]
@@ -41,7 +40,6 @@ export class URLSourceBuilder {
      *
      * @throws {SchemaTypeError} When `url` is not a well-formed URL.
      * @throws {SchemaTypeError} When `title` is not a well-formed {@link Title}.
-     * @throws {SchemaTypeError} When the built object is not a well-formed {@link URLSource}.
      *
      * @public
      */

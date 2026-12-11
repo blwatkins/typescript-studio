@@ -20,7 +20,6 @@ export const purplePaletteColors: PaletteColorMap = new PaletteColorMap();
  * Registers `color` to {@link purplePaletteColors}.
  *
  * @see {@link registerPaletteColor}
- * @see {@link PaletteColorMap.add}
  *
  * @param {PaletteColor} color
  *

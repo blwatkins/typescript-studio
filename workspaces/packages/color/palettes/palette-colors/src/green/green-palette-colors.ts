@@ -20,7 +20,6 @@ export const greenPaletteColors: PaletteColorMap = new PaletteColorMap();
  * Registers `color` to {@link greenPaletteColors}.
  *
  * @see {@link registerPaletteColor}
- * @see {@link PaletteColorMap.add}
  *
  * @param {PaletteColor} color
  *
