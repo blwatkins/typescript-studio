@@ -3,15 +3,15 @@ title: '@blwatkins/eslint-config Quickstart Guide'
 description: 'Quickstart guide for the @blwatkins/eslint-config package.'
 layout: 'custom-post'
 date: 2026-12-02
-modified_date: 2026-12-02
+modified_date: 2026-12-10
 toc: true
 read_time: true
 ---
 
 ## System Requirements
 
-- Node.js - Current version compatibility is specified in `package.json` under the engines field.
-- npm - Bundled with Node.js installation.
+- Node.js - The `engines` field in `package.json` lists the supported versions.
+- npm - Comes with every Node.js installation.
 - Text editor or IDE of your choice - Visual Studio Code and WebStorm are two popular options for JavaScript and TypeScript development. For a pared down developer experience, you can use a text editor like Sublime Text.
 
 ## Installation
