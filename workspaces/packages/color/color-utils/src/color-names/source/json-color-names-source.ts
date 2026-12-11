@@ -16,7 +16,7 @@ interface NearestColorMatch {
 }
 
 export class JsonColorNamesSource extends ColorNamesSource {
-    static #nearestColor: ((hex: string) => NearestColorMatch | null) | null = null;
+    readonly #nearestColor: ((hex: string) => NearestColorMatch | null) | null = null;
 
     public constructor(colorNames?: { name: string; hex: string; }[]) {
         super();
@@ -24,7 +24,7 @@ export class JsonColorNamesSource extends ColorNamesSource {
         if (colorNames) {
             // TODO - assert that colorNames is an array of objects with name and hex properties with at least 1 element
             const colors = colorNames.reduce((o, { name, hex }) => Object.assign(o, { [name]: hex }), {});
-            JsonColorNamesSource.#nearestColor = nearestColor.from(colors);
+            this.#nearestColor = nearestColor.from(colors);
         }
     }
 
@@ -39,8 +39,8 @@ export class JsonColorNamesSource extends ColorNamesSource {
         let colorName: string | undefined;
 
         try {
-            if (JsonColorNamesSource.#nearestColor) {
-                colorMatch = JsonColorNamesSource.#nearestColor(color);
+            if (this.#nearestColor) {
+                colorMatch = this.#nearestColor(color);
             } else {
                 colorMatch = nearestColor(color);
             }
