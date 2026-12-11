@@ -1,0 +1,17 @@
+{
+  "name": "@blwatkins/browser-utils",
+  "private": true,
+  "description": "A toolkit of TypeScript and JavaScript utilities for operating in a browser environment.",
+  "main": "src/index.ts",
+  "scripts": {
+    "lint": "eslint .",
+    "validate": "npm run lint && npx tsc --noEmit"
+  },
+  "dependencies": {
+    "@blwatkins/utils": "*"
+  },
+  "devDependencies": {
+    "@blwatkins/eslint-config": "*",
+    "typescript": "^6.0.3"
+  }
+}

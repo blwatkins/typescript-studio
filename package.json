@@ -23,9 +23,16 @@
     "workspaces/apps/*",
     "workspaces/packages/*",
     "workspaces/packages/color/*",
+    "workspaces/packages/color/palettes/*",
     "workspaces/packages/configuration/*",
+    "workspaces/packages/models/*",
+    "workspaces/packages/schemas/*",
     "workspaces/packages/utilities/*",
+    "workspaces/scripts/*",
     "workspaces/sketches/*",
     "workspaces/sketches/experiments/*"
-  ]
+  ],
+  "scripts": {
+    "validate": "npm run validate --workspaces"
+  }
 }

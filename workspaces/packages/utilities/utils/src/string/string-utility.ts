@@ -2,8 +2,12 @@
  * Copyright (c) 2024-2026 Brittni Watkins. All rights reserved.
  */
 
-import { PrimitiveTypeError, StaticInstanceError } from '../error';
+import { LengthRangeError, PrimitiveTypeError, StaticInstanceError, throwError } from '../error';
+import { NumberUtility } from '../number';
 
+/**
+ * Regular expressions for validating strings.
+ */
 const regularExpressions = {
     singleLineLowercase: /^[^\s\p{Lu}]+(?:\u0020[^\s\p{Lu}]+)*$/u,
     singleLineUppercase: /^[^\s\p{Ll}]+(?:\u0020[^\s\p{Ll}]+)*$/u,
@@ -13,7 +17,9 @@ const regularExpressions = {
 };
 
 /**
- * Static properties and methods for validating string types.
+ * Static properties and methods for validating strings and string types.
+ *
+ * This class is static and cannot be instantiated.
  */
 export class StringUtility {
     /**
@@ -152,13 +158,13 @@ export class StringUtility {
     }
 
     /**
-     * Is `input` a text string?
+     * Is `input` a well-formed text string?
      *
-     * @remarks To be a text string, `input` must satisfy all of the following rules:
-     * - It must be a non-empty string.
-     * - Every character must be a tab, a line feed, a carriage return, printable Basic Latin (U+0020 to U+007E), printable Latin-1 Supplement (U+00A1 to U+00FF), the bullet `•` (U+2022), or part of an emoji sequence recommended for general interchange (RGI).
-     * - A line feed must immediately follow every carriage return.
-     * - It cannot contain any of the following Latin-1 Supplement characters: the soft hyphen (U+00AD), or `¦ ¨ ª ¬ ¯ ² ³ ´ µ ¶ · ¸ ¹ º ¼ ½ ¾ × Æ Ð Ø Þ ß æ ð ø þ`.
+     * @remarks A well-formed text string must fulfill the following requirements:
+     * - Must be a non-empty string.
+     * - Must contain only tabs, line feeds, carriage returns, printable Basic Latin (U+0020 to U+007E), printable Latin-1 Supplement (U+00A1 to U+00FF), the bullet `•` (U+2022), or parts of emoji sequences recommended for general interchange (RGI).
+     * - Must follow every carriage return with a line feed.
+     * - Must not contain any of the following Latin-1 Supplement characters: the soft hyphen (U+00AD), or `¦ ¨ ª ¬ ¯ ² ³ ´ µ ¶ · ¸ ¹ º ¼ ½ ¾ × Æ Ð Ø Þ ß æ ð ø þ`.
      *
      * @see {@link StringUtility.isNonEmpty}
      *
@@ -175,13 +181,13 @@ export class StringUtility {
     }
 
     /**
-     * Asserts that `input` is a text string.
+     * Asserts that `input` is a well-formed text string.
      *
-     * @remarks To be a text string, `input` must satisfy all of the following rules:
-     * - It must be a non-empty string.
-     * - Every character must be a tab, a line feed, a carriage return, printable Basic Latin (U+0020 to U+007E), printable Latin-1 Supplement (U+00A1 to U+00FF), the bullet `•` (U+2022), or part of an emoji sequence recommended for general interchange (RGI).
-     * - A line feed must immediately follow every carriage return.
-     * - It cannot contain any of the following Latin-1 Supplement characters: the soft hyphen (U+00AD), or `¦ ¨ ª ¬ ¯ ² ³ ´ µ ¶ · ¸ ¹ º ¼ ½ ¾ × Æ Ð Ø Þ ß æ ð ø þ`.
+     * @remarks A well-formed text string must fulfill the following requirements:
+     * - Must be a non-empty string.
+     * - Must contain only tabs, line feeds, carriage returns, printable Basic Latin (U+0020 to U+007E), printable Latin-1 Supplement (U+00A1 to U+00FF), the bullet `•` (U+2022), or parts of emoji sequences recommended for general interchange (RGI).
+     * - Must follow every carriage return with a line feed.
+     * - Must not contain any of the following Latin-1 Supplement characters: the soft hyphen (U+00AD), or `¦ ¨ ª ¬ ¯ ² ³ ´ µ ¶ · ¸ ¹ º ¼ ½ ¾ × Æ Ð Ø Þ ß æ ð ø þ`.
      *
      * @see {@link StringUtility.isText}
      *
@@ -190,7 +196,7 @@ export class StringUtility {
      *
      * @returns {asserts input is string}
      *
-     * @throws {PrimitiveTypeError} When `input` is not a text string.
+     * @throws {PrimitiveTypeError} When `input` is not a well-formed text string.
      *
      * @public
      */
@@ -200,15 +206,17 @@ export class StringUtility {
                 throw new PrimitiveTypeError(message);
             }
 
-            throw new PrimitiveTypeError('Expected a text string.');
+            throw new PrimitiveTypeError('Expected a well-formed text string.');
         }
     }
 
     /**
-     * Is `input` a single-line text string?
+     * Is `input` a well-formed, single-line text string?
      *
-     * @remarks A single-line text string is a text string whose non-whitespace characters are separated by single spaces (U+0020).
-     * It does not allow tabs, line breaks, leading whitespace, trailing whitespace, or consecutive whitespace.
+     * @remarks A well-formed, single-line text string must fulfill the following requirements:
+     * - Must be a well-formed text string.
+     * - Must separate its non-whitespace characters with single spaces (U+0020).
+     * - Must not contain tabs, line breaks, leading whitespace, trailing whitespace, or consecutive whitespace.
      *
      * @see {@link StringUtility.isText}
      *
@@ -223,10 +231,12 @@ export class StringUtility {
     }
 
     /**
-     * Asserts that `input` is a single-line text string.
+     * Asserts that `input` is a well-formed, single-line text string.
      *
-     * @remarks A single-line text string is a text string whose non-whitespace characters are separated by single spaces (U+0020).
-     * It does not allow tabs, line breaks, leading whitespace, trailing whitespace, or consecutive whitespace.
+     * @remarks A well-formed, single-line text string must fulfill the following requirements:
+     * - Must be a well-formed text string.
+     * - Must separate its non-whitespace characters with single spaces (U+0020).
+     * - Must not contain tabs, line breaks, leading whitespace, trailing whitespace, or consecutive whitespace.
      *
      * @see {@link StringUtility.isSingleLineText}
      *
@@ -235,7 +245,7 @@ export class StringUtility {
      *
      * @returns {asserts input is string}
      *
-     * @throws {PrimitiveTypeError} When `input` is not a single-line text string.
+     * @throws {PrimitiveTypeError} When `input` is not a well-formed, single-line text string.
      *
      * @public
      */
@@ -245,15 +255,17 @@ export class StringUtility {
                 throw new PrimitiveTypeError(message);
             }
 
-            throw new PrimitiveTypeError('Expected a single-line text string.');
+            throw new PrimitiveTypeError('Expected a well-formed, single-line text string.');
         }
     }
 
     /**
-     * Is `input` a single-line, lowercase text string?
+     * Is `input` a well-formed, single-line, lowercase text string?
      *
-     * @remarks A single-line text string is a text string whose non-whitespace characters are separated by single spaces (U+0020).
-     * It does not allow tabs, line breaks, leading whitespace, trailing whitespace, or consecutive whitespace.
+     * @remarks A well-formed, single-line text string must fulfill the following requirements:
+     * - Must be a well-formed text string.
+     * - Must separate its non-whitespace characters with single spaces (U+0020).
+     * - Must not contain tabs, line breaks, leading whitespace, trailing whitespace, or consecutive whitespace.
      *
      * @see {@link StringUtility.isText}
      *
@@ -268,10 +280,12 @@ export class StringUtility {
     }
 
     /**
-     * Asserts that `input` is a single-line, lowercase text string.
+     * Asserts that `input` is a well-formed, single-line, lowercase text string.
      *
-     * @remarks A single-line text string is a text string whose non-whitespace characters are separated by single spaces (U+0020).
-     * It does not allow tabs, line breaks, leading whitespace, trailing whitespace, or consecutive whitespace.
+     * @remarks A well-formed, single-line text string must fulfill the following requirements:
+     * - Must be a well-formed text string.
+     * - Must separate its non-whitespace characters with single spaces (U+0020).
+     * - Must not contain tabs, line breaks, leading whitespace, trailing whitespace, or consecutive whitespace.
      *
      * @see {@link StringUtility.isSingleLineLowercaseText}
      *
@@ -280,7 +294,7 @@ export class StringUtility {
      *
      * @returns {asserts input is string}
      *
-     * @throws {PrimitiveTypeError} When `input` is not a single-line, lowercase text string.
+     * @throws {PrimitiveTypeError} When `input` is not a well-formed, single-line, lowercase text string.
      *
      * @public
      */
@@ -290,15 +304,17 @@ export class StringUtility {
                 throw new PrimitiveTypeError(message);
             }
 
-            throw new PrimitiveTypeError('Expected a single-line, lowercase text string.');
+            throw new PrimitiveTypeError('Expected a well-formed, single-line, lowercase text string.');
         }
     }
 
     /**
-     * Is `input` a single-line, uppercase text string?
+     * Is `input` a well-formed, single-line, uppercase text string?
      *
-     * @remarks A single-line text string is a text string whose non-whitespace characters are separated by single spaces (U+0020).
-     * It does not allow tabs, line breaks, leading whitespace, trailing whitespace, or consecutive whitespace.
+     * @remarks A well-formed, single-line text string must fulfill the following requirements:
+     * - Must be a well-formed text string.
+     * - Must separate its non-whitespace characters with single spaces (U+0020).
+     * - Must not contain tabs, line breaks, leading whitespace, trailing whitespace, or consecutive whitespace.
      *
      * @see {@link StringUtility.isText}
      *
@@ -313,10 +329,12 @@ export class StringUtility {
     }
 
     /**
-     * Asserts that `input` is a single-line, uppercase text string.
+     * Asserts that `input` is a well-formed, single-line, uppercase text string.
      *
-     * @remarks A single-line text string is a text string whose non-whitespace characters are separated by single spaces (U+0020).
-     * It does not allow tabs, line breaks, leading whitespace, trailing whitespace, or consecutive whitespace.
+     * @remarks A well-formed, single-line text string must fulfill the following requirements:
+     * - Must be a well-formed text string.
+     * - Must separate its non-whitespace characters with single spaces (U+0020).
+     * - Must not contain tabs, line breaks, leading whitespace, trailing whitespace, or consecutive whitespace.
      *
      * @see {@link StringUtility.isSingleLineUppercaseText}
      *
@@ -325,7 +343,7 @@ export class StringUtility {
      *
      * @returns {asserts input is string}
      *
-     * @throws {PrimitiveTypeError} When `input` is not a single-line, uppercase text string.
+     * @throws {PrimitiveTypeError} When `input` is not a well-formed, single-line, uppercase text string.
      *
      * @public
      */
@@ -335,7 +353,58 @@ export class StringUtility {
                 throw new PrimitiveTypeError(message);
             }
 
-            throw new PrimitiveTypeError('Expected a single-line, uppercase text string.');
+            throw new PrimitiveTypeError('Expected a well-formed, single-line, uppercase text string.');
         }
     }
+
+    /**
+     * Does `input` have a length greater than or equal to `minLength`?
+     *
+     * @see {@link StringUtility.assertString}
+     * @see {@link NumberUtility.assertPositiveInteger}
+     *
+     * @param {string} input
+     * @param {number} minLength
+     *
+     * @returns {boolean}
+     *
+     * @throws {PrimitiveTypeError} When `input` is not a string.
+     * @throws {PrimitiveTypeError} When `minLength` is not a positive integer or zero.
+     *
+     * @public
+     */
+    public static hasMinLength(input: string, minLength: number): boolean {
+        StringUtility.assertString(input, 'input must be a string.');
+        NumberUtility.assertPositiveInteger(minLength, true, 'minLength must be a positive integer or zero.');
+        return input.length >= minLength;
+    }
+
+    /**
+     * Asserts that `input` has a length greater than or equal to `minLength`.
+     *
+     * @see {@link StringUtility.hasMinLength}
+     *
+     * @param {string} input
+     * @param {number} minLength
+     * @param {string} [message]
+     *
+     * @returns {void}
+     *
+     * @throws {PrimitiveTypeError} When `input` is not a string.
+     * @throws {PrimitiveTypeError} When `minLength` is not a positive integer or zero.
+     * @throws {LengthRangeError} When `input` does not have a length greater than or equal to `minLength`.
+     *
+     * @public
+     */
+    public static assertMinLength(input: string, minLength: number, message?: string): void {
+        if (!StringUtility.hasMinLength(input, minLength)) {
+            throwError(LengthRangeError, 'Expected input to meet minimum length requirements.', message);
+        }
+    }
+
+    // TODO - hasMaxLength
+    // TODO - hasLength
+    // TODO - assertMaxLength
+    // TODO - assertLength
+    // TODO - trimString(string, length)
 }

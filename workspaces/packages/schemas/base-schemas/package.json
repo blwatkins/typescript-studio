@@ -1,0 +1,20 @@
+{
+  "name": "@blwatkins/base-schemas",
+  "private": true,
+  "description": "General schemas and utilities.",
+  "main": "src/index.ts",
+  "scripts": {
+    "lint": "eslint .",
+    "validate": "npm run lint && npx tsc --noEmit"
+  },
+  "dependencies": {
+    "@blwatkins/utils": "*"
+  },
+  "peerDependencies": {
+    "typebox": "^1.4.7"
+  },
+  "devDependencies": {
+    "@blwatkins/eslint-config": "*",
+    "typescript": "^6.0.3"
+  }
+}

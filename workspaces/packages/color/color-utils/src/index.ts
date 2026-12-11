@@ -2,4 +2,5 @@
  * Copyright (c) 2024-2026 Brittni Watkins. All rights reserved.
  */
 
-export * from './string';
+export * from './chroma';
+export * from './color-names';
