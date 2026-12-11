@@ -47,7 +47,6 @@ minima:
       icon_pack: 'brands'
       url: 'https://ko-fi.com/brittniwatkins'
   nav_pages:
-    - 'index.md'
     - 'palettes/index.md'
     - 'colors/index.md'
 
