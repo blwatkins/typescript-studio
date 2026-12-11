@@ -310,7 +310,7 @@ export class NumberUtility {
      *
      * @public
      */
-    public assertGT(a: number, b: number, message?: string): void {
+    public static assertGT(a: number, b: number, message?: string): void {
         if (!NumberUtility.isGT(a, b)) {
             throwError(ValueRangeError, 'Expected a to be greater than b.', message);
         }
