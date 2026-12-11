@@ -42,6 +42,8 @@ export class FunctionUtility {
      *
      * @remarks This method does not enforce type checking for function parameters or return type.
      *
+     * @see {@link FunctionUtility.isFunction}
+     *
      * @param {unknown} input
      * @param {string} [message]
      *

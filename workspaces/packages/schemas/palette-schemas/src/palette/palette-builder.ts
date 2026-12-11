@@ -169,7 +169,6 @@ export class PaletteBuilder {
      * Builds the {@link Palette}.
      *
      * @see {@link PaletteColorUtility.copyPaletteColors}
-     * @see {@link URLSourceUtility.copyURLSources}
      * @see {@link PaletteUtility.assertPalette}
      *
      * @returns {Palette}

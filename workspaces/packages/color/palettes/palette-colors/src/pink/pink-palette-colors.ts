@@ -20,7 +20,6 @@ export const pinkPaletteColors: PaletteColorMap = new PaletteColorMap();
  * Registers `color` to {@link pinkPaletteColors}.
  *
  * @see {@link registerPaletteColor}
- * @see {@link PaletteColorMap.add}
  *
  * @param {PaletteColor} color
  *
