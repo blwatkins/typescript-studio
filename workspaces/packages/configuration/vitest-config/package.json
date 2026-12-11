@@ -2,6 +2,7 @@
   "name": "@blwatkins/vitest-config",
   "private": true,
   "description": "Configuration helpers for Vitest.",
+  "type": "module",
   "main": "src/index.mjs",
   "scripts": {
     "lint": "eslint .",

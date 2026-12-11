@@ -10,6 +10,8 @@ import { UnsupportedTypeError, ValueRangeError, throwError } from '@blwatkins/ut
  *
  * @template SlugType
  * @template ValueType
+ *
+ * @abstract
  */
 export abstract class SlugMap<SlugType extends Slug, ValueType> extends Map<SlugType, ValueType> {
     /**
@@ -22,6 +24,7 @@ export abstract class SlugMap<SlugType extends Slug, ValueType> extends Map<Slug
      * @throws {Error} When `value` is not a well-formed {@link ValueType}.
      *
      * @protected
+     * @abstract
      */
     protected abstract assertValue(value: unknown): asserts value is ValueType;
 
@@ -35,6 +38,7 @@ export abstract class SlugMap<SlugType extends Slug, ValueType> extends Map<Slug
      * @returns {SlugType}
      *
      * @protected
+     * @abstract
      */
     protected abstract buildKey(input: string): SlugType;
 
@@ -46,6 +50,7 @@ export abstract class SlugMap<SlugType extends Slug, ValueType> extends Map<Slug
      * @returns {SlugType}
      *
      * @protected
+     * @abstract
      */
     protected abstract buildValueKey(value: ValueType): SlugType;
 
@@ -59,6 +64,7 @@ export abstract class SlugMap<SlugType extends Slug, ValueType> extends Map<Slug
      * @returns {input is string}
      *
      * @protected
+     * @abstract
      */
     protected abstract isAcceptedInput(input: unknown): input is string;
 

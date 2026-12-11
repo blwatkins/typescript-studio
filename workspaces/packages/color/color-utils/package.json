@@ -2,6 +2,7 @@
   "name": "@blwatkins/color-utils",
   "private": true,
   "description": "A toolkit of TypeScript and JavaScript utilities for creating and managing colors.",
+  "type": "module",
   "main": "src/index.ts",
   "scripts": {
     "lint": "eslint .",

@@ -121,17 +121,17 @@ export class PaletteColorUtility {
      * @public
      */
     public static buildSlug(color: HexColorRGB | PaletteColor): PaletteColorSlug {
-        let hexString: string;
+        let hex: string;
 
         if (StringUtility.isString(color)) {
             HexColorUtility.assertHexColorRGB(color, 'color must be a well-formed HexColorRGB.');
-            hexString = color;
+            hex = color;
         } else {
             PaletteColorUtility.assertPaletteColor(color, 'color must be a well-formed PaletteColor.');
-            hexString = color.hex;
+            hex = color.hex;
         }
 
-        return SlugUtility.buildSlug(hexString);
+        return SlugUtility.buildSlug(hex);
     }
 
     /**

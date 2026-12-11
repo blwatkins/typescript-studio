@@ -335,7 +335,7 @@ export class ArrayUtility {
      *
      * @public
      */
-    public static trimArray(input: unknown[], targetLength: number): unknown[] {
+    public static trim(input: unknown[], targetLength: number): unknown[] {
         ArrayUtility.assertArray(input, 'input must be an array.');
         NumberUtility.assertPositiveInteger(targetLength, true, 'targetLength must be a positive integer or zero.');
         NumberUtility.assertLTE(targetLength, ArrayUtility.MAX_LENGTH, 'targetLength must be less than or equal to ArrayUtility.MAX_LENGTH.');

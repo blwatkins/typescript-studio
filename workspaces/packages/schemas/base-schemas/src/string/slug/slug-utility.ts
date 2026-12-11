@@ -14,7 +14,7 @@ import { Slug, slugValidator } from './slug';
 const spacesGlobal: RegExp = /\s+/g;
 
 /**
- * Global regular expression for invalid slug characters.
+ * Global regular expression for characters not allowed in a slug.
  */
 const invalidSlugCharacterGlobal: RegExp = /[^a-z0-9-]/g;
 

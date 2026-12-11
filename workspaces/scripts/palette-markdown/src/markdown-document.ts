@@ -49,6 +49,8 @@ export interface Markdown {
  *
  * @template SourceType
  * @template MarkdownType
+ *
+ * @abstract
  */
 export abstract class MarkdownDocument<SourceType, MarkdownType extends Markdown = Markdown> {
     /**
@@ -77,6 +79,7 @@ export abstract class MarkdownDocument<SourceType, MarkdownType extends Markdown
      * @returns {string}
      *
      * @public
+     * @abstract
      */
     public abstract toString(): string;
 
@@ -88,6 +91,7 @@ export abstract class MarkdownDocument<SourceType, MarkdownType extends Markdown
      * @returns {string}
      *
      * @protected
+     * @abstract
      */
     protected abstract buildFilePath(directoryPath: string): string;
 
@@ -102,6 +106,7 @@ export abstract class MarkdownDocument<SourceType, MarkdownType extends Markdown
      * @returns {MarkdownType}
      *
      * @protected
+     * @abstract
      */
     protected abstract buildMarkdown(source: SourceType): MarkdownType;
 

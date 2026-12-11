@@ -2,6 +2,7 @@
   "name": "hello-world",
   "private": true,
   "description": "A starting point for TypeScript Studio sketches.",
+  "type": "module",
   "scripts": {
     "lint": "eslint .",
     "build": "webpack --mode production",

@@ -160,7 +160,7 @@ function buildPaletteDocuments(): void {
 }
 
 /**
- * Main method.
+ * Builds the output directories, then builds and saves the palette and palette color Markdown documents.
  *
  * @see {@link makeDirectory}
  *

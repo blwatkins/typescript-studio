@@ -5,7 +5,7 @@
 import chroma from 'chroma-js';
 
 import { HexColorRGB } from '@blwatkins/base-schemas';
-import { PaletteColor, PaletteColorUtility } from '@blwatkins/palette-schemas';
+import { PaletteColorUtility, PaletteColor } from '@blwatkins/palette-schemas';
 import { HexColorUtility, StaticInstanceError, UnsupportedTypeError, throwError } from '@blwatkins/utils';
 
 /**

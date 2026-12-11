@@ -2,6 +2,7 @@
   "name": "@blwatkins/palette-markdown-script",
   "private": true,
   "description": "A script for generating palette and palette color Markdown.",
+  "type": "module",
   "main": "src/index.ts",
   "scripts": {
     "lint": "eslint .",

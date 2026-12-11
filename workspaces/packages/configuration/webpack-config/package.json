@@ -2,6 +2,7 @@
   "name": "@blwatkins/webpack-config",
   "private": true,
   "description": "Configuration helpers for webpack.",
+  "type": "module",
   "main": "src/index.mjs",
   "scripts": {
     "lint": "eslint .",

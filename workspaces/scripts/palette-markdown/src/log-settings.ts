@@ -11,17 +11,17 @@ import { PrimitiveTypeError, StaticInstanceError, StringUtility, throwError } fr
  */
 export enum LogPathType {
     /**
-     * Use the absolute path.
+     * Logs the absolute path.
      */
     Absolute = 'absolute',
 
     /**
-     * Use the path relative to {@link process.cwd}.
+     * Logs the path relative to {@link process.cwd}.
      */
     Relative = 'relative',
 
     /**
-     * Use the base name of the path.
+     * Logs the base name of the path.
      */
     Base = 'base'
 }

@@ -8,16 +8,59 @@ import { StringUtility } from '@blwatkins/utils';
 
 import { ColorNamesSource } from './color-names-source';
 
+/**
+ * A color match found by the `nearest-color` package.
+ */
 interface NearestColorMatch {
+    /**
+     * The name of the matched color.
+     *
+     * @type {string}
+     */
     name: string;
+
+    /**
+     * The hex color string of the matched color.
+     *
+     * @type {string}
+     */
     value: string;
+
+    /**
+     * The red, green, and blue channel values of the matched color.
+     *
+     * @type {{ r: number; g: number; b: number; }}
+     */
     rgb: { r: number; g: number; b: number; };
+
+    /**
+     * The distance between the matched color and the color it was matched to.
+     *
+     * @type {number}
+     */
     distance: number;
 }
 
+/**
+ * A {@link ColorNamesSource} that names a color after the nearest color in a list of color names.
+ */
 export class JsonColorNamesSource extends ColorNamesSource {
+    /**
+     * Finds the nearest color in the list of color names, or `null` when the source uses the default colors of the `nearest-color` package.
+     *
+     * @type {((hex: string) => NearestColorMatch | null) | null}
+     * @readonly
+     * @private
+     */
     readonly #nearestColor: ((hex: string) => NearestColorMatch | null) | null = null;
 
+    /**
+     * Public constructor.
+     *
+     * @param {{ name: string; hex: string; }[]} [colorNames] - The color names to match against. When omitted, the source uses the default colors of the `nearest-color` package.
+     *
+     * @public
+     */
     public constructor(colorNames?: { name: string; hex: string; }[]) {
         super();
 
@@ -28,12 +71,35 @@ export class JsonColorNamesSource extends ColorNamesSource {
         }
     }
 
+    /**
+     * Gets the name of the color nearest to `color`.
+     *
+     * @see {@link StringUtility.assertSingleLineText}
+     *
+     * @param {string} color
+     *
+     * @returns {string}
+     *
+     * @throws {PrimitiveTypeError} When no well-formed, single-line text name is found for `color`.
+     *
+     * @protected
+     * @override
+     */
     protected override getNameFromHex(color: string): string {
         const colorName: string | undefined = this.#getNearestColorName(color);
         StringUtility.assertSingleLineText(colorName);
         return colorName;
     }
 
+    /**
+     * Gets the name of the color nearest to `color`, if one is found.
+     *
+     * @param {string} color
+     *
+     * @returns {string | undefined}
+     *
+     * @private
+     */
     #getNearestColorName(color: string): string | undefined {
         let colorMatch: NearestColorMatch | string | null;
         let colorName: string | undefined;

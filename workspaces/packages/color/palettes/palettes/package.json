@@ -2,6 +2,7 @@
   "name": "@blwatkins/palettes",
   "private": true,
   "description": "A collection of palettes.",
+  "type": "module",
   "main": "src/index.ts",
   "scripts": {
     "lint": "eslint .",

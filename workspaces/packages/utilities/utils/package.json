@@ -2,6 +2,7 @@
   "name": "@blwatkins/utils",
   "private": true,
   "description": "A toolkit of general-purpose TypeScript and JavaScript utilities.",
+  "type": "module",
   "main": "src/index.ts",
   "scripts": {
     "lint": "eslint .",

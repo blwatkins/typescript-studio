@@ -2,6 +2,7 @@
   "name": "@blwatkins/palette-schemas",
   "private": true,
   "description": "Schemas and utilities for creating, validating, and storing color palettes.",
+  "type": "module",
   "main": "src/index.ts",
   "scripts": {
     "lint": "eslint .",

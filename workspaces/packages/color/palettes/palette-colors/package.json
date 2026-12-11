@@ -2,6 +2,7 @@
   "name": "@blwatkins/palette-colors",
   "private": true,
   "description": "A collection of colors for palettes.",
+  "type": "module",
   "main": "src/index.ts",
   "scripts": {
     "lint": "eslint .",

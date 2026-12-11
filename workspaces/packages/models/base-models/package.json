@@ -2,6 +2,7 @@
   "name": "@blwatkins/base-models",
   "private": true,
   "description": "General classes and data structures built on base schemas.",
+  "type": "module",
   "main": "src/index.ts",
   "scripts": {
     "lint": "eslint .",
