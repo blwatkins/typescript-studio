@@ -2,4 +2,4 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
-export * from './p-brittni';
+export * from './p-brittni-v2';
