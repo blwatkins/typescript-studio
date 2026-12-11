@@ -3,7 +3,7 @@
  */
 
 import { SlugMap } from '@blwatkins/base-models';
-import { NameUtility, SlugUtility, Slug } from '@blwatkins/base-schemas';
+import { SlugUtility, SluggableUtility, Slug } from '@blwatkins/base-schemas';
 import { Palette, PaletteUtility } from '@blwatkins/palette-schemas';
 
 /**
@@ -31,13 +31,13 @@ export class PaletteMap extends SlugMap<Slug, Palette> {
     /**
      * Builds a key from `input`.
      *
-     * @see {@link NameUtility.assertName}
+     * @see {@link SluggableUtility.assertSluggable}
      *
      * @param {string} input
      *
      * @returns {Slug}
      *
-     * @throws {SchemaTypeError} When `input` is not a well-formed {@link Name} or a well-formed {@link Slug}.
+     * @throws {SchemaTypeError} When `input` is not a well-formed {@link Sluggable} or a well-formed {@link Slug}.
      *
      * @protected
      * @override
@@ -47,7 +47,7 @@ export class PaletteMap extends SlugMap<Slug, Palette> {
             return input;
         }
 
-        NameUtility.assertName(input, 'input must be a well-formed Name.');
+        SluggableUtility.assertSluggable(input, 'input must be a well-formed Sluggable.');
         return SlugUtility.buildSlug(input);
     }
 
@@ -70,8 +70,7 @@ export class PaletteMap extends SlugMap<Slug, Palette> {
      *
      * @remarks Returns `true` only when {@link PaletteMap.buildKey} can build a key from `input`.
      *
-     * @see {@link SlugUtility.isSlug}
-     * @see {@link NameUtility.isName}
+     * @see {@link SluggableUtility.isSluggable}
      *
      * @param {unknown} input
      *
@@ -81,7 +80,7 @@ export class PaletteMap extends SlugMap<Slug, Palette> {
      * @override
      */
     protected override isAcceptedInput(input: unknown): input is string {
-        return SlugUtility.isSlug(input) || NameUtility.isName(input);
+        return SluggableUtility.isSluggable(input);
     }
 
     /**

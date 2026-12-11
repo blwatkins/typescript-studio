@@ -38,12 +38,7 @@ export class PaletteColorUtility {
     /**
      * Is `input` a well-formed {@link PaletteColor}?
      *
-     * @remarks A well-formed {@link PaletteColor} must fulfill the following requirements:
-     * - Must satisfy {@link paletteColorSchema}.
-     * - Must have a name that can be converted to a well-formed {@link Slug}, if provided.
-     *
      * @see {@link paletteColorValidator}
-     * @see {@link SlugUtility.buildSlug}
      *
      * @param {unknown} input
      *
@@ -52,20 +47,7 @@ export class PaletteColorUtility {
      * @public
      */
     public static isPaletteColor(input: unknown): input is PaletteColor {
-        if (paletteColorValidator.Check(input)) {
-            if (input.name !== undefined) {
-                try {
-                    SlugUtility.buildSlug(input.name);
-                    return true;
-                } catch {
-                    return false;
-                }
-            }
-
-            return true;
-        }
-
-        return false;
+        return paletteColorValidator.Check(input);
     }
 
     /**

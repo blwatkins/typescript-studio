@@ -5,7 +5,7 @@
 import { Static, Type } from 'typebox';
 import { Compile } from 'typebox/compile';
 
-import { nameSchema, urlSourceSchema } from '@blwatkins/base-schemas';
+import { sluggableSchema, urlSourceSchema } from '@blwatkins/base-schemas';
 
 import { paletteColorSchema } from '../palette-color';
 
@@ -13,17 +13,17 @@ import { paletteColorSchema } from '../palette-color';
  * TypeBox schema for a {@link Palette}.
  *
  * @remarks A well-formed {@link Palette} must fulfill the following requirements:
- * - Must have a well-formed name.
+ * - Must have a well-formed, sluggable name.
  * - Must have at least two colors.
  * - Must specify whether the palette is a gradient.
  * - Must have at least one well-formed {@link URLSource} object, if provided.
  *
- * @see {@link nameSchema}
+ * @see {@link sluggableSchema}
  * @see {@link paletteColorSchema}
  * @see {@link urlSourceSchema}
  */
 export const paletteSchema = Type.Object({
-    name: Type.Readonly(nameSchema),
+    name: Type.Readonly(sluggableSchema),
     colors: Type.Readonly(Type.Array(paletteColorSchema, {
         minItems: 2
     })),
