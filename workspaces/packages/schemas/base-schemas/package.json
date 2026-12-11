@@ -2,6 +2,7 @@
   "name": "@blwatkins/base-schemas",
   "private": true,
   "description": "General schemas and utilities.",
+  "type": "module",
   "main": "src/index.ts",
   "scripts": {
     "lint": "eslint .",
