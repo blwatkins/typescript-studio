@@ -24,9 +24,9 @@ const invalidSlugCharacterGlobal: RegExp = /[^a-z0-9-]/g;
 const hyphensGlobal: RegExp = /-{2,}/g;
 
 /**
- * Global regular expression for leading and trailing hyphens.
+ * Global regular expression for a leading or trailing hyphen.
  */
-const edgeHyphensGlobal: RegExp = /^-+|-+$/g;
+const edgeHyphensGlobal: RegExp = /^-|-$/g;
 
 /**
  * Static properties and methods for validating and building {@link Slug} strings.
