@@ -6,6 +6,11 @@ import { SchemaTypeError, StaticInstanceError, throwError } from '@blwatkins/uti
 
 import { Sluggable, sluggableValidator } from './sluggable';
 
+/**
+ * Static properties and methods for validating {@link Sluggable} strings.
+ *
+ * This class is static and cannot be instantiated.
+ */
 export class SluggableUtility {
     /**
      * Private constructor.
