@@ -1,0 +1,17 @@
+{% if include.sources.size > 0 %}
+<div id="sources" class="section">
+    <h2>Sources</h2>
+    <ul>
+        {% assign page_url = page.url | absolute_url %}
+        {% for source in include.sources %}
+        {% if source.url and source.url != page_url %}
+        {% if source.title %}
+        <li><a href="{{ source.url }}" target="_blank" rel="noopener noreferrer">{{ source.title | escape }}</a></li>
+        {% else %}
+        <li><a href="{{ source.url }}" target="_blank" rel="noopener noreferrer">{{ source.url | escape }}</a></li>
+        {% endif %}
+        {% endif %}
+        {% endfor %}
+    </ul>
+</div>
+{% endif %}

@@ -1,0 +1,10 @@
+{% if include.palettes.size > 0 %}
+{% for palette in site.palettes %}
+{% for palette_name in include.palettes %}
+{% if palette.name == palette_name %}
+{%- include palette-link-and-widget.html slug=palette.slug name=palette.name url=palette.url block=include.block colors=palette.colors -%}
+{% break %}
+{% endif %}
+{% endfor %}
+{% endfor %}
+{% endif %}

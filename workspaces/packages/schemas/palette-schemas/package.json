@@ -1,0 +1,21 @@
+{
+  "name": "@blwatkins/palette-schemas",
+  "private": true,
+  "description": "Schemas and utilities for creating, validating, and storing color palettes.",
+  "main": "src/index.ts",
+  "scripts": {
+    "lint": "eslint .",
+    "validate": "npm run lint && npx tsc --noEmit"
+  },
+  "dependencies": {
+    "@blwatkins/base-schemas": "*",
+    "@blwatkins/utils": "*"
+  },
+  "peerDependencies": {
+    "typebox": "^1.4.7"
+  },
+  "devDependencies": {
+    "@blwatkins/eslint-config": "*",
+    "typescript": "^6.0.3"
+  }
+}

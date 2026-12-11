@@ -12,6 +12,11 @@ A home for all of Brittni's TypeScript projects.
 
 - [@blwatkins/eslint-config](https://blwatkins.github.io/typescript-studio/projects/packages/eslint-config/index.html)
 
+### Palettes & Colors
+
+- [Palettes](https://blwatkins.github.io/typescript-studio/palettes/index.html)
+- [Colors](https://blwatkins.github.io/typescript-studio/colors/index.html)
+
 ### Learn TypeScript
 
 Coming soon!
