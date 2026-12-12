@@ -7,6 +7,7 @@ import { NameUtility, SlugUtility, Slug } from '@blwatkins/base-schemas';
 import {
     blackPaletteColors,
     bluePaletteColors,
+    grayPaletteColors,
     greenPaletteColors,
     pinkPaletteColors,
     purplePaletteColors
@@ -45,6 +46,10 @@ const colorCollections: ColorCollection[] = [
     {
         category: 'blue',
         colors: Array.from(bluePaletteColors.values())
+    },
+    {
+        category: 'gray',
+        colors: Array.from(grayPaletteColors.values())
     },
     {
         category: 'green',
