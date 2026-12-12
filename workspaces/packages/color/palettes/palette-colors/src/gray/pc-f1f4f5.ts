@@ -6,8 +6,6 @@ import { PaletteColor } from '@blwatkins/palette-schemas';
 
 import { registerGrayPaletteColor } from './gray-palette-colors';
 
-
-// TODO - check color
 /**
  * <div style="background: #F1F4F5; color: black; text-align: center; width: 100%; margin: 0; padding: 0.5em 0;">
  *     <h2>Anti-Flash Gray (#F1F4F5)</h2>
