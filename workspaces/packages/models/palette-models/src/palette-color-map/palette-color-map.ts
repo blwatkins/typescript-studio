@@ -11,6 +11,24 @@ import { HexColorUtility } from '@blwatkins/utils';
  */
 export class PaletteColorMap extends SlugMap<PaletteColorSlug, PaletteColor> {
     /**
+     * Adds `value` to this {@link PaletteColorMap}.
+     *
+     * @see {@link PaletteColorMap.assertValue}
+     *
+     * @param {PaletteColor} value
+     *
+     * @returns {boolean}
+     *
+     * @throws {SchemaTypeError} When `value` is not a well-formed {@link PaletteColor}.
+     *
+     * @public
+     */
+    public override add(value: PaletteColor): boolean {
+        this.assertValue(value);
+        return this.setIfAbsent(value.hex, value);
+    }
+
+    /**
      * Asserts that `value` is a well-formed {@link PaletteColor}.
      *
      * @see {@link PaletteColorUtility.assertPaletteColor}
@@ -85,20 +103,19 @@ export class PaletteColorMap extends SlugMap<PaletteColorSlug, PaletteColor> {
     }
 
     /**
-     * Adds `value` to this {@link PaletteColorMap}.
+     * Builds a {@link PaletteColorMap} from `elements`.
      *
-     * @see {@link PaletteColorMap.assertValue}
+     * @see {@link SlugMap.build}
+     * @see {@link PaletteColorMap.add}
      *
-     * @param {PaletteColor} value
+     * @param {Iterable<PaletteColor>} elements
      *
-     * @returns {boolean}
+     * @returns {PaletteColorMap}
      *
-     * @throws {SchemaTypeError} When `value` is not a well-formed {@link PaletteColor}.
-     *
-     * @public
+     * @throws {SchemaTypeError} When any element of `elements` is not a well-formed {@link PaletteColor}.
+     * @throws {ValueRangeError} When `elements` contains duplicate keys or values.
      */
-    public add(value: PaletteColor): boolean {
-        this.assertValue(value);
-        return this.setIfAbsent(value.hex, value);
+    public static buildFrom(elements: Iterable<PaletteColor>): PaletteColorMap {
+        return SlugMap.build(elements, PaletteColorMap);
     }
 }

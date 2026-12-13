@@ -3,7 +3,7 @@
  */
 
 import { Slug } from '@blwatkins/base-schemas';
-import { UnsupportedTypeError, ValueRangeError, throwError } from '@blwatkins/utils';
+import { FunctionUtility, UnsupportedTypeError, ValueRangeError, throwError } from '@blwatkins/utils';
 
 /**
  * A map of {@link Slug} strings to {@link ValueType} values.
@@ -14,6 +14,18 @@ import { UnsupportedTypeError, ValueRangeError, throwError } from '@blwatkins/ut
  * @abstract
  */
 export abstract class SlugMap<SlugType extends Slug, ValueType> extends Map<SlugType, ValueType> {
+    /**
+     * Adds `value` to the map.
+     *
+     * @param {ValueType} value
+     *
+     * @returns {boolean}
+     *
+     * @public
+     * @abstract
+     */
+    public abstract add(value: ValueType): boolean;
+
     /**
      * Asserts that `value` is a well-formed {@link ValueType}.
      *
@@ -67,6 +79,40 @@ export abstract class SlugMap<SlugType extends Slug, ValueType> extends Map<Slug
      * @abstract
      */
     protected abstract isAcceptedInput(input: unknown): input is string;
+
+    /**
+     * Builds a {@link SlugMap} from `elements`.
+     *
+     * @see {@link SlugMap.add}
+     *
+     * @template MType
+     * @template SType
+     * @template VType
+     *
+     * @param {Iterable<VType>} elements
+     * @param {new () => MType} MapType
+     *
+     * @returns {MType}
+     *
+     * @throws {PrimitiveTypeError} When `MapType` is not a function.
+     * @throws {ValueRangeError} When `elements` contains duplicate keys or values.
+     *
+     * @protected
+     */
+    protected static build<MType extends SlugMap<SType, VType>, SType extends Slug, VType>(elements: Iterable<VType>, MapType: new () => MType): MType {
+        FunctionUtility.assertFunction(MapType, 'MapType must be a function.');
+        const map: MType = new MapType();
+
+        for (const element of elements) {
+            const success: boolean = map.add(element);
+
+            if (!success) {
+                throwError(ValueRangeError, 'Key or value is already in the map. Elements contains duplicates.');
+            }
+        }
+
+        return map;
+    }
 
     /**
      * Deletes the value associated with the key built from `input`, if it exists.
