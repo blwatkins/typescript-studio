@@ -11,25 +11,6 @@ import { HexColorUtility } from '@blwatkins/utils';
  */
 export class PaletteColorMap extends SlugMap<PaletteColorSlug, PaletteColor> {
     /**
-     * Adds `value` to this {@link PaletteColorMap}.
-     *
-     * @see {@link PaletteColorMap.assertValue}
-     *
-     * @param {PaletteColor} value
-     *
-     * @returns {boolean} `true` if the value was added, `false` otherwise.
-     *
-     * @throws {SchemaTypeError} When `value` is not a well-formed {@link PaletteColor}.
-     *
-     * @public
-     * @override
-     */
-    public override add(value: PaletteColor): boolean {
-        this.assertValue(value);
-        return this.setIfAbsent(value.hex, value);
-    }
-
-    /**
      * Asserts that `value` is a well-formed {@link PaletteColor}.
      *
      * @see {@link PaletteColorUtility.assertPaletteColor}

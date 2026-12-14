@@ -15,20 +15,6 @@ import { FunctionUtility, UnsupportedTypeError, ValueRangeError, throwError } fr
  */
 export abstract class SlugMap<SlugType extends Slug, ValueType> extends Map<SlugType, ValueType> {
     /**
-     * Adds `value` to the map.
-     *
-     * @param {ValueType} value
-     *
-     * @returns {boolean} `true` if the value was added, `false` otherwise.
-     *
-     * @throws {Error} When any element of `elements` is not a well-formed {@link ValueType}.
-     *
-     * @public
-     * @abstract
-     */
-    public abstract add(value: ValueType): boolean;
-
-    /**
      * Asserts that `value` is a well-formed {@link ValueType}.
      *
      * @param {unknown} value
@@ -206,6 +192,24 @@ export abstract class SlugMap<SlugType extends Slug, ValueType> extends Map<Slug
         }
 
         return super.set(key, value);
+    }
+
+    /**
+     * Adds `value` to the map, only if the key built from `value` does not exist in the map.
+     *
+     * @see {@link SlugMap.assertValue}
+     *
+     * @param {ValueType} value
+     *
+     * @returns {boolean} `true` if the value was added, `false` otherwise.
+     *
+     * @throws {Error} When `value` is not a well-formed {@link ValueType}.
+     *
+     * @public
+     */
+    public add(value: ValueType): boolean {
+        this.assertValue(value);
+        return this.setIfAbsent(this.buildValueKey(value), value);
     }
 
     /**

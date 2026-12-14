@@ -11,25 +11,6 @@ import { PaletteUtility, Palette } from '@blwatkins/palette-schemas';
  */
 export class PaletteMap extends SlugMap<Slug, Palette> {
     /**
-     * Adds `value` to this {@link PaletteMap}.
-     *
-     * @see {@link PaletteMap.assertValue}
-     *
-     * @param {Palette} value
-     *
-     * @returns {boolean} `true` if the value was added, `false` otherwise.
-     *
-     * @throws {SchemaTypeError} When `value` is not a well-formed {@link Palette}.
-     *
-     * @public
-     * @override
-     */
-    public override add(value: Palette): boolean {
-        this.assertValue(value);
-        return this.setIfAbsent(value.name, value);
-    }
-
-    /**
      * Asserts that `value` is a well-formed {@link Palette}.
      *
      * @see {@link PaletteUtility.assertPalette}
