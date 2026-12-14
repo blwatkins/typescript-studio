@@ -17,11 +17,12 @@ export class PaletteMap extends SlugMap<Slug, Palette> {
      *
      * @param {Palette} value
      *
-     * @returns {boolean}
+     * @returns {boolean} `true` if the value was added, `false` otherwise.
      *
      * @throws {SchemaTypeError} When `value` is not a well-formed {@link Palette}.
      *
      * @public
+     * @override
      */
     public override add(value: Palette): boolean {
         this.assertValue(value);

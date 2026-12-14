@@ -19,7 +19,9 @@ export abstract class SlugMap<SlugType extends Slug, ValueType> extends Map<Slug
      *
      * @param {ValueType} value
      *
-     * @returns {boolean}
+     * @returns {boolean} `true` if the value was added, `false` otherwise.
+     *
+     * @throws {Error} When any element of `elements` is not a well-formed {@link ValueType}.
      *
      * @public
      * @abstract
@@ -83,6 +85,7 @@ export abstract class SlugMap<SlugType extends Slug, ValueType> extends Map<Slug
     /**
      * Builds a {@link SlugMap} from `elements`.
      *
+     * @see {@link FunctionUtility.assertFunction}
      * @see {@link SlugMap.add}
      *
      * @template MType
@@ -95,7 +98,7 @@ export abstract class SlugMap<SlugType extends Slug, ValueType> extends Map<Slug
      * @returns {MType}
      *
      * @throws {PrimitiveTypeError} When `MapType` is not a function.
-     * @throws {ValueRangeError} When `elements` contains duplicate keys or values.
+     * @throws {ValueRangeError} When two elements of `elements` build the same key.
      *
      * @protected
      */
@@ -107,7 +110,7 @@ export abstract class SlugMap<SlugType extends Slug, ValueType> extends Map<Slug
             const success: boolean = map.add(element);
 
             if (!success) {
-                throwError(ValueRangeError, 'Key or value is already in the map. Elements contains duplicates.');
+                throwError(ValueRangeError, 'elements must not contain duplicate keys.');
             }
         }
 
@@ -119,7 +122,7 @@ export abstract class SlugMap<SlugType extends Slug, ValueType> extends Map<Slug
      *
      * @param {string} input
      *
-     * @returns {boolean}
+     * @returns {boolean} `true` if the value exists and was deleted, `false` otherwise.
      *
      * @public
      * @override
@@ -213,7 +216,7 @@ export abstract class SlugMap<SlugType extends Slug, ValueType> extends Map<Slug
      * @param {string} input
      * @param {ValueType} value
      *
-     * @returns {boolean}
+     * @returns {boolean} `true` if the value was added, `false` otherwise.
      *
      * @throws {UnsupportedTypeError} When `input` is not an accepted input.
      * @throws {Error} When `value` is not a well-formed {@link ValueType}.

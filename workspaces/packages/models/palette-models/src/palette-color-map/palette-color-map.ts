@@ -17,11 +17,12 @@ export class PaletteColorMap extends SlugMap<PaletteColorSlug, PaletteColor> {
      *
      * @param {PaletteColor} value
      *
-     * @returns {boolean}
+     * @returns {boolean} `true` if the value was added, `false` otherwise.
      *
      * @throws {SchemaTypeError} When `value` is not a well-formed {@link PaletteColor}.
      *
      * @public
+     * @override
      */
     public override add(value: PaletteColor): boolean {
         this.assertValue(value);
@@ -113,7 +114,7 @@ export class PaletteColorMap extends SlugMap<PaletteColorSlug, PaletteColor> {
      * @returns {PaletteColorMap}
      *
      * @throws {SchemaTypeError} When any element of `elements` is not a well-formed {@link PaletteColor}.
-     * @throws {ValueRangeError} When `elements` contains duplicate keys or values.
+     * @throws {ValueRangeError} When two elements of `elements` build the same key.
      */
     public static buildFrom(elements: Iterable<PaletteColor>): PaletteColorMap {
         return SlugMap.build(elements, PaletteColorMap);
