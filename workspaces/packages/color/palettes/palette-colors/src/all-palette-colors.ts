@@ -5,6 +5,8 @@
 import { PaletteColorMap } from '@blwatkins/palette-models';
 
 import { blackPaletteColors } from './black';
+import { bluePaletteColors } from './blue';
+import { brownPaletteColors } from './brown';
 
 /**
  * Map of all palette colors.
@@ -14,5 +16,7 @@ import { blackPaletteColors } from './black';
  * @type {PaletteColorMap}
  */
 export const allPaletteColors: PaletteColorMap = PaletteColorMap.buildFrom([
-    ...blackPaletteColors.values()
+    ...blackPaletteColors.values(),
+    ...bluePaletteColors.values(),
+    ...brownPaletteColors.values()
 ]);

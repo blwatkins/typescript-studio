@@ -14,6 +14,8 @@ read_time: false
 
 ### [Blue](./blue/index.md)
 
+### [Brown](./brown/index.md)
+
 ### [Gray](./gray/index.md)
 
 ### [Green](./green/index.md)
