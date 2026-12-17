@@ -3,7 +3,7 @@
  */
 
 import { Slug } from '@blwatkins/base-schemas';
-import {FunctionUtility, UnsupportedTypeError, ValueRangeError, throwError, PrimitiveTypeError} from '@blwatkins/utils';
+import { FunctionUtility, PrimitiveTypeError, UnsupportedTypeError, ValueRangeError, throwError } from '@blwatkins/utils';
 
 /**
  * A map of {@link Slug} strings to {@link ValueType} values.
