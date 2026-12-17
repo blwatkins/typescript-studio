@@ -96,6 +96,8 @@ export class PaletteColorMap extends SlugMap<PaletteColorSlug, PaletteColor> {
      * @throws {PrimitiveTypeError} When `elements` is not a dense array.
      * @throws {SchemaTypeError} When any element of `elements` is not a well-formed {@link PaletteColor}.
      * @throws {ValueRangeError} When two elements of `elements` build the same key.
+     *
+     * @public
      */
     public static buildFrom(elements: PaletteColor[]): PaletteColorMap {
         return SlugMap.build(elements, PaletteColorMap);
