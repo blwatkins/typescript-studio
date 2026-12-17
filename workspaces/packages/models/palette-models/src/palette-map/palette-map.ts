@@ -82,22 +82,4 @@ export class PaletteMap extends SlugMap<Slug, Palette> {
     protected override isAcceptedInput(input: unknown): input is string {
         return SluggableUtility.isSluggable(input);
     }
-
-    /**
-     * Adds `value` to this {@link PaletteMap}.
-     *
-     * @see {@link PaletteMap.assertValue}
-     *
-     * @param {Palette} value
-     *
-     * @returns {boolean}
-     *
-     * @throws {SchemaTypeError} When `value` is not a well-formed {@link Palette}.
-     *
-     * @public
-     */
-    public add(value: Palette): boolean {
-        this.assertValue(value);
-        return this.setIfAbsent(value.name, value);
-    }
 }
