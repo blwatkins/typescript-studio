@@ -84,20 +84,21 @@ export class PaletteMap extends SlugMap<Slug, Palette> {
     }
 
     /**
-     * Adds `value` to this {@link PaletteMap}.
+     * Builds a {@link PaletteMap} from `elements`.
      *
-     * @see {@link PaletteMap.assertValue}
+     * @see {@link SlugMap.build}
      *
-     * @param {Palette} value
+     * @param {Palette[]} elements
      *
-     * @returns {boolean}
+     * @returns {PaletteMap}
      *
-     * @throws {SchemaTypeError} When `value` is not a well-formed {@link Palette}.
+     * @throws {PrimitiveTypeError} When `elements` is not a dense array.
+     * @throws {SchemaTypeError} When any element of `elements` is not a well-formed {@link Palette}.
+     * @throws {ValueRangeError} When two elements of `elements` build the same key.
      *
      * @public
      */
-    public add(value: Palette): boolean {
-        this.assertValue(value);
-        return this.setIfAbsent(value.name, value);
+    public static buildFrom(elements: Palette[]): PaletteMap {
+        return SlugMap.build(elements, PaletteMap);
     }
 }

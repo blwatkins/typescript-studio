@@ -3,7 +3,14 @@
  */
 
 import { Slug } from '@blwatkins/base-schemas';
-import { UnsupportedTypeError, ValueRangeError, throwError } from '@blwatkins/utils';
+
+import {
+    ArrayUtility,
+    FunctionUtility,
+    UnsupportedTypeError,
+    ValueRangeError,
+    throwError
+} from '@blwatkins/utils';
 
 /**
  * A map of {@link Slug} strings to {@link ValueType} values.
@@ -69,11 +76,50 @@ export abstract class SlugMap<SlugType extends Slug, ValueType> extends Map<Slug
     protected abstract isAcceptedInput(input: unknown): input is string;
 
     /**
+     * Builds a {@link SlugMap} from `elements`.
+     *
+     * @see {@link FunctionUtility.assertFunction}
+     * @see {@link ArrayUtility.assertDenseArray}
+     * @see {@link SlugMap.add}
+     *
+     * @template MType
+     * @template SType
+     * @template VType
+     *
+     * @param {VType[]} elements
+     * @param {new () => MType} MapType
+     *
+     * @returns {MType}
+     *
+     * @throws {PrimitiveTypeError} When `MapType` is not a function.
+     * @throws {PrimitiveTypeError} When `elements` is not a dense array.
+     * @throws {Error} When any element of `elements` is not a well-formed {@link VType}.
+     * @throws {ValueRangeError} When two elements of `elements` build the same key.
+     *
+     * @protected
+     */
+    protected static build<MType extends SlugMap<SType, VType>, SType extends Slug, VType>(elements: VType[], MapType: new () => MType): MType {
+        FunctionUtility.assertFunction(MapType, 'MapType must be a function.');
+        ArrayUtility.assertDenseArray(elements, 'elements must be a dense array.');
+        const map: MType = new MapType();
+
+        for (const element of elements) {
+            const success: boolean = map.add(element);
+
+            if (!success) {
+                throwError(ValueRangeError, 'elements must not contain duplicate keys.');
+            }
+        }
+
+        return map;
+    }
+
+    /**
      * Deletes the value associated with the key built from `input`, if it exists.
      *
      * @param {string} input
      *
-     * @returns {boolean}
+     * @returns {boolean} `true` if the value exists and was deleted, `false` otherwise.
      *
      * @public
      * @override
@@ -160,6 +206,24 @@ export abstract class SlugMap<SlugType extends Slug, ValueType> extends Map<Slug
     }
 
     /**
+     * Adds `value` to the map, only if the key built from `value` does not exist in the map.
+     *
+     * @see {@link SlugMap.assertValue}
+     *
+     * @param {ValueType} value
+     *
+     * @returns {boolean} `true` if the value was added, `false` otherwise.
+     *
+     * @throws {Error} When `value` is not a well-formed {@link ValueType}.
+     *
+     * @public
+     */
+    public add(value: ValueType): boolean {
+        this.assertValue(value);
+        return this.setIfAbsent(this.buildValueKey(value), value);
+    }
+
+    /**
      * Sets the value associated with the key built from `input` only if the key does not exist in the map.
      *
      * @see {@link SlugMap.set}
@@ -167,7 +231,7 @@ export abstract class SlugMap<SlugType extends Slug, ValueType> extends Map<Slug
      * @param {string} input
      * @param {ValueType} value
      *
-     * @returns {boolean}
+     * @returns {boolean} `true` if the value was added, `false` otherwise.
      *
      * @throws {UnsupportedTypeError} When `input` is not an accepted input.
      * @throws {Error} When `value` is not a well-formed {@link ValueType}.
