@@ -88,7 +88,6 @@ export class PaletteColorMap extends SlugMap<PaletteColorSlug, PaletteColor> {
      * Builds a {@link PaletteColorMap} from `elements`.
      *
      * @see {@link SlugMap.build}
-     * @see {@link PaletteColorMap.add}
      *
      * @param {Iterable<PaletteColor>} elements
      *

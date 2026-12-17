@@ -3,7 +3,7 @@
  */
 
 import { Slug } from '@blwatkins/base-schemas';
-import { FunctionUtility, UnsupportedTypeError, ValueRangeError, throwError } from '@blwatkins/utils';
+import {FunctionUtility, UnsupportedTypeError, ValueRangeError, throwError, PrimitiveTypeError} from '@blwatkins/utils';
 
 /**
  * A map of {@link Slug} strings to {@link ValueType} values.
@@ -84,6 +84,8 @@ export abstract class SlugMap<SlugType extends Slug, ValueType> extends Map<Slug
      * @returns {MType}
      *
      * @throws {PrimitiveTypeError} When `MapType` is not a function.
+     * @throws {PrimitiveTypeError} When `elements` cannot be converted to an array.
+     * @throws {Error} When any element of `elements` is not a well-formed {@link VType}.
      * @throws {ValueRangeError} When two elements of `elements` build the same key.
      *
      * @protected
@@ -91,8 +93,15 @@ export abstract class SlugMap<SlugType extends Slug, ValueType> extends Map<Slug
     protected static build<MType extends SlugMap<SType, VType>, SType extends Slug, VType>(elements: Iterable<VType>, MapType: new () => MType): MType {
         FunctionUtility.assertFunction(MapType, 'MapType must be a function.');
         const map: MType = new MapType();
+        let elementsArray: VType[];
 
-        for (const element of elements) {
+        try {
+            elementsArray = Array.from(elements);
+        } catch {
+            throwError(PrimitiveTypeError, 'elements must be Iterable or ArrayLike.');
+        }
+
+        for (const element of elementsArray) {
             const success: boolean = map.add(element);
 
             if (!success) {
