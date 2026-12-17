@@ -82,4 +82,23 @@ export class PaletteMap extends SlugMap<Slug, Palette> {
     protected override isAcceptedInput(input: unknown): input is string {
         return SluggableUtility.isSluggable(input);
     }
+
+    /**
+     * Builds a {@link PaletteMap} from `elements`.
+     *
+     * @see {@link SlugMap.build}
+     *
+     * @param {Palette[]} elements
+     *
+     * @returns {PaletteMap}
+     *
+     * @throws {PrimitiveTypeError} When `elements` is not a dense array.
+     * @throws {SchemaTypeError} When any element of `elements` is not a well-formed {@link Palette}.
+     * @throws {ValueRangeError} When two elements of `elements` build the same key.
+     *
+     * @public
+     */
+    public static buildFrom(elements: Palette[]): PaletteMap {
+        return SlugMap.build(elements, PaletteMap);
+    }
 }
