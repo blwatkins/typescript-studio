@@ -79,20 +79,20 @@ export abstract class SlugMap<SlugType extends Slug, ValueType> extends Map<Slug
      * Builds a {@link SlugMap} from `elements`.
      *
      * @see {@link FunctionUtility.assertFunction}
+     * @see {@link ArrayUtility.assertDenseArray}
      * @see {@link SlugMap.add}
      *
      * @template MType
      * @template SType
      * @template VType
      *
-     * @param {Iterable<VType>} elements
+     * @param {VType[]} elements
      * @param {new () => MType} MapType
      *
      * @returns {MType}
      *
      * @throws {PrimitiveTypeError} When `MapType` is not a function.
      * @throws {PrimitiveTypeError} When `elements` is not a dense array.
-     * @throws {LengthRangeError} When `elements` is an empty array.
      * @throws {Error} When any element of `elements` is not a well-formed {@link VType}.
      * @throws {ValueRangeError} When two elements of `elements` build the same key.
      *
@@ -101,7 +101,6 @@ export abstract class SlugMap<SlugType extends Slug, ValueType> extends Map<Slug
     protected static build<MType extends SlugMap<SType, VType>, SType extends Slug, VType>(elements: VType[], MapType: new () => MType): MType {
         FunctionUtility.assertFunction(MapType, 'MapType must be a function.');
         ArrayUtility.assertDenseArray(elements, 'elements must be a dense array.');
-        ArrayUtility.assertMinLength(elements, 1, 'elements must be a non-empty array.');
         const map: MType = new MapType();
 
         for (const element of elements) {
