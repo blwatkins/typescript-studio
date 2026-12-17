@@ -5,6 +5,7 @@
 export * from './black';
 export * from './blue';
 export * from './brown';
+export * from './cyan';
 export * from './gray';
 export * from './green';
 export * from './pink';

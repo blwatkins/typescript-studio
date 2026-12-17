@@ -8,6 +8,7 @@ import {
     blackPaletteColors,
     bluePaletteColors,
     brownPaletteColors,
+    cyanPaletteColors,
     grayPaletteColors,
     greenPaletteColors,
     pinkPaletteColors,
@@ -51,6 +52,10 @@ const colorCollections: ColorCollection[] = [
     {
         category: 'brown',
         colors: Array.from(brownPaletteColors.values())
+    },
+    {
+        category: 'cyan',
+        colors: Array.from(cyanPaletteColors.values())
     },
     {
         category: 'gray',

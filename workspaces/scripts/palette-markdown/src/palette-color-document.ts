@@ -21,7 +21,15 @@ import { MarkdownDocument, Frontmatter, Markdown } from './markdown-document';
 /**
  * Accepted color categories.
  */
-export type ColorCategory = 'black' | 'blue' | 'brown' | 'gray' | 'green' | 'pink' | 'purple';
+export type ColorCategory =
+    'black'
+    | 'blue'
+    | 'brown'
+    | 'cyan'
+    | 'gray'
+    | 'green'
+    | 'pink'
+    | 'purple';
 
 /**
  * Accepted color contrast categories.
