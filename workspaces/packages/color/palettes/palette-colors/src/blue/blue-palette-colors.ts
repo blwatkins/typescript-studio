@@ -3,32 +3,18 @@
  */
 
 import { PaletteColorMap } from '@blwatkins/palette-models';
-import { PaletteColor } from '@blwatkins/palette-schemas';
 
-import { registerPaletteColor } from '../all-palette-colors';
+import {
+    pc_0538f0
+} from './colors';
 
 /**
- * Map of blue {@link PaletteColor} objects.
+ * Map of blue palette colors.
  *
  * @see {@link https://blwatkins.github.io/typescript-studio/colors/blue/index.html Brittni's TypeScript Studio - Blue Colors}
  *
  * @type {PaletteColorMap}
  */
-export const bluePaletteColors: PaletteColorMap = new PaletteColorMap();
-
-/**
- * Registers `color` to {@link bluePaletteColors}.
- *
- * @see {@link registerPaletteColor}
- *
- * @param {PaletteColor} color
- *
- * @returns {void}
- *
- * @throws {SchemaTypeError} When `color` is not a well-formed {@link PaletteColor}.
- * @throws {ValueRangeError} When `color` already exists in {@link allPaletteColors}.
- */
-export function registerBluePaletteColor(color: PaletteColor): void {
-    registerPaletteColor(color);
-    bluePaletteColors.add(color);
-}
+export const bluePaletteColors: PaletteColorMap = PaletteColorMap.buildFrom([
+    pc_0538f0
+]);
