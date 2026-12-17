@@ -4,8 +4,6 @@
 
 import { PaletteColor } from '@blwatkins/palette-schemas';
 
-import { registerBlackPaletteColor } from './black-palette-colors';
-
 /**
  * <div style="background: #000000; color: white; text-align: center; width: 100%; margin: 0; padding: 0.5em 0;">
  *     <h2>Black (#000000)</h2>
@@ -29,5 +27,3 @@ export const pc_000000: PaletteColor = {
         }
     ]
 };
-
-registerBlackPaletteColor(pc_000000);
