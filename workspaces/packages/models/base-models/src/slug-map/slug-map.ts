@@ -3,7 +3,14 @@
  */
 
 import { Slug } from '@blwatkins/base-schemas';
-import { FunctionUtility, PrimitiveTypeError, UnsupportedTypeError, ValueRangeError, throwError } from '@blwatkins/utils';
+
+import {
+    ArrayUtility,
+    FunctionUtility,
+    UnsupportedTypeError,
+    ValueRangeError,
+    throwError
+} from '@blwatkins/utils';
 
 /**
  * A map of {@link Slug} strings to {@link ValueType} values.
@@ -84,24 +91,20 @@ export abstract class SlugMap<SlugType extends Slug, ValueType> extends Map<Slug
      * @returns {MType}
      *
      * @throws {PrimitiveTypeError} When `MapType` is not a function.
-     * @throws {PrimitiveTypeError} When `elements` cannot be converted to an array.
+     * @throws {PrimitiveTypeError} When `elements` is not a dense array.
+     * @throws {LengthRangeError} When `elements` is an empty array.
      * @throws {Error} When any element of `elements` is not a well-formed {@link VType}.
      * @throws {ValueRangeError} When two elements of `elements` build the same key.
      *
      * @protected
      */
-    protected static build<MType extends SlugMap<SType, VType>, SType extends Slug, VType>(elements: Iterable<VType>, MapType: new () => MType): MType {
+    protected static build<MType extends SlugMap<SType, VType>, SType extends Slug, VType>(elements: VType[], MapType: new () => MType): MType {
         FunctionUtility.assertFunction(MapType, 'MapType must be a function.');
+        ArrayUtility.assertDenseArray(elements, 'elements must be a dense array.');
+        ArrayUtility.assertMinLength(elements, 1, 'elements must be a non-empty array.');
         const map: MType = new MapType();
-        let elementsArray: VType[];
 
-        try {
-            elementsArray = Array.from(elements);
-        } catch {
-            throwError(PrimitiveTypeError, 'elements must be Iterable or ArrayLike.');
-        }
-
-        for (const element of elementsArray) {
+        for (const element of elements) {
             const success: boolean = map.add(element);
 
             if (!success) {

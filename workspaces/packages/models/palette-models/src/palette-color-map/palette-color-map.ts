@@ -89,14 +89,16 @@ export class PaletteColorMap extends SlugMap<PaletteColorSlug, PaletteColor> {
      *
      * @see {@link SlugMap.build}
      *
-     * @param {Iterable<PaletteColor>} elements
+     * @param {PaletteColor[]} elements
      *
      * @returns {PaletteColorMap}
      *
+     * @throws {PrimitiveTypeError} When `elements` is not a dense array.
+     * @throws {LengthRangeError} When `elements` is an empty array.
      * @throws {SchemaTypeError} When any element of `elements` is not a well-formed {@link PaletteColor}.
      * @throws {ValueRangeError} When two elements of `elements` build the same key.
      */
-    public static buildFrom(elements: Iterable<PaletteColor>): PaletteColorMap {
+    public static buildFrom(elements: PaletteColor[]): PaletteColorMap {
         return SlugMap.build(elements, PaletteColorMap);
     }
 }
