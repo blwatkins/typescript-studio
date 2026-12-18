@@ -125,7 +125,7 @@ const paletteCollections: PaletteCollection[] = [
     },
     {
         category: 'flower',
-        palettes: Array.from(flowerPalettes.values()),
+        palettes: Array.from(flowerPalettes.values())
     }
 ];
 
