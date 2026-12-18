@@ -3,32 +3,20 @@
  */
 
 import { PaletteColorMap } from '@blwatkins/palette-models';
-import { PaletteColor } from '@blwatkins/palette-schemas';
 
-import { registerPaletteColor } from '../all-palette-colors';
+import {
+    pc_fc4aa3,
+    pc_ff6bb5
+} from './colors';
 
 /**
- * Map of pink {@link PaletteColor} objects.
+ * Map of pink palette colors.
  *
  * @see {@link https://blwatkins.github.io/typescript-studio/colors/pink/index.html Brittni's TypeScript Studio - Pink Colors}
  *
  * @type {PaletteColorMap}
  */
-export const pinkPaletteColors: PaletteColorMap = new PaletteColorMap();
-
-/**
- * Registers `color` to {@link pinkPaletteColors}.
- *
- * @see {@link registerPaletteColor}
- *
- * @param {PaletteColor} color
- *
- * @returns {void}
- *
- * @throws {SchemaTypeError} When `color` is not a well-formed {@link PaletteColor}.
- * @throws {ValueRangeError} When `color` already exists in {@link allPaletteColors}.
- */
-export function registerPinkPaletteColor(color: PaletteColor): void {
-    registerPaletteColor(color);
-    pinkPaletteColors.add(color);
-}
+export const pinkPaletteColors: PaletteColorMap = PaletteColorMap.buildFrom([
+    pc_fc4aa3,
+    pc_ff6bb5
+]);

@@ -4,8 +4,6 @@
 
 import { PaletteColor } from '@blwatkins/palette-schemas';
 
-import { registerPinkPaletteColor } from './pink-palette-colors';
-
 /**
  * <div style="background: #FF6BB5; color: black; text-align: center; width: 100%; margin: 0; padding: 0.5em 0;">
  *     <h2>Fěn Hóng Pink (#FF6BB5)</h2>
@@ -29,5 +27,3 @@ export const pc_ff6bb5: PaletteColor = {
         }
     ]
 };
-
-registerPinkPaletteColor(pc_ff6bb5);
