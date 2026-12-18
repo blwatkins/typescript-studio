@@ -3,5 +3,6 @@
  */
 
 export * from './miscellaneous';
+export * from './nature';
 
 export * from './all-palettes';

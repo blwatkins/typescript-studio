@@ -23,7 +23,7 @@ import {
 } from '@blwatkins/palette-colors';
 
 import { PaletteColorUtility, Palette, PaletteColor, PaletteColorSlug } from '@blwatkins/palette-schemas';
-import { allPalettes, miscellaneousPalettes } from '@blwatkins/palettes';
+import { allPalettes, flowerPalettes, miscellaneousPalettes, naturePalettes } from '@blwatkins/palettes';
 import { HexColorUtility, ObjectUtility } from '@blwatkins/utils';
 
 import {
@@ -118,6 +118,14 @@ const paletteCollections: PaletteCollection[] = [
     {
         category: 'miscellaneous',
         palettes: Array.from(miscellaneousPalettes.values())
+    },
+    {
+        category: 'nature',
+        palettes: Array.from(naturePalettes.values())
+    },
+    {
+        category: 'flower',
+        palettes: Array.from(flowerPalettes.values())
     }
 ];
 

@@ -4,7 +4,7 @@
 
 import { PaletteColorMap } from '@blwatkins/palette-models';
 
-import { pc_0538f0 } from './colors';
+import * as colors from './colors';
 
 /**
  * Map of blue {@link PaletteColor} objects.
@@ -13,6 +13,4 @@ import { pc_0538f0 } from './colors';
  *
  * @type {PaletteColorMap}
  */
-export const bluePaletteColors: PaletteColorMap = PaletteColorMap.buildFrom([
-    pc_0538f0
-]);
+export const bluePaletteColors: PaletteColorMap = PaletteColorMap.buildFrom(Object.values(colors));
