@@ -38,12 +38,12 @@ export const p_blue_lily: Palette = {
     ],
     sources: [
         {
-            url: 'https://www.color-hex.com/color-palette/1040636',
-            title: 'color-hex - Blue Lily Color Palette'
+            title: 'color-hex - Blue Lily Color Palette',
+            url: 'https://www.color-hex.com/color-palette/1040636'
         },
         {
-            url: 'https://www.color-hex.com/member/winxxed',
-            title: 'color-hex - Winxxed'
+            title: 'color-hex - Winxxed',
+            url: 'https://www.color-hex.com/member/winxxed'
         }
     ]
 };
