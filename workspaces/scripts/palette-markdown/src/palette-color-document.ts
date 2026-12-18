@@ -32,7 +32,8 @@ export type ColorCategory = 'black'
     | 'neutral'
     | 'orange'
     | 'pink'
-    | 'purple';
+    | 'purple'
+    | 'red';
 
 /**
  * Accepted color contrast categories.

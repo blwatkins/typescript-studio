@@ -14,5 +14,6 @@ export * from './neutral';
 export * from './orange';
 export * from './pink';
 export * from './purple';
+export * from './red';
 
 export * from './all-palette-colors';
