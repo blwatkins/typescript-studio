@@ -3,32 +3,18 @@
  */
 
 import { PaletteColorMap } from '@blwatkins/palette-models';
-import { PaletteColor } from '@blwatkins/palette-schemas';
 
-import { registerPaletteColor } from '../all-palette-colors';
+import {
+    pc_7a00f5
+} from './colors';
 
 /**
- * Map of purple {@link PaletteColor} objects.
+ * Map of purple palette colors.
  *
  * @see {@link https://blwatkins.github.io/typescript-studio/colors/purple/index.html Brittni's TypeScript Studio - Purple Colors}
  *
  * @type {PaletteColorMap}
  */
-export const purplePaletteColors: PaletteColorMap = new PaletteColorMap();
-
-/**
- * Registers `color` to {@link purplePaletteColors}.
- *
- * @see {@link registerPaletteColor}
- *
- * @param {PaletteColor} color
- *
- * @returns {void}
- *
- * @throws {SchemaTypeError} When `color` is not a well-formed {@link PaletteColor}.
- * @throws {ValueRangeError} When `color` already exists in {@link allPaletteColors}.
- */
-export function registerPurplePaletteColor(color: PaletteColor): void {
-    registerPaletteColor(color);
-    purplePaletteColors.add(color);
-}
+export const purplePaletteColors: PaletteColorMap = PaletteColorMap.buildFrom([
+    pc_7a00f5
+]);
