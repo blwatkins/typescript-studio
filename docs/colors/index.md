@@ -22,6 +22,8 @@ read_time: false
 
 ### [Green](./green/index.md)
 
+### [Indigo](./indigo/index.md)
+
 ### [Pink](./pink/index.md)
 
 ### [Purple](./purple/index.md)

@@ -11,6 +11,7 @@ import {
     cyanPaletteColors,
     grayPaletteColors,
     greenPaletteColors,
+    indigoPaletteColors,
     pinkPaletteColors,
     purplePaletteColors
 } from '@blwatkins/palette-colors';
@@ -64,6 +65,10 @@ const colorCollections: ColorCollection[] = [
     {
         category: 'green',
         colors: Array.from(greenPaletteColors.values())
+    },
+    {
+        category: 'indigo',
+        colors: Array.from(indigoPaletteColors.values())
     },
     {
         category: 'pink',
