@@ -13,6 +13,8 @@ import {
     greenPaletteColors,
     indigoPaletteColors,
     magentaPaletteColors,
+    neutralPaletteColors,
+    orangePaletteColors,
     pinkPaletteColors,
     purplePaletteColors
 } from '@blwatkins/palette-colors';
@@ -74,6 +76,14 @@ const colorCollections: ColorCollection[] = [
     {
         category: 'magenta',
         colors: Array.from(magentaPaletteColors.values())
+    },
+    {
+        category: 'neutral',
+        colors: Array.from(neutralPaletteColors.values())
+    },
+    {
+        category: 'orange',
+        colors: Array.from(orangePaletteColors.values())
     },
     {
         category: 'pink',

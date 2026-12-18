@@ -19,5 +19,6 @@ read_time: false
 - [Indigo](./indigo/index.md)
 - [Magenta](./magenta/index.md)
 - [Neutral](./neutral/index.md)
+- [Orange](./orange/index.md)
 - [Pink](./pink/index.md)
 - [Purple](./purple/index.md)

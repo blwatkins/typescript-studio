@@ -11,6 +11,7 @@ export * from './green';
 export * from './indigo';
 export * from './magenta';
 export * from './neutral';
+export * from './orange';
 export * from './pink';
 export * from './purple';
 
