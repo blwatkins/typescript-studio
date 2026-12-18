@@ -85,20 +85,21 @@ export class PaletteColorMap extends SlugMap<PaletteColorSlug, PaletteColor> {
     }
 
     /**
-     * Adds `value` to this {@link PaletteColorMap}.
+     * Builds a {@link PaletteColorMap} from `elements`.
      *
-     * @see {@link PaletteColorMap.assertValue}
+     * @see {@link SlugMap.build}
      *
-     * @param {PaletteColor} value
+     * @param {PaletteColor[]} elements
      *
-     * @returns {boolean}
+     * @returns {PaletteColorMap}
      *
-     * @throws {SchemaTypeError} When `value` is not a well-formed {@link PaletteColor}.
+     * @throws {PrimitiveTypeError} When `elements` is not a dense array.
+     * @throws {SchemaTypeError} When any element of `elements` is not a well-formed {@link PaletteColor}.
+     * @throws {ValueRangeError} When two elements of `elements` build the same key.
      *
      * @public
      */
-    public add(value: PaletteColor): boolean {
-        this.assertValue(value);
-        return this.setIfAbsent(value.hex, value);
+    public static buildFrom(elements: PaletteColor[]): PaletteColorMap {
+        return SlugMap.build(elements, PaletteColorMap);
     }
 }

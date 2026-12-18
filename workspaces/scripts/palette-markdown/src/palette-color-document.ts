@@ -21,7 +21,21 @@ import { MarkdownDocument, Frontmatter, Markdown } from './markdown-document';
 /**
  * Accepted color categories.
  */
-export type ColorCategory = 'black' | 'blue' | 'green' | 'pink' | 'purple';
+export type ColorCategory = 'black'
+    | 'blue'
+    | 'brown'
+    | 'cyan'
+    | 'gray'
+    | 'green'
+    | 'indigo'
+    | 'magenta'
+    | 'neutral'
+    | 'orange'
+    | 'pink'
+    | 'purple'
+    | 'red'
+    | 'white'
+    | 'yellow';
 
 /**
  * Accepted color contrast categories.
@@ -311,9 +325,8 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource, P
             title = color.hex;
         }
 
-        const description: string = `${title}, a ${category} color in TypeScript Studio.`;
-
         TitleUtility.assertTitle(title, 'title must be a well-formed Title.');
+        const description: string = `"${title}", a ${category} color in TypeScript Studio.`;
 
         return {
             contrast,

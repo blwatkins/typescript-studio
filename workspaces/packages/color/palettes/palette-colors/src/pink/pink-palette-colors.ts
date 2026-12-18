@@ -3,9 +3,8 @@
  */
 
 import { PaletteColorMap } from '@blwatkins/palette-models';
-import { PaletteColor } from '@blwatkins/palette-schemas';
 
-import { registerPaletteColor } from '../all-palette-colors';
+import * as colors from './colors';
 
 /**
  * Map of pink {@link PaletteColor} objects.
@@ -14,21 +13,4 @@ import { registerPaletteColor } from '../all-palette-colors';
  *
  * @type {PaletteColorMap}
  */
-export const pinkPaletteColors: PaletteColorMap = new PaletteColorMap();
-
-/**
- * Registers `color` to {@link pinkPaletteColors}.
- *
- * @see {@link registerPaletteColor}
- *
- * @param {PaletteColor} color
- *
- * @returns {void}
- *
- * @throws {SchemaTypeError} When `color` is not a well-formed {@link PaletteColor}.
- * @throws {ValueRangeError} When `color` already exists in {@link allPaletteColors}.
- */
-export function registerPinkPaletteColor(color: PaletteColor): void {
-    registerPaletteColor(color);
-    pinkPaletteColors.add(color);
-}
+export const pinkPaletteColors: PaletteColorMap = PaletteColorMap.buildFrom(Object.values(colors));

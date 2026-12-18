@@ -1,6 +1,6 @@
 ---
 title: 'Fěn Hóng Pink (#FF6BB5)'
-description: 'Fěn Hóng Pink (#FF6BB5), a pink color in TypeScript Studio.'
+description: '"Fěn Hóng Pink (#FF6BB5)", a pink color in TypeScript Studio.'
 layout: 'palette-color'
 color_category: 'pink'
 contrast: 'black-text'
