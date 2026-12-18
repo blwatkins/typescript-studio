@@ -22,7 +22,7 @@ import { MarkdownDocument, Frontmatter, Markdown } from './markdown-document';
 /**
  * Accepted palette categories.
  */
-export type PaletteCategory = 'all' | 'miscellaneous';
+export type PaletteCategory = 'all' | 'miscellaneous' | 'nature' | 'flower';
 
 /**
  * Frontmatter data for a {@link PaletteDocument}.

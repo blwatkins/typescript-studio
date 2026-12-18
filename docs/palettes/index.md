@@ -10,6 +10,7 @@ read_time: false
 
 ## Palette Categories
 
-### [All Palettes](./all.md)
-
-### [Miscellaneous](./miscellaneous/index.md)
+- [All Palettes](./all.md)
+- [Miscellaneous](./miscellaneous/index.md)
+- [Nature](./nature/index.md)
+  - [Flower](./nature/flower/index.md)
