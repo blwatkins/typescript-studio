@@ -24,7 +24,7 @@ import { Palette } from '@blwatkins/palette-schemas';
  * @see {@link pc_0fff4f}
  * @see {@link pc_7a00f5}
  *
- * @category Miscellaneous
+ * @type {Palette}
  */
 export const p_brittni_v1: Palette = {
     name: 'Brittni, v1',

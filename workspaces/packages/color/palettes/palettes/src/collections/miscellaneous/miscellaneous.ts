@@ -12,7 +12,6 @@ import { p_brittni_v1, p_brittni_v2 } from '../../palettes';
  * @see {@link https://blwatkins.github.io/typescript-studio/palettes/miscellaneous/index.html Brittni's TypeScript Studio - Miscellaneous Palettes}
  *
  * @type {PaletteMap}
- * @category Miscellaneous
  */
 export const miscellaneousPalettes: PaletteMap = PaletteMap.buildFrom([
     p_brittni_v1,

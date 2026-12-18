@@ -256,7 +256,7 @@ export class PaletteDocument extends MarkdownDocument<Palette, PaletteMarkdown> 
         PaletteUtility.assertPalette(palette, 'palette must be a well-formed Palette.');
         const categories: Set<PaletteCategory> = new Set<PaletteCategory>();
         const name: Name = palette.name;
-        const title: Title = `"${name}" Palette`;
+        const title: Title = `${name} Palette`;
         const description: string = `"${name}", a palette in TypeScript Studio.`;
         const sources: URLSource[] | undefined = palette.sources;
 

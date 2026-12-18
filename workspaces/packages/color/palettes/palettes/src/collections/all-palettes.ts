@@ -3,8 +3,9 @@
  */
 
 import { PaletteMap } from '@blwatkins/palette-models';
+import { PaletteUtility } from '@blwatkins/palette-schemas';
 
-import { miscellaneousPalettes } from './miscellaneous';
+import * as palettes from '../palettes';
 
 /**
  * Map of all {@link Palette} objects.
@@ -12,8 +13,5 @@ import { miscellaneousPalettes } from './miscellaneous';
  * @see {@link https://blwatkins.github.io/typescript-studio/palettes/all.html Brittni's TypeScript Studio - All Palettes}
  *
  * @type {PaletteMap}
- * @category All Palettes
  */
-export const allPalettes: PaletteMap = PaletteMap.buildFrom([
-    ...miscellaneousPalettes.values()
-]);
+export const allPalettes: PaletteMap = PaletteMap.buildFrom(Object.values(palettes).filter(value => PaletteUtility.isPalette(value)));

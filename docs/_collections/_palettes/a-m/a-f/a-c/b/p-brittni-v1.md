@@ -1,5 +1,5 @@
 ---
-title: '"Brittni, v1" Palette'
+title: 'Brittni, v1 Palette'
 description: '"Brittni, v1", a palette in TypeScript Studio.'
 layout: 'palette'
 categories:
