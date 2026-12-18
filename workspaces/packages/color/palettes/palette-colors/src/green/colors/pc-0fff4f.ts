@@ -4,8 +4,6 @@
 
 import { PaletteColor } from '@blwatkins/palette-schemas';
 
-import { registerGreenPaletteColor } from './green-palette-colors';
-
 /**
  * <div style="background: #0FFF4F; color: black; text-align: center; width: 100%; margin: 0; padding: 0.5em 0;">
  *     <h2>Cathode Green (#0FFF4F)</h2>
@@ -29,5 +27,3 @@ export const pc_0fff4f: PaletteColor = {
         }
     ]
 };
-
-registerGreenPaletteColor(pc_0fff4f);
