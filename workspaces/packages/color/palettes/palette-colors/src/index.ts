@@ -9,6 +9,7 @@ export * from './cyan';
 export * from './gray';
 export * from './green';
 export * from './indigo';
+export * from './magenta';
 export * from './pink';
 export * from './purple';
 
