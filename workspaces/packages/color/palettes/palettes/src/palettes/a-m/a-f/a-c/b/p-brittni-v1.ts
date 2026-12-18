@@ -12,8 +12,6 @@ import {
 
 import { Palette } from '@blwatkins/palette-schemas';
 
-import { registerMiscellaneousPalette, registerPalette } from '../../../../../collections';
-
 /**
  * <!-- Coolors Palette Widget -->
  * <script src="https://coolors.co/palette-widget/widget.js"></script>
@@ -39,6 +37,3 @@ export const p_brittni_v1: Palette = {
         pc_7a00f5
     ]
 };
-
-registerPalette(p_brittni_v1);
-registerMiscellaneousPalette(p_brittni_v1);

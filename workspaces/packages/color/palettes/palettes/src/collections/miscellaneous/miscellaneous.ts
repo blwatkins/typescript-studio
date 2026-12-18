@@ -3,8 +3,8 @@
  */
 
 import { PaletteMap } from '@blwatkins/palette-models';
-import { Palette } from '@blwatkins/palette-schemas';
-import { ValueRangeError, throwError } from '@blwatkins/utils';
+
+import { p_brittni_v1, p_brittni_v2 } from '../../palettes';
 
 /**
  * Map of miscellaneous {@link Palette} objects.
@@ -14,26 +14,7 @@ import { ValueRangeError, throwError } from '@blwatkins/utils';
  * @type {PaletteMap}
  * @category Miscellaneous
  */
-export const miscellaneousPalettes: PaletteMap = new PaletteMap();
-
-/**
- * Registers `palette` to {@link miscellaneousPalettes}.
- *
- * @see {@link PaletteMap.add}
- *
- * @param {Palette} palette
- *
- * @returns {void}
- *
- * @throws {SchemaTypeError} When `palette` is not a well-formed {@link Palette}.
- * @throws {ValueRangeError} When `palette` already exists in {@link miscellaneousPalettes}.
- *
- * @category Miscellaneous
- */
-export function registerMiscellaneousPalette(palette: Palette): void {
-    const success: boolean = miscellaneousPalettes.add(palette);
-
-    if (!success) {
-        throwError(ValueRangeError, `palette already exists in miscellaneousPalettes: ${palette.name}.`);
-    }
-}
+export const miscellaneousPalettes: PaletteMap = PaletteMap.buildFrom([
+    p_brittni_v1,
+    p_brittni_v2
+]);
