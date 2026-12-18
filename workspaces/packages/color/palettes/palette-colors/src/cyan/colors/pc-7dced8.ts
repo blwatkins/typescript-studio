@@ -9,7 +9,7 @@ import { PaletteColor } from '@blwatkins/palette-schemas';
  *     <h2>Spray (#7DCED8)</h2>
  * </div>
  *
- * @see {@link https://blwatkins.github.io/typescript-studio/palette_colors/blue/pc-7dced8.html Brittni's TypeScript Studio - Spray (#7DCED8)}
+ * @see {@link https://blwatkins.github.io/typescript-studio/palette_colors/cyan/pc-7dced8.html Brittni's TypeScript Studio - Spray (#7DCED8)}
  *
  * @type {PaletteColor}
  */
@@ -23,7 +23,7 @@ export const pc_7dced8: PaletteColor = {
         },
         {
             title: "Brittni's TypeScript Studio - Spray (#7DCED8)",
-            url: 'https://blwatkins.github.io/typescript-studio/palette_colors/blue/pc-7dced8.html'
+            url: 'https://blwatkins.github.io/typescript-studio/palette_colors/cyan/pc-7dced8.html'
         }
     ]
 };
