@@ -3,6 +3,7 @@
   "private": true,
   "description": "A collection of palettes.",
   "type": "module",
+  "sideEffects": false,
   "main": "src/index.ts",
   "scripts": {
     "lint": "eslint .",

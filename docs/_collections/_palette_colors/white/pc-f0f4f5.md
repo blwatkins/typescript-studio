@@ -1,6 +1,6 @@
 ---
 title: 'Anti-Flash White (#F0F4F5)'
-description: 'Anti-Flash White (#F0F4F5), a white color in TypeScript Studio.'
+description: '"Anti-Flash White (#F0F4F5)", a white color in TypeScript Studio.'
 layout: 'palette-color'
 color_category: 'white'
 contrast: 'black-text'

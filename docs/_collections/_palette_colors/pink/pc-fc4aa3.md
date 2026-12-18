@@ -1,6 +1,6 @@
 ---
 title: 'Barbie Pink (#FC4AA3)'
-description: 'Barbie Pink (#FC4AA3), a pink color in TypeScript Studio.'
+description: '"Barbie Pink (#FC4AA3)", a pink color in TypeScript Studio.'
 layout: 'palette-color'
 color_category: 'pink'
 contrast: 'black-text'
