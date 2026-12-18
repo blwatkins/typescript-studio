@@ -15,14 +15,14 @@ import { PaletteColor } from '@blwatkins/palette-schemas';
  */
 export const pc_3b2212: PaletteColor = {
     hex: '#3B2212',
-    name: 'Délicieux au Chocolat',
+    name: 'D\u00E9licieux au Chocolat',
     sources: [
         {
-            title: 'Coolors - Dark Coffeee',
+            title: 'Coolors - Dark Coffee',
             url: 'https://coolors.co/3b2212'
         },
         {
-            title: "Brittni's TypeScript Studio - Délicieux au Chocolat (#3B2212)",
+            title: "Brittni's TypeScript Studio - D\u00E9licieux au Chocolat (#3B2212)",
             url: 'https://blwatkins.github.io/typescript-studio/palette_colors/brown/pc-3b2212.html'
         }
     ]

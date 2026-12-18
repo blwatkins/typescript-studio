@@ -18,6 +18,11 @@ import { Palette } from '@blwatkins/palette-schemas';
  * <script data-id="0915974551072215">new CoolorsPaletteWidget("0915974551072215", ["f0f4f5","fafeff","7dced8","1e8fae","3b2212"],"Blue Lily"); </script>
  *
  * @see {@link https://blwatkins.github.io/typescript-studio/palettes/a-m/a-f/a-c/b/p-blue-lily.html Brittni's TypeScript Studio - Blue Lily Palette}
+ * @see {@link pc_f0f4f5}
+ * @see {@link pc_fafeff}
+ * @see {@link pc_7dced8}
+ * @see {@link pc_1e8fae}
+ * @see {@link pc_3b2212}
  *
  * @type {Palette}
  */
