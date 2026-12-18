@@ -8,6 +8,7 @@ import { blackPaletteColors } from './black';
 import { bluePaletteColors } from './blue';
 import { brownPaletteColors } from './brown';
 import { cyanPaletteColors } from './cyan';
+import { grayPaletteColors } from './gray';
 
 /**
  * Map of all palette colors.
@@ -21,4 +22,5 @@ export const allPaletteColors: PaletteColorMap = PaletteColorMap.buildFrom([
     ...bluePaletteColors.values(),
     ...brownPaletteColors.values(),
     ...cyanPaletteColors.values(),
+    ...grayPaletteColors.values()
 ]);
