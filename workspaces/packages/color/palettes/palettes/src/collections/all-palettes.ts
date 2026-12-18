@@ -3,7 +3,6 @@
  */
 
 import { PaletteMap } from '@blwatkins/palette-models';
-import { PaletteUtility } from '@blwatkins/palette-schemas';
 
 import * as palettes from '../palettes';
 
@@ -14,4 +13,4 @@ import * as palettes from '../palettes';
  *
  * @type {PaletteMap}
  */
-export const allPalettes: PaletteMap = PaletteMap.buildFrom(Object.values(palettes).filter(value => PaletteUtility.isPalette(value)));
+export const allPalettes: PaletteMap = PaletteMap.buildFrom(Object.values(palettes));
