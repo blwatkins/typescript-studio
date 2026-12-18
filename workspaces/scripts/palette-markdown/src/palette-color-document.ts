@@ -29,6 +29,7 @@ export type ColorCategory = 'black'
     | 'green'
     | 'indigo'
     | 'magenta'
+    | 'neutral'
     | 'pink'
     | 'purple';
 
