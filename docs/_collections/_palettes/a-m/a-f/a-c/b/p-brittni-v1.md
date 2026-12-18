@@ -1,6 +1,6 @@
 ---
-title: 'Brittni, v1 Palette'
-description: 'Brittni, v1, a palette in TypeScript Studio.'
+title: '"Brittni, v1" Palette'
+description: '"Brittni, v1", a palette in TypeScript Studio.'
 layout: 'palette'
 categories:
   - 'all'
