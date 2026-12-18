@@ -4,6 +4,10 @@
 
 import { PaletteColorMap } from '@blwatkins/palette-models';
 
+import {
+    pc_f0f4f5
+} from './colors';
+
 /**
  * Map of white palette colors.
  *
@@ -11,4 +15,6 @@ import { PaletteColorMap } from '@blwatkins/palette-models';
  *
  * @type {PaletteColorMap}
  */
-export const whitePaletteColors: PaletteColorMap = PaletteColorMap.buildFrom([]);
+export const whitePaletteColors: PaletteColorMap = PaletteColorMap.buildFrom([
+    pc_f0f4f5
+]);
