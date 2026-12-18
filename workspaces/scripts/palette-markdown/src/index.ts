@@ -7,9 +7,19 @@ import { NameUtility, SlugUtility, Slug } from '@blwatkins/base-schemas';
 import {
     blackPaletteColors,
     bluePaletteColors,
+    brownPaletteColors,
+    cyanPaletteColors,
+    grayPaletteColors,
     greenPaletteColors,
+    indigoPaletteColors,
+    magentaPaletteColors,
+    neutralPaletteColors,
+    orangePaletteColors,
     pinkPaletteColors,
-    purplePaletteColors
+    purplePaletteColors,
+    redPaletteColors,
+    whitePaletteColors,
+    yellowPaletteColors
 } from '@blwatkins/palette-colors';
 
 import { PaletteColorUtility, Palette, PaletteColor, PaletteColorSlug } from '@blwatkins/palette-schemas';
@@ -47,8 +57,36 @@ const colorCollections: ColorCollection[] = [
         colors: Array.from(bluePaletteColors.values())
     },
     {
+        category: 'brown',
+        colors: Array.from(brownPaletteColors.values())
+    },
+    {
+        category: 'cyan',
+        colors: Array.from(cyanPaletteColors.values())
+    },
+    {
+        category: 'gray',
+        colors: Array.from(grayPaletteColors.values())
+    },
+    {
         category: 'green',
         colors: Array.from(greenPaletteColors.values())
+    },
+    {
+        category: 'indigo',
+        colors: Array.from(indigoPaletteColors.values())
+    },
+    {
+        category: 'magenta',
+        colors: Array.from(magentaPaletteColors.values())
+    },
+    {
+        category: 'neutral',
+        colors: Array.from(neutralPaletteColors.values())
+    },
+    {
+        category: 'orange',
+        colors: Array.from(orangePaletteColors.values())
     },
     {
         category: 'pink',
@@ -57,6 +95,18 @@ const colorCollections: ColorCollection[] = [
     {
         category: 'purple',
         colors: Array.from(purplePaletteColors.values())
+    },
+    {
+        category: 'red',
+        colors: Array.from(redPaletteColors.values())
+    },
+    {
+        category: 'white',
+        colors: Array.from(whitePaletteColors.values())
+    },
+    {
+        category: 'yellow',
+        colors: Array.from(yellowPaletteColors.values())
     }
 ];
 

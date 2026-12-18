@@ -7,8 +7,8 @@ categories:
   - 'miscellaneous'
 colors:
   - '#121212'
-  - '#0437F1'
-  - '#FC49A3'
+  - '#0538F0'
+  - '#FC4AA3'
   - '#0FFF4F'
   - '#7A00F5'
 name: 'Brittni, v2'

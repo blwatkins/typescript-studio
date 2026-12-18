@@ -7,7 +7,7 @@ categories:
   - 'miscellaneous'
 colors:
   - '#121212'
-  - '#0437F1'
+  - '#0538F0'
   - '#FF6BB5'
   - '#0FFF4F'
   - '#7A00F5'
