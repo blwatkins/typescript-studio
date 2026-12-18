@@ -18,6 +18,7 @@ import { pinkPaletteColors } from './pink';
 import { purplePaletteColors } from './purple';
 import { redPaletteColors } from './red';
 import { whitePaletteColors } from './white';
+import { yellowPaletteColors } from './yellow';
 
 /**
  * Map of all palette colors.
@@ -40,5 +41,6 @@ export const allPaletteColors: PaletteColorMap = PaletteColorMap.buildFrom([
     ...pinkPaletteColors.values(),
     ...purplePaletteColors.values(),
     ...redPaletteColors.values(),
-    ...whitePaletteColors.values()
+    ...whitePaletteColors.values(),
+    ...yellowPaletteColors.values()
 ]);

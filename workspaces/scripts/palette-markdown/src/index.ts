@@ -18,7 +18,8 @@ import {
     pinkPaletteColors,
     purplePaletteColors,
     redPaletteColors,
-    whitePaletteColors
+    whitePaletteColors,
+    yellowPaletteColors
 } from '@blwatkins/palette-colors';
 
 import { PaletteColorUtility, Palette, PaletteColor, PaletteColorSlug } from '@blwatkins/palette-schemas';
@@ -102,6 +103,10 @@ const colorCollections: ColorCollection[] = [
     {
         category: 'white',
         colors: Array.from(whitePaletteColors.values())
+    },
+    {
+        category: 'yellow',
+        colors: Array.from(yellowPaletteColors.values())
     }
 ];
 
