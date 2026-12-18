@@ -5,7 +5,7 @@
 import { PaletteColorMap } from '@blwatkins/palette-models';
 
 /**
- * Map of yellow palette colors.
+ * Map of yellow {@link PaletteColor} objects.
  *
  * @see {@link https://blwatkins.github.io/typescript-studio/colors/yellow/index.html Brittni's TypeScript Studio - Yellow Colors}
  *

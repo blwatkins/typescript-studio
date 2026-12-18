@@ -21,7 +21,7 @@ import { whitePaletteColors } from './white';
 import { yellowPaletteColors } from './yellow';
 
 /**
- * Map of all palette colors.
+ * Map of all {@link PaletteColor} objects.
  *
  * @see {@link https://blwatkins.github.io/typescript-studio/colors/index.html Brittni's TypeScript Studio - Colors}
  *

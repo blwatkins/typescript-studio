@@ -4,12 +4,10 @@
 
 import { PaletteColorMap } from '@blwatkins/palette-models';
 
-import {
-    pc_7a00f5
-} from './colors';
+import { pc_7a00f5 } from './colors';
 
 /**
- * Map of purple palette colors.
+ * Map of purple {@link PaletteColor} objects.
  *
  * @see {@link https://blwatkins.github.io/typescript-studio/colors/purple/index.html Brittni's TypeScript Studio - Purple Colors}
  *

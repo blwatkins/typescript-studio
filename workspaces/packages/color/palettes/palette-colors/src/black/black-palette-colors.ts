@@ -4,13 +4,10 @@
 
 import { PaletteColorMap } from '@blwatkins/palette-models';
 
-import {
-    pc_000000,
-    pc_121212
-} from './colors';
+import { pc_000000, pc_121212 } from './colors';
 
 /**
- * Map of black palette colors.
+ * Map of black {@link PaletteColor} objects.
  *
  * @see {@link https://blwatkins.github.io/typescript-studio/colors/black/index.html Brittni's TypeScript Studio - Black Colors}
  *

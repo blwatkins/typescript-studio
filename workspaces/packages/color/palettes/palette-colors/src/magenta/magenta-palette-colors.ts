@@ -5,7 +5,7 @@
 import { PaletteColorMap } from '@blwatkins/palette-models';
 
 /**
- * Map of magenta palette colors.
+ * Map of magenta {@link PaletteColor} objects.
  *
  * @see {@link https://blwatkins.github.io/typescript-studio/colors/magenta/index.html Brittni's TypeScript Studio - Magenta Colors}
  *

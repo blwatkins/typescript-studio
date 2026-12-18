@@ -4,12 +4,10 @@
 
 import { PaletteColorMap } from '@blwatkins/palette-models';
 
-import {
-    pc_0538f0
-} from './colors';
+import { pc_0538f0 } from './colors';
 
 /**
- * Map of blue palette colors.
+ * Map of blue {@link PaletteColor} objects.
  *
  * @see {@link https://blwatkins.github.io/typescript-studio/colors/blue/index.html Brittni's TypeScript Studio - Blue Colors}
  *

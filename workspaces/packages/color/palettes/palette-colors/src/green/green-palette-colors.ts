@@ -7,7 +7,7 @@ import { PaletteColorMap } from '@blwatkins/palette-models';
 import { pc_0fff4f } from './colors';
 
 /**
- * Map of green palette colors.
+ * Map of green {@link PaletteColor} objects.
  *
  * @see {@link https://blwatkins.github.io/typescript-studio/colors/green/index.html Brittni's TypeScript Studio - Green Colors}
  *

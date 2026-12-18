@@ -5,7 +5,7 @@
 import { PaletteColorMap } from '@blwatkins/palette-models';
 
 /**
- * Map of red palette colors.
+ * Map of red {@link PaletteColor} objects.
  *
  * @see {@link https://blwatkins.github.io/typescript-studio/colors/red/index.html Brittni's TypeScript Studio - Red Colors}
  *

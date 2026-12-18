@@ -4,12 +4,10 @@
 
 import { PaletteColorMap } from '@blwatkins/palette-models';
 
-import {
-    pc_f0f4f5
-} from './colors';
+import { pc_f0f4f5 } from './colors';
 
 /**
- * Map of white palette colors.
+ * Map of white {@link PaletteColor} objects.
  *
  * @see {@link https://blwatkins.github.io/typescript-studio/colors/white/index.html Brittni's TypeScript Studio - White Colors}
  *

@@ -4,13 +4,10 @@
 
 import { PaletteColorMap } from '@blwatkins/palette-models';
 
-import {
-    pc_fc4aa3,
-    pc_ff6bb5
-} from './colors';
+import { pc_fc4aa3, pc_ff6bb5 } from './colors';
 
 /**
- * Map of pink palette colors.
+ * Map of pink {@link PaletteColor} objects.
  *
  * @see {@link https://blwatkins.github.io/typescript-studio/colors/pink/index.html Brittni's TypeScript Studio - Pink Colors}
  *

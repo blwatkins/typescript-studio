@@ -5,7 +5,7 @@
 import { PaletteColorMap } from '@blwatkins/palette-models';
 
 /**
- * Map of indigo palette colors.
+ * Map of indigo {@link PaletteColor} objects.
  *
  * @see {@link https://blwatkins.github.io/typescript-studio/colors/indigo/index.html Brittni's TypeScript Studio - Indigo Colors}
  *

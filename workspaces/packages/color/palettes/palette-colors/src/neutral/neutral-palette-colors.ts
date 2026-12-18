@@ -5,7 +5,7 @@
 import { PaletteColorMap } from '@blwatkins/palette-models';
 
 /**
- * Map of neutral palette colors.
+ * Map of neutral {@link PaletteColor} objects.
  *
  * @see {@link https://blwatkins.github.io/typescript-studio/colors/neutral/index.html Brittni's TypeScript Studio - Neutral Colors}
  *
