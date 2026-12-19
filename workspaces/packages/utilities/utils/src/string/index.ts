@@ -3,5 +3,6 @@
  */
 
 export * from './color';
+export * from './sluggable';
 
 export * from './string-utility';
