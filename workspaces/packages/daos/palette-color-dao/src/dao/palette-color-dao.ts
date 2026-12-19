@@ -12,5 +12,5 @@ export abstract class PaletteColorDAO {
 
     public abstract getByHex(hex: HexColorRGB): PaletteColor | undefined;
 
-    public abstract getBySlug(slug: PaletteColorSlug): PaletteColor | undefined
+    public abstract getBySlug(slug: PaletteColorSlug): PaletteColor | undefined;
 }

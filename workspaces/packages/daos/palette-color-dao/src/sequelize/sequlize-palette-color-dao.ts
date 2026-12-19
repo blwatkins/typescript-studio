@@ -2,18 +2,15 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
-import { DataTypes, Sequelize, Model } from 'sequelize';
+import { DataTypes, Sequelize } from 'sequelize';
 
-import { HexColorRGB, nameMaxLength } from '@blwatkins/base-schemas'
+import { HexColorRGB, nameMaxLength } from '@blwatkins/base-schemas';
 import { PaletteColor, PaletteColorSlug } from '@blwatkins/palette-schemas';
 import { HexColorUtility, StringUtility } from '@blwatkins/utils';
 
 import { PaletteColorDAO } from '../dao';
 
 export class SequelizePaletteColorDAO extends PaletteColorDAO {
-    static #sequelize: Sequelize | undefined = undefined;
-    static #model;
-
     public constructor() {
         super();
     }
@@ -23,7 +20,7 @@ export class SequelizePaletteColorDAO extends PaletteColorDAO {
     }
 
     public static initialize(sequelize: Sequelize): void {
-        const PaletteColor = sequelize.define(
+        const PaletteColorModel = sequelize.define(
             SequelizePaletteColorDAO.modelName,
             {
                 slug: {
@@ -47,25 +44,29 @@ export class SequelizePaletteColorDAO extends PaletteColorDAO {
             },
             {
                 timestamps: true
-            });
+            }
+        );
 
-        SequelizePaletteColorDAO.#sequelize = sequelize;
-        SequelizePaletteColorDAO.#model = PaletteColor;
+        console.log(PaletteColorModel);
     }
 
     public override getAll(limit: number): PaletteColor[] {
+        console.log(limit);
         return [];
     }
 
     public override getByHex(hex: HexColorRGB): PaletteColor | undefined {
+        console.log(hex);
         return undefined;
     }
 
     public override getById(id: number): PaletteColor | undefined {
+        console.log(id);
         return undefined;
     }
 
     public override getBySlug(slug: PaletteColorSlug): PaletteColor | undefined {
+        console.log(slug);
         return undefined;
     }
 }
