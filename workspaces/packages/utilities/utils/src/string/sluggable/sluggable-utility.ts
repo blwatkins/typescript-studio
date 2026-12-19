@@ -8,7 +8,7 @@ import { StringUtility } from '../string-utility';
 
 const regularExpressions = {
     slugCharacter: /[a-z0-9]/
-}
+};
 
 export class SluggableUtility {
     /**
