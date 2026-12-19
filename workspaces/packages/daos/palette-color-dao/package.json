@@ -8,9 +8,10 @@
     "lint": "eslint .",
     "validate": "npm run lint && npx tsc --noEmit"
   },
-  "dependencies": {
+  "peerDependencies": {
     "@blwatkins/base-schemas": "*",
-    "@blwatkins/palette-schemas": "*"
+    "@blwatkins/palette-schemas": "*",
+    "sequelize": "^6.37.8"
   },
   "devDependencies": {
     "@blwatkins/eslint-config": "*",

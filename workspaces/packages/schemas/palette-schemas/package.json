@@ -8,11 +8,9 @@
     "lint": "eslint .",
     "validate": "npm run lint && npx tsc --noEmit"
   },
-  "dependencies": {
-    "@blwatkins/base-schemas": "*",
-    "@blwatkins/utils": "*"
-  },
   "peerDependencies": {
+    "@blwatkins/base-schemas": "*",
+    "@blwatkins/utils": "*",
     "typebox": "^1.4.10"
   },
   "devDependencies": {
