@@ -11,6 +11,7 @@
   "peerDependencies": {
     "@blwatkins/base-schemas": "*",
     "@blwatkins/palette-schemas": "*",
+    "@blwatkins/utils": "*",
     "sequelize": "^6.37.8"
   },
   "devDependencies": {
