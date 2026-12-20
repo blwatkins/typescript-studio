@@ -184,6 +184,7 @@ export class StringUtility {
      * @deprecated
      */
     public static isText(input: unknown): input is string {
+        StringUtility.assertString(input);
         return StringUtility.isNonEmpty(input)
             && regularExpressions.textCharacters.test(input)
             && !regularExpressions.rejectedTextCharacters.test(input);
