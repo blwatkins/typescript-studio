@@ -204,6 +204,8 @@ export class StringUtility {
      * @returns {input is string}
      *
      * @public
+     *
+     * @deprecated
      */
     public static isSingleLineText(input: unknown): input is string {
         return StringUtility.isText(input) && regularExpressions.singleLine.test(input);
@@ -227,6 +229,8 @@ export class StringUtility {
      * @throws {PrimitiveTypeError} When `input` is not a well-formed, single-line text string.
      *
      * @public
+     *
+     * @deprecated
      */
     public static assertSingleLineText(input: unknown, message?: string): asserts input is string {
         if (!StringUtility.isSingleLineText(input)) {
@@ -253,6 +257,8 @@ export class StringUtility {
      * @returns {input is string}
      *
      * @public
+     *
+     * @deprecated
      */
     public static isSingleLineLowercaseText(input: unknown): input is string {
         return StringUtility.isText(input) && regularExpressions.singleLineLowercase.test(input);
@@ -276,6 +282,8 @@ export class StringUtility {
      * @throws {PrimitiveTypeError} When `input` is not a well-formed, single-line, lowercase text string.
      *
      * @public
+     *
+     * @deprecated
      */
     public static assertSingleLineLowercaseText(input: unknown, message?: string): asserts input is string {
         if (!StringUtility.isSingleLineLowercaseText(input)) {
@@ -284,55 +292,6 @@ export class StringUtility {
             }
 
             throw new PrimitiveTypeError('Expected a well-formed, single-line, lowercase text string.');
-        }
-    }
-
-    /**
-     * Is `input` a well-formed, single-line, uppercase text string?
-     *
-     * @remarks A well-formed, single-line text string must fulfill the following requirements:
-     * - Must be a well-formed text string.
-     * - Must separate its non-whitespace characters with single spaces (U+0020).
-     * - Must not contain tabs, line breaks, leading whitespace, trailing whitespace, or consecutive whitespace.
-     *
-     * @see {@link StringUtility.isText}
-     *
-     * @param {unknown} input
-     *
-     * @returns {input is string}
-     *
-     * @public
-     */
-    public static isSingleLineUppercaseText(input: unknown): input is string {
-        return StringUtility.isText(input) && regularExpressions.singleLineUppercase.test(input);
-    }
-
-    /**
-     * Asserts that `input` is a well-formed, single-line, uppercase text string.
-     *
-     * @remarks A well-formed, single-line text string must fulfill the following requirements:
-     * - Must be a well-formed text string.
-     * - Must separate its non-whitespace characters with single spaces (U+0020).
-     * - Must not contain tabs, line breaks, leading whitespace, trailing whitespace, or consecutive whitespace.
-     *
-     * @see {@link StringUtility.isSingleLineUppercaseText}
-     *
-     * @param {unknown} input
-     * @param {string} [message]
-     *
-     * @returns {asserts input is string}
-     *
-     * @throws {PrimitiveTypeError} When `input` is not a well-formed, single-line, uppercase text string.
-     *
-     * @public
-     */
-    public static assertSingleLineUppercaseText(input: unknown, message?: string): asserts input is string {
-        if (!StringUtility.isSingleLineUppercaseText(input)) {
-            if (StringUtility.isSingleLineText(message)) {
-                throw new PrimitiveTypeError(message);
-            }
-
-            throw new PrimitiveTypeError('Expected a well-formed, single-line, uppercase text string.');
         }
     }
 
