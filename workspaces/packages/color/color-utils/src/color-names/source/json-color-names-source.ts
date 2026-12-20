@@ -4,8 +4,6 @@
 
 import nearestColor from 'nearest-color';
 
-import { StringUtility } from '@blwatkins/utils';
-
 import { ColorNamesSource } from './color-names-source';
 
 /**
@@ -74,8 +72,6 @@ export class JsonColorNamesSource extends ColorNamesSource {
     /**
      * Gets the name of the color nearest to `color`.
      *
-     * @see {@link StringUtility.assertSingleLineText}
-     *
      * @param {string} color
      *
      * @returns {string}
@@ -86,9 +82,10 @@ export class JsonColorNamesSource extends ColorNamesSource {
      * @override
      */
     protected override getNameFromHex(color: string): string {
+        // TODO - assert that color is a well-formed HexColorRGB
         const colorName: string | undefined = this.#getNearestColorName(color);
-        StringUtility.assertSingleLineText(colorName);
-        return colorName;
+        // TODO - assert that colorName is a well-formed Name.
+        return colorName ?? '';
     }
 
     /**
