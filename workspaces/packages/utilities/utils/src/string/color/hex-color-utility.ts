@@ -2,7 +2,7 @@
  * Copyright (c) 2024-2026 Brittni Watkins. All rights reserved.
  */
 
-import { PrimitiveTypeError, StaticInstanceError } from '../../error';
+import { StaticInstanceError, StringFormatError, throwError } from '../../error';
 
 import { StringUtility } from '../string-utility';
 
@@ -73,6 +73,7 @@ export class HexColorUtility {
      * @remarks Case must be consistent in hex color strings: either all lowercase or all uppercase.
      *
      * @see {@link StringUtility.isString}
+     * @see {@link HexColorUtility.hexColor}
      *
      * @param {unknown} input
      *
@@ -96,17 +97,13 @@ export class HexColorUtility {
      *
      * @returns {asserts input is string}
      *
-     * @throws {PrimitiveTypeError} When `input` does not match {@link HexColorUtility.hexColor}.
+     * @throws {StringFormatError} When `input` is not a well-formed hex color string.
      *
      * @public
      */
     public static assertHexColor(input: unknown, message?: string): asserts input is string {
         if (!HexColorUtility.isHexColor(input)) {
-            if (StringUtility.isSingleLineText(message)) {
-                throw new PrimitiveTypeError(message);
-            }
-
-            throw new PrimitiveTypeError('Expected a hex color string.');
+            throwError(StringFormatError, 'Expected a well-formed hex color string.', message);
         }
     }
 
@@ -116,6 +113,7 @@ export class HexColorUtility {
      * @remarks Case must be consistent in hex color strings: either all lowercase or all uppercase.
      *
      * @see {@link StringUtility.isString}
+     * @see {@link HexColorUtility.hexColorRGB}
      *
      * @param {unknown} input
      *
@@ -139,17 +137,13 @@ export class HexColorUtility {
      *
      * @returns {asserts input is string}
      *
-     * @throws {PrimitiveTypeError} When `input` does not match {@link HexColorUtility.hexColorRGB}.
+     * @throws {StringFormatError} When `input` is not a well-formed hex color RGB string.
      *
      * @public
      */
     public static assertHexColorRGB(input: unknown, message?: string): asserts input is string {
         if (!HexColorUtility.isHexColorRGB(input)) {
-            if (StringUtility.isSingleLineText(message)) {
-                throw new PrimitiveTypeError(message);
-            }
-
-            throw new PrimitiveTypeError('Expected a hex color RGB string.');
+            throwError(StringFormatError, 'Expected a well-formed hex color RGB string.', message);
         }
     }
 
@@ -159,6 +153,7 @@ export class HexColorUtility {
      * @remarks Case must be consistent in hex color strings: either all lowercase or all uppercase.
      *
      * @see {@link StringUtility.isString}
+     * @see {@link HexColorUtility.hexColorRGBA}
      *
      * @param {unknown} input
      *
@@ -182,17 +177,13 @@ export class HexColorUtility {
      *
      * @returns {asserts input is string}
      *
-     * @throws {PrimitiveTypeError} When `input` does not match {@link HexColorUtility.hexColorRGBA}.
+     * @throws {StringFormatError} When `input` is not a well-formed hex color RGBA string.
      *
      * @public
      */
     public static assertHexColorRGBA(input: unknown, message?: string): asserts input is string {
         if (!HexColorUtility.isHexColorRGBA(input)) {
-            if (StringUtility.isSingleLineText(message)) {
-                throw new PrimitiveTypeError(message);
-            }
-
-            throw new PrimitiveTypeError('Expected a hex color RGBA string.');
+            throwError(StringFormatError, 'Expected a well-formed hex color RGBA string.', message);
         }
     }
 }
