@@ -8,7 +8,7 @@ import { existsSync, mkdirSync } from 'fs';
 import { fileURLToPath } from 'url';
 
 import { NameUtility, Name } from '@blwatkins/base-schemas';
-import { ArrayUtility, ObjectUtility, StringUtility } from '@blwatkins/utils';
+import { ArrayUtility, ObjectUtility, SingleLineUtility, StringUtility } from '@blwatkins/utils';
 
 import { LogSettings } from './log-settings';
 
@@ -210,7 +210,7 @@ export function buildDirectory(name: Name, subdirectories?: Directory[]): Direct
  *
  * @remarks This method recursively creates a {@link Directory} and all its subdirectories.
  *
- * @see {@link StringUtility.assertSingleLineText}
+ * @see {@link SingleLineUtility.assertSingleLineText}
  * @see {@link ObjectUtility.assertObject}
  * @see {@link NameUtility.assertName}
  *
@@ -219,12 +219,13 @@ export function buildDirectory(name: Name, subdirectories?: Directory[]): Direct
  *
  * @returns {void}
  *
- * @throws {PrimitiveTypeError} When `workingPath` is not a well-formed, single-line text string.
+ * @throws {PrimitiveTypeError} When `workingPath` is not a string.
+ * @throws {StringFormatError} When `workingPath` is not a well-formed, single-line text string.
  * @throws {PrimitiveTypeError} When `directory` or one of its subdirectories is not an object.
  * @throws {SchemaTypeError} When the name of `directory` or one of its subdirectories is not a well-formed {@link Name}.
  */
 export function makeDirectory(workingPath: string, directory: Directory): void {
-    StringUtility.assertSingleLineText(workingPath);
+    SingleLineUtility.assertSingleLineText(workingPath);
     ObjectUtility.assertObject(directory);
     NameUtility.assertName(directory.name);
     const directoryPath: string = path.join(workingPath, directory.name);
@@ -257,13 +258,14 @@ export function makeDirectory(workingPath: string, directory: Directory): void {
  *
  * @returns {void}
  *
- * @throws {PrimitiveTypeError} When `workingPath` is neither an empty string nor a well-formed, single-line text string.
+ * @throws {PrimitiveTypeError} When `workingPath` is not a string.
+ * @throws {StringFormatError} When `workingPath` is neither an empty string nor a well-formed, single-line text string.
  * @throws {PrimitiveTypeError} When `directory` or one of its subdirectories is not an object.
  * @throws {SchemaTypeError} When the name of `directory` or one of its subdirectories is not a well-formed {@link Name}.
  */
 export function populateDirectoryPathMap(workingPath: string, directory: Directory, map: Map<Name, string>): void {
-    // TODO - Update to !StringUtility.isEmpty(workingPath) after isEmpty is updated
-    if (workingPath !== '') StringUtility.assertSingleLineText(workingPath);
+    StringUtility.assertString(workingPath);
+    if (!StringUtility.isEmpty(workingPath)) SingleLineUtility.assertSingleLineText(workingPath);
     ObjectUtility.assertObject(directory);
     NameUtility.assertName(directory.name);
     const directoryPath: string = path.join(workingPath, directory.name);
