@@ -3,6 +3,7 @@
  */
 
 export * from './color';
+export * from './single-line';
 export * from './sluggable';
 export * from './text';
 
