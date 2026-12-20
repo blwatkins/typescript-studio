@@ -2,7 +2,7 @@
  * Copyright (c) 2024-2026 Brittni Watkins. All rights reserved.
  */
 
-import { LengthRangeError, PrimitiveTypeError, StaticInstanceError, throwError } from '../error';
+import {LengthRangeError, PrimitiveTypeError, StaticInstanceError, StringFormatError, throwError} from '../error';
 import { NumberUtility } from '../number';
 
 /**
@@ -12,10 +12,12 @@ const regularExpressions = {
     singleLineLowercase: /^[^\s\p{Lu}]+(?:\u0020[^\s\p{Lu}]+)*$/u,
     singleLineUppercase: /^[^\s\p{Ll}]+(?:\u0020[^\s\p{Ll}]+)*$/u,
     singleLine: /^\S+(?:\u0020\S+)*$/,
+
     /**
      * @deprecated
      */
     textCharacters: /^(?:[\t\n\r\u0020-\u007E\u00A1-\u00FF\u011A-\u011B\u2022]|\p{RGI_Emoji})+$/v,
+
     /**
      * @deprecated
      */
@@ -69,57 +71,58 @@ export class StringUtility {
      */
     public static assertString(input: unknown, message?: string): asserts input is string {
         if (!StringUtility.isString(input)) {
-            if (StringUtility.isSingleLineText(message)) {
-                throw new PrimitiveTypeError(message);
-            }
-
-            throw new PrimitiveTypeError('Expected a string.');
+            throwError(PrimitiveTypeError, 'Expected a string.', message);
         }
     }
 
+    // TODO - update
     /**
      * Is `input` an empty string?
      *
-     * @remarks Empty strings only contain whitespace characters.
+     * @param {string} input
      *
-     * @see {@link StringUtility.isString}
-     *
-     * @param {unknown} input
-     *
-     * @returns {input is string}
+     * @returns {input is ''}
      *
      * @public
      */
-    public static isEmpty(input: unknown): input is string {
-        return StringUtility.isString(input) && (input.trim().length === 0);
+    public static isEmpty(input: string): input is '' {
+        StringUtility.assertString(input);
+        return input === '';
     }
 
+    // TODO - update
     /**
      * Asserts that `input` is an empty string.
      *
-     * @remarks Empty strings only contain whitespace characters.
-     *
      * @see {@link StringUtility.isEmpty}
      *
-     * @param {unknown} input
+     * @param {string} input
      * @param {string} [message]
      *
-     * @returns {asserts input is string}
+     * @returns {asserts input is ''}
      *
-     * @throws {PrimitiveTypeError} When `input` is not an empty string.
+     * @throws {StringFormatError} When `input` is not an empty string.
      *
      * @public
      */
-    public static assertEmpty(input: unknown, message?: string): asserts input is string {
+    public static assertEmpty(input: string, message?: string): asserts input is '' {
         if (!StringUtility.isEmpty(input)) {
-            if (StringUtility.isSingleLineText(message)) {
-                throw new PrimitiveTypeError(message);
-            }
-
-            throw new PrimitiveTypeError('Expected an empty string.');
+            throwError(StringFormatError, 'Expected an empty string.', message);
         }
     }
 
+    public static isWhitespaceOnly(input: string): boolean {
+        StringUtility.assertString(input);
+        return input.trim().length === 0;
+    }
+
+    public static assertWhitespaceOnly(input: string, message?: string): void {
+        if (!StringUtility.isWhitespaceOnly(input)) {
+            throwError(StringFormatError, 'Expected a string containing only whitespace.', message);
+        }
+    }
+
+    // TODO - update
     /**
      * Is `input` a non-empty string?
      *
@@ -127,16 +130,18 @@ export class StringUtility {
      *
      * @see {@link StringUtility.isString}
      *
-     * @param {unknown} input
+     * @param {boolean} input
      *
-     * @returns {input is string}
+     * @returns {boolean}
      *
      * @public
      */
-    public static isNonEmpty(input: unknown): input is string {
-        return StringUtility.isString(input) && (input.trim().length > 0);
+    public static isNonEmpty(input: string): boolean {
+        StringUtility.assertString(input);
+        return input.trim().length > 0;
     }
 
+    // TODO - update
     /**
      * Asserts that `input` is a non-empty string.
      *
@@ -144,22 +149,18 @@ export class StringUtility {
      *
      * @see {@link StringUtility.isNonEmpty}
      *
-     * @param {unknown} input
+     * @param {string} input
      * @param {string} [message]
      *
-     * @returns {asserts input is string}
+     * @returns {void}
      *
      * @throws {PrimitiveTypeError} When `input` is not a non-empty string.
      *
      * @public
      */
-    public static assertNonEmpty(input: unknown, message?: string): asserts input is string {
+    public static assertNonEmpty(input: string, message?: string): void {
         if (!StringUtility.isNonEmpty(input)) {
-            if (StringUtility.isSingleLineText(message)) {
-                throw new PrimitiveTypeError(message);
-            }
-
-            throw new PrimitiveTypeError('Expected a non-empty string.');
+            throwError(StringFormatError, 'Expected a non-empty string.', message);
         }
     }
 
@@ -179,6 +180,8 @@ export class StringUtility {
      * @returns {input is string}
      *
      * @public
+     *
+     * @deprecated
      */
     public static isText(input: unknown): input is string {
         return StringUtility.isNonEmpty(input)
@@ -205,6 +208,8 @@ export class StringUtility {
      * @throws {PrimitiveTypeError} When `input` is not a well-formed text string.
      *
      * @public
+     *
+     * @deprecated
      */
     public static assertText(input: unknown, message?: string): asserts input is string {
         if (!StringUtility.isText(input)) {
