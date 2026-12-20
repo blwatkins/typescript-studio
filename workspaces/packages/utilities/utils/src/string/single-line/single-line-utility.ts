@@ -30,22 +30,72 @@ export class SingleLineUtility {
         throw new StaticInstanceError('SingleLineUtility is a static class and cannot be instantiated.');
     }
 
+    /**
+     * Gets the regular expression for a well-formed, single-line string.
+     *
+     * @returns {RegExp}
+     *
+     * @public
+     */
     public static get singleLine(): RegExp {
         return regularExpressions.singleLine;
     }
 
+    /**
+     * Gets the regular expression for a well-formed, single-line, lowercase string.
+     *
+     * @returns {RegExp}
+     *
+     * @public
+     */
     public static get singleLineLowercase(): RegExp {
         return regularExpressions.singleLineLowercase;
     }
 
+    /**
+     * Gets the regular expression for a well-formed, single-line, uppercase string.
+     *
+     * @returns {RegExp}
+     *
+     * @public
+     */
     public static get singleLineUppercase(): RegExp {
         return regularExpressions.singleLineUppercase;
     }
 
+    /**
+     * Is `input` a well-formed, single-line text string?
+     *
+     * @see {@link TextUtility.isText}
+     * @see {@link SingleLineUtility.singleLine}
+     *
+     * @param {string} input
+     *
+     * @returns {boolean}
+     *
+     * @throws {PrimitiveTypeError} When `input` is not a string.
+     *
+     * @public
+     */
     public static isSingleLineText(input: string): boolean {
         return TextUtility.isText(input) && SingleLineUtility.singleLine.test(input);
     }
 
+    /**
+     * Asserts that `input` is a well-formed, single-line text string.
+     *
+     * @see {@link SingleLineUtility.isSingleLineText}
+     *
+     * @param {string} input
+     * @param {string} [message]
+     *
+     * @returns {void}
+     *
+     * @throws {PrimitiveTypeError} When `input` is not a string.
+     * @throws {StringFormatError} When `input` is not a well-formed, single-line text string.
+     *
+     * @public
+     */
     public static assertSingleLineText(input: string, message?: string): void {
         if (!SingleLineUtility.isSingleLineText(input)) {
             throwError(StringFormatError, 'Expected a well-formed, single-line text string.', message);
