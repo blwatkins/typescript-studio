@@ -90,6 +90,7 @@ export class TextUtility {
      * @see {@link TextUtility.isText}
      *
      * @param {string} input
+     * @param {string} [message]
      *
      * @returns {void}
      *
@@ -98,9 +99,9 @@ export class TextUtility {
      *
      * @public
      */
-    public static assertText(input: string): void {
+    public static assertText(input: string, message?: string): void {
         if (!TextUtility.isText(input)) {
-            throwError(StringFormatError, 'Expected a text string.', input);
+            throwError(StringFormatError, 'Expected a text string.', message);
         }
     }
 }
