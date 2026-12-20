@@ -102,16 +102,59 @@ export class SingleLineUtility {
         }
     }
 
+    /**
+     * Is `input` a well-formed, single-line, lowercase text string?
+     *
+     * @see {@link TextUtility.isText}
+     * @see {@link SingleLineUtility.singleLineLowercase}
+     *
+     * @param {string} input
+     *
+     * @returns {boolean}
+     *
+     * @throws {PrimitiveTypeError} When `input` is not a string.
+     *
+     * @public
+     */
     public static isSingleLineLowercaseText(input: string): boolean {
         return TextUtility.isText(input) && SingleLineUtility.singleLineLowercase.test(input);
     }
 
+    /**
+     * Asserts that `input` is a well-formed, single-line, lowercase text string.
+     *
+     * @see {@link SingleLineUtility.isSingleLineLowercaseText}
+     *
+     * @param {string} input
+     * @param {string} [message]
+     *
+     * @returns {void}
+     *
+     * @throws {PrimitiveTypeError} When `input` is not a string.
+     * @throws {StringFormatError} When `input` is not a well-formed, single-line, lowercase text string.
+     *
+     * @public
+     */
     public static assertSingleLineLowercaseText(input: string, message?: string): void {
         if (!SingleLineUtility.isSingleLineLowercaseText(input)) {
             throwError(StringFormatError, 'Expected a well-formed, single-line, lowercase text string.', message);
         }
     }
 
+    /**
+     * Is `input` a well-formed, single-line, uppercase text string?
+     *
+     * @see {@link TextUtility.isText}
+     * @see {@link SingleLineUtility.singleLineUppercase}
+     *
+     * @param {string} input
+     *
+     * @returns {boolean}
+     *
+     * @throws {PrimitiveTypeError} When `input` is not a string.
+     *
+     * @public
+     */
     public static isSingleLineUppercaseText(input: string): boolean {
         return TextUtility.isText(input) && SingleLineUtility.singleLineUppercase.test(input);
     }
@@ -126,6 +169,7 @@ export class SingleLineUtility {
      *
      * @returns {void}
      *
+     * @throws {PrimitiveTypeError} When `input` is not a string.
      * @throws {StringFormatError} When `input` is not a well-formed, single-line, uppercase text string.
      *
      * @public
