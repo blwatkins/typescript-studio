@@ -4,6 +4,7 @@
 
 import { StaticInstanceError, StringFormatError, throwError } from '../../error';
 
+import { SingleLineUtility } from '../single-line';
 import { StringUtility } from '../string-utility';
 
 const regularExpressions = {
@@ -24,7 +25,7 @@ export class SluggableUtility {
     }
 
     public static isSluggable(input: unknown): input is string {
-        if (!StringUtility.isSingleLineText(input)) {
+        if (!StringUtility.isString(input) || !SingleLineUtility.isSingleLineText(input)) {
             return false;
         }
 
