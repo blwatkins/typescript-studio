@@ -101,7 +101,7 @@ export class TextUtility {
      */
     public static assertText(input: string, message?: string): void {
         if (!TextUtility.isText(input)) {
-            throwError(StringFormatError, 'Expected a text string.', message);
+            throwError(StringFormatError, 'Expected a well-formed text string.', message);
         }
     }
 }

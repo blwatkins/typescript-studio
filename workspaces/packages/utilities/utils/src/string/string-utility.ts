@@ -9,8 +9,19 @@ import { NumberUtility } from '../number';
  * Regular expressions for validating strings.
  */
 const regularExpressions = {
+    /**
+     * @deprecated
+     */
     singleLineLowercase: /^[^\s\p{Lu}]+(?:\u0020[^\s\p{Lu}]+)*$/u,
+
+    /**
+     * @deprecated
+     */
     singleLineUppercase: /^[^\s\p{Ll}]+(?:\u0020[^\s\p{Ll}]+)*$/u,
+
+    /**
+     * @deprecated
+     */
     singleLine: /^\S+(?:\u0020\S+)*$/,
 
     /**
