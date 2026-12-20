@@ -11,6 +11,11 @@ const regularExpressions = {
     rejectedTextCharacters: /[\u00A6\u00A8\u00AA\u00AC-\u00AD\u00AF\u00B2-\u00BA\u00BC-\u00BE\u00C6\u00D0\u00D7\u00D8\u00DE\u00DF\u00E6\u00F0\u00F8\u00FE]|\r(?!\n)/
 };
 
+/**
+ * Static properties and methods for validating text strings.
+ *
+ * This class is static and cannot be instantiated.
+ */
 export class TextUtility {
     /**
      * Private constructor.
