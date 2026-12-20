@@ -5,7 +5,7 @@
 /**
  * An error thrown when a string input does not match the expected format.
  */
-export class StringFormatError extends TypeError {
+export class StringFormatError extends RangeError {
     /**
      * Public constructor.
      *
