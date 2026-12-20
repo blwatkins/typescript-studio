@@ -26,11 +26,11 @@ export type ErrorConstructor = new (message?: string) => Error;
 export function throwError(ErrorType: ErrorConstructor, defaultMessage?: string, customMessage?: string): never {
     FunctionUtility.assertFunction(ErrorType, 'ErrorType must be a function.');
 
-    if (StringUtility.isString(customMessage) && StringUtility.isSingleLineText(customMessage)) {
+    if (StringUtility.isSingleLineText(customMessage)) {
         throw new ErrorType(customMessage);
     }
 
-    if (StringUtility.isString(defaultMessage) && StringUtility.isSingleLineText(defaultMessage)) {
+    if (StringUtility.isSingleLineText(defaultMessage)) {
         throw new ErrorType(defaultMessage);
     }
 
