@@ -2,7 +2,7 @@
  * Copyright (c) 2024-2026 Brittni Watkins. All rights reserved.
  */
 
-import { LengthRangeError, PrimitiveTypeError, StaticInstanceError, throwError } from '../error';
+import { LengthRangeError, PrimitiveTypeError, StaticInstanceError, StringFormatError, throwError } from '../error';
 import { NumberUtility } from '../number';
 
 /**
@@ -12,7 +12,15 @@ const regularExpressions = {
     singleLineLowercase: /^[^\s\p{Lu}]+(?:\u0020[^\s\p{Lu}]+)*$/u,
     singleLineUppercase: /^[^\s\p{Ll}]+(?:\u0020[^\s\p{Ll}]+)*$/u,
     singleLine: /^\S+(?:\u0020\S+)*$/,
+
+    /**
+     * @deprecated
+     */
     textCharacters: /^(?:[\t\n\r\u0020-\u007E\u00A1-\u00FF\u011A-\u011B\u2022]|\p{RGI_Emoji})+$/v,
+
+    /**
+     * @deprecated
+     */
     rejectedTextCharacters: /[\u00A6\u00A8\u00AA\u00AC-\u00AD\u00AF\u00B2-\u00BA\u00BC-\u00BE\u00C6\u00D0\u00D7\u00D8\u00DE\u00DF\u00E6\u00F0\u00F8\u00FE]|\r(?!\n)/
 };
 
@@ -63,97 +71,83 @@ export class StringUtility {
      */
     public static assertString(input: unknown, message?: string): asserts input is string {
         if (!StringUtility.isString(input)) {
-            if (StringUtility.isSingleLineText(message)) {
-                throw new PrimitiveTypeError(message);
-            }
-
-            throw new PrimitiveTypeError('Expected a string.');
+            throwError(PrimitiveTypeError, 'Expected a string.', message);
         }
     }
 
     /**
      * Is `input` an empty string?
      *
-     * @remarks Empty strings only contain whitespace characters.
+     * @see {@link StringUtility.assertString}
      *
-     * @see {@link StringUtility.isString}
+     * @param {string} input
      *
-     * @param {unknown} input
+     * @returns {input is ''}
      *
-     * @returns {input is string}
+     * @throws {PrimitiveTypeError} When `input` is not a string.
      *
      * @public
      */
-    public static isEmpty(input: unknown): input is string {
-        return StringUtility.isString(input) && (input.trim().length === 0);
+    public static isEmpty(input: string): input is '' {
+        StringUtility.assertString(input);
+        return input === '';
     }
 
     /**
      * Asserts that `input` is an empty string.
      *
-     * @remarks Empty strings only contain whitespace characters.
-     *
      * @see {@link StringUtility.isEmpty}
      *
-     * @param {unknown} input
+     * @param {string} input
      * @param {string} [message]
      *
-     * @returns {asserts input is string}
+     * @returns {asserts input is ''}
      *
-     * @throws {PrimitiveTypeError} When `input` is not an empty string.
+     * @throws {PrimitiveTypeError} When `input` is not a string.
+     * @throws {StringFormatError} When `input` is not an empty string.
      *
      * @public
      */
-    public static assertEmpty(input: unknown, message?: string): asserts input is string {
+    public static assertEmpty(input: string, message?: string): asserts input is '' {
         if (!StringUtility.isEmpty(input)) {
-            if (StringUtility.isSingleLineText(message)) {
-                throw new PrimitiveTypeError(message);
-            }
-
-            throw new PrimitiveTypeError('Expected an empty string.');
+            throwError(StringFormatError, 'Expected an empty string.', message);
         }
     }
 
     /**
-     * Is `input` a non-empty string?
+     * Is `input` a string containing only whitespace?
      *
-     * @remarks Non-empty strings must contain at least one non-whitespace character.
+     * @see {@link StringUtility.assertString}
      *
-     * @see {@link StringUtility.isString}
+     * @param {string} input
      *
-     * @param {unknown} input
+     * @returns {boolean}
      *
-     * @returns {input is string}
+     * @throws {PrimitiveTypeError} When `input` is not a string.
      *
      * @public
      */
-    public static isNonEmpty(input: unknown): input is string {
-        return StringUtility.isString(input) && (input.trim().length > 0);
+    public static isWhitespaceOnly(input: string): boolean {
+        StringUtility.assertString(input);
+        return input.trim().length === 0;
     }
 
     /**
-     * Asserts that `input` is a non-empty string.
+     * Asserts that `input` is a string containing only whitespace.
      *
-     * @remarks Non-empty strings must contain at least one non-whitespace character.
-     *
-     * @see {@link StringUtility.isNonEmpty}
-     *
-     * @param {unknown} input
+     * @param {string} input
      * @param {string} [message]
      *
-     * @returns {asserts input is string}
+     * @returns {void}
      *
-     * @throws {PrimitiveTypeError} When `input` is not a non-empty string.
+     * @throws {PrimitiveTypeError} When `input` is not a string.
+     * @throws {StringFormatError} When `input` is not a string containing only whitespace.
      *
      * @public
      */
-    public static assertNonEmpty(input: unknown, message?: string): asserts input is string {
-        if (!StringUtility.isNonEmpty(input)) {
-            if (StringUtility.isSingleLineText(message)) {
-                throw new PrimitiveTypeError(message);
-            }
-
-            throw new PrimitiveTypeError('Expected a non-empty string.');
+    public static assertWhitespaceOnly(input: string, message?: string): void {
+        if (!StringUtility.isWhitespaceOnly(input)) {
+            throwError(StringFormatError, 'Expected a string containing only whitespace.', message);
         }
     }
 
@@ -166,48 +160,22 @@ export class StringUtility {
      * - Must follow every carriage return with a line feed.
      * - Must not contain any of the following Latin-1 Supplement characters: the soft hyphen (U+00AD), or `¦ ¨ ª ¬ ¯ ² ³ ´ µ ¶ · ¸ ¹ º ¼ ½ ¾ × Æ Ð Ø Þ ß æ ð ø þ`.
      *
-     * @see {@link StringUtility.isNonEmpty}
+     * @see {@link StringUtility.isString}
+     * @see {@link StringUtility.isWhitespaceOnly}
      *
      * @param {unknown} input
      *
      * @returns {input is string}
      *
+     * @deprecated
+     *
      * @public
      */
     public static isText(input: unknown): input is string {
-        return StringUtility.isNonEmpty(input)
+        return StringUtility.isString(input)
+            && !StringUtility.isWhitespaceOnly(input)
             && regularExpressions.textCharacters.test(input)
             && !regularExpressions.rejectedTextCharacters.test(input);
-    }
-
-    /**
-     * Asserts that `input` is a well-formed text string.
-     *
-     * @remarks A well-formed text string must fulfill the following requirements:
-     * - Must be a non-empty string.
-     * - Must contain only tabs, line feeds, carriage returns, printable Basic Latin (U+0020 to U+007E), printable Latin-1 Supplement (U+00A1 to U+00FF), `Ě` and `ě` (U+011A and U+011B), the bullet `•` (U+2022), or parts of emoji sequences recommended for general interchange (RGI).
-     * - Must follow every carriage return with a line feed.
-     * - Must not contain any of the following Latin-1 Supplement characters: the soft hyphen (U+00AD), or `¦ ¨ ª ¬ ¯ ² ³ ´ µ ¶ · ¸ ¹ º ¼ ½ ¾ × Æ Ð Ø Þ ß æ ð ø þ`.
-     *
-     * @see {@link StringUtility.isText}
-     *
-     * @param {unknown} input
-     * @param {string} [message]
-     *
-     * @returns {asserts input is string}
-     *
-     * @throws {PrimitiveTypeError} When `input` is not a well-formed text string.
-     *
-     * @public
-     */
-    public static assertText(input: unknown, message?: string): asserts input is string {
-        if (!StringUtility.isText(input)) {
-            if (StringUtility.isSingleLineText(message)) {
-                throw new PrimitiveTypeError(message);
-            }
-
-            throw new PrimitiveTypeError('Expected a well-formed text string.');
-        }
     }
 
     /**

@@ -2,7 +2,13 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
-import { StaticInstanceError } from '../../error';
+import { StaticInstanceError, StringFormatError, throwError } from '../../error';
+
+import { StringUtility } from '../string-utility';
+
+const regularExpressions = {
+    slugCharacter: /[a-z0-9]/
+};
 
 export class SluggableUtility {
     /**
@@ -15,5 +21,19 @@ export class SluggableUtility {
      */
     private constructor() {
         throw new StaticInstanceError('SluggableUtility is a static class and cannot be instantiated.');
+    }
+
+    public static isSluggable(input: unknown): input is string {
+        if (!StringUtility.isSingleLineText(input)) {
+            return false;
+        }
+
+        return regularExpressions.slugCharacter.test(input.toLowerCase().normalize('NFD'));
+    }
+
+    public static assertSluggable(input: unknown, message?: string): asserts input is string {
+        if (!SluggableUtility.isSluggable(input)) {
+            throwError(StringFormatError, 'Expected a sluggable string.', message);
+        }
     }
 }
