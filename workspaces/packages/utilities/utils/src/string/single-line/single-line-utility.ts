@@ -17,17 +17,17 @@ const regularExpressions = {
  *
  * This class is static and cannot be instantiated.
  */
-export class SingleLineTextUtility {
+export class SingleLineUtility {
     /**
      * Private constructor.
      *
      * @throws {StaticInstanceError} When the class is instantiated.
-     * {@link SingleLineTextUtility} is a static class and cannot be instantiated.
+     * {@link SingleLineUtility} is a static class and cannot be instantiated.
      *
      * @private
      */
     private constructor() {
-        throw new StaticInstanceError('SingleLineTextUtility is a static class and cannot be instantiated.');
+        throw new StaticInstanceError('SingleLineUtility is a static class and cannot be instantiated.');
     }
 
     public static get singleLine(): RegExp {
@@ -43,31 +43,45 @@ export class SingleLineTextUtility {
     }
 
     public static isSingleLineText(input: string): boolean {
-        return TextUtility.isText(input) && SingleLineTextUtility.singleLine.test(input);
+        return TextUtility.isText(input) && SingleLineUtility.singleLine.test(input);
     }
 
     public static assertSingleLineText(input: string, message?: string): void {
-        if (!SingleLineTextUtility.isSingleLineText(input)) {
+        if (!SingleLineUtility.isSingleLineText(input)) {
             throwError(StringFormatError, 'Expected a well-formed, single-line text string.', message);
         }
     }
 
     public static isSingleLineLowercaseText(input: string): boolean {
-        return TextUtility.isText(input) && SingleLineTextUtility.singleLineLowercase.test(input);
+        return TextUtility.isText(input) && SingleLineUtility.singleLineLowercase.test(input);
     }
 
     public static assertSingleLineLowercaseText(input: string, message?: string): void {
-        if (!SingleLineTextUtility.isSingleLineLowercaseText(input)) {
+        if (!SingleLineUtility.isSingleLineLowercaseText(input)) {
             throwError(StringFormatError, 'Expected a well-formed, single-line, lowercase text string.', message);
         }
     }
 
     public static isSingleLineUppercaseText(input: string): boolean {
-        return TextUtility.isText(input) && SingleLineTextUtility.singleLineUppercase.test(input);
+        return TextUtility.isText(input) && SingleLineUtility.singleLineUppercase.test(input);
     }
 
+    /**
+     * Asserts that `input` is a well-formed, single-line, uppercase text string.
+     *
+     * @see {@link SingleLineUtility.isSingleLineUppercaseText}
+     *
+     * @param {string} input
+     * @param {string} [message]
+     *
+     * @returns {void}
+     *
+     * @throws {StringFormatError} When `input` is not a well-formed, single-line, uppercase text string.
+     *
+     * @public
+     */
     public static assertSingleLineUppercaseText(input: string, message?: string): void {
-        if (!SingleLineTextUtility.isSingleLineUppercaseText(input)) {
+        if (!SingleLineUtility.isSingleLineUppercaseText(input)) {
             throwError(StringFormatError, 'Expected a well-formed, single-line, uppercase text string.', message);
         }
     }
