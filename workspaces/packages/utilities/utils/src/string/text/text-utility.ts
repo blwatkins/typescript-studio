@@ -60,8 +60,7 @@ export class TextUtility {
      * - Must follow every carriage return with a line feed.
      * - Must not contain any of the following Latin-1 Supplement characters: the soft hyphen (U+00AD), or `¦ ¨ ª ¬ ¯ ² ³ ´ µ ¶ · ¸ ¹ º ¼ ½ ¾ × Æ Ð Ø Þ ß æ ð ø þ`.
      *
-     * @see {@link StringUtility.assertString}
-     * @see {@link StringUtility.isNonEmpty}
+     * @see {@link StringUtility.isWhitespaceOnly}
      * @see {@link TextUtility.textCharacters}
      * @see {@link TextUtility.rejectedTextCharacters}
      *
@@ -74,8 +73,7 @@ export class TextUtility {
      * @public
      */
     public static isText(input: string): boolean {
-        StringUtility.assertString(input);
-        return StringUtility.isNonEmpty(input)
+        return !StringUtility.isWhitespaceOnly(input)
             && TextUtility.textCharacters.test(input)
             && !TextUtility.rejectedTextCharacters.test(input);
     }
