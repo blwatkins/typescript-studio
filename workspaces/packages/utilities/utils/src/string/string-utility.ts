@@ -134,6 +134,8 @@ export class StringUtility {
      * @param {string} input
      * @param {string} [message]
      *
+     * @returns {void}
+     *
      * @throws {PrimitiveTypeError} When `input` is not a string.
      * @throws {StringFormatError} When `input` is not a string containing only whitespace.
      *
@@ -158,9 +160,9 @@ export class StringUtility {
      *
      * @returns {input is string}
      *
-     * @public
-     *
      * @deprecated
+     *
+     * @public
      */
     public static isText(input: unknown): input is string {
         return StringUtility.isString(input)
