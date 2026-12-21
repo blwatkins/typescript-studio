@@ -4,13 +4,7 @@
 
 import path from 'path';
 
-import {
-    PrimitiveTypeError,
-    SingleLineUtility,
-    StaticInstanceError,
-    StringUtility,
-    throwError
-} from '@blwatkins/utils';
+import { PrimitiveTypeError, SingleLineUtility, StaticInstanceError, throwError } from '@blwatkins/utils';
 
 /**
  * The type of path to use when logging.
@@ -87,7 +81,7 @@ export class LogSettings {
     /**
      * Gets the formatted file path to show in log messages.
      *
-     * @see {@link StringUtility.assertSingleLineText}
+     * @see {@link SingleLineUtility.assertSingleLineText}
      *
      * @param {string} filePath
      *
