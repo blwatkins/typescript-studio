@@ -3,7 +3,7 @@ title: 'Colors'
 description: 'Colors in TypeScript Studio.'
 layout: 'custom-post'
 date: 2026-12-04
-modified_date: 2026-12-17
+modified_date: 2026-12-20
 toc: false
 read_time: false
 ---
@@ -23,5 +23,6 @@ read_time: false
 - [Pink](./pink/index.md)
 - [Purple](./purple/index.md)
 - [Red](./red/index.md)
+- [Teal](./teal/index.md)
 - [White](./white/index.md)
 - [Yellow](./yellow/index.md)
