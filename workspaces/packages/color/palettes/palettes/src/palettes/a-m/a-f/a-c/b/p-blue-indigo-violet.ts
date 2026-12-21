@@ -3,6 +3,7 @@
  */
 
 import {
+    pc_007af5,
     pc_31c1ed
 } from '@blwatkins/palette-colors';
 
@@ -13,6 +14,7 @@ import { Palette } from '@blwatkins/palette-schemas';
  *
  * @see {@link https://blwatkins.github.io/typescript-studio/palettes/a-m/a-f/a-c/b/p-blue-indigo-violet.html Brittni's TypeScript Studio - Blue Indigo Violet Palette}
  * @see {@link pc_31c1ed}
+ * @see {@link pc_007af5}
  *
  * @type {Palette}
  */
@@ -20,7 +22,8 @@ export const p_blue_indigo_violet: Palette = {
     name: 'Blue Indigo Violet',
     isGradient: false,
     colors: [
-        pc_31c1ed
+        pc_31c1ed,
+        pc_007af5
     ],
     sources: [
         {
