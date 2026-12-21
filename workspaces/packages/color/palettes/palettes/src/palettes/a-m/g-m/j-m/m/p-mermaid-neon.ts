@@ -26,7 +26,6 @@ import { Palette } from '@blwatkins/palette-schemas';
  * @see {@link pc_d500e0}
  * @see {@link pc_ff00bf}
  *
- *
  * @type {Palette}
  */
 export const p_mermaid_neon: Palette = {
