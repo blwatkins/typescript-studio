@@ -8,7 +8,7 @@ hex: '#FC4AA3'
 luminance: 0.2823734932
 name: 'Barbie Pink'
 palettes:
-  - 'Brittni, v2'
+  - 'Brittni'
 sources:
   - title: 'Coolors - Deep Pink'
     url: 'https://coolors.co/fc4aa3'
