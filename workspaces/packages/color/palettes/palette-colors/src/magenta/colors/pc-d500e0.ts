@@ -9,7 +9,7 @@ import { PaletteColor } from '@blwatkins/palette-schemas';
  *     <h2>Vivid Hallucinations (#D500E0)</h2>
  * </div>
  *
- * @see {@link https://blwatkins.github.io/typescript-studio/palette_colors/pink/pc-d500e0.html Brittni's TypeScript Studio - Vivid Hallucinations (#D500E0)}
+ * @see {@link https://blwatkins.github.io/typescript-studio/palette_colors/magenta/pc-d500e0.html Brittni's TypeScript Studio - Vivid Hallucinations (#D500E0)}
  *
  * @type {PaletteColor}
  */
@@ -23,7 +23,7 @@ export const pc_d500e0: PaletteColor = {
         },
         {
             title: "Brittni's TypeScript Studio - Vivid Hallucinations (#D500E0)",
-            url: 'https://blwatkins.github.io/typescript-studio/palette_colors/pink/pc-d500e0.html'
+            url: 'https://blwatkins.github.io/typescript-studio/palette_colors/magenta/pc-d500e0.html'
         }
     ]
 };
