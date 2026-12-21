@@ -3,7 +3,7 @@ title: 'Colors'
 description: 'Colors in TypeScript Studio.'
 layout: 'custom-post'
 date: 2026-12-04
-modified_date: 2026-12-17
+modified_date: 2026-12-20
 toc: false
 read_time: false
 ---
