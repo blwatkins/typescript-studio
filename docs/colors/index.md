@@ -23,5 +23,6 @@ read_time: false
 - [Pink](./pink/index.md)
 - [Purple](./purple/index.md)
 - [Red](./red/index.md)
+- [Teal](./teal/index.md)
 - [White](./white/index.md)
 - [Yellow](./yellow/index.md)

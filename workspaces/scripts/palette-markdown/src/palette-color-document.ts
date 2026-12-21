@@ -34,6 +34,7 @@ export type ColorCategory = 'black'
     | 'pink'
     | 'purple'
     | 'red'
+    | 'teal'
     | 'white'
     | 'yellow';
 

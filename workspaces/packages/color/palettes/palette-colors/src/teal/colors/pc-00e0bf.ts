@@ -9,7 +9,7 @@ import { PaletteColor } from '@blwatkins/palette-schemas';
  *     <h2>Mint Morning (#00E0BF)</h2>
  * </div>
  *
- * @see {@link https://blwatkins.github.io/typescript-studio/palette_colors/cyan/pc-00e0bf.html Brittni's TypeScript Studio - Mint Morning (#00E0BF)}
+ * @see {@link https://blwatkins.github.io/typescript-studio/palette_colors/teal/pc-00e0bf.html Brittni's TypeScript Studio - Mint Morning (#00E0BF)}
  *
  * @type {PaletteColor}
  */
@@ -23,7 +23,7 @@ export const pc_00e0bf: PaletteColor = {
         },
         {
             title: "Brittni's TypeScript Studio - Mint Morning (#00E0BF)",
-            url: 'https://blwatkins.github.io/typescript-studio/palette_colors/cyan/pc-00e0bf.html'
+            url: 'https://blwatkins.github.io/typescript-studio/palette_colors/teal/pc-00e0bf.html'
         }
     ]
 };
