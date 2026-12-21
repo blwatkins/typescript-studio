@@ -4,7 +4,6 @@
 
 import { PaletteColor } from '@blwatkins/palette-schemas';
 
-// TODO - Check contrast color
 /**
  * <div style="background: #8EE000; color: black; text-align: center; width: 100%; margin: 0; padding: 0.5em 0;">
  *     <h2>Electric Leaf (#8EE000)</h2>
