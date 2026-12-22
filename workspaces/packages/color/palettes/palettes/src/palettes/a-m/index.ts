@@ -3,3 +3,4 @@
  */
 
 export * from './a-f';
+export * from './g-m';

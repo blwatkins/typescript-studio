@@ -20,10 +20,6 @@ export const pc_f0f4f5: PaletteColor = {
         {
             title: 'Coolors - Platinum',
             url: 'https://coolors.co/f0f4f5'
-        },
-        {
-            title: "Brittni's TypeScript Studio - Anti-Flash White (#F0F4F5)",
-            url: 'https://blwatkins.github.io/typescript-studio/palette_colors/white/pc-f0f4f5.html'
         }
     ]
 };

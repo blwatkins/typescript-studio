@@ -20,10 +20,6 @@ export const pc_7a00f5: PaletteColor = {
         {
             title: 'Coolors - Electric Indigo',
             url: 'https://coolors.co/7a00f5'
-        },
-        {
-            title: "Brittni's TypeScript Studio - Poisoning Purple (#7A00F5)",
-            url: 'https://blwatkins.github.io/typescript-studio/palette_colors/purple/pc-7a00f5.html'
         }
     ]
 };
