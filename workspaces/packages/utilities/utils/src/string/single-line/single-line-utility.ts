@@ -66,6 +66,11 @@ export class SingleLineUtility {
     /**
      * Is `input` a well-formed, single-line text string?
      *
+     * @remarks A well-formed, single-line text string must fulfill the following requirements:
+     * - Must be a well-formed text string.
+     * - Must separate its non-whitespace characters with single spaces (U+0020).
+     * - Must not contain tabs, line breaks, leading whitespace, trailing whitespace, or consecutive whitespace.
+     *
      * @see {@link TextUtility.isText}
      * @see {@link SingleLineUtility.singleLine}
      *
@@ -105,6 +110,11 @@ export class SingleLineUtility {
     /**
      * Is `input` a well-formed, single-line, lowercase text string?
      *
+     * @remarks A well-formed, single-line text string must fulfill the following requirements:
+     * - Must be a well-formed text string.
+     * - Must separate its non-whitespace characters with single spaces (U+0020).
+     * - Must not contain tabs, line breaks, leading whitespace, trailing whitespace, or consecutive whitespace.
+     *
      * @see {@link TextUtility.isText}
      * @see {@link SingleLineUtility.singleLineLowercase}
      *
@@ -143,6 +153,11 @@ export class SingleLineUtility {
 
     /**
      * Is `input` a well-formed, single-line, uppercase text string?
+     *
+     * @remarks A well-formed, single-line text string must fulfill the following requirements:
+     * - Must be a well-formed text string.
+     * - Must separate its non-whitespace characters with single spaces (U+0020).
+     * - Must not contain tabs, line breaks, leading whitespace, trailing whitespace, or consecutive whitespace.
      *
      * @see {@link TextUtility.isText}
      * @see {@link SingleLineUtility.singleLineUppercase}
