@@ -2,8 +2,8 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
-import { HexColorUtility } from '@blwatkins/utils';
 import { NameUtility, HexColorRGB, Name } from '@blwatkins/base-schemas';
+import { HexColorUtility } from '@blwatkins/utils';
 
 /**
  * A source of color names.
