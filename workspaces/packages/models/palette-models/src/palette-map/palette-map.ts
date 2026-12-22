@@ -3,8 +3,9 @@
  */
 
 import { SlugMap } from '@blwatkins/base-models';
-import { SlugUtility, SluggableUtility, Slug } from '@blwatkins/base-schemas';
+import { SlugUtility, Slug } from '@blwatkins/base-schemas';
 import { PaletteUtility, Palette } from '@blwatkins/palette-schemas';
+import { SluggableUtility, StringUtility } from '@blwatkins/utils';
 
 /**
  * Map of {@link Slug} strings to {@link Palette} objects.
@@ -31,23 +32,27 @@ export class PaletteMap extends SlugMap<Slug, Palette> {
     /**
      * Builds a key from `input`.
      *
+     * @see {@link StringUtility.assertString}
      * @see {@link SluggableUtility.assertSluggable}
      *
      * @param {string} input
      *
      * @returns {Slug}
      *
-     * @throws {SchemaTypeError} When `input` is not a well-formed {@link Sluggable} or a well-formed {@link Slug}.
+     * @throws {PrimitiveTypeError} When `input` is not a string.
+     * @throws {StringFormatError} When `input` is not sluggable or a well-formed {@link Slug}.
      *
      * @protected
      * @override
      */
     protected override buildKey(input: string): Slug {
+        StringUtility.assertString(input);
+
         if (SlugUtility.isSlug(input)) {
             return input;
         }
 
-        SluggableUtility.assertSluggable(input, 'input must be a well-formed Sluggable.');
+        SluggableUtility.assertSluggable(input, 'input must be sluggable.');
         return SlugUtility.buildSlug(input);
     }
 
@@ -70,6 +75,7 @@ export class PaletteMap extends SlugMap<Slug, Palette> {
      *
      * @remarks Returns `true` only when {@link PaletteMap.buildKey} can build a key from `input`.
      *
+     * @see {@link StringUtility.isString}
      * @see {@link SluggableUtility.isSluggable}
      *
      * @param {unknown} input
@@ -80,7 +86,7 @@ export class PaletteMap extends SlugMap<Slug, Palette> {
      * @override
      */
     protected override isAcceptedInput(input: unknown): input is string {
-        return SluggableUtility.isSluggable(input);
+        return StringUtility.isString(input) && SluggableUtility.isSluggable(input);
     }
 
     /**
