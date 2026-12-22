@@ -18,7 +18,7 @@ export const pc_3dc764: PaletteColor = {
     name: 'UFO Green',
     sources: [
         {
-            title: 'Coolors - Electric Green',
+            title: 'Coolors - Emerald',
             url: 'https://coolors.co/3dc764'
         }
     ]
