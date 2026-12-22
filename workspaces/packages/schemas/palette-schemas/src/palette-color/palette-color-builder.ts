@@ -2,13 +2,7 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
-import {
-    URLSourceUtility,
-    HexColorRGB,
-    Sluggable,
-    URLSource
-} from '@blwatkins/base-schemas';
-
+import { URLSourceUtility, HexColorRGB, Sluggable, URLSource } from '@blwatkins/base-schemas';
 import { HexColorUtility, SluggableUtility, StringUtility } from '@blwatkins/utils';
 
 import { PaletteColor } from './palette-color';

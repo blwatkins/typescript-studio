@@ -46,7 +46,7 @@ export class PaletteMap extends SlugMap<Slug, Palette> {
      * @override
      */
     protected override buildKey(input: string): Slug {
-        StringUtility.assertString(input);
+        StringUtility.assertString(input, 'input must be a string.');
 
         if (SlugUtility.isSlug(input)) {
             return input;
