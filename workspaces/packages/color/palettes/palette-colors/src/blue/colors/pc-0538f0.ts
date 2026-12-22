@@ -20,10 +20,6 @@ export const pc_0538f0: PaletteColor = {
         {
             title: 'Coolors - Bright Indigo',
             url: 'https://coolors.co/0538f0'
-        },
-        {
-            title: "Brittni's TypeScript Studio - Blue Bouquet (#0538F0)",
-            url: 'https://blwatkins.github.io/typescript-studio/palette_colors/blue/pc-0538f0.html'
         }
     ]
 };

@@ -20,10 +20,6 @@ export const pc_d500e0: PaletteColor = {
         {
             title: 'Coolors - Vivid Orchid',
             url: 'https://coolors.co/d500e0'
-        },
-        {
-            title: "Brittni's TypeScript Studio - Vivid Hallucinations (#D500E0)",
-            url: 'https://blwatkins.github.io/typescript-studio/palette_colors/magenta/pc-d500e0.html'
         }
     ]
 };

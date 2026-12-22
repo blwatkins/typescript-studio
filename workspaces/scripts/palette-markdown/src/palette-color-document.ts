@@ -327,7 +327,14 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource, P
         }
 
         TitleUtility.assertTitle(title, 'title must be a well-formed Title.');
-        const description: string = `"${title}", a ${category} color in TypeScript Studio.`;
+
+        let article: string = 'a';
+
+        if (category === 'indigo' || category === 'orange') {
+            article = 'an';
+        }
+
+        const description: string = `"${title}", ${article} ${category} color in TypeScript Studio.`;
 
         return {
             contrast,

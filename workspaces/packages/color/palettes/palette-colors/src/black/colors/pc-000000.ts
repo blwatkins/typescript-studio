@@ -20,10 +20,6 @@ export const pc_000000: PaletteColor = {
         {
             title: 'Coolors - Black',
             url: 'https://coolors.co/000000'
-        },
-        {
-            title: "Brittni's TypeScript Studio - Black (#000000)",
-            url: 'https://blwatkins.github.io/typescript-studio/palette_colors/black/pc-000000.html'
         }
     ]
 };

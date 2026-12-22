@@ -20,10 +20,6 @@ export const pc_00e0bf: PaletteColor = {
         {
             title: 'Coolors - Turquoise',
             url: 'https://coolors.co/00e0bf'
-        },
-        {
-            title: "Brittni's TypeScript Studio - Mint Morning (#00E0BF)",
-            url: 'https://blwatkins.github.io/typescript-studio/palette_colors/teal/pc-00e0bf.html'
         }
     ]
 };

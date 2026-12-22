@@ -4,7 +4,7 @@
 
 import { PaletteMap } from '@blwatkins/palette-models';
 
-import { p_brittni, p_mermaid_neon } from '../../palettes';
+import { p_blue_indigo_violet, p_brittni, p_mermaid_neon } from '../../palettes';
 
 /**
  * Map of miscellaneous {@link Palette} objects.
@@ -14,6 +14,7 @@ import { p_brittni, p_mermaid_neon } from '../../palettes';
  * @type {PaletteMap}
  */
 export const miscellaneousPalettes: PaletteMap = PaletteMap.buildFrom([
+    p_blue_indigo_violet,
     p_brittni,
     p_mermaid_neon
 ]);
