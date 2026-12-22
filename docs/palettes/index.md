@@ -13,7 +13,7 @@ read_time: false
 - [All Palettes](./all.md)
 - [Curated](./curated/index.md)
   - [Alex Cristache](./curated/alex-cristache/index.md)
-    - [Mindful Palettes](./curated/alex-cristache/mindful-palettes/index.md) 
+    - [Mindful Palettes](./curated/alex-cristache/mindful-palettes/index.md)
 - [Miscellaneous](./miscellaneous/index.md)
 - [Nature](./nature/index.md)
   - [Flower](./nature/flower/index.md)

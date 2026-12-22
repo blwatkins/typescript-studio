@@ -7,9 +7,9 @@ import { PaletteColorMap } from '@blwatkins/palette-models';
 import * as colors from './colors';
 
 /**
- * Map of green {@link PaletteColor} objects.
+ * Map of lime {@link PaletteColor} objects.
  *
- * @see {@link https://blwatkins.github.io/typescript-studio/colors/green/index.html Brittni's TypeScript Studio - Green Colors}
+ * @see {@link https://blwatkins.github.io/typescript-studio/colors/lime/index.html Brittni's TypeScript Studio - Lime Colors}
  *
  * @type {PaletteColorMap}
  */
