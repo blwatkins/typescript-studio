@@ -4,6 +4,9 @@
 
 import nearestColor from 'nearest-color';
 
+import { HexColorUtility } from '@blwatkins/utils';
+import { HexColorRGB, NameUtility } from '@blwatkins/base-schemas';
+
 import { ColorNamesSource } from './color-names-source';
 
 /**
@@ -76,16 +79,18 @@ export class JsonColorNamesSource extends ColorNamesSource {
      *
      * @returns {string}
      *
-     * @throws {PrimitiveTypeError} When no well-formed, single-line text name is found for `color`.
+     * @throws {PrimitiveTypeError} When `color` is not a string.
+     * @throws {StringFormatError} When `color` is not a well-formed {@link HexColorRGB}.
+     * @throws {SchemaTypeError} When the name found for `color` is not a well-formed {@link Name}.
      *
      * @protected
      * @override
      */
-    protected override getNameFromHex(color: string): string {
-        // TODO - assert that color is a well-formed HexColorRGB
+    protected override getNameFromHex(color: HexColorRGB): string {
+        HexColorUtility.assertHexColorRGB(color);
         const colorName: string | undefined = this.#getNearestColorName(color);
-        // TODO - assert that colorName is a well-formed Name.
-        return colorName ?? '';
+        NameUtility.assertName(colorName);
+        return colorName;
     }
 
     /**
