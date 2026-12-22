@@ -10,6 +10,11 @@ const regularExpressions = {
     slugCharacter: /[a-z0-9]/
 };
 
+/**
+ * Static properties and methods for validating sluggable strings.
+ *
+ * This class is static and cannot be instantiated.
+ */
 export class SluggableUtility {
     /**
      * Private constructor.
@@ -25,6 +30,10 @@ export class SluggableUtility {
 
     /**
      * Is `input` sluggable?
+     *
+     * @remarks A sluggable string must fulfill the following requirements:
+     * - Must be a well-formed, single-line text string.
+     * - Must contain at least one ASCII letter or digit after lowercasing and NFD normalization.
      *
      * @see {@link SingleLineUtility.isSingleLineText}
      *
