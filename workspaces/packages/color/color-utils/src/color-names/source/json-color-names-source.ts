@@ -79,7 +79,6 @@ export class JsonColorNamesSource extends ColorNamesSource {
      *
      * @returns {string}
      *
-     * @throws {PrimitiveTypeError} When `color` is not a string.
      * @throws {StringFormatError} When `color` is not a well-formed {@link HexColorRGB}.
      * @throws {SchemaTypeError} When the name found for `color` is not a well-formed {@link Name}.
      *
