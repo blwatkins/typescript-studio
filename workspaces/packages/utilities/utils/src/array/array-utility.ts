@@ -12,6 +12,7 @@ import {
 
 import { NumberUtility } from '../number';
 
+// TODO - update dense array checks to throw different error
 /**
  * Static properties and methods for validating arrays and array types.
  *
