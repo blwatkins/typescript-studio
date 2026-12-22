@@ -13,6 +13,7 @@ colors:
   - '#3DC764'
   - '#2A6979'
   - '#1E1A42'
+  - '#240F24'
 name: 'Mindful Palettes no. 001'
 sources:
   - title: 'Patreon - Alex Cristache: Mindful Palettes no. 001 (Free Color Palette)'
