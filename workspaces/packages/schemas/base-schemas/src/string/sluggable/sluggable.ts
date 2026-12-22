@@ -48,5 +48,7 @@ export const sluggableValidator = Compile(sluggableSchema);
  * Type alias for a sluggable string.
  *
  * @see {@link sluggableSchema}
+ *
+ * @deprecated
  */
 export type Sluggable = Static<typeof sluggableSchema>;
