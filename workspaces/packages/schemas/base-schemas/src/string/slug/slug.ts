@@ -11,6 +11,8 @@ import { nameSchema } from '../name';
 
 /**
  * Regular expression for a well-formed slug.
+ *
+ * @deprecated
  */
 const slug: RegExp = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
@@ -40,6 +42,8 @@ export const slugSchema = Type.Intersect([
  * TypeBox validator for a {@link Slug}.
  *
  * @see {@link slugSchema}
+ *
+ * @deprecated
  */
 export const slugValidator = Compile(slugSchema);
 

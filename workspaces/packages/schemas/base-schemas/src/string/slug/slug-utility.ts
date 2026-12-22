@@ -55,6 +55,8 @@ export class SlugUtility {
      *
      * @returns {input is Slug}
      *
+     * @deprecated
+     *
      * @public
      */
     public static isSlug(input: unknown): input is Slug {
@@ -72,6 +74,8 @@ export class SlugUtility {
      * @returns {asserts input is Slug}
      *
      * @throws {SchemaTypeError} When `input` is not a well-formed {@link Slug}.
+     *
+     * @deprecated
      *
      * @public
      */
