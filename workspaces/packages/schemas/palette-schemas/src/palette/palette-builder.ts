@@ -64,7 +64,8 @@ export class PaletteBuilder {
      *
      * @returns {Palette}
      *
-     * @throws {SchemaTypeError} When `name` is not a well-formed {@link Sluggable}.
+     * @throws {PrimitiveTypeError} When `name` is not a string.
+     * @throws {StringFormatError} When `name` is not sluggable.
      * @throws {PrimitiveTypeError} When `colors` is not an array.
      * @throws {LengthRangeError} When `colors` does not contain at least two elements.
      * @throws {PrimitiveTypeError} When `colors` is not a dense array.
@@ -132,6 +133,7 @@ export class PaletteBuilder {
     /**
      * Sets the name of the {@link Palette}.
      *
+     * @see {@link StringUtility.assertString}
      * @see {@link SluggableUtility.assertSluggable}
      *
      * @param {Sluggable} name

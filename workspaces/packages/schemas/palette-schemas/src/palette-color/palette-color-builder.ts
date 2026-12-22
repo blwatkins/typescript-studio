@@ -100,7 +100,7 @@ export class PaletteColorBuilder {
      * @see {@link StringUtility.assertString}
      * @see {@link SluggableUtility.assertSluggable}
      *
-     * @param {Sluggable| undefined} name
+     * @param {Sluggable | undefined} name
      *
      * @returns {this}
      *
