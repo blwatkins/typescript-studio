@@ -1,0 +1,37 @@
+/*
+ * Copyright (c) 2026 Brittni Watkins. All rights reserved.
+ */
+
+import {
+    pc_fff9f5
+} from '@blwatkins/palette-colors';
+
+import { Palette } from '@blwatkins/palette-schemas';
+
+// TODO - Add coolors palette widget
+/**
+ * <!-- Coolors Palette Widget -->
+ * <script src="https://coolors.co/palette-widget/widget.js"></script>
+ *
+ * @see {@link https://blwatkins.github.io/typescript-studio/palettes/a-m/g-m/j-m/m/p-mindful-palettes-001.html Brittni's TypeScript Studio - Mindful Palettes no. 001 Palette}
+ * @see {@link pc_fff9f5}
+ *
+ * @type {Palette}
+ */
+export const p_mindful_palettes_001: Palette = {
+    name: 'Mindful Palettes no. 001',
+    isGradient: false,
+    colors: [
+        pc_fff9f5
+    ],
+    sources: [
+        {
+            title: 'Patreon - Alex Cristache: Mindful Palettes no. 001 (Free Color Palette)',
+            url: 'https://www.patreon.com/AlexCristache/posts/mindful-palettes-172631796'
+        },
+        {
+            title: 'Alex Cristache',
+            url: 'https://alexcristache.gumroad.com/'
+        }
+    ]
+};
