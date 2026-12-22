@@ -56,7 +56,7 @@ export class PaletteColorBuilder {
      *
      * @returns {PaletteColor}
      *
-     * @throws {PrimitiveTypeError} When `hex` is not a well-formed {@link HexColorRGB}.
+     * @throws {StringFormatError} When `hex` is not a well-formed {@link HexColorRGB}.
      * @throws {SchemaTypeError} When `name` is not a well-formed {@link Sluggable}.
      * @throws {PrimitiveTypeError} When `sources` is not a dense array.
      * @throws {LengthRangeError} When `sources` is an empty array.
@@ -81,7 +81,7 @@ export class PaletteColorBuilder {
      *
      * @returns {this}
      *
-     * @throws {PrimitiveTypeError} When `hex` is not a well-formed {@link HexColorRGB}.
+     * @throws {StringFormatError} When `hex` is not a well-formed {@link HexColorRGB}.
      *
      * @public
      */

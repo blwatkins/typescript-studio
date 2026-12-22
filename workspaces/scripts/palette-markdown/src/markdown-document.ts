@@ -6,7 +6,7 @@ import { writeFileSync } from 'fs';
 import { writeFile } from 'fs/promises';
 
 import { URLSourceUtility, Title, URLSource } from '@blwatkins/base-schemas';
-import { ArrayUtility, StringUtility } from '@blwatkins/utils';
+import { ArrayUtility, SingleLineUtility } from '@blwatkins/utils';
 
 import { LogSettings } from './log-settings';
 
@@ -113,19 +113,20 @@ export abstract class MarkdownDocument<SourceType, MarkdownType extends Markdown
     /**
      * Saves the {@link MarkdownDocument} to a file.
      *
-     * @see {@link StringUtility.assertSingleLineText}
+     * @see {@link SingleLineUtility.assertSingleLineText}
      *
      * @param {string} directoryPath
      *
      * @returns {Promise<void>}
      *
-     * @throws {PrimitiveTypeError} When the file path is not a well-formed, single-line text string.
+     * @throws {PrimitiveTypeError} When the file path is not a string.
+     * @throws {StringFormatError} When the file path is not a well-formed, single-line text string.
      *
      * @public
      */
     public async save(directoryPath: string): Promise<void> {
         const filePath: string = this.buildFilePath(directoryPath);
-        StringUtility.assertSingleLineText(filePath, 'File path must be a well-formed, single-line text string.');
+        SingleLineUtility.assertSingleLineText(filePath, 'File path must be a well-formed, single-line text string.');
         const markdown: string = this.toString();
         const logPath: string = LogSettings.getLogPath(filePath);
 
@@ -141,19 +142,20 @@ export abstract class MarkdownDocument<SourceType, MarkdownType extends Markdown
     /**
      * Saves the {@link MarkdownDocument} to a file synchronously.
      *
-     * @see {@link StringUtility.assertSingleLineText}
+     * @see {@link SingleLineUtility.assertSingleLineText}
      *
      * @param {string} directoryPath
      *
      * @returns {void}
      *
-     * @throws {PrimitiveTypeError} When the file path is not a well-formed, single-line text string.
+     * @throws {PrimitiveTypeError} When the file path is not a string.
+     * @throws {StringFormatError} When the file path is not a well-formed, single-line text string.
      *
      * @public
      */
     public saveSync(directoryPath: string): void {
         const filePath: string = this.buildFilePath(directoryPath);
-        StringUtility.assertSingleLineText(filePath, 'File path must be a well-formed, single-line text string.');
+        SingleLineUtility.assertSingleLineText(filePath, 'File path must be a well-formed, single-line text string.');
         const markdown: string = this.toString();
         const logPath: string = LogSettings.getLogPath(filePath);
 
@@ -169,20 +171,21 @@ export abstract class MarkdownDocument<SourceType, MarkdownType extends Markdown
     /**
      * Builds YAML for an array of strings.
      *
-     * @see {@link StringUtility.assertSingleLineLowercaseText}
+     * @see {@link SingleLineUtility.assertSingleLineLowercaseText}
      *
      * @param {string[]} elements
      * @param {string} name
      *
      * @returns {string}
      *
-     * @throws {PrimitiveTypeError} When `name` is not a well-formed, single-line, lowercase text string.
+     * @throws {PrimitiveTypeError} When `name` is not a string.
+     * @throws {StringFormatError} When `name` is not a well-formed, single-line, lowercase text string.
      *
      * @protected
      */
     protected static buildArrayYAML(elements: string[], name: string): string {
         if (ArrayUtility.isDenseArray(elements) && ArrayUtility.hasMinLength(elements, 1)) {
-            StringUtility.assertSingleLineLowercaseText(name, 'name must be a well-formed, single-line, lowercase text string.');
+            SingleLineUtility.assertSingleLineLowercaseText(name, 'name must be a well-formed, single-line, lowercase text string.');
             let yaml: string = `${name}:\n`;
 
             for (const element of elements) {
@@ -239,18 +242,19 @@ export abstract class MarkdownDocument<SourceType, MarkdownType extends Markdown
      * Formats YAML by performing the following:
      * - Escapes single quotes in a string for use in YAML.
      *
-     * @see {@link StringUtility.assertSingleLineText}
+     * @see {@link SingleLineUtility.assertSingleLineText}
      *
      * @param {string} input
      *
      * @returns {string}
      *
-     * @throws {PrimitiveTypeError} When `input` is not a well-formed, single-line text string.
+     * @throws {PrimitiveTypeError} When `input` is not a string.
+     * @throws {StringFormatError} When `input` is not a well-formed, single-line text string.
      *
      * @protected
      */
     protected static formatYAML(input: string): string {
-        StringUtility.assertSingleLineText(input, 'YAML input must be a well-formed, single-line text string.');
+        SingleLineUtility.assertSingleLineText(input, 'YAML input must be a well-formed, single-line text string.');
         return input.replaceAll("'", "''");
     }
 

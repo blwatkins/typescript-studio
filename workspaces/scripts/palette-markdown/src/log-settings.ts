@@ -4,7 +4,7 @@
 
 import path from 'path';
 
-import { PrimitiveTypeError, StaticInstanceError, StringUtility, throwError } from '@blwatkins/utils';
+import { PrimitiveTypeError, SingleLineUtility, StaticInstanceError, throwError } from '@blwatkins/utils';
 
 /**
  * The type of path to use when logging.
@@ -81,18 +81,19 @@ export class LogSettings {
     /**
      * Gets the formatted file path to show in log messages.
      *
-     * @see {@link StringUtility.assertSingleLineText}
+     * @see {@link SingleLineUtility.assertSingleLineText}
      *
      * @param {string} filePath
      *
      * @returns {string}
      *
-     * @throws {PrimitiveTypeError} When `filePath` is not a well-formed, single-line text string.
+     * @throws {PrimitiveTypeError} When `filePath` is not a string.
+     * @throws {StringFormatError} When `filePath` is not a well-formed, single-line text string.
      *
      * @public
      */
     public static getLogPath(filePath: string): string {
-        StringUtility.assertSingleLineText(filePath, 'filePath must be a well-formed, single-line text string.');
+        SingleLineUtility.assertSingleLineText(filePath, 'filePath must be a well-formed, single-line text string.');
 
         switch (LogSettings.pathType) {
             case LogPathType.Base:

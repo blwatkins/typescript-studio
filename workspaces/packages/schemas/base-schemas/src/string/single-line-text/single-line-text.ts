@@ -6,16 +6,17 @@ import Format from 'typebox/format';
 
 import { Type } from 'typebox';
 
-import { StringUtility } from '@blwatkins/utils';
+import { SingleLineUtility, StringUtility } from '@blwatkins/utils';
 
 Format.Set('single-line-text', (value): boolean => {
-    return StringUtility.isSingleLineText(value);
+    return StringUtility.isString(value) && SingleLineUtility.isSingleLineText(value);
 });
 
 /**
  * TypeBox schema for a well-formed, single-line text string.
  *
- * @see {@link StringUtility.isSingleLineText}
+ * @see {@link StringUtility.isString}
+ * @see {@link SingleLineUtility.isSingleLineText}
  */
 export const singleLineTextSchema = Type.String({
     format: 'single-line-text'

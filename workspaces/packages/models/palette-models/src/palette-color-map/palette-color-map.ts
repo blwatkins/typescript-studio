@@ -37,7 +37,7 @@ export class PaletteColorMap extends SlugMap<PaletteColorSlug, PaletteColor> {
      *
      * @returns {PaletteColorSlug}
      *
-     * @throws {PrimitiveTypeError} When `input` is not a well-formed {@link HexColorRGB} or a well-formed {@link PaletteColorSlug}.
+     * @throws {StringFormatError} When `input` is not a well-formed {@link HexColorRGB} or a well-formed {@link PaletteColorSlug}.
      *
      * @protected
      * @override
