@@ -222,7 +222,50 @@ export class StringUtility {
         }
     }
 
-    // TODO - hasLength
-    // TODO - assertLength
+    /**
+     * Does `input` have a length equal to `length`?
+     *
+     * @see {@link StringUtility.assertString}
+     * @see {@link NumberUtility.assertPositiveInteger}
+     *
+     * @param {string} input
+     * @param {number} length
+     *
+     * @returns {boolean}
+     *
+     * @throws {PrimitiveTypeError} When `input` is not a string.
+     * @throws {PrimitiveTypeError} When `length` is not a positive integer or zero.
+     *
+     * @public
+     */
+    public static hasLength(input: string, length: number): boolean {
+        StringUtility.assertString(input, 'input must be a string.');
+        NumberUtility.assertPositiveInteger(length, true, 'length must be a positive integer or zero.');
+        return input.length === length;
+    }
+
+    /**
+     * Asserts that `input` has a length equal to `length`.
+     *
+     * @see {@link StringUtility.hasLength}
+     *
+     * @param {string} input
+     * @param {number} length
+     * @param {string} [message]
+     *
+     * @returns {void}
+     *
+     * @throws {PrimitiveTypeError} When `input` is not a string.
+     * @throws {PrimitiveTypeError} When `length` is not a positive integer or zero.
+     * @throws {LengthRangeError} When `input` does not have a length equal to `length`.
+     *
+     * @public
+     */
+    public static assertLength(input: string, length: number, message?: string): void {
+        if (!StringUtility.hasLength(input, length)) {
+            throwError(LengthRangeError, 'Expected input to meet length requirements.', message);
+        }
+    }
+
     // TODO - trimString(string, length)
 }
