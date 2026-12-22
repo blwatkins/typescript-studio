@@ -13,10 +13,10 @@ import {
 
 import { Palette } from '@blwatkins/palette-schemas';
 
-// TODO - Add coolors palette widget
 /**
  * <!-- Coolors Palette Widget -->
  * <script src="https://coolors.co/palette-widget/widget.js"></script>
+ * <script data-id="02903244217462162">new CoolorsPaletteWidget("02903244217462162", ["fff9f5","c5e88c","3dc764","2a6979","1e1a42","240f24"],"Mindful Palettes no. 001"); </script>
  *
  * @see {@link https://blwatkins.github.io/typescript-studio/palettes/a-m/g-m/j-m/m/p-mindful-palettes-001.html Brittni's TypeScript Studio - Mindful Palettes no. 001 Palette}
  * @see {@link pc_fff9f5}
