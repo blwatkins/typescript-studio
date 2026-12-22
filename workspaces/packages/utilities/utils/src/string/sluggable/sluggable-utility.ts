@@ -5,7 +5,6 @@
 import { StaticInstanceError, StringFormatError, throwError } from '../../error';
 
 import { SingleLineUtility } from '../single-line';
-import { StringUtility } from '../string-utility';
 
 const regularExpressions = {
     slugCharacter: /[a-z0-9]/
@@ -24,15 +23,40 @@ export class SluggableUtility {
         throw new StaticInstanceError('SluggableUtility is a static class and cannot be instantiated.');
     }
 
-    public static isSluggable(input: unknown): input is string {
-        if (!StringUtility.isString(input) || !SingleLineUtility.isSingleLineText(input)) {
-            return false;
-        }
-
-        return regularExpressions.slugCharacter.test(input.toLowerCase().normalize('NFD'));
+    /**
+     * Is `input` sluggable?
+     *
+     * @see {@link SingleLineUtility.isSingleLineText}
+     *
+     * @param {string} input
+     *
+     * @returns {boolean}
+     *
+     * @throws {PrimitiveTypeError} When `input` is not a string.
+     *
+     * @public
+     */
+    public static isSluggable(input: string): boolean {
+        return SingleLineUtility.isSingleLineText(input)
+            && regularExpressions.slugCharacter.test(input.toLowerCase().normalize('NFD'));
     }
 
-    public static assertSluggable(input: unknown, message?: string): asserts input is string {
+    /**
+     * Asserts that `input` is sluggable.
+     *
+     * @see {@link SluggableUtility.isSluggable}
+     *
+     * @param {string} input
+     * @param {string} [message]
+     *
+     * @returns {void}
+     *
+     * @throws {PrimitiveTypeError} When `input` is not a string.
+     * @throws {StringFormatError} When `input` is not sluggable.
+     *
+     * @public
+     */
+    public static assertSluggable(input: string, message?: string): void {
         if (!SluggableUtility.isSluggable(input)) {
             throwError(StringFormatError, 'Expected a sluggable string.', message);
         }
