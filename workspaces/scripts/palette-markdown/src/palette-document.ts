@@ -22,7 +22,13 @@ import { MarkdownDocument, Frontmatter, Markdown } from './markdown-document';
 /**
  * Accepted palette categories.
  */
-export type PaletteCategory = 'all' | 'miscellaneous' | 'nature' | 'flower';
+export type PaletteCategory = 'all'
+    | 'curated'
+    | 'alex-cristache'
+    | 'mindful-palettes'
+    | 'miscellaneous'
+    | 'nature'
+    | 'flower';
 
 /**
  * Frontmatter data for a {@link PaletteDocument}.

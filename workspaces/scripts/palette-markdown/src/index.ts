@@ -12,6 +12,7 @@ import {
     grayPaletteColors,
     greenPaletteColors,
     indigoPaletteColors,
+    limePaletteColors,
     magentaPaletteColors,
     neutralPaletteColors,
     orangePaletteColors,
@@ -24,7 +25,17 @@ import {
 } from '@blwatkins/palette-colors';
 
 import { PaletteColorUtility, Palette, PaletteColor, PaletteColorSlug } from '@blwatkins/palette-schemas';
-import { allPalettes, flowerPalettes, miscellaneousPalettes, naturePalettes } from '@blwatkins/palettes';
+
+import {
+    alexCristachePalettes,
+    allPalettes,
+    curatedPalettes,
+    flowerPalettes,
+    mindfulPalettes,
+    miscellaneousPalettes,
+    naturePalettes
+} from '@blwatkins/palettes';
+
 import { HexColorUtility, ObjectUtility } from '@blwatkins/utils';
 
 import {
@@ -78,6 +89,10 @@ const colorCollections: ColorCollection[] = [
         colors: Array.from(indigoPaletteColors.values())
     },
     {
+        category: 'lime',
+        colors: Array.from(limePaletteColors.values())
+    },
+    {
         category: 'magenta',
         colors: Array.from(magentaPaletteColors.values())
     },
@@ -119,6 +134,18 @@ const paletteCollections: PaletteCollection[] = [
     {
         category: 'all',
         palettes: Array.from(allPalettes.values())
+    },
+    {
+        category: 'curated',
+        palettes: Array.from(curatedPalettes.values())
+    },
+    {
+        category: 'alex-cristache',
+        palettes: Array.from(alexCristachePalettes.values())
+    },
+    {
+        category: 'mindful-palettes',
+        palettes: Array.from(mindfulPalettes.values())
     },
     {
         category: 'miscellaneous',
