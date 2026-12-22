@@ -268,7 +268,7 @@ export class StringUtility {
     }
 
     /**
-     * Trims `input` to `targetLength`.
+     * Truncates `input` to at most `targetLength` units, as measured by {@link String.length}.
      *
      * @see {@link StringUtility.assertString}
      * @see {@link NumberUtility.assertPositiveInteger}
@@ -283,7 +283,7 @@ export class StringUtility {
      *
      * @public
      */
-    public static trim(input: string, targetLength: number): string {
+    public static truncate(input: string, targetLength: number): string {
         StringUtility.assertString(input, 'input must be a string.');
         NumberUtility.assertPositiveInteger(targetLength, true, 'targetLength must be a positive integer or zero.');
         return input.substring(0, targetLength);
