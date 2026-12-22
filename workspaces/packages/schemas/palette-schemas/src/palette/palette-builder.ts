@@ -2,8 +2,8 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
-import { SluggableUtility, URLSourceUtility, Sluggable, URLSource } from '@blwatkins/base-schemas';
-import { ArrayUtility, BooleanUtility } from '@blwatkins/utils';
+import { URLSourceUtility, Sluggable, URLSource } from '@blwatkins/base-schemas';
+import { ArrayUtility, BooleanUtility, SluggableUtility, StringUtility } from '@blwatkins/utils';
 
 import { PaletteColorUtility, PaletteColor } from '../palette-color';
 
@@ -14,6 +14,7 @@ import { PaletteUtility } from './palette-utility';
  * Builder for {@link Palette} objects.
  */
 export class PaletteBuilder {
+    // TODO - change to Name
     /**
      * The name of the {@link Palette}.
      *
@@ -46,6 +47,7 @@ export class PaletteBuilder {
      */
     #sources: URLSource[] | undefined = undefined;
 
+    // TODO - change to Name
     /**
      * Builds a {@link Palette}.
      *
@@ -62,7 +64,8 @@ export class PaletteBuilder {
      *
      * @returns {Palette}
      *
-     * @throws {SchemaTypeError} When `name` is not a well-formed {@link Sluggable}.
+     * @throws {PrimitiveTypeError} When `name` is not a string.
+     * @throws {StringFormatError} When `name` is not sluggable.
      * @throws {PrimitiveTypeError} When `colors` is not an array.
      * @throws {LengthRangeError} When `colors` does not contain at least two elements.
      * @throws {PrimitiveTypeError} When `colors` is not a dense array.
@@ -126,21 +129,25 @@ export class PaletteBuilder {
         return this;
     }
 
+    // TODO - change to Name
     /**
      * Sets the name of the {@link Palette}.
      *
+     * @see {@link StringUtility.assertString}
      * @see {@link SluggableUtility.assertSluggable}
      *
      * @param {Sluggable} name
      *
      * @returns {this}
      *
-     * @throws {SchemaTypeError} When `name` is not a well-formed {@link Sluggable}.
+     * @throws {PrimitiveTypeError} When `name` is not a string.
+     * @throws {StringFormatError} When `name` is not sluggable.
      *
      * @public
      */
     public setName(name: Sluggable): this {
-        SluggableUtility.assertSluggable(name, 'name must be a well-formed Sluggable.');
+        StringUtility.assertString(name, 'name must be a string.');
+        SluggableUtility.assertSluggable(name, 'name must be sluggable.');
         this.#name = name;
         return this;
     }

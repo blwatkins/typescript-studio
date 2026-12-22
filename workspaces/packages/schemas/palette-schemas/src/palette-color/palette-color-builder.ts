@@ -2,15 +2,8 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
-import {
-    SluggableUtility,
-    URLSourceUtility,
-    HexColorRGB,
-    Sluggable,
-    URLSource
-} from '@blwatkins/base-schemas';
-
-import { HexColorUtility } from '@blwatkins/utils';
+import { URLSourceUtility, HexColorRGB, Sluggable, URLSource } from '@blwatkins/base-schemas';
+import { HexColorUtility, SluggableUtility, StringUtility } from '@blwatkins/utils';
 
 import { PaletteColor } from './palette-color';
 import { PaletteColorUtility } from './palette-color-utility';
@@ -27,6 +20,7 @@ export class PaletteColorBuilder {
      */
     #hex: HexColorRGB = '#000000';
 
+    // TODO - change to Name
     /**
      * The name of the {@link PaletteColor}.
      *
@@ -43,6 +37,7 @@ export class PaletteColorBuilder {
      */
     #sources: URLSource[] | undefined = undefined;
 
+    // TODO - change to Name
     /**
      * Builds a {@link PaletteColor}.
      *
@@ -57,7 +52,8 @@ export class PaletteColorBuilder {
      * @returns {PaletteColor}
      *
      * @throws {StringFormatError} When `hex` is not a well-formed {@link HexColorRGB}.
-     * @throws {SchemaTypeError} When `name` is not a well-formed {@link Sluggable}.
+     * @throws {PrimitiveTypeError} When `name` is not a string.
+     * @throws {StringFormatError} When `name` is not sluggable.
      * @throws {PrimitiveTypeError} When `sources` is not a dense array.
      * @throws {LengthRangeError} When `sources` is an empty array.
      * @throws {SchemaTypeError} When any element of `sources` is not a well-formed {@link URLSource}.
@@ -91,22 +87,26 @@ export class PaletteColorBuilder {
         return this;
     }
 
+    // TODO - change to Name
     /**
      * Sets the name of the {@link PaletteColor}.
      *
+     * @see {@link StringUtility.assertString}
      * @see {@link SluggableUtility.assertSluggable}
      *
      * @param {Sluggable | undefined} name
      *
      * @returns {this}
      *
-     * @throws {SchemaTypeError} When `name` is not a well-formed {@link Sluggable}.
+     * @throws {PrimitiveTypeError} When `name` is not a string.
+     * @throws {StringFormatError} When `name` is not sluggable.
      *
      * @public
      */
     public setName(name: Sluggable | undefined): this {
         if (name !== undefined) {
-            SluggableUtility.assertSluggable(name, 'name must be a well-formed Sluggable.');
+            StringUtility.assertString(name, 'name must be a string.');
+            SluggableUtility.assertSluggable(name, 'name must be sluggable.');
         }
 
         this.#name = name;

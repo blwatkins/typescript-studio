@@ -2,47 +2,21 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
-import Format from 'typebox/format';
+import { Static, TString } from 'typebox';
 
-import { Static, Type } from 'typebox';
-import { Compile } from 'typebox/compile';
+import { SluggableUtility, StringUtility } from '@blwatkins/utils';
 
-import { nameSchema } from '../name';
-import { SlugUtility } from '../slug';
+import { FormatRegistry } from '../../format-registry';
 
-Format.Set('sluggable', (value): boolean => {
-    try {
-        SlugUtility.buildSlug(value);
-    } catch {
-        return false;
-    }
-
-    return true;
+/**
+ * TypeBox schema for a {@link Sluggable} string.
+ *
+ * @see {@link StringUtility.isString}
+ * @see {@link SluggableUtility.isSluggable}
+ */
+export const sluggableSchema: TString = FormatRegistry.register('sluggable', (value: string): boolean => {
+    return StringUtility.isString(value) && SluggableUtility.isSluggable(value);
 });
-
-/**
- * TypeBox schema for a {@link Sluggable}.
- *
- * @remarks A well-formed {@link Sluggable} must fulfill the following requirements:
- * - Must be a well-formed {@link Name}.
- * - Must convert to a well-formed {@link Slug}.
- *
- * @see {@link nameSchema}
- * @see {@link SlugUtility.buildSlug}
- */
-export const sluggableSchema = Type.Intersect([
-    nameSchema,
-    Type.String({
-        format: 'sluggable'
-    })
-]);
-
-/**
- * TypeBox validator for a {@link Sluggable}.
- *
- * @see {@link sluggableSchema}
- */
-export const sluggableValidator = Compile(sluggableSchema);
 
 /**
  * Type alias for a sluggable string.
