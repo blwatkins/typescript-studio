@@ -187,5 +187,5 @@ export class HexColorUtility {
         }
     }
 
-     // TODO - stripAlpha(rgbaHex: string)
+    // TODO - stripAlpha(rgbaHex: string)
 }
