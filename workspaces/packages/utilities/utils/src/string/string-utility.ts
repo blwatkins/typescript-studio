@@ -267,5 +267,25 @@ export class StringUtility {
         }
     }
 
-    // TODO - trimString(string, length)
+    /**
+     * Trims `input` to `targetLength`.
+     *
+     * @see {@link StringUtility.assertString}
+     * @see {@link NumberUtility.assertPositiveInteger}
+     *
+     * @param {string} input
+     * @param {number} targetLength
+     *
+     * @returns {string}
+     *
+     * @throws {PrimitiveTypeError} When `input` is not a string.
+     * @throws {PrimitiveTypeError} When `targetLength` is not a positive integer or zero.
+     *
+     * @public
+     */
+    public static trim(input: string, targetLength: number): string {
+        StringUtility.assertString(input, 'input must be a string.');
+        NumberUtility.assertPositiveInteger(targetLength, true, 'targetLength must be a positive integer or zero.');
+        return input.substring(0, targetLength);
+    }
 }
