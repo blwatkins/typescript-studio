@@ -28,7 +28,7 @@ export abstract class ColorNamesSource {
      *
      * @returns {string}
      *
-     * @throws {PrimitiveTypeError} When `color` is not a well-formed hex color string.
+     * @throws {StringFormatError} When `color` is not a well-formed hex color string.
      *
      * @public
      */
