@@ -186,4 +186,6 @@ export class HexColorUtility {
             throwError(StringFormatError, 'Expected a well-formed hex color RGBA string.', message);
         }
     }
+
+     // TODO - stripAlpha(rgbaHex: string)
 }
