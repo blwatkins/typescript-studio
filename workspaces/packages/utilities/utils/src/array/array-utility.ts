@@ -246,7 +246,7 @@ export class ArrayUtility {
     }
 
     /**
-     * Asserts that `input` has a length equal to `length`?
+     * Asserts that `input` has a length equal to `length`.
      *
      * @see {@link ArrayUtility.hasLength}
      *
@@ -318,7 +318,7 @@ export class ArrayUtility {
     }
 
     /**
-     * Trims `input` to `targetLength`.
+     * Truncates `input` to at most `targetLength` elements.
      *
      * @see {@link ArrayUtility.assertArray}
      * @see {@link NumberUtility.assertPositiveInteger}
@@ -335,7 +335,7 @@ export class ArrayUtility {
      *
      * @public
      */
-    public static trim(input: unknown[], targetLength: number): unknown[] {
+    public static truncate(input: unknown[], targetLength: number): unknown[] {
         ArrayUtility.assertArray(input, 'input must be an array.');
         NumberUtility.assertPositiveInteger(targetLength, true, 'targetLength must be a positive integer or zero.');
         NumberUtility.assertLTE(targetLength, ArrayUtility.MAX_LENGTH, 'targetLength must be less than or equal to ArrayUtility.MAX_LENGTH.');
