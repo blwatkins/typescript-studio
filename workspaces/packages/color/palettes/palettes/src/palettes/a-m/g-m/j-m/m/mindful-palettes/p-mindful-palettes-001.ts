@@ -3,6 +3,7 @@
  */
 
 import {
+    pc_1e1a42,
     pc_2a6979,
     pc_3dc764,
     pc_c5e88c,
@@ -21,6 +22,7 @@ import { Palette } from '@blwatkins/palette-schemas';
  * @see {@link pc_c5e88c}
  * @see {@link pc_3dc764}
  * @see {@link pc_2a6979}
+ * @see {@link pc_1e1a42}
  *
  * @type {Palette}
  */
@@ -31,7 +33,8 @@ export const p_mindful_palettes_001: Palette = {
         pc_fff9f5,
         pc_c5e88c,
         pc_3dc764,
-        pc_2a6979
+        pc_2a6979,
+        pc_1e1a42
     ],
     sources: [
         {
