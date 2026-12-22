@@ -9,7 +9,7 @@ import { PaletteColor } from '@blwatkins/palette-schemas';
  *     <h2>Electric Leaf (#8EE000)</h2>
  * </div>
  *
- * @see {@link https://blwatkins.github.io/typescript-studio/palette_colors/green/pc-8ee000.html Brittni's TypeScript Studio - Electric Leaf (#8EE000)}
+ * @see {@link https://blwatkins.github.io/typescript-studio/palette_colors/lime/pc-8ee000.html Brittni's TypeScript Studio - Electric Leaf (#8EE000)}
  *
  * @type {PaletteColor}
  */
@@ -23,7 +23,7 @@ export const pc_8ee000: PaletteColor = {
         },
         {
             title: "Brittni's TypeScript Studio - Electric Leaf (#8EE000)",
-            url: 'https://blwatkins.github.io/typescript-studio/palette_colors/green/pc-8ee000.html'
+            url: 'https://blwatkins.github.io/typescript-studio/palette_colors/lime/pc-8ee000.html'
         }
     ]
 };

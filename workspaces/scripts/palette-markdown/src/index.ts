@@ -12,6 +12,7 @@ import {
     grayPaletteColors,
     greenPaletteColors,
     indigoPaletteColors,
+    limePaletteColors,
     magentaPaletteColors,
     neutralPaletteColors,
     orangePaletteColors,
@@ -86,6 +87,10 @@ const colorCollections: ColorCollection[] = [
     {
         category: 'indigo',
         colors: Array.from(indigoPaletteColors.values())
+    },
+    {
+        category: 'lime',
+        colors: Array.from(limePaletteColors.values())
     },
     {
         category: 'magenta',
