@@ -15,6 +15,7 @@ export * from './orange';
 export * from './pink';
 export * from './purple';
 export * from './red';
+export * from './teal';
 export * from './white';
 export * from './yellow';
 

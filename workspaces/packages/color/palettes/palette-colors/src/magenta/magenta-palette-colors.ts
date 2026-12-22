@@ -4,6 +4,8 @@
 
 import { PaletteColorMap } from '@blwatkins/palette-models';
 
+import * as colors from './colors';
+
 /**
  * Map of magenta {@link PaletteColor} objects.
  *
@@ -11,4 +13,4 @@ import { PaletteColorMap } from '@blwatkins/palette-models';
  *
  * @type {PaletteColorMap}
  */
-export const magentaPaletteColors: PaletteColorMap = PaletteColorMap.buildFrom([]);
+export const magentaPaletteColors: PaletteColorMap = PaletteColorMap.buildFrom(Object.values(colors));

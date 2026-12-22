@@ -18,6 +18,7 @@ import {
     pinkPaletteColors,
     purplePaletteColors,
     redPaletteColors,
+    tealPaletteColors,
     whitePaletteColors,
     yellowPaletteColors
 } from '@blwatkins/palette-colors';
@@ -99,6 +100,10 @@ const colorCollections: ColorCollection[] = [
     {
         category: 'red',
         colors: Array.from(redPaletteColors.values())
+    },
+    {
+        category: 'teal',
+        colors: Array.from(tealPaletteColors.values())
     },
     {
         category: 'white',
