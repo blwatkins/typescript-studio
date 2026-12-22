@@ -12,6 +12,4 @@ palettes:
 sources:
   - title: 'Coolors - Deep Pink'
     url: 'https://coolors.co/fc4aa3'
-  - title: 'Brittni''s TypeScript Studio - Barbie Pink (#FC4AA3)'
-    url: 'https://blwatkins.github.io/typescript-studio/palette_colors/pink/pc-fc4aa3.html'
 ---

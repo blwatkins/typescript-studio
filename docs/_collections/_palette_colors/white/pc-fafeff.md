@@ -12,6 +12,4 @@ palettes:
 sources:
   - title: 'Coolors - White'
     url: 'https://coolors.co/fafeff'
-  - title: 'Brittni''s TypeScript Studio - Polar Bear in a Blizzard (#FAFEFF)'
-    url: 'https://blwatkins.github.io/typescript-studio/palette_colors/white/pc-fafeff.html'
 ---
