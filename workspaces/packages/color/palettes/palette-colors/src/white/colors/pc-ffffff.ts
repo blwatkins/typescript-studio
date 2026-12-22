@@ -20,10 +20,6 @@ export const pc_ffffff: PaletteColor = {
         {
             title: 'Coolors - White',
             url: 'https://coolors.co/ffffff'
-        },
-        {
-            title: "Brittni's TypeScript Studio - White (#FFFFFF)",
-            url: 'https://blwatkins.github.io/typescript-studio/palette_colors/white/pc-ffffff.html'
         }
     ]
 };

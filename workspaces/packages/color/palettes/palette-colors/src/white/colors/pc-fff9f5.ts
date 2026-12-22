@@ -20,10 +20,6 @@ export const pc_fff9f5: PaletteColor = {
         {
             title: 'Coolors - Snow',
             url: 'https://coolors.co/fff9f5'
-        },
-        {
-            title: "Brittni's TypeScript Studio - Sugar Milk (#FFF9F5)",
-            url: 'https://blwatkins.github.io/typescript-studio/palette_colors/white/pc-fff9f5.html'
         }
     ]
 };
