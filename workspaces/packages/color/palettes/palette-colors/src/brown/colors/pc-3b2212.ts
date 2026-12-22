@@ -20,10 +20,6 @@ export const pc_3b2212: PaletteColor = {
         {
             title: 'Coolors - Dark Coffee',
             url: 'https://coolors.co/3b2212'
-        },
-        {
-            title: "Brittni's TypeScript Studio - D\u00E9licieux au Chocolat (#3B2212)",
-            url: 'https://blwatkins.github.io/typescript-studio/palette_colors/brown/pc-3b2212.html'
         }
     ]
 };

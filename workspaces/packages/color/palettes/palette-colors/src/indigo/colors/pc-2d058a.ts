@@ -20,10 +20,6 @@ export const pc_2d058a: PaletteColor = {
         {
             title: 'Coolors - Dark Ultramarine',
             url: 'https://coolors.co/2d058a'
-        },
-        {
-            title: "Brittni's TypeScript Studio - Full Swing Indigo (#2D058A)",
-            url: 'https://blwatkins.github.io/typescript-studio/palette_colors/indigo/pc-2d058a.html'
         }
     ]
 };

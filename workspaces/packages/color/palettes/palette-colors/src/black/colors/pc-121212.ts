@@ -20,10 +20,6 @@ export const pc_121212: PaletteColor = {
         {
             title: 'Coolors - Onyx',
             url: 'https://coolors.co/121212'
-        },
-        {
-            title: "Brittni's TypeScript Studio - Dark Tone Ink (#121212)",
-            url: 'https://blwatkins.github.io/typescript-studio/palette_colors/black/pc-121212.html'
         }
     ]
 };

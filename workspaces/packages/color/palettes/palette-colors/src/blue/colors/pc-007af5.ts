@@ -20,10 +20,6 @@ export const pc_007af5: PaletteColor = {
         {
             title: 'Coolors - Azure Blue',
             url: 'https://coolors.co/007af5'
-        },
-        {
-            title: "Brittni's TypeScript Studio - Blue Darknut (#007AF5)",
-            url: 'https://blwatkins.github.io/typescript-studio/palette_colors/blue/pc-007af5.html'
         }
     ]
 };

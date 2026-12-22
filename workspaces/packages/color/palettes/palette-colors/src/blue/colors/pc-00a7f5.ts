@@ -20,10 +20,6 @@ export const pc_00a7f5: PaletteColor = {
         {
             title: 'Coolors - Fresh Sky',
             url: 'https://coolors.co/00a7f5'
-        },
-        {
-            title: "Brittni's TypeScript Studio - Democrat (#00A7F5)",
-            url: 'https://blwatkins.github.io/typescript-studio/palette_colors/blue/pc-00a7f5.html'
         }
     ]
 };

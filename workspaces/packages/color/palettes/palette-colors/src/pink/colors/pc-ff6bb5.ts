@@ -20,10 +20,6 @@ export const pc_ff6bb5: PaletteColor = {
         {
             title: 'Coolors - Hot Pink (Web)',
             url: 'https://coolors.co/ff6bb5'
-        },
-        {
-            title: "Brittni's TypeScript Studio - F\u011Bn H\u00F3ng Pink (#FF6BB5)",
-            url: 'https://blwatkins.github.io/typescript-studio/palette_colors/pink/pc-ff6bb5.html'
         }
     ]
 };

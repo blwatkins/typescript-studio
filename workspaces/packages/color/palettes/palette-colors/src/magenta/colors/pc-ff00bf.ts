@@ -20,10 +20,6 @@ export const pc_ff00bf: PaletteColor = {
         {
             title: 'Coolors - Shocking Pink',
             url: 'https://coolors.co/ff00bf'
-        },
-        {
-            title: "Brittni's TypeScript Studio - Brutal Pink (#FF00BF)",
-            url: 'https://blwatkins.github.io/typescript-studio/palette_colors/magenta/pc-ff00bf.html'
         }
     ]
 };

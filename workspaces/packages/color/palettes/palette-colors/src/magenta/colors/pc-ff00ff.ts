@@ -20,10 +20,6 @@ export const pc_ff00ff: PaletteColor = {
         {
             title: 'Coolors - Magenta',
             url: 'https://coolors.co/ff00ff'
-        },
-        {
-            title: "Brittni's TypeScript Studio - Magenta (#FF00FF)",
-            url: 'https://blwatkins.github.io/typescript-studio/palette_colors/magenta/pc-ff00ff.html'
         }
     ]
 };
