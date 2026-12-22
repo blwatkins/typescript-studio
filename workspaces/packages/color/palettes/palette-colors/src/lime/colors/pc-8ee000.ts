@@ -20,10 +20,6 @@ export const pc_8ee000: PaletteColor = {
         {
             title: 'Coolors - Yellow Green',
             url: 'https://coolors.co/8ee000'
-        },
-        {
-            title: "Brittni's TypeScript Studio - Electric Leaf (#8EE000)",
-            url: 'https://blwatkins.github.io/typescript-studio/palette_colors/lime/pc-8ee000.html'
         }
     ]
 };

@@ -10,6 +10,4 @@ name: 'Fěn Hóng Pink'
 sources:
   - title: 'Coolors - Hot Pink (Web)'
     url: 'https://coolors.co/ff6bb5'
-  - title: 'Brittni''s TypeScript Studio - Fěn Hóng Pink (#FF6BB5)'
-    url: 'https://blwatkins.github.io/typescript-studio/palette_colors/pink/pc-ff6bb5.html'
 ---
