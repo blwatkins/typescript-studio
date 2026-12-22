@@ -246,7 +246,7 @@ export class ArrayUtility {
     }
 
     /**
-     * Asserts that `input` has a length equal to `length`?
+     * Asserts that `input` has a length equal to `length`.
      *
      * @see {@link ArrayUtility.hasLength}
      *
