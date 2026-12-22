@@ -30,10 +30,10 @@ export class PaletteColorBuilder {
     /**
      * The name of the {@link PaletteColor}.
      *
-     * @type {string | undefined}
+     * @type {Sluggable | undefined}
      * @private
      */
-    #name: string | undefined = undefined;
+    #name: Sluggable | undefined = undefined;
 
     /**
      * The sources of the {@link PaletteColor}.
@@ -58,7 +58,8 @@ export class PaletteColorBuilder {
      * @returns {PaletteColor}
      *
      * @throws {StringFormatError} When `hex` is not a well-formed {@link HexColorRGB}.
-     * @throws {SchemaTypeError} When `name` is not a well-formed {@link Sluggable}.
+     * @throws {PrimitiveTypeError} When `name` is not a string.
+     * @throws {StringFormatError} When `name` is not sluggable.
      * @throws {PrimitiveTypeError} When `sources` is not a dense array.
      * @throws {LengthRangeError} When `sources` is an empty array.
      * @throws {SchemaTypeError} When any element of `sources` is not a well-formed {@link URLSource}.
@@ -99,7 +100,7 @@ export class PaletteColorBuilder {
      * @see {@link StringUtility.assertString}
      * @see {@link SluggableUtility.assertSluggable}
      *
-     * @param {string | undefined} name
+     * @param {Sluggable| undefined} name
      *
      * @returns {this}
      *
@@ -108,7 +109,7 @@ export class PaletteColorBuilder {
      *
      * @public
      */
-    public setName(name: string | undefined): this {
+    public setName(name: Sluggable | undefined): this {
         if (name !== undefined) {
             StringUtility.assertString(name, 'name must be a string.');
             SluggableUtility.assertSluggable(name, 'name must be sluggable.');

@@ -3,4 +3,3 @@
  */
 
 export * from './sluggable';
-export * from './sluggable-utility-deprecated';
