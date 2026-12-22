@@ -177,9 +177,52 @@ export class StringUtility {
         }
     }
 
-    // TODO - hasMaxLength
+    /**
+     * Does `input` have a length less than or equal to `maxLength`?
+     *
+     * @see {@link StringUtility.assertString}
+     * @see {@link NumberUtility.assertPositiveInteger}
+     *
+     * @param {string} input
+     * @param {number} maxLength
+     *
+     * @returns {boolean}
+     *
+     * @throws {PrimitiveTypeError} When `input` is not a string.
+     * @throws {PrimitiveTypeError} When `maxLength` is not a positive integer or zero.
+     *
+     * @public
+     */
+    public static hasMaxLength(input: string, maxLength: number): boolean {
+        StringUtility.assertString(input, 'input must be a string.');
+        NumberUtility.assertPositiveInteger(maxLength, true, 'maxLength must be a positive integer or zero.');
+        return input.length <= maxLength;
+    }
+
+    /**
+     * Asserts that `input` has a length less than or equal to `maxLength`.
+     *
+     * @see {@link StringUtility.hasMaxLength}
+     *
+     * @param {string} input
+     * @param {number} maxLength
+     * @param {string} [message]
+     *
+     * @returns {void}
+     *
+     * @throws {PrimitiveTypeError} When `input` is not a string.
+     * @throws {PrimitiveTypeError} When `maxLength` is not a positive integer or zero.
+     * @throws {LengthRangeError} When `input` does not have a length less than or equal to `maxLength`.
+     *
+     * @public
+     */
+    public static assertMaxLength(input: string, maxLength: number, message?: string): void {
+        if (!StringUtility.hasMaxLength(input, maxLength)) {
+            throwError(LengthRangeError, 'Expected input to meet maximum length requirements.', message);
+        }
+    }
+
     // TODO - hasLength
-    // TODO - assertMaxLength
     // TODO - assertLength
     // TODO - trimString(string, length)
 }
