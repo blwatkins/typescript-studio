@@ -3,6 +3,7 @@
  */
 
 import {
+    pc_c5e88c,
     pc_fff9f5
 } from '@blwatkins/palette-colors';
 
@@ -15,6 +16,7 @@ import { Palette } from '@blwatkins/palette-schemas';
  *
  * @see {@link https://blwatkins.github.io/typescript-studio/palettes/a-m/g-m/j-m/m/p-mindful-palettes-001.html Brittni's TypeScript Studio - Mindful Palettes no. 001 Palette}
  * @see {@link pc_fff9f5}
+ * @see {@link pc_c5e88c}
  *
  * @type {Palette}
  */
@@ -22,7 +24,8 @@ export const p_mindful_palettes_001: Palette = {
     name: 'Mindful Palettes no. 001',
     isGradient: false,
     colors: [
-        pc_fff9f5
+        pc_fff9f5,
+        pc_c5e88c
     ],
     sources: [
         {
