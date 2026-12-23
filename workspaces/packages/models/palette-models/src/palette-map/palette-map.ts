@@ -3,14 +3,13 @@
  */
 
 import { SlugMap } from '@blwatkins/base-models';
-import { Slug } from '@blwatkins/base-schemas';
 import { PaletteUtility, Palette } from '@blwatkins/palette-schemas';
 import { SluggableUtility, SlugUtility, StringUtility } from '@blwatkins/utils';
 
 /**
- * Map of {@link Slug} strings to {@link Palette} objects.
+ * Map of strings to {@link Palette} objects.
  */
-export class PaletteMap extends SlugMap<Slug, Palette> {
+export class PaletteMap extends SlugMap<string, Palette> {
     /**
      * Asserts that `value` is a well-formed {@link Palette}.
      *
@@ -37,15 +36,15 @@ export class PaletteMap extends SlugMap<Slug, Palette> {
      *
      * @param {string} input
      *
-     * @returns {Slug}
+     * @returns {string}
      *
      * @throws {PrimitiveTypeError} When `input` is not a string.
-     * @throws {StringFormatError} When `input` is not sluggable or a well-formed {@link Slug}.
+     * @throws {StringFormatError} When `input` is not sluggable or a well-formed slug.
      *
      * @protected
      * @override
      */
-    protected override buildKey(input: string): Slug {
+    protected override buildKey(input: string): string {
         if (SlugUtility.isSlug(input)) {
             return input;
         }
@@ -58,12 +57,12 @@ export class PaletteMap extends SlugMap<Slug, Palette> {
      *
      * @param {Palette} value
      *
-     * @returns {Slug}
+     * @returns {string}
      *
      * @protected
      * @override
      */
-    protected override buildValueKey(value: Palette): Slug {
+    protected override buildValueKey(value: Palette): string {
         return SlugUtility.toSlug(value.name);
     }
 
