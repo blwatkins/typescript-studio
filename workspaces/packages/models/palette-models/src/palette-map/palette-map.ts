@@ -9,7 +9,7 @@ import { SluggableUtility, SlugUtility, StringUtility } from '@blwatkins/utils';
 /**
  * Map of strings to {@link Palette} objects.
  */
-export class PaletteMap extends SlugMap<string, Palette> {
+export class PaletteMap extends SlugMap<Palette> {
     /**
      * Asserts that `value` is a well-formed {@link Palette}.
      *

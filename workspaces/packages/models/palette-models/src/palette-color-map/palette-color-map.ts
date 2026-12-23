@@ -9,7 +9,7 @@ import { HexColorUtility } from '@blwatkins/utils';
 /**
  * Map of {@link PaletteColorSlug} strings to {@link PaletteColor} objects.
  */
-export class PaletteColorMap extends SlugMap<PaletteColorSlug, PaletteColor> {
+export class PaletteColorMap extends SlugMap<PaletteColor> {
     /**
      * Asserts that `value` is a well-formed {@link PaletteColor}.
      *
