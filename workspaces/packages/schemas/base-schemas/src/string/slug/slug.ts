@@ -51,5 +51,7 @@ export const slugValidator = Compile(slugSchema);
  * Type alias for a slug.
  *
  * @see {@link slugSchema}
+ *
+ * @deprecated
  */
 export type Slug = Static<typeof slugSchema>;
