@@ -8,7 +8,6 @@ import {
     TitleUtility,
     HexColorRGB,
     Name,
-    Slug,
     Title,
     URLSource
 } from '@blwatkins/base-schemas';
@@ -139,7 +138,7 @@ export class PaletteDocument extends MarkdownDocument<Palette, PaletteMarkdown> 
      * @override
      */
     protected override buildFilePath(directoryPath: string): string {
-        const paletteSlug: Slug = SlugUtility.toSlug(this.#name);
+        const paletteSlug: string = SlugUtility.toSlug(this.#name);
         const paletteNameDir: string = palettePathMap.get(paletteSlug.charAt(0)) ?? '';
         const paletteDir: string = path.join(directoryPath, paletteNameDir);
         return path.join(paletteDir, `p-${paletteSlug}.md`);

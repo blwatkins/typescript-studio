@@ -2,8 +2,8 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
-import { URLSourceUtility, HexColorRGB, Sluggable, URLSource } from '@blwatkins/base-schemas';
-import { HexColorUtility, SluggableUtility, StringUtility } from '@blwatkins/utils';
+import { URLSourceUtility, HexColorRGB, URLSource } from '@blwatkins/base-schemas';
+import { HexColorUtility, SluggableUtility } from '@blwatkins/utils';
 
 import { PaletteColor } from './palette-color';
 import { PaletteColorUtility } from './palette-color-utility';
@@ -20,14 +20,13 @@ export class PaletteColorBuilder {
      */
     #hex: HexColorRGB = '#000000';
 
-    // TODO - change to Name
     /**
      * The name of the {@link PaletteColor}.
      *
-     * @type {Sluggable | undefined}
+     * @type {string | undefined}
      * @private
      */
-    #name: Sluggable | undefined = undefined;
+    #name: string | undefined = undefined;
 
     /**
      * The sources of the {@link PaletteColor}.
@@ -37,7 +36,6 @@ export class PaletteColorBuilder {
      */
     #sources: URLSource[] | undefined = undefined;
 
-    // TODO - change to Name
     /**
      * Builds a {@link PaletteColor}.
      *
@@ -46,7 +44,7 @@ export class PaletteColorBuilder {
      * @see {@link PaletteColorBuilder.setSources}
      *
      * @param {HexColorRGB} hex
-     * @param {Sluggable} [name]
+     * @param {string} [name]
      * @param {URLSource[]} [sources]
      *
      * @returns {PaletteColor}
@@ -60,7 +58,7 @@ export class PaletteColorBuilder {
      *
      * @public
      */
-    public static buildFrom(hex: HexColorRGB, name?: Sluggable, sources?: URLSource[]): PaletteColor {
+    public static buildFrom(hex: HexColorRGB, name?: string, sources?: URLSource[]): PaletteColor {
         return new PaletteColorBuilder()
             .setHex(hex)
             .setName(name)
@@ -87,14 +85,12 @@ export class PaletteColorBuilder {
         return this;
     }
 
-    // TODO - change to Name
     /**
      * Sets the name of the {@link PaletteColor}.
      *
-     * @see {@link StringUtility.assertString}
      * @see {@link SluggableUtility.assertSluggable}
      *
-     * @param {Sluggable | undefined} name
+     * @param {string | undefined} name
      *
      * @returns {this}
      *
@@ -103,10 +99,10 @@ export class PaletteColorBuilder {
      *
      * @public
      */
-    public setName(name: Sluggable | undefined): this {
+    public setName(name: string | undefined): this {
         if (name !== undefined) {
-            StringUtility.assertString(name, 'name must be a string.');
             SluggableUtility.assertSluggable(name, 'name must be sluggable.');
+            // TODO - assertName
         }
 
         this.#name = name;
