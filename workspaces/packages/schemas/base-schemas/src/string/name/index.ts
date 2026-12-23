@@ -3,4 +3,4 @@
  */
 
 export * from './name';
-export * from './name-utility';
+export * from './name-utility-deprecated';

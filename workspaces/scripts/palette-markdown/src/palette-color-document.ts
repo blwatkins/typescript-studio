@@ -4,7 +4,7 @@
 
 import path from 'path';
 
-import { NameUtility, HexColorRGB, Name, URLSource } from '@blwatkins/base-schemas';
+import { NameUtilityDeprecated, HexColorRGB, Name, URLSource } from '@blwatkins/base-schemas';
 import { ChromaAdapter } from '@blwatkins/color-utils';
 import { PaletteColorUtility, PaletteColor } from '@blwatkins/palette-schemas';
 
@@ -272,7 +272,7 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource, P
     /**
      * Adds a palette to the {@link PaletteColorDocument}.
      *
-     * @see {@link NameUtility.assertName}
+     * @see {@link NameUtilityDeprecated.assertName}
      *
      * @param {Name} name
      *
@@ -283,7 +283,7 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource, P
      * @public
      */
     public addPalette(name: Name): void {
-        NameUtility.assertName(name, 'name must be a well-formed Name.');
+        NameUtilityDeprecated.assertName(name, 'name must be a well-formed Name.');
         this.markdown.frontmatter.palettes.add(name);
     }
 

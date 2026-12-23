@@ -7,7 +7,7 @@ import path from 'path';
 import { existsSync, mkdirSync } from 'fs';
 import { fileURLToPath } from 'url';
 
-import { NameUtility, Name } from '@blwatkins/base-schemas';
+import { NameUtilityDeprecated, Name } from '@blwatkins/base-schemas';
 import { ArrayUtility, ObjectUtility, SingleLineUtility, StringUtility } from '@blwatkins/utils';
 
 import { LogSettings } from './log-settings';
@@ -174,7 +174,7 @@ export const paletteDirectory: Directory = {
 /**
  * Builds a {@link Directory}.
  *
- * @see {@link NameUtility.assertName}
+ * @see {@link NameUtilityDeprecated.assertName}
  * @see {@link ArrayUtility.assertArray}
  * @see {@link ArrayUtility.assertMinLength}
  *
@@ -188,7 +188,7 @@ export const paletteDirectory: Directory = {
  * @throws {LengthRangeError} When `subdirectories` is an empty array.
  */
 export function buildDirectory(name: Name, subdirectories?: Directory[]): Directory {
-    NameUtility.assertName(name);
+    NameUtilityDeprecated.assertName(name);
 
     if (subdirectories) {
         ArrayUtility.assertArray(subdirectories);
@@ -212,7 +212,7 @@ export function buildDirectory(name: Name, subdirectories?: Directory[]): Direct
  *
  * @see {@link SingleLineUtility.assertSingleLineText}
  * @see {@link ObjectUtility.assertObject}
- * @see {@link NameUtility.assertName}
+ * @see {@link NameUtilityDeprecated.assertName}
  *
  * @param {string} workingPath
  * @param {Directory} directory
@@ -227,7 +227,7 @@ export function buildDirectory(name: Name, subdirectories?: Directory[]): Direct
 export function makeDirectory(workingPath: string, directory: Directory): void {
     SingleLineUtility.assertSingleLineText(workingPath);
     ObjectUtility.assertObject(directory);
-    NameUtility.assertName(directory.name);
+    NameUtilityDeprecated.assertName(directory.name);
     const directoryPath: string = path.join(workingPath, directory.name);
 
     if (!existsSync(directoryPath)) {
@@ -251,7 +251,7 @@ export function makeDirectory(workingPath: string, directory: Directory): void {
  * @see {@link StringUtility.assertString}
  * @see {@link SingleLineUtility.assertSingleLineText}
  * @see {@link ObjectUtility.assertObject}
- * @see {@link NameUtility.assertName}
+ * @see {@link NameUtilityDeprecated.assertName}
  *
  * @param {string} workingPath
  * @param {Directory} directory
@@ -268,7 +268,7 @@ export function populateDirectoryPathMap(workingPath: string, directory: Directo
     StringUtility.assertString(workingPath);
     if (!StringUtility.isEmpty(workingPath)) SingleLineUtility.assertSingleLineText(workingPath);
     ObjectUtility.assertObject(directory);
-    NameUtility.assertName(directory.name);
+    NameUtilityDeprecated.assertName(directory.name);
     const directoryPath: string = path.join(workingPath, directory.name);
 
     if (ArrayUtility.isArray(directory.subdirectories) && ArrayUtility.hasMinLength(directory.subdirectories, 1)) {

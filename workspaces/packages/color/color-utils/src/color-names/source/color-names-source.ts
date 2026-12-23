@@ -2,7 +2,7 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
-import { NameUtility, HexColorRGB, Name } from '@blwatkins/base-schemas';
+import { NameUtilityDeprecated, HexColorRGB, Name } from '@blwatkins/base-schemas';
 import { HexColorUtility } from '@blwatkins/utils';
 
 /**
@@ -24,7 +24,7 @@ export abstract class ColorNamesSource {
      * Gets the name of `color`.
      *
      * @see {@link HexColorUtility.assertHexColorRGB}
-     * @see {@link NameUtility.assertName}
+     * @see {@link NameUtilityDeprecated.assertName}
      *
      * @param {HexColorRGB} color
      *
@@ -38,7 +38,7 @@ export abstract class ColorNamesSource {
     public getName(color: HexColorRGB): Name {
         HexColorUtility.assertHexColorRGB(color);
         const name: Name = this.getNameFromHex(color);
-        NameUtility.assertName(name);
+        NameUtilityDeprecated.assertName(name);
         return name;
     }
 

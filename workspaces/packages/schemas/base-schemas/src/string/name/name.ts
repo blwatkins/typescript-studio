@@ -10,6 +10,8 @@ import { singleLineTextSchema } from '../single-line-text';
 /**
  * The maximum length of a {@link Name}.
  *
+ * @deprecated
+ *
  * @type {number}
  */
 export const nameMaxLength: 64 = 64 as const;
@@ -34,6 +36,8 @@ export const nameSchema = Type.Intersect([
  * TypeBox validator for a {@link Name}.
  *
  * @see {@link nameSchema}
+ *
+ * @deprecated
  */
 export const nameValidator = Compile(nameSchema);
 
@@ -41,5 +45,7 @@ export const nameValidator = Compile(nameSchema);
  * Type alias for a name.
  *
  * @see {@link nameSchema}
+ *
+ * @deprecated
  */
 export type Name = Static<typeof nameSchema>;
