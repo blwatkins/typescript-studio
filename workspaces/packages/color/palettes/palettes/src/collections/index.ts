@@ -3,6 +3,7 @@
  */
 
 export * from './curated';
+export * from './holiday';
 export * from './miscellaneous';
 export * from './nature';
 
