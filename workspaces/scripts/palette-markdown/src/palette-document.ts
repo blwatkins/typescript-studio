@@ -4,12 +4,7 @@
 
 import path from 'path';
 
-import {
-    HexColorRGB,
-    Name,
-    URLSource
-} from '@blwatkins/base-schemas';
-
+import { HexColorRGB, Name, URLSource } from '@blwatkins/base-schemas';
 import { PaletteUtility, Palette, PaletteColor } from '@blwatkins/palette-schemas';
 import { SlugUtility } from '@blwatkins/utils';
 

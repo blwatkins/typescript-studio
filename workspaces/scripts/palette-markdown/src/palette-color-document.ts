@@ -4,15 +4,7 @@
 
 import path from 'path';
 
-import {
-    NameUtility,
-    TitleUtilityDeprecated,
-    HexColorRGB,
-    Name,
-    Title,
-    URLSource
-} from '@blwatkins/base-schemas';
-
+import { NameUtility, HexColorRGB, Name, URLSource } from '@blwatkins/base-schemas';
 import { ChromaAdapter } from '@blwatkins/color-utils';
 import { PaletteColorUtility, PaletteColor } from '@blwatkins/palette-schemas';
 
@@ -316,7 +308,7 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource, P
         const luminance: number = Number.parseFloat(ChromaAdapter.luminance(color).toFixed(10));
         const sources: URLSource[] | undefined = color.sources;
         let name: string;
-        let title: Title;
+        let title: string;
 
         if (color.name) {
             name = color.name;
@@ -326,8 +318,6 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource, P
             name = color.hex;
             title = color.hex;
         }
-
-        TitleUtilityDeprecated.assertTitle(title, 'title must be a well-formed Title.');
 
         let article: string = 'a';
 
