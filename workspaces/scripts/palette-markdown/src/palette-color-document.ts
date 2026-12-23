@@ -287,7 +287,7 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource, P
      */
     public addPalette(name: string): void {
         StringUtility.assertString(name, 'name must be a string.');
-        NameUtility.assertName(name, 'name must be a well-formed Name.');
+        NameUtility.assertName(name, 'name must be a well-formed name.');
         this.markdown.frontmatter.palettes.add(name);
     }
 

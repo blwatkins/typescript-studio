@@ -75,6 +75,7 @@ export class JsonColorNamesSource extends ColorNamesSource {
     /**
      * Gets the name of the color nearest to `color`.
      *
+     * @see {@link StringUtility.assertString}
      * @see {@link NameUtility.assertName}
      *
      * @param {HexColorRGB} color
