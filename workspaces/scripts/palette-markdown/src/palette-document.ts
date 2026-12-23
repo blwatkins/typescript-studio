@@ -5,7 +5,6 @@
 import path from 'path';
 
 import {
-    SlugUtilityDeprecated,
     TitleUtility,
     HexColorRGB,
     Name,
@@ -13,6 +12,8 @@ import {
     Title,
     URLSource
 } from '@blwatkins/base-schemas';
+
+import { SlugUtility } from '@blwatkins/utils';
 
 import { PaletteUtility, Palette, PaletteColor } from '@blwatkins/palette-schemas';
 
@@ -130,19 +131,15 @@ export class PaletteDocument extends MarkdownDocument<Palette, PaletteMarkdown> 
     /**
      * Builds the file path of the {@link PaletteDocument}.
      *
-     * @see {@link SlugUtilityDeprecated.buildSlug}
-     *
      * @param {string} directoryPath
      *
      * @returns {string}
-     *
-     * @throws {SchemaTypeError} When the slug built from the palette name is not a well-formed {@link Slug}.
      *
      * @protected
      * @override
      */
     protected override buildFilePath(directoryPath: string): string {
-        const paletteSlug: Slug = SlugUtilityDeprecated.buildSlug(this.#name);
+        const paletteSlug: Slug = SlugUtility.toSlug(this.#name);
         const paletteNameDir: string = palettePathMap.get(paletteSlug.charAt(0)) ?? '';
         const paletteDir: string = path.join(directoryPath, paletteNameDir);
         return path.join(paletteDir, `p-${paletteSlug}.md`);
