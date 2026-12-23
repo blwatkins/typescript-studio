@@ -2,7 +2,7 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
-import { NameUtility, SlugUtilityDeprecated, Slug } from '@blwatkins/base-schemas';
+import { NameUtility, Slug } from '@blwatkins/base-schemas';
 
 import {
     blackPaletteColors,
@@ -36,7 +36,7 @@ import {
     naturePalettes
 } from '@blwatkins/palettes';
 
-import { HexColorUtility, ObjectUtility } from '@blwatkins/utils';
+import { HexColorUtility, ObjectUtility, SlugUtility } from '@blwatkins/utils';
 
 import {
     Directory,
@@ -208,7 +208,7 @@ function buildPaletteDocuments(): void {
     for (const paletteCollection of paletteCollections) {
         for (const palette of paletteCollection.palettes) {
             try {
-                const paletteKey: Slug = SlugUtilityDeprecated.buildSlug(palette.name);
+                const paletteKey: Slug = SlugUtility.toSlug(palette.name);
                 let document: PaletteDocument | undefined;
 
                 if (paletteDocuments.has(paletteKey)) {
