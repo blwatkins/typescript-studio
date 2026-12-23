@@ -2,7 +2,7 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
-import {StringUtility, TitleUtility} from '@blwatkins/utils';
+import { StringUtility, TitleUtility } from '@blwatkins/utils';
 
 import { URLUtility } from '../string';
 
