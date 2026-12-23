@@ -11,8 +11,8 @@ import { FormatRegistry } from '../../format-registry';
 /**
  * TypeBox schema for a well-formed title.
  *
- * @see {StringUtility.isString}
- * @see {TitleUtility.isTitle}
+ * @see {@link StringUtility.isString}
+ * @see {@link TitleUtility.isTitle}
  *
  * @type {TString}
  */
