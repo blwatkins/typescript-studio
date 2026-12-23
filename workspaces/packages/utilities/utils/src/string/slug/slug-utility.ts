@@ -4,10 +4,18 @@
 
 import { StaticInstanceError, StringFormatError, throwError } from '../../error';
 
+import { SluggableUtility } from '../sluggable';
 import { StringUtility } from '../string-utility';
 
 const regularExpressions = {
     slug: /^[a-z0-9]+(?:-[a-z0-9]+)*$/
+}
+
+const globalExpressions = {
+    edgeHyphens: /^-|-$/g,
+    hyphens: /-{2,}/g,
+    invalidSlugCharacter: /[^a-z0-9-]/g,
+    spaces: /\s+/g
 }
 
 /**
@@ -79,5 +87,29 @@ export class SlugUtility {
         if (!SlugUtility.isSlug(input)) {
             throwError(StringFormatError, 'Expected a well-formed slug.', message);
         }
+    }
+
+    /**
+     * Converts a sluggable string to a slug.
+     *
+     * @see {@link SluggableUtility.assertSluggable}
+     *
+     * @param {string} input
+     *
+     * @returns {string}
+     *
+     * @throws {PrimitiveTypeError} When `input` is not a string.
+     * @throws {StringFormatError} When `input` is not sluggable.
+     *
+     * @public
+     */
+    public static toSlug(input: string): string {
+        SluggableUtility.assertSluggable(input, 'Input must be sluggable.');
+        return input.toLowerCase()
+            .normalize('NFD')
+            .replaceAll(globalExpressions.spaces, '-')
+            .replaceAll(globalExpressions.invalidSlugCharacter, '')
+            .replaceAll(globalExpressions.hyphens, '-')
+            .replaceAll(globalExpressions.edgeHyphens, '');
     }
 }
