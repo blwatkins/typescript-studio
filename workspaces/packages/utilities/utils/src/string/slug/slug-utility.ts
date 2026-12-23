@@ -9,14 +9,14 @@ import { StringUtility } from '../string-utility';
 
 const regularExpressions = {
     slug: /^[a-z0-9]+(?:-[a-z0-9]+)*$/
-}
+};
 
 const globalExpressions = {
     edgeHyphens: /^-|-$/g,
     hyphens: /-{2,}/g,
     invalidSlugCharacter: /[^a-z0-9-]/g,
     spaces: /\s+/g
-}
+};
 
 /**
  * Static properties and methods for validating slug strings.
@@ -64,7 +64,7 @@ export class SlugUtility {
      * @public
      */
     public static isSlug(input: string): boolean {
-        StringUtility.assertString(input)
+        StringUtility.assertString(input);
         return SlugUtility.slug.test(input);
     }
 
