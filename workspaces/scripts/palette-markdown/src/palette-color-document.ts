@@ -4,9 +4,10 @@
 
 import path from 'path';
 
-import { NameUtilityDeprecated, HexColorRGB, Name, URLSource } from '@blwatkins/base-schemas';
+import { HexColorRGB, URLSource } from '@blwatkins/base-schemas';
 import { ChromaAdapter } from '@blwatkins/color-utils';
 import { PaletteColorUtility, PaletteColor } from '@blwatkins/palette-schemas';
+import { NameUtility, StringUtility } from '@blwatkins/utils';
 
 import { MarkdownDocument, Frontmatter, Markdown } from './markdown-document';
 
@@ -67,18 +68,18 @@ interface PaletteColorFrontmatter extends Frontmatter {
     /**
      * The color name.
      *
-     * @type {Name}
+     * @type {string}
      * @readonly
      */
-    readonly name: Name;
+    readonly name: string;
 
     /**
      * The palettes that use the color.
      *
-     * @type {Set<Name>}
+     * @type {Set<string>}
      * @readonly
      */
-    readonly palettes: Set<Name>;
+    readonly palettes: Set<string>;
 
     /**
      * The sources of the color.
@@ -272,18 +273,21 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource, P
     /**
      * Adds a palette to the {@link PaletteColorDocument}.
      *
-     * @see {@link NameUtilityDeprecated.assertName}
+     * @see {@link StringUtility.assertString}
+     * @see {@link NameUtility.assertName}
      *
-     * @param {Name} name
+     * @param {string} name
      *
      * @returns {void}
      *
-     * @throws {SchemaTypeError} When `name` is not a well-formed {@link Name}.
+     * @throws {PrimitiveTypeError} When `name` is not a string.
+     * @throws {StringFormatError} When `name` is not a well-formed name.
      *
      * @public
      */
-    public addPalette(name: Name): void {
-        NameUtilityDeprecated.assertName(name, 'name must be a well-formed Name.');
+    public addPalette(name: string): void {
+        StringUtility.assertString(name, 'name must be a string.');
+        NameUtility.assertName(name, 'name must be a well-formed Name.');
         this.markdown.frontmatter.palettes.add(name);
     }
 
@@ -334,7 +338,7 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource, P
             luminance,
             name,
             title,
-            palettes: new Set<Name>(),
+            palettes: new Set<string>(),
             sources
         };
     }
