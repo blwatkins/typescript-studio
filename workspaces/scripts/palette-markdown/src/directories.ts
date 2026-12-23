@@ -7,8 +7,13 @@ import path from 'path';
 import { existsSync, mkdirSync } from 'fs';
 import { fileURLToPath } from 'url';
 
-import { NameUtilityDeprecated, Name } from '@blwatkins/base-schemas';
-import { ArrayUtility, ObjectUtility, SingleLineUtility, StringUtility } from '@blwatkins/utils';
+import {
+    ArrayUtility,
+    NameUtility,
+    ObjectUtility,
+    SingleLineUtility,
+    StringUtility
+} from '@blwatkins/utils';
 
 import { LogSettings } from './log-settings';
 
@@ -19,10 +24,10 @@ export interface Directory {
     /**
      * Directory name.
      *
-     * @type {Name}
+     * @type {string}
      * @readonly
      */
-    readonly name: Name;
+    readonly name: string;
 
     /**
      * Subdirectories.
@@ -36,23 +41,23 @@ export interface Directory {
 /**
  * Base name for the output directory.
  *
- * @type {Name}
+ * @type {string}
  */
-export const outputBaseName: Name = '_dist';
+export const outputBaseName: string = '_dist';
 
 /**
  * Base name for the palette colors directory.
  *
- * @type {Name}
+ * @type {string}
  */
-export const paletteColorsBaseName: Name = '_palette_colors';
+export const paletteColorsBaseName: string = '_palette_colors';
 
 /**
  * Base name for the palettes directory.
  *
- * @type {Name}
+ * @type {string}
  */
-export const palettesBaseName: Name = '_palettes';
+export const palettesBaseName: string = '_palettes';
 
 /**
  * Absolute path to the directory containing this script's source files.
@@ -94,9 +99,9 @@ export const palettesPath: string = path.join(outputPath, palettesBaseName);
  *
  * @remarks All paths in this map are relative to {@link palettesPath}.
  *
- * @type {Map<Name, string>}
+ * @type {Map<string, string>}
  */
-export const palettePathMap: Map<Name, string> = new Map<Name, string>();
+export const palettePathMap: Map<string, string> = new Map<string, string>();
 
 /**
  * Full palette directory structure.
@@ -174,21 +179,22 @@ export const paletteDirectory: Directory = {
 /**
  * Builds a {@link Directory}.
  *
- * @see {@link NameUtilityDeprecated.assertName}
+ * @see {@link NameUtility.assertName}
  * @see {@link ArrayUtility.assertArray}
  * @see {@link ArrayUtility.assertMinLength}
  *
- * @param {Name} name
+ * @param {string} name
  * @param {Directory[]} [subdirectories]
  *
  * @returns {Directory}
  *
- * @throws {SchemaTypeError} When `name` is not a well-formed {@link Name}.
+ * @throws {PrimitiveTypeError} When `name` is not a string.
+ * @throws {StringFormatError} When `name` is not a well-formed name.
  * @throws {PrimitiveTypeError} When `subdirectories` is not an array.
  * @throws {LengthRangeError} When `subdirectories` is an empty array.
  */
-export function buildDirectory(name: Name, subdirectories?: Directory[]): Directory {
-    NameUtilityDeprecated.assertName(name);
+export function buildDirectory(name: string, subdirectories?: Directory[]): Directory {
+    NameUtility.assertName(name);
 
     if (subdirectories) {
         ArrayUtility.assertArray(subdirectories);
@@ -212,7 +218,7 @@ export function buildDirectory(name: Name, subdirectories?: Directory[]): Direct
  *
  * @see {@link SingleLineUtility.assertSingleLineText}
  * @see {@link ObjectUtility.assertObject}
- * @see {@link NameUtilityDeprecated.assertName}
+ * @see {@link NameUtility.assertName}
  *
  * @param {string} workingPath
  * @param {Directory} directory
@@ -222,12 +228,13 @@ export function buildDirectory(name: Name, subdirectories?: Directory[]): Direct
  * @throws {PrimitiveTypeError} When `workingPath` is not a string.
  * @throws {StringFormatError} When `workingPath` is not a well-formed, single-line text string.
  * @throws {PrimitiveTypeError} When `directory` or one of its subdirectories is not an object.
- * @throws {SchemaTypeError} When the name of `directory` or one of its subdirectories is not a well-formed {@link Name}.
+ * @throws {PrimitiveTypeError} When the name of `directory` or one of its subdirectories is not a string.
+ * @throws {StringFormatError} When the name of `directory` or one of its subdirectories is not a well-formed name.
  */
 export function makeDirectory(workingPath: string, directory: Directory): void {
     SingleLineUtility.assertSingleLineText(workingPath);
     ObjectUtility.assertObject(directory);
-    NameUtilityDeprecated.assertName(directory.name);
+    NameUtility.assertName(directory.name);
     const directoryPath: string = path.join(workingPath, directory.name);
 
     if (!existsSync(directoryPath)) {
@@ -251,24 +258,25 @@ export function makeDirectory(workingPath: string, directory: Directory): void {
  * @see {@link StringUtility.assertString}
  * @see {@link SingleLineUtility.assertSingleLineText}
  * @see {@link ObjectUtility.assertObject}
- * @see {@link NameUtilityDeprecated.assertName}
+ * @see {@link NameUtility.assertName}
  *
  * @param {string} workingPath
  * @param {Directory} directory
- * @param {Map<Name, string>} map
+ * @param {Map<string, string>} map
  *
  * @returns {void}
  *
  * @throws {PrimitiveTypeError} When `workingPath` is not a string.
  * @throws {StringFormatError} When `workingPath` is neither an empty string nor a well-formed, single-line text string.
  * @throws {PrimitiveTypeError} When `directory` or one of its subdirectories is not an object.
- * @throws {SchemaTypeError} When the name of `directory` or one of its subdirectories is not a well-formed {@link Name}.
+ * @throws {PrimitiveTypeError} When the name of `directory` or one of its subdirectories is not a string.
+ * @throws {StringFormatError} When the name of `directory` or one of its subdirectories is not a well-formed name.
  */
-export function populateDirectoryPathMap(workingPath: string, directory: Directory, map: Map<Name, string>): void {
+export function populateDirectoryPathMap(workingPath: string, directory: Directory, map: Map<string, string>): void {
     StringUtility.assertString(workingPath);
     if (!StringUtility.isEmpty(workingPath)) SingleLineUtility.assertSingleLineText(workingPath);
     ObjectUtility.assertObject(directory);
-    NameUtilityDeprecated.assertName(directory.name);
+    NameUtility.assertName(directory.name);
     const directoryPath: string = path.join(workingPath, directory.name);
 
     if (ArrayUtility.isArray(directory.subdirectories) && ArrayUtility.hasMinLength(directory.subdirectories, 1)) {
