@@ -189,5 +189,25 @@ export class HexColorUtility {
         }
     }
 
-    // TODO - stripAlpha(rgbaHex: string)
+    /**
+     * Strips the alpha channel from a hex color string, if present.
+     *
+     * @param {string} hex
+     *
+     * @returns {string}
+     *
+     * @throws {PrimitiveTypeError} When `hex` is not a string.
+     * @throws {StringFormatError} When `hex` is not a well-formed hex color string.
+     *
+     * @public
+     */
+    public static stripAlpha(hex: string): string {
+        HexColorUtility.assertHexColor(hex, 'hex must be a well-formed hex color');
+
+        if (HexColorUtility.isHexColorRGB(hex)) {
+            return hex;
+        }
+
+        return hex.substring(0, hex.length - 2);
+    }
 }
