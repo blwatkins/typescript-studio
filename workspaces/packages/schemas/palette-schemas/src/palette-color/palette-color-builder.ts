@@ -2,7 +2,7 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
-import { URLSourceUtility, HexColorRGB, URLSource } from '@blwatkins/base-schemas';
+import { URLSourceUtility, URLSource } from '@blwatkins/base-schemas';
 import { HexColorUtility, NameUtility, StringUtility } from '@blwatkins/utils';
 
 import { PaletteColor } from './palette-color';
@@ -15,10 +15,10 @@ export class PaletteColorBuilder {
     /**
      * The hex color value of the {@link PaletteColor}.
      *
-     * @type {HexColorRGB}
+     * @type {string}
      * @private
      */
-    #hex: HexColorRGB = '#000000';
+    #hex: string = '#000000';
 
     /**
      * The name of the {@link PaletteColor}.
@@ -43,13 +43,14 @@ export class PaletteColorBuilder {
      * @see {@link PaletteColorBuilder.setName}
      * @see {@link PaletteColorBuilder.setSources}
      *
-     * @param {HexColorRGB} hex
+     * @param {string} hex
      * @param {string} [name]
      * @param {URLSource[]} [sources]
      *
      * @returns {PaletteColor}
      *
-     * @throws {StringFormatError} When `hex` is not a well-formed {@link HexColorRGB}.
+     * @throws {PrimitiveTypeError} When `hex` is not a string.
+     * @throws {StringFormatError} When `hex` is not a well-formed RGB hex color.
      * @throws {PrimitiveTypeError} When `name` is not a string or undefined.
      * @throws {StringFormatError} When `name` is not a well-formed name.
      * @throws {PrimitiveTypeError} When `sources` is not a dense array.
@@ -58,7 +59,7 @@ export class PaletteColorBuilder {
      *
      * @public
      */
-    public static buildFrom(hex: HexColorRGB, name?: string, sources?: URLSource[]): PaletteColor {
+    public static buildFrom(hex: string, name?: string, sources?: URLSource[]): PaletteColor {
         return new PaletteColorBuilder()
             .setHex(hex)
             .setName(name)
@@ -71,16 +72,18 @@ export class PaletteColorBuilder {
      *
      * @see {@link HexColorUtility.assertHexColorRGB}
      *
-     * @param {HexColorRGB} hex
+     * @param {string} hex
      *
      * @returns {this}
      *
-     * @throws {StringFormatError} When `hex` is not a well-formed {@link HexColorRGB}.
+     * @throws {PrimitiveTypeError} When `hex` is not a string.
+     * @throws {StringFormatError} When `hex` is not a well-formed RGB hex color.
      *
      * @public
      */
-    public setHex(hex: HexColorRGB): this {
-        HexColorUtility.assertHexColorRGB(hex, 'hex must be a well-formed HexColorRGB.');
+    public setHex(hex: string): this {
+        StringUtility.assertString(hex, 'hex must be a string.');
+        HexColorUtility.assertHexColorRGB(hex, 'hex must be a well-formed RGB hex color.');
         this.#hex = hex;
         return this;
     }
