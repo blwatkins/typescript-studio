@@ -26,9 +26,12 @@ export type PaletteCategory = 'all'
     | 'curated'
     | 'alex-cristache'
     | 'mindful-palettes'
+    | 'holiday'
+    | 'christmas'
     | 'miscellaneous'
     | 'nature'
-    | 'flower';
+    | 'flower'
+    | 'gemstone';
 
 /**
  * Frontmatter data for a {@link PaletteDocument}.
