@@ -211,7 +211,7 @@ export abstract class SlugMap<ValueType> extends Map<string, ValueType> {
      * Adds `value` to the map, only if the key built from `value` does not exist in the map.
      *
      * @see {@link SlugMap.assertValue}
-     * @see {@link SlugUtility.setIfAbsent}
+     * @see {@link SlugMap.setIfAbsent}
      *
      * @param {ValueType} value
      *

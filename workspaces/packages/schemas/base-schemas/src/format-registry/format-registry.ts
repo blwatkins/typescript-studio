@@ -38,14 +38,14 @@ export class FormatRegistry {
      * @returns {TString}
      *
      * @throws {PrimitiveTypeError} When `formatSlug` is not a string.
-     * @throws {StringFormatError} When `formatSlug` is not sluggable.
+     * @throws {StringFormatError} When `formatSlug` is not a well-formed slug.
      * @throws {PrimitiveTypeError} When `formatValidator` is not a function.
      *
      * @public
      */
     public static register(formatSlug: string, formatValidator: (value: string) => boolean): TString {
         StringUtility.assertString(formatSlug, 'formatSlug must be a string.');
-        SlugUtility.assertSlug(formatSlug, 'formatSlug must be a slug.');
+        SlugUtility.assertSlug(formatSlug, 'formatSlug must be a well-formed slug.');
         FunctionUtility.assertFunction(formatValidator, 'formatValidator must be a function.');
         Format.Set(formatSlug, formatValidator);
         return Type.String({ format: formatSlug });

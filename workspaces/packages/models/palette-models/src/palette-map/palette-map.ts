@@ -31,7 +31,7 @@ export class PaletteMap extends SlugMap<Palette> {
     /**
      * Builds a key from `input`.
      *
-     * @see {@link SluggableUtility.toSlug}
+     * @see {@link SlugUtility.toSlug}
      *
      * @param {string} input
      *
