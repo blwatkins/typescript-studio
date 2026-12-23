@@ -19,7 +19,7 @@ const globalExpressions = {
 };
 
 /**
- * Static properties and methods for validating slug strings.
+ * Static properties and methods for validating and building slug strings.
  *
  * This class is static and cannot be instantiated.
  */
@@ -54,6 +54,9 @@ export class SlugUtility {
      * - Must only contain lowercase letters, numbers, and hyphens.
      * - Must not start or end with a hyphen.
      * - Must not contain consecutive hyphens.
+     *
+     * @see {@link StringUtility.assertString}
+     * @see {@link SlugUtility.slug}
      *
      * @param {string} input
      *
@@ -104,7 +107,7 @@ export class SlugUtility {
      * @public
      */
     public static toSlug(input: string): string {
-        SluggableUtility.assertSluggable(input, 'Input must be sluggable.');
+        SluggableUtility.assertSluggable(input, 'input must be sluggable.');
         return input.toLowerCase()
             .normalize('NFD')
             .replaceAll(globalExpressions.spaces, '-')

@@ -3,7 +3,7 @@
  */
 
 import { URLSourceUtility, HexColorRGB, URLSource } from '@blwatkins/base-schemas';
-import { HexColorUtility, SluggableUtility } from '@blwatkins/utils';
+import { HexColorUtility, SluggableUtility, StringUtility } from '@blwatkins/utils';
 
 import { PaletteColor } from './palette-color';
 import { PaletteColorUtility } from './palette-color-utility';
@@ -88,6 +88,7 @@ export class PaletteColorBuilder {
     /**
      * Sets the name of the {@link PaletteColor}.
      *
+     * @see {@link StringUtility.assertString}
      * @see {@link SluggableUtility.assertSluggable}
      *
      * @param {string | undefined} name
@@ -101,6 +102,7 @@ export class PaletteColorBuilder {
      */
     public setName(name: string | undefined): this {
         if (name !== undefined) {
+            StringUtility.assertString(name, 'name must be a string.');
             SluggableUtility.assertSluggable(name, 'name must be sluggable.');
             // TODO - assertName
         }

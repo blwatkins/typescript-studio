@@ -12,9 +12,8 @@ import {
     URLSource
 } from '@blwatkins/base-schemas';
 
-import { SlugUtility } from '@blwatkins/utils';
-
 import { PaletteUtility, Palette, PaletteColor } from '@blwatkins/palette-schemas';
+import { SlugUtility } from '@blwatkins/utils';
 
 import { palettePathMap } from './directories';
 import { MarkdownDocument, Frontmatter, Markdown } from './markdown-document';

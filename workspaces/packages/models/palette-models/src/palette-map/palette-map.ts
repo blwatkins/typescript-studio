@@ -7,7 +7,7 @@ import { PaletteUtility, Palette } from '@blwatkins/palette-schemas';
 import { SluggableUtility, SlugUtility, StringUtility } from '@blwatkins/utils';
 
 /**
- * Map of strings to {@link Palette} objects.
+ * Map of slug strings to {@link Palette} objects.
  */
 export class PaletteMap extends SlugMap<Palette> {
     /**
@@ -31,7 +31,6 @@ export class PaletteMap extends SlugMap<Palette> {
     /**
      * Builds a key from `input`.
      *
-     * @see {@link SlugUtility.isSlug}
      * @see {@link SluggableUtility.toSlug}
      *
      * @param {string} input
@@ -39,16 +38,12 @@ export class PaletteMap extends SlugMap<Palette> {
      * @returns {string}
      *
      * @throws {PrimitiveTypeError} When `input` is not a string.
-     * @throws {StringFormatError} When `input` is not sluggable or a well-formed slug.
+     * @throws {StringFormatError} When `input` is not sluggable.
      *
      * @protected
      * @override
      */
     protected override buildKey(input: string): string {
-        if (SlugUtility.isSlug(input)) {
-            return input;
-        }
-
         return SlugUtility.toSlug(input);
     }
 

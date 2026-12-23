@@ -182,7 +182,7 @@ export abstract class SlugMap<ValueType> extends Map<string, ValueType> {
      *
      * @throws {UnsupportedTypeError} When `input` is not an accepted input.
      * @throws {Error} When `value` is not a well-formed {@link ValueType}.
-     * @throws {StringFormatError} When `key` does not build a well-formed slug.
+     * @throws {StringFormatError} When `input` does not build a well-formed slug.
      * @throws {StringFormatError} When `value` does not build a well-formed slug.
      * @throws {ValueRangeError} When the keys built from `input` and `value` do not match.
      *
@@ -211,12 +211,14 @@ export abstract class SlugMap<ValueType> extends Map<string, ValueType> {
      * Adds `value` to the map, only if the key built from `value` does not exist in the map.
      *
      * @see {@link SlugMap.assertValue}
+     * @see {@link SlugUtility.setIfAbsent}
      *
      * @param {ValueType} value
      *
      * @returns {boolean} `true` if the value was added, `false` otherwise.
      *
      * @throws {Error} When `value` is not a well-formed {@link ValueType}.
+     * @throws {StringFormatError} When `value` does not build a well-formed slug.
      *
      * @public
      */
@@ -237,6 +239,8 @@ export abstract class SlugMap<ValueType> extends Map<string, ValueType> {
      *
      * @throws {UnsupportedTypeError} When `input` is not an accepted input.
      * @throws {Error} When `value` is not a well-formed {@link ValueType}.
+     * @throws {StringFormatError} When `input` does not build a well-formed slug.
+     * @throws {StringFormatError} When `value` does not build a well-formed slug.
      * @throws {ValueRangeError} When the keys built from `input` and `value` do not match.
      *
      * @public
