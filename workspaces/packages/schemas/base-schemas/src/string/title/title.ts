@@ -10,9 +10,9 @@ import { singleLineTextSchema } from '../single-line-text';
 /**
  * The maximum length of a {@link Title}.
  *
- * @type {number}
- *
  * @deprecated
+ *
+ * @type {number}
  */
 export const titleMaxLength: 256 = 256 as const;
 
