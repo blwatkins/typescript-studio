@@ -4,14 +4,7 @@
 
 import path from 'path';
 
-import {
-    TitleUtility,
-    HexColorRGB,
-    Name,
-    Title,
-    URLSource
-} from '@blwatkins/base-schemas';
-
+import { HexColorRGB, Name, URLSource } from '@blwatkins/base-schemas';
 import { PaletteUtility, Palette, PaletteColor } from '@blwatkins/palette-schemas';
 import { SlugUtility } from '@blwatkins/utils';
 
@@ -257,15 +250,13 @@ export class PaletteDocument extends MarkdownDocument<Palette, PaletteMarkdown> 
         PaletteUtility.assertPalette(palette, 'palette must be a well-formed Palette.');
         const categories: Set<PaletteCategory> = new Set<PaletteCategory>();
         const name: Name = palette.name;
-        const title: Title = `${name} Palette`;
+        const title: string = `${name} Palette`;
         const description: string = `"${name}", a palette in TypeScript Studio.`;
         const sources: URLSource[] | undefined = palette.sources;
 
         const colors: HexColorRGB[] = palette.colors.map((color: PaletteColor): HexColorRGB => {
             return color.hex;
         });
-
-        TitleUtility.assertTitle(title, 'title must be a well-formed Title.');
 
         return {
             categories,

@@ -13,6 +13,8 @@ import { FormatRegistry } from '../../format-registry';
  *
  * @see {@link StringUtility.isString}
  * @see {@link SlugUtility.isSlug}
+ *
+ * @type {TString}
  */
 export const slugSchema: TString = FormatRegistry.register('slug', (value: string): boolean => {
     return StringUtility.isString(value) && SlugUtility.isSlug(value);

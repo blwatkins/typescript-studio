@@ -2,7 +2,9 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
-import { TitleUtility, URLUtility, Title } from '../string';
+import { StringUtility, TitleUtility } from '@blwatkins/utils';
+
+import { URLUtility } from '../string';
 
 import { URLSource } from './url-source';
 import { URLSourceUtility } from './url-source-utility';
@@ -14,10 +16,10 @@ export class URLSourceBuilder {
     /**
      * The title of the {@link URLSource}.
      *
-     * @type {Title | undefined}
+     * @type {string | undefined}
      * @private
      */
-    #title: Title | undefined = undefined;
+    #title: string | undefined = undefined;
 
     /**
      * The URL of the {@link URLSource}.
@@ -34,35 +36,39 @@ export class URLSourceBuilder {
      * @see {@link URLSourceBuilder.setTitle}
      *
      * @param {string} url
-     * @param {Title} [title]
+     * @param {string} [title]
      *
      * @returns {URLSource}
      *
      * @throws {SchemaTypeError} When `url` is not a well-formed URL.
-     * @throws {SchemaTypeError} When `title` is not a well-formed {@link Title}.
+     * @throws {PrimitiveTypeError} When `title` is not a string or undefined.
+     * @throws {StringFormatError} When `title` is not a well-formed title.
      *
      * @public
      */
-    public static buildFrom(url: string, title?: Title): URLSource {
+    public static buildFrom(url: string, title?: string): URLSource {
         return new URLSourceBuilder().setURL(url).setTitle(title).build();
     }
 
     /**
      * Sets the title of the {@link URLSource}.
      *
+     * @see {@link StringUtility.assertString}
      * @see {@link TitleUtility.assertTitle}
      *
-     * @param {Title | undefined} title
+     * @param {string | undefined} title
      *
      * @returns {this}
      *
-     * @throws {SchemaTypeError} When `title` is not a well-formed {@link Title}.
+     * @throws {PrimitiveTypeError} When `title` is not a string or undefined.
+     * @throws {StringFormatError} When `title` is not a well-formed title.
      *
      * @public
      */
-    public setTitle(title: Title | undefined): this {
+    public setTitle(title: string | undefined): this {
         if (title !== undefined) {
-            TitleUtility.assertTitle(title, 'title must be a well-formed Title.');
+            StringUtility.assertString(title, 'title must be a string.');
+            TitleUtility.assertTitle(title, 'title must be a well-formed title.');
         }
 
         this.#title = title;

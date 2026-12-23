@@ -5,7 +5,7 @@
 import { writeFileSync } from 'fs';
 import { writeFile } from 'fs/promises';
 
-import { URLSourceUtility, Title, URLSource } from '@blwatkins/base-schemas';
+import { URLSourceUtility, URLSource } from '@blwatkins/base-schemas';
 import { ArrayUtility, SingleLineUtility } from '@blwatkins/utils';
 
 import { LogSettings } from './log-settings';
@@ -17,10 +17,10 @@ export interface Frontmatter {
     /**
      * The title of the document.
      *
-     * @type {Title}
+     * @type {string}
      * @readonly
      */
-    readonly title: Title;
+    readonly title: string;
 
     /**
      * The description of the document.

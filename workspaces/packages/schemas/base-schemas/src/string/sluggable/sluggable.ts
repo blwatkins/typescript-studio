@@ -13,6 +13,8 @@ import { FormatRegistry } from '../../format-registry';
  *
  * @see {@link StringUtility.isString}
  * @see {@link SluggableUtility.isSluggable}
+ *
+ * @type {TString}
  */
 export const sluggableSchema: TString = FormatRegistry.register('sluggable', (value: string): boolean => {
     return StringUtility.isString(value) && SluggableUtility.isSluggable(value);
