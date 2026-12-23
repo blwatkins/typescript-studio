@@ -2,50 +2,20 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
-import { Static, Type } from 'typebox';
-import { Compile } from 'typebox/compile';
+import { TString } from 'typebox';
 
-import { singleLineTextSchema } from '../single-line-text';
+import { StringUtility, TitleUtility } from '@blwatkins/utils';
 
-/**
- * The maximum length of a {@link Title}.
- *
- * @deprecated
- *
- * @type {number}
- */
-export const titleMaxLength: 256 = 256 as const;
+import { FormatRegistry } from '../../format-registry';
 
 /**
- * TypeBox schema for a {@link Title}.
+ * TypeBox schema for a well-formed title.
  *
- * @remarks A well-formed {@link Title} must fulfill the following requirements:
- * - Must be a well-formed, single-line text string.
- * - Must not exceed {@link titleMaxLength} characters.
+ * @see {StringUtility.isString}
+ * @see {TitleUtility.isTitle}
  *
- * @see {@link singleLineTextSchema}
+ * @type {TString}
  */
-export const titleSchema = Type.Intersect([
-    singleLineTextSchema,
-    Type.String({
-        maxLength: titleMaxLength
-    })
-]);
-
-/**
- * TypeBox validator for a {@link Title}.
- *
- * @see {@link titleSchema}
- *
- * @deprecated
- */
-export const titleValidator = Compile(titleSchema);
-
-/**
- * Type alias for a title.
- *
- * @see {@link titleSchema}
- *
- * @deprecated
- */
-export type Title = Static<typeof titleSchema>;
+export const titleSchema: TString = FormatRegistry.register('title', (value: string): boolean => {
+    return StringUtility.isString(value) && TitleUtility.isTitle(value);
+});
