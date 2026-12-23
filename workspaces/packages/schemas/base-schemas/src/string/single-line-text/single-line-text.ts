@@ -16,6 +16,6 @@ import { FormatRegistry } from '../../format-registry';
  *
  * @type {TString}
  */
-export const singleLineTextSchema: TString = FormatRegistry.register('single-line-text', (value): boolean => {
+export const singleLineTextSchema: TString = FormatRegistry.register('single-line-text', (value: string): boolean => {
     return StringUtility.isString(value) && SingleLineUtility.isSingleLineText(value);
 });
