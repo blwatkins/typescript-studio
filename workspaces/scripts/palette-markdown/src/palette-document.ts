@@ -5,7 +5,7 @@
 import path from 'path';
 
 import {
-    SlugUtility,
+    SlugUtilityDeprecated,
     TitleUtility,
     HexColorRGB,
     Name,
@@ -130,7 +130,7 @@ export class PaletteDocument extends MarkdownDocument<Palette, PaletteMarkdown> 
     /**
      * Builds the file path of the {@link PaletteDocument}.
      *
-     * @see {@link SlugUtility.buildSlug}
+     * @see {@link SlugUtilityDeprecated.buildSlug}
      *
      * @param {string} directoryPath
      *
@@ -142,7 +142,7 @@ export class PaletteDocument extends MarkdownDocument<Palette, PaletteMarkdown> 
      * @override
      */
     protected override buildFilePath(directoryPath: string): string {
-        const paletteSlug: Slug = SlugUtility.buildSlug(this.#name);
+        const paletteSlug: Slug = SlugUtilityDeprecated.buildSlug(this.#name);
         const paletteNameDir: string = palettePathMap.get(paletteSlug.charAt(0)) ?? '';
         const paletteDir: string = path.join(directoryPath, paletteNameDir);
         return path.join(paletteDir, `p-${paletteSlug}.md`);

@@ -10,21 +10,29 @@ import { Slug, slugValidator } from './slug';
 
 /**
  * Global regular expression for whitespace.
+ *
+ * @deprecated
  */
 const spacesGlobal: RegExp = /\s+/g;
 
 /**
  * Global regular expression for characters not allowed in a slug.
+ *
+ * @deprecated
  */
 const invalidSlugCharacterGlobal: RegExp = /[^a-z0-9-]/g;
 
 /**
  * Global regular expression for consecutive hyphens.
+ *
+ * @deprecated
  */
 const hyphensGlobal: RegExp = /-{2,}/g;
 
 /**
  * Global regular expression for a leading or trailing hyphen.
+ *
+ * @deprecated
  */
 const edgeHyphensGlobal: RegExp = /^-|-$/g;
 
@@ -32,18 +40,20 @@ const edgeHyphensGlobal: RegExp = /^-|-$/g;
  * Static properties and methods for validating and building {@link Slug} strings.
  *
  * This class is static and cannot be instantiated.
+ *
+ * @deprecated
  */
-export class SlugUtility {
+export class SlugUtilityDeprecated {
     /**
      * Private constructor.
      *
      * @throws {StaticInstanceError} When the class is instantiated.
-     * {@link SlugUtility} is a static class and cannot be instantiated.
+     * {@link SlugUtilityDeprecated} is a static class and cannot be instantiated.
      *
      * @private
      */
     private constructor() {
-        throw new StaticInstanceError('SlugUtility is a static class and cannot be instantiated.');
+        throw new StaticInstanceError('SlugUtilityDeprecated is a static class and cannot be instantiated.');
     }
 
     /**
@@ -66,7 +76,7 @@ export class SlugUtility {
     /**
      * Asserts that `input` is a well-formed {@link Slug}.
      *
-     * @see {@link SlugUtility.isSlug}
+     * @see {@link SlugUtilityDeprecated.isSlug}
      *
      * @param {unknown} input
      * @param {string} [message]
@@ -80,7 +90,7 @@ export class SlugUtility {
      * @public
      */
     public static assertSlug(input: unknown, message?: string): asserts input is Slug {
-        if (!SlugUtility.isSlug(input)) {
+        if (!SlugUtilityDeprecated.isSlug(input)) {
             throwError(SchemaTypeError, 'Expected input to be a well-formed Slug.', message);
         }
     }
@@ -89,7 +99,7 @@ export class SlugUtility {
      * Builds a {@link Slug} from `input`.
      *
      * @see {@link NameUtility.assertName}
-     * @see {@link SlugUtility.assertSlug}
+     * @see {@link SlugUtilityDeprecated.assertSlug}
      *
      * @param {string} input
      *
@@ -97,6 +107,8 @@ export class SlugUtility {
      *
      * @throws {SchemaTypeError} When `input` is not a well-formed {@link Name}.
      * @throws {SchemaTypeError} When the built slug is not a well-formed {@link Slug}.
+     *
+     * @deprecated
      *
      * @public
      */
@@ -108,7 +120,7 @@ export class SlugUtility {
             .replaceAll(invalidSlugCharacterGlobal, '')
             .replaceAll(hyphensGlobal, '-')
             .replaceAll(edgeHyphensGlobal, '');
-        SlugUtility.assertSlug(slug);
+        SlugUtilityDeprecated.assertSlug(slug);
         return slug;
     }
 }

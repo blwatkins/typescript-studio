@@ -3,4 +3,4 @@
  */
 
 export * from './slug';
-export * from './slug-utility';
+export * from './slug-utility-deprecated';

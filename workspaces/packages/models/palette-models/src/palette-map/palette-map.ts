@@ -3,7 +3,7 @@
  */
 
 import { SlugMap } from '@blwatkins/base-models';
-import { SlugUtility, Slug } from '@blwatkins/base-schemas';
+import { SlugUtilityDeprecated, Slug } from '@blwatkins/base-schemas';
 import { PaletteUtility, Palette } from '@blwatkins/palette-schemas';
 import { SluggableUtility, StringUtility } from '@blwatkins/utils';
 
@@ -48,12 +48,12 @@ export class PaletteMap extends SlugMap<Slug, Palette> {
     protected override buildKey(input: string): Slug {
         StringUtility.assertString(input, 'input must be a string.');
 
-        if (SlugUtility.isSlug(input)) {
+        if (SlugUtilityDeprecated.isSlug(input)) {
             return input;
         }
 
         SluggableUtility.assertSluggable(input, 'input must be sluggable.');
-        return SlugUtility.buildSlug(input);
+        return SlugUtilityDeprecated.buildSlug(input);
     }
 
     /**
@@ -67,7 +67,7 @@ export class PaletteMap extends SlugMap<Slug, Palette> {
      * @override
      */
     protected override buildValueKey(value: Palette): Slug {
-        return SlugUtility.buildSlug(value.name);
+        return SlugUtilityDeprecated.buildSlug(value.name);
     }
 
     /**

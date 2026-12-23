@@ -2,7 +2,7 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
-import { SlugUtility, HexColorRGB } from '@blwatkins/base-schemas';
+import { SlugUtilityDeprecated, HexColorRGB } from '@blwatkins/base-schemas';
 
 import {
     ArrayUtility,
@@ -131,7 +131,7 @@ export class PaletteColorUtility {
             hex = color.hex;
         }
 
-        return SlugUtility.buildSlug(hex);
+        return SlugUtilityDeprecated.buildSlug(hex);
     }
 
     /**
