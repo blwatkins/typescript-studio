@@ -2,7 +2,7 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
-import { TitleUtility } from '@blwatkins/utils';
+import {StringUtility, TitleUtility} from '@blwatkins/utils';
 
 import { URLUtility } from '../string';
 
@@ -53,6 +53,7 @@ export class URLSourceBuilder {
     /**
      * Sets the title of the {@link URLSource}.
      *
+     * @see {@link StringUtility.assertString}
      * @see {@link TitleUtility.assertTitle}
      *
      * @param {string | undefined} title
@@ -66,6 +67,7 @@ export class URLSourceBuilder {
      */
     public setTitle(title: string | undefined): this {
         if (title !== undefined) {
+            StringUtility.assertString(title, 'title must be a string.');
             TitleUtility.assertTitle(title, 'title must be a well-formed title.');
         }
 
