@@ -4,7 +4,7 @@
 
 import path from 'path';
 
-import { HexColorRGB, Name, URLSource } from '@blwatkins/base-schemas';
+import { HexColorRGB, URLSource } from '@blwatkins/base-schemas';
 import { PaletteUtility, Palette, PaletteColor } from '@blwatkins/palette-schemas';
 import { SlugUtility } from '@blwatkins/utils';
 
@@ -45,10 +45,10 @@ interface PaletteFrontmatter extends Frontmatter {
     /**
      * The name of the palette.
      *
-     * @type {Name}
+     * @type {string}
      * @readonly
      */
-    readonly name: Name;
+    readonly name: string;
 
     /**
      * The sources of the palette.
@@ -79,11 +79,11 @@ export class PaletteDocument extends MarkdownDocument<Palette, PaletteMarkdown> 
     /**
      * The name of the palette.
      *
-     * @type {Name}
+     * @type {string}
      * @readonly
      * @private
      */
-    readonly #name: Name;
+    readonly #name: string;
 
     /**
      * Public constructor.
@@ -212,11 +212,11 @@ export class PaletteDocument extends MarkdownDocument<Palette, PaletteMarkdown> 
     /**
      * Gets the name of the palette.
      *
-     * @returns {Name}
+     * @returns {string}
      *
      * @public
      */
-    public get paletteName(): Name {
+    public get paletteName(): string {
         return this.#name;
     }
 
@@ -249,7 +249,7 @@ export class PaletteDocument extends MarkdownDocument<Palette, PaletteMarkdown> 
     static #buildFrontmatter(palette: Palette): PaletteFrontmatter {
         PaletteUtility.assertPalette(palette, 'palette must be a well-formed Palette.');
         const categories: Set<PaletteCategory> = new Set<PaletteCategory>();
-        const name: Name = palette.name;
+        const name: string = palette.name;
         const title: string = `${name} Palette`;
         const description: string = `"${name}", a palette in TypeScript Studio.`;
         const sources: URLSource[] | undefined = palette.sources;

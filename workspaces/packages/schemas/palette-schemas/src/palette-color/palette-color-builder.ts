@@ -3,7 +3,7 @@
  */
 
 import { URLSourceUtility, HexColorRGB, URLSource } from '@blwatkins/base-schemas';
-import { HexColorUtility, SluggableUtility, StringUtility } from '@blwatkins/utils';
+import { HexColorUtility, NameUtility, StringUtility } from '@blwatkins/utils';
 
 import { PaletteColor } from './palette-color';
 import { PaletteColorUtility } from './palette-color-utility';
@@ -50,8 +50,8 @@ export class PaletteColorBuilder {
      * @returns {PaletteColor}
      *
      * @throws {StringFormatError} When `hex` is not a well-formed {@link HexColorRGB}.
-     * @throws {PrimitiveTypeError} When `name` is not a string.
-     * @throws {StringFormatError} When `name` is not sluggable.
+     * @throws {PrimitiveTypeError} When `name` is not a string or undefined.
+     * @throws {StringFormatError} When `name` is not a well-formed name.
      * @throws {PrimitiveTypeError} When `sources` is not a dense array.
      * @throws {LengthRangeError} When `sources` is an empty array.
      * @throws {SchemaTypeError} When any element of `sources` is not a well-formed {@link URLSource}.
@@ -89,22 +89,21 @@ export class PaletteColorBuilder {
      * Sets the name of the {@link PaletteColor}.
      *
      * @see {@link StringUtility.assertString}
-     * @see {@link SluggableUtility.assertSluggable}
+     * @see {@link NameUtility.assertName}
      *
      * @param {string | undefined} name
      *
      * @returns {this}
      *
-     * @throws {PrimitiveTypeError} When `name` is not a string.
-     * @throws {StringFormatError} When `name` is not sluggable.
+     * @throws {PrimitiveTypeError} When `name` is not a string or undefined.
+     * @throws {StringFormatError} When `name` is not a well-formed name.
      *
      * @public
      */
     public setName(name: string | undefined): this {
         if (name !== undefined) {
             StringUtility.assertString(name, 'name must be a string.');
-            SluggableUtility.assertSluggable(name, 'name must be sluggable.');
-            // TODO - assertName
+            NameUtility.assertName(name, 'name must be a well-formed name.');
         }
 
         this.#name = name;

@@ -2,8 +2,6 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
-import { NameUtility } from '@blwatkins/base-schemas';
-
 import {
     blackPaletteColors,
     bluePaletteColors,
@@ -36,7 +34,13 @@ import {
     naturePalettes
 } from '@blwatkins/palettes';
 
-import { HexColorUtility, ObjectUtility, SlugUtility } from '@blwatkins/utils';
+import {
+    HexColorUtility,
+    NameUtility,
+    ObjectUtility,
+    SlugUtility,
+    StringUtility
+} from '@blwatkins/utils';
 
 import {
     Directory,
@@ -237,7 +241,9 @@ function buildPaletteDocuments(): void {
                     document.addCategory(paletteCollection.category);
                 }
             } catch {
-                if (ObjectUtility.isObject(palette) && NameUtility.isName(palette.name)) {
+                if (ObjectUtility.isObject(palette)
+                    && StringUtility.isString(palette.name)
+                    && NameUtility.isName(palette.name)) {
                     console.error(`Failed to build a ${paletteCollection.category} palette document for ${palette.name}.`);
                 } else {
                     console.error(`Failed to build a ${paletteCollection.category} palette document.`);
