@@ -5,7 +5,7 @@
 import { StaticInstanceError, StringFormatError, throwError } from '../../error';
 
 import { StringUtility } from '../string-utility';
-import {SlugUtility} from "../slug";
+import { SlugUtility } from '../slug';
 
 const regularExpressions = {
     hexColor: /^#(?:[A-F0-9]{6}(?:[A-F0-9]{2})?|[a-f0-9]{6}(?:[a-f0-9]{2})?)$/,
