@@ -10,6 +10,8 @@ import { Title, titleValidator } from './title';
  * Static properties and methods for validating {@link Title} strings.
  *
  * This class is static and cannot be instantiated.
+ *
+ * @deprecated
  */
 export class TitleUtilityDeprecated {
     /**
