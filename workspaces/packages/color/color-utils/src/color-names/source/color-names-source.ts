@@ -2,8 +2,8 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
-import { NameUtilityDeprecated, HexColorRGB, Name } from '@blwatkins/base-schemas';
-import { HexColorUtility } from '@blwatkins/utils';
+import { HexColorRGB } from '@blwatkins/base-schemas';
+import { HexColorUtility, NameUtility } from '@blwatkins/utils';
 
 /**
  * A source of color names.
@@ -24,21 +24,22 @@ export abstract class ColorNamesSource {
      * Gets the name of `color`.
      *
      * @see {@link HexColorUtility.assertHexColorRGB}
-     * @see {@link NameUtilityDeprecated.assertName}
+     * @see {@link NameUtility.assertName}
      *
      * @param {HexColorRGB} color
      *
-     * @returns {Name}
+     * @returns {string}
      *
      * @throws {StringFormatError} When `color` is not a well-formed {@link HexColorRGB}.
-     * @throws {SchemaTypeError} When the name found for `color` is not a well-formed {@link Name}.
+     * @throws {PrimitiveTypeError} When the name found for `color` is not a string.
+     * @throws {StringFormatError} When the name found for `color` is not a well-formed name.
      *
      * @public
      */
-    public getName(color: HexColorRGB): Name {
+    public getName(color: HexColorRGB): string {
         HexColorUtility.assertHexColorRGB(color);
-        const name: Name = this.getNameFromHex(color);
-        NameUtilityDeprecated.assertName(name);
+        const name: string = this.getNameFromHex(color);
+        NameUtility.assertName(name);
         return name;
     }
 
@@ -47,10 +48,10 @@ export abstract class ColorNamesSource {
      *
      * @param {HexColorRGB} color
      *
-     * @returns {Name}
+     * @returns {string}
      *
      * @protected
      * @abstract
      */
-    protected abstract getNameFromHex(color: HexColorRGB): Name;
+    protected abstract getNameFromHex(color: HexColorRGB): string;
 }
