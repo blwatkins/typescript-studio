@@ -80,6 +80,8 @@ export class PaletteColorUtility {
      *
      * @returns {input is PaletteColorSlug}
      *
+     * @deprecated
+     *
      * @public
      */
     public static isPaletteColorSlug(input: unknown): input is PaletteColorSlug {
@@ -97,6 +99,8 @@ export class PaletteColorUtility {
      * @returns {asserts input is PaletteColorSlug}
      *
      * @throws {SchemaTypeError} When `input` is not a well-formed {@link PaletteColorSlug}.
+     *
+     * @deprecated
      *
      * @public
      */
@@ -118,6 +122,8 @@ export class PaletteColorUtility {
      *
      * @throws {StringFormatError} When `color` is a string that is not a well-formed {@link HexColorRGB}.
      * @throws {SchemaTypeError} When `color` is not a string and not a well-formed {@link PaletteColor}.
+     *
+     * @deprecated
      *
      * @public
      */

@@ -22,6 +22,8 @@ Format.Set('palette-color-slug', (value): boolean => {
  * - Must be a well-formed {@link HexColorRGB} when prepended with a hash symbol (`#`).
  *
  * @see {@link slugSchema}
+ *
+ * @deprecated
  */
 export const paletteColorSlugSchema = Type.Intersect([
     slugSchema,
@@ -32,6 +34,8 @@ export const paletteColorSlugSchema = Type.Intersect([
  * TypeBox validator for a {@link PaletteColorSlug}.
  *
  * @see {@link paletteColorSlugSchema}
+ *
+ * @deprecated
  */
 export const paletteColorSlugValidator = Compile(paletteColorSlugSchema);
 
@@ -39,5 +43,7 @@ export const paletteColorSlugValidator = Compile(paletteColorSlugSchema);
  * Type alias for a {@link PaletteColor} slug.
  *
  * @see {@link paletteColorSlugSchema}
+ *
+ * @deprecated
  */
 export type PaletteColorSlug = Static<typeof paletteColorSlugSchema>;
