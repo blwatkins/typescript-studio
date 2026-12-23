@@ -3,7 +3,7 @@
  */
 
 import { URLSourceUtility, URLSource } from '@blwatkins/base-schemas';
-import { ArrayUtility, BooleanUtility, SluggableUtility, StringUtility } from '@blwatkins/utils';
+import { ArrayUtility, BooleanUtility, NameUtility, StringUtility } from '@blwatkins/utils';
 
 import { PaletteColorUtility, PaletteColor } from '../palette-color';
 
@@ -63,7 +63,7 @@ export class PaletteBuilder {
      * @returns {Palette}
      *
      * @throws {PrimitiveTypeError} When `name` is not a string.
-     * @throws {StringFormatError} When `name` is not sluggable.
+     * @throws {StringFormatError} When `name` is not a well-formed name.
      * @throws {PrimitiveTypeError} When `colors` is not an array.
      * @throws {LengthRangeError} When `colors` does not contain at least two elements.
      * @throws {PrimitiveTypeError} When `colors` is not a dense array.
@@ -131,21 +131,20 @@ export class PaletteBuilder {
      * Sets the name of the {@link Palette}.
      *
      * @see {@link StringUtility.assertString}
-     * @see {@link SluggableUtility.assertSluggable}
+     * @see {@link NameUtility.assertName}
      *
      * @param {string} name
      *
      * @returns {this}
      *
      * @throws {PrimitiveTypeError} When `name` is not a string.
-     * @throws {StringFormatError} When `name` is not sluggable.
+     * @throws {StringFormatError} When `name` is not a well-formed name.
      *
      * @public
      */
     public setName(name: string): this {
         StringUtility.assertString(name, 'name must be a string.');
-        SluggableUtility.assertSluggable(name, 'name must be sluggable.');
-        // TODO - assertName
+        NameUtility.assertName(name, 'name must be a well-formed name.');
         this.#name = name;
         return this;
     }
