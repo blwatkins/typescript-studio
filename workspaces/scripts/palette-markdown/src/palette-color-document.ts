@@ -6,7 +6,7 @@ import path from 'path';
 
 import {
     NameUtility,
-    TitleUtility,
+    TitleUtilityDeprecated,
     HexColorRGB,
     Name,
     Title,
@@ -327,7 +327,7 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource, P
             title = color.hex;
         }
 
-        TitleUtility.assertTitle(title, 'title must be a well-formed Title.');
+        TitleUtilityDeprecated.assertTitle(title, 'title must be a well-formed Title.');
 
         let article: string = 'a';
 

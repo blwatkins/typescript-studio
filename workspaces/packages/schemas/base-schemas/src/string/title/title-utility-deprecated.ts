@@ -11,17 +11,17 @@ import { Title, titleValidator } from './title';
  *
  * This class is static and cannot be instantiated.
  */
-export class TitleUtility {
+export class TitleUtilityDeprecated {
     /**
      * Private constructor.
      *
      * @throws {StaticInstanceError} When the class is instantiated.
-     * {@link TitleUtility} is a static class and cannot be instantiated.
+     * {@link TitleUtilityDeprecated} is a static class and cannot be instantiated.
      *
      * @private
      */
     private constructor() {
-        throw new StaticInstanceError('TitleUtility is a static class and cannot be instantiated.');
+        throw new StaticInstanceError('TitleUtilityDeprecated is a static class and cannot be instantiated.');
     }
 
     /**
@@ -33,6 +33,8 @@ export class TitleUtility {
      *
      * @returns {input is Title}
      *
+     * @deprecated
+     *
      * @public
      */
     public static isTitle(input: unknown): input is Title {
@@ -42,7 +44,7 @@ export class TitleUtility {
     /**
      * Asserts that `input` is a well-formed {@link Title}.
      *
-     * @see {@link TitleUtility.isTitle}
+     * @see {@link TitleUtilityDeprecated.isTitle}
      *
      * @param {unknown} input
      * @param {string} [message]
@@ -51,10 +53,12 @@ export class TitleUtility {
      *
      * @throws {SchemaTypeError} When `input` is not a well-formed {@link Title}.
      *
+     * @deprecated
+     *
      * @public
      */
     public static assertTitle(input: unknown, message?: string): asserts input is Title {
-        if (!TitleUtility.isTitle(input)) {
+        if (!TitleUtilityDeprecated.isTitle(input)) {
             throwError(SchemaTypeError, 'Expected input to be a well-formed Title.', message);
         }
     }

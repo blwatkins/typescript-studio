@@ -2,7 +2,7 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
-import { TitleUtility, URLUtility, Title } from '../string';
+import { TitleUtilityDeprecated, URLUtility, Title } from '../string';
 
 import { URLSource } from './url-source';
 import { URLSourceUtility } from './url-source-utility';
@@ -50,7 +50,7 @@ export class URLSourceBuilder {
     /**
      * Sets the title of the {@link URLSource}.
      *
-     * @see {@link TitleUtility.assertTitle}
+     * @see {@link TitleUtilityDeprecated.assertTitle}
      *
      * @param {Title | undefined} title
      *
@@ -62,7 +62,7 @@ export class URLSourceBuilder {
      */
     public setTitle(title: Title | undefined): this {
         if (title !== undefined) {
-            TitleUtility.assertTitle(title, 'title must be a well-formed Title.');
+            TitleUtilityDeprecated.assertTitle(title, 'title must be a well-formed Title.');
         }
 
         this.#title = title;

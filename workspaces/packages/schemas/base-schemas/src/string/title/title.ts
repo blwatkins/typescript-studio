@@ -11,6 +11,8 @@ import { singleLineTextSchema } from '../single-line-text';
  * The maximum length of a {@link Title}.
  *
  * @type {number}
+ *
+ * @deprecated
  */
 export const titleMaxLength: 256 = 256 as const;
 
@@ -34,6 +36,8 @@ export const titleSchema = Type.Intersect([
  * TypeBox validator for a {@link Title}.
  *
  * @see {@link titleSchema}
+ *
+ * @deprecated
  */
 export const titleValidator = Compile(titleSchema);
 
@@ -41,5 +45,7 @@ export const titleValidator = Compile(titleSchema);
  * Type alias for a title.
  *
  * @see {@link titleSchema}
+ *
+ * @deprecated
  */
 export type Title = Static<typeof titleSchema>;
