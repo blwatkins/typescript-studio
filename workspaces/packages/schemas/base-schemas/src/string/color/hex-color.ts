@@ -30,5 +30,7 @@ export const hexColorRGBSchema = Type.String({
  * Type alias for an RGB hex color.
  *
  * @see {@link hexColorRGBSchema}
+ *
+ * @deprecated
  */
 export type HexColorRGB = Static<typeof hexColorRGBSchema>;
