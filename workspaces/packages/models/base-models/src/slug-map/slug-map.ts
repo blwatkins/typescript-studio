@@ -64,14 +64,14 @@ export abstract class SlugMap<ValueType> extends Map<string, ValueType> {
      *
      * @remarks Returns `true` only when {@link SlugMap.buildKey} can build a key from `input`.
      *
-     * @param {unknown} input
+     * @param {string} input
      *
-     * @returns {input is string}
+     * @returns {boolean}
      *
      * @protected
      * @abstract
      */
-    protected abstract isAcceptedInput(input: unknown): input is string;
+    protected abstract isAcceptedInput(input: string): boolean;
 
     /**
      * Builds a {@link SlugMap} from `elements`.
