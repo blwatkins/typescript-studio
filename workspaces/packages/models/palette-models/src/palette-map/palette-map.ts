@@ -3,14 +3,13 @@
  */
 
 import { SlugMap } from '@blwatkins/base-models';
-import { SlugUtility, Slug } from '@blwatkins/base-schemas';
 import { PaletteUtility, Palette } from '@blwatkins/palette-schemas';
-import { SluggableUtility, StringUtility } from '@blwatkins/utils';
+import { SluggableUtility, SlugUtility, StringUtility } from '@blwatkins/utils';
 
 /**
- * Map of {@link Slug} strings to {@link Palette} objects.
+ * Map of slug strings to {@link Palette} objects.
  */
-export class PaletteMap extends SlugMap<Slug, Palette> {
+export class PaletteMap extends SlugMap<Palette> {
     /**
      * Asserts that `value` is a well-formed {@link Palette}.
      *
@@ -32,28 +31,20 @@ export class PaletteMap extends SlugMap<Slug, Palette> {
     /**
      * Builds a key from `input`.
      *
-     * @see {@link StringUtility.assertString}
-     * @see {@link SluggableUtility.assertSluggable}
+     * @see {@link SlugUtility.toSlug}
      *
      * @param {string} input
      *
-     * @returns {Slug}
+     * @returns {string}
      *
      * @throws {PrimitiveTypeError} When `input` is not a string.
-     * @throws {StringFormatError} When `input` is not sluggable or a well-formed {@link Slug}.
+     * @throws {StringFormatError} When `input` is not sluggable.
      *
      * @protected
      * @override
      */
-    protected override buildKey(input: string): Slug {
-        StringUtility.assertString(input, 'input must be a string.');
-
-        if (SlugUtility.isSlug(input)) {
-            return input;
-        }
-
-        SluggableUtility.assertSluggable(input, 'input must be sluggable.');
-        return SlugUtility.buildSlug(input);
+    protected override buildKey(input: string): string {
+        return SlugUtility.toSlug(input);
     }
 
     /**
@@ -61,13 +52,13 @@ export class PaletteMap extends SlugMap<Slug, Palette> {
      *
      * @param {Palette} value
      *
-     * @returns {Slug}
+     * @returns {string}
      *
      * @protected
      * @override
      */
-    protected override buildValueKey(value: Palette): Slug {
-        return SlugUtility.buildSlug(value.name);
+    protected override buildValueKey(value: Palette): string {
+        return SlugUtility.toSlug(value.name);
     }
 
     /**

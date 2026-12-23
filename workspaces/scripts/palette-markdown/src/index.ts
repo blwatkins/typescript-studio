@@ -2,7 +2,7 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
-import { NameUtility, SlugUtility, Slug } from '@blwatkins/base-schemas';
+import { NameUtility } from '@blwatkins/base-schemas';
 
 import {
     blackPaletteColors,
@@ -36,7 +36,7 @@ import {
     naturePalettes
 } from '@blwatkins/palettes';
 
-import { HexColorUtility, ObjectUtility } from '@blwatkins/utils';
+import { HexColorUtility, ObjectUtility, SlugUtility } from '@blwatkins/utils';
 
 import {
     Directory,
@@ -162,7 +162,7 @@ const paletteCollections: PaletteCollection[] = [
 ];
 
 const paletteColorDocuments: Map<PaletteColorSlug, PaletteColorDocument> = new Map<PaletteColorSlug, PaletteColorDocument>();
-const paletteDocuments: Map<Slug, PaletteDocument> = new Map<Slug, PaletteDocument>();
+const paletteDocuments: Map<string, PaletteDocument> = new Map<string, PaletteDocument>();
 
 /**
  * Builds {@link PaletteColorDocument} objects and populates {@link paletteColorDocuments}.
@@ -208,7 +208,7 @@ function buildPaletteDocuments(): void {
     for (const paletteCollection of paletteCollections) {
         for (const palette of paletteCollection.palettes) {
             try {
-                const paletteKey: Slug = SlugUtility.buildSlug(palette.name);
+                const paletteKey: string = SlugUtility.toSlug(palette.name);
                 let document: PaletteDocument | undefined;
 
                 if (paletteDocuments.has(paletteKey)) {

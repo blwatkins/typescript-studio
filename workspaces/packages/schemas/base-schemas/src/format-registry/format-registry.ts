@@ -5,7 +5,7 @@
 import { TString, Type } from 'typebox';
 import { Format } from 'typebox/format';
 
-import { FunctionUtility, SluggableUtility, StaticInstanceError, StringUtility } from '@blwatkins/utils';
+import { FunctionUtility, SlugUtility, StaticInstanceError, StringUtility } from '@blwatkins/utils';
 
 /**
  * Static properties and methods for registering TypeBox string formats.
@@ -29,7 +29,7 @@ export class FormatRegistry {
      * Registers a TypeBox string format.
      *
      * @see {@link StringUtility.assertString}
-     * @see {@link SluggableUtility.assertSluggable}
+     * @see {@link SlugUtility.assertSlug}
      * @see {@link FunctionUtility.assertFunction}
      *
      * @param {string} formatSlug
@@ -38,15 +38,14 @@ export class FormatRegistry {
      * @returns {TString}
      *
      * @throws {PrimitiveTypeError} When `formatSlug` is not a string.
-     * @throws {StringFormatError} When `formatSlug` is not sluggable.
+     * @throws {StringFormatError} When `formatSlug` is not a well-formed slug.
      * @throws {PrimitiveTypeError} When `formatValidator` is not a function.
      *
      * @public
      */
     public static register(formatSlug: string, formatValidator: (value: string) => boolean): TString {
         StringUtility.assertString(formatSlug, 'formatSlug must be a string.');
-        // TODO - formatSlug must be a slug
-        SluggableUtility.assertSluggable(formatSlug, 'formatSlug must be sluggable.');
+        SlugUtility.assertSlug(formatSlug, 'formatSlug must be a well-formed slug.');
         FunctionUtility.assertFunction(formatValidator, 'formatValidator must be a function.');
         Format.Set(formatSlug, formatValidator);
         return Type.String({ format: formatSlug });

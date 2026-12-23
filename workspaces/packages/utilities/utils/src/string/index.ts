@@ -4,6 +4,7 @@
 
 export * from './color';
 export * from './single-line';
+export * from './slug';
 export * from './sluggable';
 export * from './text';
 

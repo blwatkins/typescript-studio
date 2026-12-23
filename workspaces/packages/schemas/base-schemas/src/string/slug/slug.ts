@@ -2,50 +2,18 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
-import Format from 'typebox/format';
+import { TString } from 'typebox';
 
-import { Static, Type } from 'typebox';
-import { Compile } from 'typebox/compile';
+import { SlugUtility, StringUtility } from '@blwatkins/utils';
 
-import { nameSchema } from '../name';
+import { FormatRegistry } from '../../format-registry';
 
 /**
- * Regular expression for a well-formed slug.
+ * TypeBox schema for a well-formed slug.
+ *
+ * @see {@link StringUtility.isString}
+ * @see {@link SlugUtility.isSlug}
  */
-const slug: RegExp = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-
-Format.Set('slug', (value): boolean => {
-    return slug.test(value);
+export const slugSchema: TString = FormatRegistry.register('slug', (value: string): boolean => {
+    return StringUtility.isString(value) && SlugUtility.isSlug(value);
 });
-
-/**
- * TypeBox schema for a {@link Slug}.
- *
- * @remarks A well-formed {@link Slug} must fulfill the following requirements:
- * - Must be a well-formed {@link Name}.
- * - Must only contain lowercase letters, numbers, and hyphens.
- * - Must not start or end with a hyphen.
- * - Must not contain consecutive hyphens.
- *
- * @see {@link nameSchema}
- */
-export const slugSchema = Type.Intersect([
-    nameSchema,
-    Type.String({
-        format: 'slug'
-    })
-]);
-
-/**
- * TypeBox validator for a {@link Slug}.
- *
- * @see {@link slugSchema}
- */
-export const slugValidator = Compile(slugSchema);
-
-/**
- * Type alias for a slug.
- *
- * @see {@link slugSchema}
- */
-export type Slug = Static<typeof slugSchema>;
