@@ -5,6 +5,7 @@
 import { StaticInstanceError, StringFormatError, throwError } from '../../error';
 
 import { StringUtility } from '../string-utility';
+import {SlugUtility} from "../slug";
 
 const regularExpressions = {
     hexColor: /^#(?:[A-F0-9]{6}(?:[A-F0-9]{2})?|[a-f0-9]{6}(?:[a-f0-9]{2})?)$/,
@@ -186,6 +187,17 @@ export class HexColorUtility {
     public static assertHexColorRGBA(input: string, message?: string): void {
         if (!HexColorUtility.isHexColorRGBA(input)) {
             throwError(StringFormatError, 'Expected a well-formed RGBA hex color string.', message);
+        }
+    }
+
+    public static isRGBSlug(input: string): boolean {
+        StringUtility.assertString(input);
+        return HexColorUtility.isHexColorRGB(`#${input}`) && SlugUtility.isSlug(input);
+    }
+
+    public static assertRGBSlug(input: string): void {
+        if (!HexColorUtility.isRGBSlug(input)) {
+            throwError(StringFormatError, 'Expected a well-formed RGB hex color slug.', input);
         }
     }
 
