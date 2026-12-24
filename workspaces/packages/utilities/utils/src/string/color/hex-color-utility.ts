@@ -289,7 +289,7 @@ export class HexColorUtility {
      */
     public static isRGBASlug(input: string): boolean {
         StringUtility.assertString(input);
-        return HexColorUtility.isHexColorRGB(`#${input}`) && SlugUtility.isSlug(input);
+        return HexColorUtility.isHexColorRGBA(`#${input}`) && SlugUtility.isSlug(input);
     }
 
     /**
