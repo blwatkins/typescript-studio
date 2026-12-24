@@ -314,24 +314,28 @@ export class HexColorUtility {
     }
 
     /**
-     * Strips the alpha channel from a hex color string, if present.
+     * Strips the alpha channel from a hex color string, if an alpha channel is present.
      *
-     * @param {string} hex
+     * @see {@link StringUtility.assertString}
+     * @see {@link HexColorUtility.assertHexColor}
+     *
+     * @param {string} color
      *
      * @returns {string}
      *
-     * @throws {PrimitiveTypeError} When `hex` is not a string.
-     * @throws {StringFormatError} When `hex` is not a well-formed hex color string.
+     * @throws {PrimitiveTypeError} When `color` is not a string.
+     * @throws {StringFormatError} When `color` is not a well-formed hex color string.
      *
      * @public
      */
-    public static stripAlpha(hex: string): string {
-        HexColorUtility.assertHexColor(hex, 'hex must be a well-formed hex color');
+    public static stripAlpha(color: string): string {
+        StringUtility.assertString(color, 'color must be a string');
+        HexColorUtility.assertHexColor(color, 'color must be a well-formed hex color');
 
-        if (HexColorUtility.isHexColorRGB(hex)) {
-            return hex;
+        if (HexColorUtility.isHexColorRGB(color)) {
+            return color;
         }
 
-        return hex.substring(0, hex.length - 2);
+        return color.substring(0, color.length - 2);
     }
 }
