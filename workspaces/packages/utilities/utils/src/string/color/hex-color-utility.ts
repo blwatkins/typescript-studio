@@ -190,14 +190,126 @@ export class HexColorUtility {
         }
     }
 
+    /**
+     * Is `input` a well-formed hex color slug?
+     *
+     * @see {@link StringUtility.assertString}
+     * @see {@link HexColorUtility.isHexColor}
+     * @see {@link SlugUtility.isSlug}
+     *
+     * @param {string} input
+     *
+     * @returns {boolean}
+     *
+     * @throws {PrimitiveTypeError} When `input` is not a string.
+     *
+     * @public
+     */
+    public static isSlug(input: string): boolean {
+        StringUtility.assertString(input);
+        return HexColorUtility.isHexColor(`#${input}`) && SlugUtility.isSlug(input);
+    }
+
+    /**
+     * Asserts that `input` is a well-formed hex color slug.
+     *
+     * @see {@link HexColorUtility.isSlug}
+     *
+     * @param {string} input
+     * @param {string} [message]
+     *
+     * @returns {void}
+     *
+     * @throws {PrimitiveTypeError} When `input` is not a string.
+     * @throws {StringFormatError} When `input` is not a well-formed hex color slug.
+     *
+     * @public
+     */
+    public static assertSlug(input: string, message?: string): void {
+        if (!HexColorUtility.isSlug(input)) {
+            throwError(StringFormatError, 'Expected a well-formed hex color slug.', message);
+        }
+    }
+
+    /**
+     * Is `input` a well-formed RGB hex color slug?
+     *
+     * @see {@link StringUtility.assertString}
+     * @see {@link HexColorUtility.isHexColor}
+     * @see {@link SlugUtility.isSlug}
+     *
+     * @param {string} input
+     *
+     * @returns {boolean}
+     *
+     * @throws {PrimitiveTypeError} When `input` is not a string.
+     *
+     * @public
+     */
     public static isRGBSlug(input: string): boolean {
         StringUtility.assertString(input);
         return HexColorUtility.isHexColorRGB(`#${input}`) && SlugUtility.isSlug(input);
     }
 
-    public static assertRGBSlug(input: string): void {
+    /**
+     * Asserts that `input` is a well-formed RGB hex color slug.
+     *
+     * @see {@link HexColorUtility.isRGBSlug}
+     *
+     * @param {string} input
+     * @param {string} [message]
+     *
+     * @returns {void}
+     *
+     * @throws {PrimitiveTypeError} When `input` is not a string.
+     * @throws {StringFormatError} When `input` is not a well-formed RGB hex color slug.
+     *
+     * @public
+     */
+    public static assertRGBSlug(input: string, message?: string): void {
         if (!HexColorUtility.isRGBSlug(input)) {
-            throwError(StringFormatError, 'Expected a well-formed RGB hex color slug.', input);
+            throwError(StringFormatError, 'Expected a well-formed RGB hex color slug.', message);
+        }
+    }
+
+    /**
+     * Is `input` a well-formed RGBA hex color slug?
+     *
+     * @see {@link StringUtility.assertString}
+     * @see {@link HexColorUtility.isHexColor}
+     * @see {@link SlugUtility.isSlug}
+     *
+     * @param {string} input
+     *
+     * @returns {boolean}
+     *
+     * @throws {PrimitiveTypeError} When `input` is not a string.
+     *
+     * @public
+     */
+    public static isRGBASlug(input: string): boolean {
+        StringUtility.assertString(input);
+        return HexColorUtility.isHexColorRGB(`#${input}`) && SlugUtility.isSlug(input);
+    }
+
+    /**
+     * Asserts that `input` is a well-formed RGBA hex color slug.
+     *
+     * @see {@link HexColorUtility.isRGBSlug}
+     *
+     * @param {string} input
+     * @param {string} [message]
+     *
+     * @returns {void}
+     *
+     * @throws {PrimitiveTypeError} When `input` is not a string.
+     * @throws {StringFormatError} When `input` is not a well-formed RGBA hex color slug.
+     *
+     * @public
+     */
+    public static assertRGBASlug(input: string, message?: string): void {
+        if (!HexColorUtility.isRGBASlug(input)) {
+            throwError(StringFormatError, 'Expected a well-formed RGBA hex color slug.', message);
         }
     }
 
