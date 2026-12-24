@@ -31,7 +31,7 @@ export abstract class ColorNamesSource {
      * @returns {string}
      *
      * @throws {PrimitiveTypeError} When `color` is not a string.
-     * @throws {StringFormatError} When `color` is not a well-formed RGB hex color.
+     * @throws {StringFormatError} When `color` is not a well-formed hex color.
      * @throws {PrimitiveTypeError} When the name found for `color` is not a string.
      * @throws {StringFormatError} When the name found for `color` is not a well-formed name.
      *
@@ -39,8 +39,8 @@ export abstract class ColorNamesSource {
      */
     public getName(color: string): string {
         StringUtility.assertString(color);
-        HexColorUtility.assertHexColorRGB(color, 'color must be a well-formed RGB hex color.');
-        const name: string = this.getNameFromHex(color);
+        HexColorUtility.assertHexColor(color, 'color must be a well-formed hex color.');
+        const name: string = this.getNameFromHex(HexColorUtility.stripAlpha(color));
         StringUtility.assertString(name);
         NameUtility.assertName(name);
         return name;
