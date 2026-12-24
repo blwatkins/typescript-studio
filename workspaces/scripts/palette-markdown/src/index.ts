@@ -191,7 +191,9 @@ function buildPaletteColorDocuments(): void {
                     paletteColorDocuments.set(colorKey, document);
                 }
             } catch {
-                if (ObjectUtility.isObject(color) && HexColorUtility.isHexColor(color.hex)) {
+                if (ObjectUtility.isObject(color)
+                    && StringUtility.isString(color.hex)
+                    && HexColorUtility.isHexColor(color.hex)) {
                     console.error(`Failed to build a ${colorCollection.category} palette color document for ${color.hex}.`);
                 } else {
                     console.error(`Failed to build a ${colorCollection.category} palette color document.`);
