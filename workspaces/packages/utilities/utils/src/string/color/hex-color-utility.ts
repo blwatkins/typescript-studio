@@ -235,7 +235,7 @@ export class HexColorUtility {
      * Is `input` a well-formed RGB hex color slug?
      *
      * @see {@link StringUtility.assertString}
-     * @see {@link HexColorUtility.isHexColor}
+     * @see {@link HexColorUtility.isHexColorRGB}
      * @see {@link SlugUtility.isSlug}
      *
      * @param {string} input
@@ -276,7 +276,7 @@ export class HexColorUtility {
      * Is `input` a well-formed RGBA hex color slug?
      *
      * @see {@link StringUtility.assertString}
-     * @see {@link HexColorUtility.isHexColor}
+     * @see {@link HexColorUtility.isHexColorRGBA}
      * @see {@link SlugUtility.isSlug}
      *
      * @param {string} input
@@ -295,7 +295,7 @@ export class HexColorUtility {
     /**
      * Asserts that `input` is a well-formed RGBA hex color slug.
      *
-     * @see {@link HexColorUtility.isRGBSlug}
+     * @see {@link HexColorUtility.isRGBASlug}
      *
      * @param {string} input
      * @param {string} [message]
