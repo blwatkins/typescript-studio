@@ -22,7 +22,7 @@ import {
     yellowPaletteColors
 } from '@blwatkins/palette-colors';
 
-import { PaletteColorUtility, Palette, PaletteColor, PaletteColorSlug } from '@blwatkins/palette-schemas';
+import { Palette, PaletteColor } from '@blwatkins/palette-schemas';
 
 import {
     alexCristachePalettes,
@@ -165,7 +165,7 @@ const paletteCollections: PaletteCollection[] = [
     }
 ];
 
-const paletteColorDocuments: Map<PaletteColorSlug, PaletteColorDocument> = new Map<PaletteColorSlug, PaletteColorDocument>();
+const paletteColorDocuments: Map<string, PaletteColorDocument> = new Map<string, PaletteColorDocument>();
 const paletteDocuments: Map<string, PaletteDocument> = new Map<string, PaletteDocument>();
 
 /**
@@ -177,7 +177,7 @@ function buildPaletteColorDocuments(): void {
     for (const colorCollection of colorCollections) {
         for (const color of colorCollection.colors) {
             try {
-                const colorKey: PaletteColorSlug = PaletteColorUtility.buildSlug(color.hex);
+                const colorKey: string = SlugUtility.toSlug(color.hex);
 
                 if (paletteColorDocuments.has(colorKey)) {
                     console.error(`Failed to build a ${colorCollection.category} palette color document for ${color.hex}. PaletteColorDocument already exists.`);
@@ -228,7 +228,7 @@ function buildPaletteDocuments(): void {
                     paletteDocuments.set(paletteKey, document);
 
                     for (const color of palette.colors) {
-                        const colorKey: PaletteColorSlug = PaletteColorUtility.buildSlug(color.hex);
+                        const colorKey: string = SlugUtility.toSlug(color.hex);
 
                         if (paletteColorDocuments.has(colorKey)) {
                             const colorDocument: PaletteColorDocument | undefined = paletteColorDocuments.get(colorKey);

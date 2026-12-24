@@ -2,9 +2,9 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
-import { SchemaTypeError, StaticInstanceError, throwError } from '@blwatkins/utils';
+import { SchemaTypeError, SlugUtility, StaticInstanceError, throwError } from '@blwatkins/utils';
 
-import { PaletteColorUtility, PaletteColor, PaletteColorSlug } from '../palette-color';
+import { PaletteColor } from '../palette-color';
 
 import { Palette, paletteValidator } from './palette';
 
@@ -34,7 +34,6 @@ export class PaletteUtility {
      * - Must only contain unique hex colors, compared case-insensitively.
      *
      * @see {@link paletteValidator}
-     * @see {@link PaletteColorUtility.buildSlug}
      *
      * @param {unknown} input
      *
@@ -44,7 +43,7 @@ export class PaletteUtility {
      */
     public static isPalette(input: unknown): input is Palette {
         if (paletteValidator.Check(input)) {
-            const colorSlugs: Set<PaletteColorSlug> = new Set<PaletteColorSlug>(input.colors.map((color: PaletteColor): PaletteColorSlug => PaletteColorUtility.buildSlug(color.hex)));
+            const colorSlugs: Set<string> = new Set<string>(input.colors.map((color: PaletteColor): string => SlugUtility.toSlug(color.hex)));
             return colorSlugs.size === input.colors.length;
         }
 

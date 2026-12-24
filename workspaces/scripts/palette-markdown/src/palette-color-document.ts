@@ -7,7 +7,7 @@ import path from 'path';
 import { URLSource } from '@blwatkins/base-schemas';
 import { ChromaAdapter } from '@blwatkins/color-utils';
 import { PaletteColorUtility, PaletteColor } from '@blwatkins/palette-schemas';
-import { NameUtility, SlugUtility, StringUtility} from '@blwatkins/utils';
+import { NameUtility, SlugUtility, StringUtility } from '@blwatkins/utils';
 
 import { MarkdownDocument, Frontmatter, Markdown } from './markdown-document';
 
