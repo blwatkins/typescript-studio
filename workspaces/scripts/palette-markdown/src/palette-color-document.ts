@@ -4,10 +4,10 @@
 
 import path from 'path';
 
-import { HexColorRGB, URLSource } from '@blwatkins/base-schemas';
+import { URLSource } from '@blwatkins/base-schemas';
 import { ChromaAdapter } from '@blwatkins/color-utils';
 import { PaletteColorUtility, PaletteColor } from '@blwatkins/palette-schemas';
-import { NameUtility, StringUtility } from '@blwatkins/utils';
+import { NameUtility, SlugUtility, StringUtility } from '@blwatkins/utils';
 
 import { MarkdownDocument, Frontmatter, Markdown } from './markdown-document';
 
@@ -52,10 +52,10 @@ interface PaletteColorFrontmatter extends Frontmatter {
     /**
      * The color hex.
      *
-     * @type {HexColorRGB}
+     * @type {string}
      * @readonly
      */
-    readonly hex: HexColorRGB;
+    readonly hex: string;
 
     /**
      * The color luminance.
@@ -140,11 +140,11 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource, P
     /**
      * The hex color of the document.
      *
-     * @type {HexColorRGB}
+     * @type {string}
      * @readonly
      * @private
      */
-    readonly #hex: HexColorRGB;
+    readonly #hex: string;
 
     /**
      * Public constructor.
@@ -193,7 +193,7 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource, P
      */
     protected override buildFilePath(directoryPath: string): string {
         const categoryDir: string = path.join(directoryPath, this.#category);
-        const filenameSlug: string = PaletteColorUtility.buildSlug(this.#hex);
+        const filenameSlug: string = SlugUtility.toSlug(this.#hex);
         return path.join(categoryDir, `pc-${filenameSlug}.md`);
     }
 
@@ -308,7 +308,7 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource, P
     static #buildFrontmatter(color: PaletteColor, category: ColorCategory): PaletteColorFrontmatter {
         PaletteColorUtility.assertPaletteColor(color, 'color must be a well-formed PaletteColor.');
         const contrast: ColorContrastCategory = PaletteColorDocument.#getContrastCategory(color);
-        const hex: HexColorRGB = color.hex;
+        const hex: string = color.hex;
         const luminance: number = Number.parseFloat(ChromaAdapter.luminance(color).toFixed(10));
         const sources: URLSource[] | undefined = color.sources;
         let name: string;
