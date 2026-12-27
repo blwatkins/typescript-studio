@@ -2,7 +2,7 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
-import { pc_bb020b, pc_cf1726 } from '@blwatkins/palette-colors';
+import { pc_007058, pc_bb020b, pc_cf1726 } from '@blwatkins/palette-colors';
 
 import { Palette } from '@blwatkins/palette-schemas';
 
@@ -11,6 +11,7 @@ import { Palette } from '@blwatkins/palette-schemas';
  * @see {@link https://blwatkins.github.io/typescript-studio/palettes/n-z/n-s/q-s/r/p-ruby-emerald-harmony.html Brittni's TypeScript Studio - Ruby Emerald Harmony Palette}
  * @see {@link pc_bb020b}
  * @see {@link pc_cf1726}
+ * @see {@link pc_007058}
  *
  * @type {Palette}
  */
@@ -19,7 +20,8 @@ export const p_ruby_emerald_harmony: Palette = {
     isGradient: false,
     colors: [
         pc_bb020b,
-        pc_cf1726
+        pc_cf1726,
+        pc_007058
     ],
     sources: [
         {
