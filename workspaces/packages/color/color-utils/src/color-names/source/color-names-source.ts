@@ -38,7 +38,7 @@ export abstract class ColorNamesSource {
      * @public
      */
     public getName(color: string): string {
-        StringUtility.assertString(color);
+        StringUtility.assertString(color, 'color must be a string.');
         HexColorUtility.assertHexColor(color, 'color must be a well-formed hex color.');
         const name: string = this.getNameFromHex(HexColorUtility.stripAlpha(color));
         StringUtility.assertString(name);
