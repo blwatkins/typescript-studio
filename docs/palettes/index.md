@@ -15,7 +15,7 @@ read_time: false
   - [Alex Cristache](./curated/alex-cristache/index.md)
     - [Mindful Palettes](./curated/alex-cristache/mindful-palettes/index.md)
 - [Holiday](./holiday/index.md)
-  - [Christmas](./holiday/christmas/index.md) 
+  - [Christmas](./holiday/christmas/index.md)
 - [Miscellaneous](./miscellaneous/index.md)
 - [Nature](./nature/index.md)
   - [Flower](./nature/flower/index.md)
