@@ -79,6 +79,7 @@ export class URLSourceBuilder {
     /**
      * Sets the URL of the {@link URLSource}.
      *
+     * @see {@link StringUtility.assertString}
      * @see {@link URLUtility.assertURL}
      *
      * @param {string} url

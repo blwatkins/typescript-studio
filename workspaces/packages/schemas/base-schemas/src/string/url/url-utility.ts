@@ -27,6 +27,7 @@ export class URLUtility {
     /**
      * Is `input` a well-formed URL?
      *
+     * @see {@link StringUtility.assertString}
      * @see {@link urlValidator}
      *
      * @param {string} input
