@@ -23,7 +23,7 @@ export abstract class ColorNamesSource {
      * Gets the name of `color`.
      *
      * @see {@link StringUtility.assertString}
-     * @see {@link HexColorUtility.assertHexColorRGB}
+     * @see {@link HexColorUtility.assertHexColor}
      * @see {@link NameUtility.assertName}
      *
      * @param {string} color
