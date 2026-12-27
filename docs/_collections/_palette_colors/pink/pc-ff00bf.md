@@ -1,8 +1,8 @@
 ---
 title: 'Brutal Pink (#FF00BF)'
-description: '"Brutal Pink (#FF00BF)", a magenta color in TypeScript Studio.'
+description: '"Brutal Pink (#FF00BF)", a pink color in TypeScript Studio.'
 layout: 'palette-color'
-color_category: 'magenta'
+color_category: 'pink'
 contrast: 'black-text'
 hex: '#FF00BF'
 luminance: 0.2502158804
