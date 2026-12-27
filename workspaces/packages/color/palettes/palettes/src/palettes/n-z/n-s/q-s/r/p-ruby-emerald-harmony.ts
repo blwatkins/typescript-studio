@@ -2,7 +2,7 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
-import { pc_007058, pc_bb020b, pc_cf1726 } from '@blwatkins/palette-colors';
+import { pc_007058, pc_23866d, pc_bb020b, pc_cf1726 } from '@blwatkins/palette-colors';
 
 import { Palette } from '@blwatkins/palette-schemas';
 
@@ -12,6 +12,7 @@ import { Palette } from '@blwatkins/palette-schemas';
  * @see {@link pc_bb020b}
  * @see {@link pc_cf1726}
  * @see {@link pc_007058}
+ * @see {@link pc_23866d}
  *
  * @type {Palette}
  */
@@ -21,7 +22,8 @@ export const p_ruby_emerald_harmony: Palette = {
     colors: [
         pc_bb020b,
         pc_cf1726,
-        pc_007058
+        pc_007058,
+        pc_23866d
     ],
     sources: [
         {
