@@ -4,7 +4,7 @@
 
 import path from 'path';
 
-import { HexColorRGB, URLSource } from '@blwatkins/base-schemas';
+import { URLSource } from '@blwatkins/base-schemas';
 import { PaletteUtility, Palette, PaletteColor } from '@blwatkins/palette-schemas';
 import { SlugUtility } from '@blwatkins/utils';
 
@@ -37,10 +37,10 @@ interface PaletteFrontmatter extends Frontmatter {
     /**
      * The colors of the palette.
      *
-     * @type {HexColorRGB[]}
+     * @type {string[]}
      * @readonly
      */
-    readonly colors: HexColorRGB[];
+    readonly colors: string[];
 
     /**
      * The name of the palette.
@@ -254,7 +254,7 @@ export class PaletteDocument extends MarkdownDocument<Palette, PaletteMarkdown> 
         const description: string = `"${name}", a palette in TypeScript Studio.`;
         const sources: URLSource[] | undefined = palette.sources;
 
-        const colors: HexColorRGB[] = palette.colors.map((color: PaletteColor): HexColorRGB => {
+        const colors: string[] = palette.colors.map((color: PaletteColor): string => {
             return color.hex;
         });
 

@@ -2,33 +2,18 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
-import Format from 'typebox/format';
+import { TString } from 'typebox';
 
-import { Static, Type } from 'typebox';
+import { HexColorUtility, StringUtility } from '@blwatkins/utils';
 
-import { HexColorUtility } from '@blwatkins/utils';
-
-Format.Set('hex-color-rgb', (value): boolean => {
-    return HexColorUtility.isHexColorRGB(value);
-});
+import { FormatRegistry } from '../../format-registry';
 
 /**
  * TypeBox schema for a well-formed RGB hex color string.
  *
- * @remarks A well-formed RGB hex color string must fulfill the following requirements:
- * - Must be a string.
- * - Must be a well-formed RGB hex color (#RRGGBB).
- * - Must have consistent casing for all alphabetic characters.
- *
+ * @see {@link StringUtility.isString}
  * @see {@link HexColorUtility.isHexColorRGB}
  */
-export const hexColorRGBSchema = Type.String({
-    format: 'hex-color-rgb'
+export const hexColorRGBSchema: TString = FormatRegistry.register('hex-color-rgb', (value: string): boolean => {
+    return StringUtility.isString(value) && HexColorUtility.isHexColorRGB(value);
 });
-
-/**
- * Type alias for an RGB hex color.
- *
- * @see {@link hexColorRGBSchema}
- */
-export type HexColorRGB = Static<typeof hexColorRGBSchema>;

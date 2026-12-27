@@ -3,11 +3,11 @@
  */
 
 import { SlugMap } from '@blwatkins/base-models';
-import { PaletteColorUtility, PaletteColor, PaletteColorSlug } from '@blwatkins/palette-schemas';
-import { HexColorUtility } from '@blwatkins/utils';
+import { PaletteColorUtility, PaletteColor } from '@blwatkins/palette-schemas';
+import { HexColorUtility, SlugUtility, StringUtility } from '@blwatkins/utils';
 
 /**
- * Map of {@link PaletteColorSlug} strings to {@link PaletteColor} objects.
+ * Map of RGB color slug strings to {@link PaletteColor} objects.
  */
 export class PaletteColorMap extends SlugMap<PaletteColor> {
     /**
@@ -31,38 +31,47 @@ export class PaletteColorMap extends SlugMap<PaletteColor> {
     /**
      * Builds a key from `input`.
      *
+     * @see {@link StringUtility.assertString}
      * @see {@link HexColorUtility.assertHexColorRGB}
      *
      * @param {string} input
      *
-     * @returns {PaletteColorSlug}
+     * @returns {string}
      *
-     * @throws {StringFormatError} When `input` is not a well-formed {@link HexColorRGB} or a well-formed {@link PaletteColorSlug}.
+     * @throws {PrimitiveTypeError} When `input` is not a string.
+     * @throws {StringFormatError} When `input` is not a well-formed RGB hex color or a well-formed RGB color slug.
      *
      * @protected
      * @override
      */
-    protected override buildKey(input: string): PaletteColorSlug {
-        if (PaletteColorUtility.isPaletteColorSlug(input)) {
+    protected override buildKey(input: string): string {
+        StringUtility.assertString(input, 'input must be a string.');
+
+        if (HexColorUtility.isRGBSlug(input)) {
             return input;
         }
 
-        HexColorUtility.assertHexColorRGB(input, 'input must be a well-formed HexColorRGB.');
-        return PaletteColorUtility.buildSlug(input);
+        HexColorUtility.assertHexColorRGB(input, 'input must be a well-formed RGB hex color.');
+        return SlugUtility.toSlug(input);
     }
 
     /**
      * Builds a key from `value`.
      *
+     * @see {@link PaletteColorUtility.assertPaletteColor}
+     *
      * @param {PaletteColor} value
      *
-     * @returns {PaletteColorSlug}
+     * @returns {string}
+     *
+     * @throws {SchemaTypeError} When `value` is not a well-formed {@link PaletteColor}.
      *
      * @protected
      * @override
      */
-    protected override buildValueKey(value: PaletteColor): PaletteColorSlug {
-        return PaletteColorUtility.buildSlug(value.hex);
+    protected override buildValueKey(value: PaletteColor): string {
+        PaletteColorUtility.assertPaletteColor(value);
+        return SlugUtility.toSlug(value.hex);
     }
 
     /**
@@ -70,18 +79,22 @@ export class PaletteColorMap extends SlugMap<PaletteColor> {
      *
      * @remarks Returns `true` only when {@link PaletteColorMap.buildKey} can build a key from `input`.
      *
+     * @see {@link StringUtility.assertString}
      * @see {@link HexColorUtility.isHexColorRGB}
-     * @see {@link PaletteColorUtility.isPaletteColorSlug}
+     * @see {@link HexColorUtility.isRGBSlug}
      *
-     * @param {unknown} input
+     * @param {string} input
      *
-     * @returns {input is string}
+     * @returns {boolean}
+     *
+     * @throws {PrimitiveTypeError} When `input` is not a string.
      *
      * @protected
      * @override
      */
-    protected override isAcceptedInput(input: unknown): input is string {
-        return HexColorUtility.isHexColorRGB(input) || PaletteColorUtility.isPaletteColorSlug(input);
+    protected override isAcceptedInput(input: string): boolean {
+        StringUtility.assertString(input);
+        return HexColorUtility.isHexColorRGB(input) || HexColorUtility.isRGBSlug(input);
     }
 
     /**
