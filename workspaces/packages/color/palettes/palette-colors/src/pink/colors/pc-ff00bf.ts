@@ -9,7 +9,7 @@ import { PaletteColor } from '@blwatkins/palette-schemas';
  *     <h2>Brutal Pink (#FF00BF)</h2>
  * </div>
  *
- * @see {@link https://blwatkins.github.io/typescript-studio/palette_colors/magenta/pc-ff00bf.html Brittni's TypeScript Studio - Brutal Pink (#FF00BF)}
+ * @see {@link https://blwatkins.github.io/typescript-studio/palette_colors/pink/pc-ff00bf.html Brittni's TypeScript Studio - Brutal Pink (#FF00BF)}
  *
  * @type {PaletteColor}
  */

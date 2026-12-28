@@ -27,8 +27,11 @@ import { Palette, PaletteColor } from '@blwatkins/palette-schemas';
 import {
     alexCristachePalettes,
     allPalettes,
+    christmasPalettes,
     curatedPalettes,
     flowerPalettes,
+    gemstonePalettes,
+    holidayPalettes,
     mindfulPalettes,
     miscellaneousPalettes,
     naturePalettes
@@ -152,6 +155,14 @@ const paletteCollections: PaletteCollection[] = [
         palettes: Array.from(mindfulPalettes.values())
     },
     {
+        category: 'holiday',
+        palettes: Array.from(holidayPalettes.values())
+    },
+    {
+        category: 'christmas',
+        palettes: Array.from(christmasPalettes.values())
+    },
+    {
         category: 'miscellaneous',
         palettes: Array.from(miscellaneousPalettes.values())
     },
@@ -162,6 +173,10 @@ const paletteCollections: PaletteCollection[] = [
     {
         category: 'flower',
         palettes: Array.from(flowerPalettes.values())
+    },
+    {
+        category: 'gemstone',
+        palettes: Array.from(gemstonePalettes.values())
     }
 ];
 

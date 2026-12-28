@@ -5,6 +5,7 @@
 import { PaletteMap } from '@blwatkins/palette-models';
 
 import { flowerPalettes } from './flower';
+import { gemstonePalettes } from './gemstone';
 
 /**
  * Map of nature {@link Palette} objects.
@@ -14,5 +15,6 @@ import { flowerPalettes } from './flower';
  * @type {PaletteMap}
  */
 export const naturePalettes: PaletteMap = PaletteMap.buildFrom([
-    ...flowerPalettes.values()
+    ...flowerPalettes.values(),
+    ...gemstonePalettes.values()
 ]);
