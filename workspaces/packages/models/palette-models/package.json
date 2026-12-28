@@ -3,6 +3,7 @@
   "private": true,
   "description": "Classes and data structures built on palette schemas.",
   "type": "module",
+  "sideEffects": false,
   "main": "src/index.ts",
   "scripts": {
     "lint": "eslint .",

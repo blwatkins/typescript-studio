@@ -40,7 +40,8 @@ export class URLSourceBuilder {
      *
      * @returns {URLSource}
      *
-     * @throws {SchemaTypeError} When `url` is not a well-formed URL.
+     * @throws {PrimitiveTypeError} When `url` is not a string.
+     * @throws {StringFormatError} When `url` is not a well-formed URL.
      * @throws {PrimitiveTypeError} When `title` is not a string or undefined.
      * @throws {StringFormatError} When `title` is not a well-formed title.
      *
@@ -78,17 +79,20 @@ export class URLSourceBuilder {
     /**
      * Sets the URL of the {@link URLSource}.
      *
+     * @see {@link StringUtility.assertString}
      * @see {@link URLUtility.assertURL}
      *
      * @param {string} url
      *
      * @returns {this}
      *
-     * @throws {SchemaTypeError} When `url` is not a well-formed URL.
+     * @throws {PrimitiveTypeError} When `url` is not a string.
+     * @throws {StringFormatError} When `url` is not a well-formed URL.
      *
      * @public
      */
     public setURL(url: string): this {
+        StringUtility.assertString(url, 'url must be a string.');
         URLUtility.assertURL(url, 'url must be a well-formed URL.');
         this.#url = url;
         return this;
