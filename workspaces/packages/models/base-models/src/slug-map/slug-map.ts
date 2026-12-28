@@ -117,6 +117,8 @@ export abstract class SlugMap<ValueType> extends Map<string, ValueType> {
     /**
      * Deletes the value associated with the key built from `input`, if it exists.
      *
+     * @see {@link SlugMap.isAcceptedInput}
+     *
      * @param {string} input
      *
      * @returns {boolean} `true` if the value exists and was deleted, `false` otherwise.
@@ -137,6 +139,8 @@ export abstract class SlugMap<ValueType> extends Map<string, ValueType> {
     /**
      * Gets the value associated with the key built from `input`, if it exists.
      *
+     * @see {@link SlugMap.isAcceptedInput}
+     *
      * @param {string} input
      *
      * @returns {ValueType | undefined}
@@ -156,6 +160,8 @@ export abstract class SlugMap<ValueType> extends Map<string, ValueType> {
 
     /**
      * Is there a value associated with the key built from `input`?
+     *
+     * @see {@link SlugMap.isAcceptedInput}
      *
      * @param {string} input
      *

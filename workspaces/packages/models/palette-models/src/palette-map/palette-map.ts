@@ -78,7 +78,7 @@ export class PaletteMap extends SlugMap<Palette> {
      * @protected
      * @override
      */
-    protected override isAcceptedInput(input: unknown): boolean {
+    protected override isAcceptedInput(input: string): boolean {
         StringUtility.assertString(input);
         return SluggableUtility.isSluggable(input);
     }
