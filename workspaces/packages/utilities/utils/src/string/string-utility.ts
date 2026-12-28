@@ -116,6 +116,8 @@ export class StringUtility {
     /**
      * Asserts that `input` is a string containing only whitespace.
      *
+     * @see {@link StringUtility.isWhitespaceOnly}
+     *
      * @param {string} input
      * @param {string} [message]
      *

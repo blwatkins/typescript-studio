@@ -66,18 +66,21 @@ export class PaletteMap extends SlugMap<Palette> {
      *
      * @remarks Returns `true` only when {@link PaletteMap.buildKey} can build a key from `input`.
      *
-     * @see {@link StringUtility.isString}
+     * @see {@link StringUtility.assertString}
      * @see {@link SluggableUtility.isSluggable}
      *
-     * @param {unknown} input
+     * @param {string} input
      *
-     * @returns {input is string}
+     * @returns {boolean}
+     *
+     * @throws {PrimitiveTypeError} When `input` is not a string.
      *
      * @protected
      * @override
      */
-    protected override isAcceptedInput(input: unknown): input is string {
-        return StringUtility.isString(input) && SluggableUtility.isSluggable(input);
+    protected override isAcceptedInput(input: unknown): boolean {
+        StringUtility.assertString(input)
+        return SluggableUtility.isSluggable(input);
     }
 
     /**

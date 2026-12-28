@@ -13,6 +13,8 @@ import { FormatRegistry } from '../../format-registry';
  *
  * @see {@link StringUtility.isString}
  * @see {@link HexColorUtility.isHexColorRGB}
+ *
+ * @type {TString}
  */
 export const hexColorRGBSchema: TString = FormatRegistry.register('hex-color-rgb', (value: string): boolean => {
     return StringUtility.isString(value) && HexColorUtility.isHexColorRGB(value);

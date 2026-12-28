@@ -68,6 +68,8 @@ export abstract class SlugMap<ValueType> extends Map<string, ValueType> {
      *
      * @returns {boolean}
      *
+     * @throws {PrimitiveTypeError} When `input` is not a string.
+     *
      * @protected
      * @abstract
      */
@@ -119,6 +121,8 @@ export abstract class SlugMap<ValueType> extends Map<string, ValueType> {
      *
      * @returns {boolean} `true` if the value exists and was deleted, `false` otherwise.
      *
+     * @throws {PrimitiveTypeError} When `input` is not a string.
+     *
      * @public
      * @override
      */
@@ -137,6 +141,8 @@ export abstract class SlugMap<ValueType> extends Map<string, ValueType> {
      *
      * @returns {ValueType | undefined}
      *
+     * @throws {PrimitiveTypeError} When `input` is not a string.
+     *
      * @public
      * @override
      */
@@ -154,6 +160,8 @@ export abstract class SlugMap<ValueType> extends Map<string, ValueType> {
      * @param {string} input
      *
      * @returns {boolean}
+     *
+     * @throws {PrimitiveTypeError} When `input` is not a string.
      *
      * @public
      * @override
@@ -180,6 +188,7 @@ export abstract class SlugMap<ValueType> extends Map<string, ValueType> {
      *
      * @returns {this}
      *
+     * @throws {PrimitiveTypeError} When `input` is not a string.
      * @throws {UnsupportedTypeError} When `input` is not an accepted input.
      * @throws {Error} When `value` is not a well-formed {@link ValueType}.
      * @throws {StringFormatError} When `input` does not build a well-formed slug.
@@ -237,6 +246,7 @@ export abstract class SlugMap<ValueType> extends Map<string, ValueType> {
      *
      * @returns {boolean} `true` if the value was added, `false` otherwise.
      *
+     * @throws {PrimitiveTypeError} When `input` is not a string.
      * @throws {UnsupportedTypeError} When `input` is not an accepted input.
      * @throws {Error} When `value` is not a well-formed {@link ValueType}.
      * @throws {StringFormatError} When `input` does not build a well-formed slug.

@@ -4,7 +4,7 @@
 
 import { TString } from 'typebox';
 
-import { StringUtility, NameUtility } from '@blwatkins/utils';
+import { NameUtility, StringUtility } from '@blwatkins/utils';
 
 import { FormatRegistry } from '../../format-registry';
 

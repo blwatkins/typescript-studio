@@ -41,7 +41,7 @@ export class TitleUtility {
      *
      * @remarks A well-formed title must fulfill the following requirements:
      * - Must be a sluggable string.
-     * - Must not exceed {@link TitleUtility.maxLength} characters.
+     * - Must not exceed {@link TitleUtility.maxLength} units, as measured by {@link String.length}.
      *
      * @see {@link SluggableUtility.isSluggable}
      * @see {@link StringUtility.hasMaxLength}
