@@ -3,7 +3,7 @@
  */
 
 import { FunctionUtility } from '../function';
-import { StringUtility } from '../string';
+import { SingleLineUtility, StringUtility } from '../string';
 
 /**
  * A constructor that builds an {@link Error}.
@@ -26,11 +26,11 @@ export type ErrorConstructor = new (message?: string) => Error;
 export function throwError(ErrorType: ErrorConstructor, defaultMessage?: string, customMessage?: string): never {
     FunctionUtility.assertFunction(ErrorType, 'ErrorType must be a function.');
 
-    if (StringUtility.isSingleLineText(customMessage)) {
+    if (StringUtility.isString(customMessage) && SingleLineUtility.isSingleLineText(customMessage)) {
         throw new ErrorType(customMessage);
     }
 
-    if (StringUtility.isSingleLineText(defaultMessage)) {
+    if (StringUtility.isString(defaultMessage) && SingleLineUtility.isSingleLineText(defaultMessage)) {
         throw new ErrorType(defaultMessage);
     }
 

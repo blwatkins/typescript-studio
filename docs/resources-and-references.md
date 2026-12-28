@@ -3,7 +3,7 @@ title: 'Resources and References'
 description: 'Resources and references used to develop the projects in Brittni''s TypeScript Studio.'
 layout: 'custom-post'
 date: 2026-11-19
-modified_date: 2026-12-09
+modified_date: 2026-12-22
 toc: true
 read_time: false
 ---
@@ -127,6 +127,12 @@ read_time: false
 
 - [rbenv](https://rbenv.org/)
 - [GitHub - rbenv/rbenv](https://github.com/rbenv/rbenv)
+
+## Colors
+
+- [color-hex](https://www.color-hex.com/)
+- [Color namer](https://colornamer.robertcooper.me/)
+- [Coolors](https://coolors.co/)
 
 ## Math
 

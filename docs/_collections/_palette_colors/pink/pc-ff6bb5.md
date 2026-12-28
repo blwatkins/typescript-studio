@@ -7,8 +7,6 @@ contrast: 'black-text'
 hex: '#FF6BB5'
 luminance: 0.3511158604
 name: 'Fěn Hóng Pink'
-palettes:
-  - 'Brittni'
 sources:
   - title: 'Coolors - Hot Pink (Web)'
     url: 'https://coolors.co/ff6bb5'

@@ -5,23 +5,23 @@
 import { Static, Type } from 'typebox';
 import { Compile } from 'typebox/compile';
 
-import { hexColorRGBSchema, sluggableSchema, urlSourceSchema } from '@blwatkins/base-schemas';
+import { hexColorRGBSchema, nameSchema, urlSourceSchema } from '@blwatkins/base-schemas';
 
 /**
  * TypeBox schema for a {@link PaletteColor}.
  *
  * @remarks A well-formed {@link PaletteColor} must fulfill the following requirements:
  * - Must have a well-formed RGB hex color (#RRGGBB).
- * - Must have a well-formed, sluggable name, if provided.
+ * - Must have a well-formed name, if provided.
  * - Must have at least one well-formed {@link URLSource} object, if provided.
  *
  * @see {@link hexColorRGBSchema}
- * @see {@link sluggableSchema}
+ * @see {@link nameSchema}
  * @see {@link urlSourceSchema}
  */
 export const paletteColorSchema = Type.Object({
     hex: Type.Readonly(hexColorRGBSchema),
-    name: Type.Readonly(Type.Optional(sluggableSchema)),
+    name: Type.Readonly(Type.Optional(nameSchema)),
     sources: Type.Readonly(Type.Optional(Type.Array(urlSourceSchema, {
         minItems: 1
     })))

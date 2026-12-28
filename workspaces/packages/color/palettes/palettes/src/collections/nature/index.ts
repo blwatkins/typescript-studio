@@ -3,5 +3,6 @@
  */
 
 export * from './flower';
+export * from './gemstone';
 
 export * from './nature';

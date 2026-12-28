@@ -3,6 +3,7 @@
   "private": true,
   "description": "A toolkit of general-purpose TypeScript and JavaScript utilities.",
   "type": "module",
+  "sideEffects": false,
   "main": "src/index.ts",
   "scripts": {
     "lint": "eslint .",

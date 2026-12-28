@@ -5,6 +5,7 @@
 import { BooleanUtility } from '../boolean';
 import { PrimitiveTypeError, StaticInstanceError, ValueRangeError, throwError } from '../error';
 
+// TODO - update safe, positive, and integer checks to throw different error
 /**
  * Static properties and methods for validating numbers and number types.
  *

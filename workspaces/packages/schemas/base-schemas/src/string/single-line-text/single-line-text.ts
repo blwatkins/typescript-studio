@@ -2,21 +2,20 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
-import Format from 'typebox/format';
+import { TString } from 'typebox';
 
-import { Type } from 'typebox';
+import { SingleLineUtility, StringUtility } from '@blwatkins/utils';
 
-import { StringUtility } from '@blwatkins/utils';
-
-Format.Set('single-line-text', (value): boolean => {
-    return StringUtility.isSingleLineText(value);
-});
+import { FormatRegistry } from '../../format-registry';
 
 /**
  * TypeBox schema for a well-formed, single-line text string.
  *
- * @see {@link StringUtility.isSingleLineText}
+ * @see {@link StringUtility.isString}
+ * @see {@link SingleLineUtility.isSingleLineText}
+ *
+ * @type {TString}
  */
-export const singleLineTextSchema = Type.String({
-    format: 'single-line-text'
+export const singleLineTextSchema: TString = FormatRegistry.register('single-line-text', (value: string): boolean => {
+    return StringUtility.isString(value) && SingleLineUtility.isSingleLineText(value);
 });

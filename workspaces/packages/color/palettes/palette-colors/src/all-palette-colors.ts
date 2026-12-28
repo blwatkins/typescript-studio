@@ -11,6 +11,7 @@ import { cyanPaletteColors } from './cyan';
 import { grayPaletteColors } from './gray';
 import { greenPaletteColors } from './green';
 import { indigoPaletteColors } from './indigo';
+import { limePaletteColors } from './lime';
 import { magentaPaletteColors } from './magenta';
 import { neutralPaletteColors } from './neutral';
 import { orangePaletteColors } from './orange';
@@ -36,6 +37,7 @@ export const allPaletteColors: PaletteColorMap = PaletteColorMap.buildFrom([
     ...grayPaletteColors.values(),
     ...greenPaletteColors.values(),
     ...indigoPaletteColors.values(),
+    ...limePaletteColors.values(),
     ...magentaPaletteColors.values(),
     ...neutralPaletteColors.values(),
     ...orangePaletteColors.values(),

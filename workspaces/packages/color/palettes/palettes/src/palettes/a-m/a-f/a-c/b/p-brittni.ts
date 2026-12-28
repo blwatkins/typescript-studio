@@ -7,8 +7,7 @@ import {
     pc_0fff4f,
     pc_121212,
     pc_7a00f5,
-    pc_fc4aa3,
-    pc_ff6bb5
+    pc_fc4aa3
 } from '@blwatkins/palette-colors';
 
 import { Palette } from '@blwatkins/palette-schemas';
@@ -16,13 +15,12 @@ import { Palette } from '@blwatkins/palette-schemas';
 /**
  * <!-- Coolors Palette Widget -->
  * <script src="https://coolors.co/palette-widget/widget.js"></script>
- * <script data-id="01795406419315536">new CoolorsPaletteWidget("01795406419315536", ["121212","0538f0","fc4aa3","ff6bb5","0fff4f","7a00f5"],"Brittni"); </script>
+ * <script data-id="01795406419315536">new CoolorsPaletteWidget("01795406419315536", ["121212","0538f0","fc4aa3","0fff4f","7a00f5"],"Brittni"); </script>
  *
  * @see {@link https://blwatkins.github.io/typescript-studio/palettes/a-m/a-f/a-c/b/p-brittni.html Brittni's TypeScript Studio - Brittni Palette}
  * @see {@link pc_121212}
  * @see {@link pc_0538f0}
  * @see {@link pc_fc4aa3}
- * @see {@link pc_ff6bb5}
  * @see {@link pc_0fff4f}
  * @see {@link pc_7a00f5}
  *
@@ -35,7 +33,6 @@ export const p_brittni: Palette = {
         pc_121212,
         pc_0538f0,
         pc_fc4aa3,
-        pc_ff6bb5,
         pc_0fff4f,
         pc_7a00f5
     ]

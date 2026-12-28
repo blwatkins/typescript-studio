@@ -3,7 +3,7 @@ title: 'Colors'
 description: 'Colors in TypeScript Studio.'
 layout: 'custom-post'
 date: 2026-12-04
-modified_date: 2026-12-20
+modified_date: 2026-12-22
 toc: false
 read_time: false
 ---
@@ -17,6 +17,7 @@ read_time: false
 - [Gray](./gray/index.md)
 - [Green](./green/index.md)
 - [Indigo](./indigo/index.md)
+- [Lime](./lime/index.md)
 - [Magenta](./magenta/index.md)
 - [Neutral](./neutral/index.md)
 - [Orange](./orange/index.md)
