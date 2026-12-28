@@ -4,17 +4,9 @@
 
 import path from 'path';
 
-import {
-    SlugUtility,
-    TitleUtility,
-    HexColorRGB,
-    Name,
-    Slug,
-    Title,
-    URLSource
-} from '@blwatkins/base-schemas';
-
+import { URLSource } from '@blwatkins/base-schemas';
 import { PaletteUtility, Palette, PaletteColor } from '@blwatkins/palette-schemas';
+import { SlugUtility } from '@blwatkins/utils';
 
 import { palettePathMap } from './directories';
 import { MarkdownDocument, Frontmatter, Markdown } from './markdown-document';
@@ -48,18 +40,18 @@ interface PaletteFrontmatter extends Frontmatter {
     /**
      * The colors of the palette.
      *
-     * @type {HexColorRGB[]}
+     * @type {string[]}
      * @readonly
      */
-    readonly colors: HexColorRGB[];
+    readonly colors: string[];
 
     /**
      * The name of the palette.
      *
-     * @type {Name}
+     * @type {string}
      * @readonly
      */
-    readonly name: Name;
+    readonly name: string;
 
     /**
      * The sources of the palette.
@@ -90,11 +82,11 @@ export class PaletteDocument extends MarkdownDocument<Palette, PaletteMarkdown> 
     /**
      * The name of the palette.
      *
-     * @type {Name}
+     * @type {string}
      * @readonly
      * @private
      */
-    readonly #name: Name;
+    readonly #name: string;
 
     /**
      * Public constructor.
@@ -133,19 +125,15 @@ export class PaletteDocument extends MarkdownDocument<Palette, PaletteMarkdown> 
     /**
      * Builds the file path of the {@link PaletteDocument}.
      *
-     * @see {@link SlugUtility.buildSlug}
-     *
      * @param {string} directoryPath
      *
      * @returns {string}
-     *
-     * @throws {SchemaTypeError} When the slug built from the palette name is not a well-formed {@link Slug}.
      *
      * @protected
      * @override
      */
     protected override buildFilePath(directoryPath: string): string {
-        const paletteSlug: Slug = SlugUtility.buildSlug(this.#name);
+        const paletteSlug: string = SlugUtility.toSlug(this.#name);
         const paletteNameDir: string = palettePathMap.get(paletteSlug.charAt(0)) ?? '';
         const paletteDir: string = path.join(directoryPath, paletteNameDir);
         return path.join(paletteDir, `p-${paletteSlug}.md`);
@@ -227,11 +215,11 @@ export class PaletteDocument extends MarkdownDocument<Palette, PaletteMarkdown> 
     /**
      * Gets the name of the palette.
      *
-     * @returns {Name}
+     * @returns {string}
      *
      * @public
      */
-    public get paletteName(): Name {
+    public get paletteName(): string {
         return this.#name;
     }
 
@@ -264,16 +252,14 @@ export class PaletteDocument extends MarkdownDocument<Palette, PaletteMarkdown> 
     static #buildFrontmatter(palette: Palette): PaletteFrontmatter {
         PaletteUtility.assertPalette(palette, 'palette must be a well-formed Palette.');
         const categories: Set<PaletteCategory> = new Set<PaletteCategory>();
-        const name: Name = palette.name;
-        const title: Title = `${name} Palette`;
+        const name: string = palette.name;
+        const title: string = `${name} Palette`;
         const description: string = `"${name}", a palette in TypeScript Studio.`;
         const sources: URLSource[] | undefined = palette.sources;
 
-        const colors: HexColorRGB[] = palette.colors.map((color: PaletteColor): HexColorRGB => {
+        const colors: string[] = palette.colors.map((color: PaletteColor): string => {
             return color.hex;
         });
-
-        TitleUtility.assertTitle(title, 'title must be a well-formed Title.');
 
         return {
             categories,

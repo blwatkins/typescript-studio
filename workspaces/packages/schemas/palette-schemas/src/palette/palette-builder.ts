@@ -2,8 +2,8 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
-import { SluggableUtility, URLSourceUtility, Sluggable, URLSource } from '@blwatkins/base-schemas';
-import { ArrayUtility, BooleanUtility } from '@blwatkins/utils';
+import { URLSourceUtility, URLSource } from '@blwatkins/base-schemas';
+import { ArrayUtility, BooleanUtility, NameUtility, StringUtility } from '@blwatkins/utils';
 
 import { PaletteColorUtility, PaletteColor } from '../palette-color';
 
@@ -17,10 +17,10 @@ export class PaletteBuilder {
     /**
      * The name of the {@link Palette}.
      *
-     * @type {Sluggable}
+     * @type {string}
      * @private
      */
-    #name: Sluggable = '';
+    #name: string = '';
 
     /**
      * The colors of the {@link Palette}.
@@ -55,14 +55,15 @@ export class PaletteBuilder {
      * @see {@link PaletteBuilder.setSources}
      * @see {@link PaletteBuilder.build}
      *
-     * @param {Sluggable} name
+     * @param {string} name
      * @param {PaletteColor[]} colors
      * @param {boolean} isGradient
      * @param {URLSource[]} [sources]
      *
      * @returns {Palette}
      *
-     * @throws {SchemaTypeError} When `name` is not a well-formed {@link Sluggable}.
+     * @throws {PrimitiveTypeError} When `name` is not a string.
+     * @throws {StringFormatError} When `name` is not a well-formed name.
      * @throws {PrimitiveTypeError} When `colors` is not an array.
      * @throws {LengthRangeError} When `colors` does not contain at least two elements.
      * @throws {PrimitiveTypeError} When `colors` is not a dense array.
@@ -75,7 +76,7 @@ export class PaletteBuilder {
      *
      * @public
      */
-    public static buildFrom(name: Sluggable, colors: PaletteColor[], isGradient: boolean, sources?: URLSource[]): Palette {
+    public static buildFrom(name: string, colors: PaletteColor[], isGradient: boolean, sources?: URLSource[]): Palette {
         return new PaletteBuilder()
             .setName(name)
             .setColors(colors)
@@ -129,18 +130,21 @@ export class PaletteBuilder {
     /**
      * Sets the name of the {@link Palette}.
      *
-     * @see {@link SluggableUtility.assertSluggable}
+     * @see {@link StringUtility.assertString}
+     * @see {@link NameUtility.assertName}
      *
-     * @param {Sluggable} name
+     * @param {string} name
      *
      * @returns {this}
      *
-     * @throws {SchemaTypeError} When `name` is not a well-formed {@link Sluggable}.
+     * @throws {PrimitiveTypeError} When `name` is not a string.
+     * @throws {StringFormatError} When `name` is not a well-formed name.
      *
      * @public
      */
-    public setName(name: Sluggable): this {
-        SluggableUtility.assertSluggable(name, 'name must be a well-formed Sluggable.');
+    public setName(name: string): this {
+        StringUtility.assertString(name, 'name must be a string.');
+        NameUtility.assertName(name, 'name must be a well-formed name.');
         this.#name = name;
         return this;
     }

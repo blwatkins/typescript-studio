@@ -3,13 +3,13 @@
  */
 
 import { SlugMap } from '@blwatkins/base-models';
-import { SlugUtility, SluggableUtility, Slug } from '@blwatkins/base-schemas';
 import { PaletteUtility, Palette } from '@blwatkins/palette-schemas';
+import { SluggableUtility, SlugUtility, StringUtility } from '@blwatkins/utils';
 
 /**
- * Map of {@link Slug} strings to {@link Palette} objects.
+ * Map of slug strings to {@link Palette} objects.
  */
-export class PaletteMap extends SlugMap<Slug, Palette> {
+export class PaletteMap extends SlugMap<Palette> {
     /**
      * Asserts that `value` is a well-formed {@link Palette}.
      *
@@ -31,24 +31,20 @@ export class PaletteMap extends SlugMap<Slug, Palette> {
     /**
      * Builds a key from `input`.
      *
-     * @see {@link SluggableUtility.assertSluggable}
+     * @see {@link SlugUtility.toSlug}
      *
      * @param {string} input
      *
-     * @returns {Slug}
+     * @returns {string}
      *
-     * @throws {SchemaTypeError} When `input` is not a well-formed {@link Sluggable} or a well-formed {@link Slug}.
+     * @throws {PrimitiveTypeError} When `input` is not a string.
+     * @throws {StringFormatError} When `input` is not sluggable.
      *
      * @protected
      * @override
      */
-    protected override buildKey(input: string): Slug {
-        if (SlugUtility.isSlug(input)) {
-            return input;
-        }
-
-        SluggableUtility.assertSluggable(input, 'input must be a well-formed Sluggable.');
-        return SlugUtility.buildSlug(input);
+    protected override buildKey(input: string): string {
+        return SlugUtility.toSlug(input);
     }
 
     /**
@@ -56,13 +52,13 @@ export class PaletteMap extends SlugMap<Slug, Palette> {
      *
      * @param {Palette} value
      *
-     * @returns {Slug}
+     * @returns {string}
      *
      * @protected
      * @override
      */
-    protected override buildValueKey(value: Palette): Slug {
-        return SlugUtility.buildSlug(value.name);
+    protected override buildValueKey(value: Palette): string {
+        return SlugUtility.toSlug(value.name);
     }
 
     /**
@@ -70,16 +66,20 @@ export class PaletteMap extends SlugMap<Slug, Palette> {
      *
      * @remarks Returns `true` only when {@link PaletteMap.buildKey} can build a key from `input`.
      *
+     * @see {@link StringUtility.assertString}
      * @see {@link SluggableUtility.isSluggable}
      *
-     * @param {unknown} input
+     * @param {string} input
      *
-     * @returns {input is string}
+     * @returns {boolean}
+     *
+     * @throws {PrimitiveTypeError} When `input` is not a string.
      *
      * @protected
      * @override
      */
-    protected override isAcceptedInput(input: unknown): input is string {
+    protected override isAcceptedInput(input: string): boolean {
+        StringUtility.assertString(input);
         return SluggableUtility.isSluggable(input);
     }
 

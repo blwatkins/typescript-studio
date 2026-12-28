@@ -2,25 +2,23 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
-import { Slug } from '@blwatkins/base-schemas';
-
 import {
     ArrayUtility,
     FunctionUtility,
+    SlugUtility,
     UnsupportedTypeError,
     ValueRangeError,
     throwError
 } from '@blwatkins/utils';
 
 /**
- * A map of {@link Slug} strings to {@link ValueType} values.
+ * A map of slug strings to {@link ValueType} values.
  *
- * @template SlugType
  * @template ValueType
  *
  * @abstract
  */
-export abstract class SlugMap<SlugType extends Slug, ValueType> extends Map<SlugType, ValueType> {
+export abstract class SlugMap<ValueType> extends Map<string, ValueType> {
     /**
      * Asserts that `value` is a well-formed {@link ValueType}.
      *
@@ -42,38 +40,40 @@ export abstract class SlugMap<SlugType extends Slug, ValueType> extends Map<Slug
      *
      * @param {string} input
      *
-     * @returns {SlugType}
+     * @returns {string}
      *
      * @protected
      * @abstract
      */
-    protected abstract buildKey(input: string): SlugType;
+    protected abstract buildKey(input: string): string;
 
     /**
      * Builds a key from `value`.
      *
      * @param {ValueType} value
      *
-     * @returns {SlugType}
+     * @returns {string}
      *
      * @protected
      * @abstract
      */
-    protected abstract buildValueKey(value: ValueType): SlugType;
+    protected abstract buildValueKey(value: ValueType): string;
 
     /**
      * Is `input` an accepted input for {@link SlugMap}?
      *
      * @remarks Returns `true` only when {@link SlugMap.buildKey} can build a key from `input`.
      *
-     * @param {unknown} input
+     * @param {string} input
      *
-     * @returns {input is string}
+     * @returns {boolean}
+     *
+     * @throws {PrimitiveTypeError} When `input` is not a string.
      *
      * @protected
      * @abstract
      */
-    protected abstract isAcceptedInput(input: unknown): input is string;
+    protected abstract isAcceptedInput(input: string): boolean;
 
     /**
      * Builds a {@link SlugMap} from `elements`.
@@ -98,7 +98,7 @@ export abstract class SlugMap<SlugType extends Slug, ValueType> extends Map<Slug
      *
      * @protected
      */
-    protected static build<MType extends SlugMap<SType, VType>, SType extends Slug, VType>(elements: VType[], MapType: new () => MType): MType {
+    protected static build<MType extends SlugMap<VType>, VType>(elements: VType[], MapType: new () => MType): MType {
         FunctionUtility.assertFunction(MapType, 'MapType must be a function.');
         ArrayUtility.assertDenseArray(elements, 'elements must be a dense array.');
         const map: MType = new MapType();
@@ -117,9 +117,13 @@ export abstract class SlugMap<SlugType extends Slug, ValueType> extends Map<Slug
     /**
      * Deletes the value associated with the key built from `input`, if it exists.
      *
+     * @see {@link SlugMap.isAcceptedInput}
+     *
      * @param {string} input
      *
      * @returns {boolean} `true` if the value exists and was deleted, `false` otherwise.
+     *
+     * @throws {PrimitiveTypeError} When `input` is not a string.
      *
      * @public
      * @override
@@ -135,9 +139,13 @@ export abstract class SlugMap<SlugType extends Slug, ValueType> extends Map<Slug
     /**
      * Gets the value associated with the key built from `input`, if it exists.
      *
+     * @see {@link SlugMap.isAcceptedInput}
+     *
      * @param {string} input
      *
      * @returns {ValueType | undefined}
+     *
+     * @throws {PrimitiveTypeError} When `input` is not a string.
      *
      * @public
      * @override
@@ -153,9 +161,13 @@ export abstract class SlugMap<SlugType extends Slug, ValueType> extends Map<Slug
     /**
      * Is there a value associated with the key built from `input`?
      *
+     * @see {@link SlugMap.isAcceptedInput}
+     *
      * @param {string} input
      *
      * @returns {boolean}
+     *
+     * @throws {PrimitiveTypeError} When `input` is not a string.
      *
      * @public
      * @override
@@ -175,14 +187,18 @@ export abstract class SlugMap<SlugType extends Slug, ValueType> extends Map<Slug
      * @see {@link SlugMap.assertValue}
      * @see {@link SlugMap.buildKey}
      * @see {@link SlugMap.buildValueKey}
+     * @see {@link SlugUtility.assertSlug}
      *
      * @param {string} input
      * @param {ValueType} value
      *
      * @returns {this}
      *
+     * @throws {PrimitiveTypeError} When `input` is not a string.
      * @throws {UnsupportedTypeError} When `input` is not an accepted input.
      * @throws {Error} When `value` is not a well-formed {@link ValueType}.
+     * @throws {StringFormatError} When `input` does not build a well-formed slug.
+     * @throws {StringFormatError} When `value` does not build a well-formed slug.
      * @throws {ValueRangeError} When the keys built from `input` and `value` do not match.
      *
      * @public
@@ -194,9 +210,10 @@ export abstract class SlugMap<SlugType extends Slug, ValueType> extends Map<Slug
         }
 
         this.assertValue(value);
-
-        const key: SlugType = this.buildKey(input);
-        const valueKey: SlugType = this.buildValueKey(value);
+        const key: string = this.buildKey(input);
+        const valueKey: string = this.buildValueKey(value);
+        SlugUtility.assertSlug(key);
+        SlugUtility.assertSlug(valueKey);
 
         if (key !== valueKey) {
             throwError(ValueRangeError, 'input and value must build matching keys.');
@@ -209,12 +226,14 @@ export abstract class SlugMap<SlugType extends Slug, ValueType> extends Map<Slug
      * Adds `value` to the map, only if the key built from `value` does not exist in the map.
      *
      * @see {@link SlugMap.assertValue}
+     * @see {@link SlugMap.setIfAbsent}
      *
      * @param {ValueType} value
      *
      * @returns {boolean} `true` if the value was added, `false` otherwise.
      *
      * @throws {Error} When `value` is not a well-formed {@link ValueType}.
+     * @throws {StringFormatError} When `value` does not build a well-formed slug.
      *
      * @public
      */
@@ -233,8 +252,11 @@ export abstract class SlugMap<SlugType extends Slug, ValueType> extends Map<Slug
      *
      * @returns {boolean} `true` if the value was added, `false` otherwise.
      *
+     * @throws {PrimitiveTypeError} When `input` is not a string.
      * @throws {UnsupportedTypeError} When `input` is not an accepted input.
      * @throws {Error} When `value` is not a well-formed {@link ValueType}.
+     * @throws {StringFormatError} When `input` does not build a well-formed slug.
+     * @throws {StringFormatError} When `value` does not build a well-formed slug.
      * @throws {ValueRangeError} When the keys built from `input` and `value` do not match.
      *
      * @public

@@ -4,14 +4,13 @@
 
 import chroma from 'chroma-js';
 
-import { HexColorRGB } from '@blwatkins/base-schemas';
 import { PaletteColorUtility, PaletteColor } from '@blwatkins/palette-schemas';
-import { HexColorUtility, StaticInstanceError, UnsupportedTypeError, throwError } from '@blwatkins/utils';
+import { HexColorUtility, StaticInstanceError, StringUtility, UnsupportedTypeError, throwError } from '@blwatkins/utils';
 
 /**
  * Union of the types supported by {@link ChromaAdapter}.
  */
-export type ChromaCompatible = HexColorRGB | PaletteColor;
+export type ChromaCompatible = string | PaletteColor;
 
 /**
  * Static properties and methods for using `chroma-js`.
@@ -99,7 +98,7 @@ export class ChromaAdapter {
      * @private
      */
     static #buildChromaInput(color: ChromaCompatible): string {
-        if (HexColorUtility.isHexColorRGB(color)) {
+        if (StringUtility.isString(color) && HexColorUtility.isHexColorRGB(color)) {
             return color;
         } else if (PaletteColorUtility.isPaletteColor(color)) {
             return color.hex;

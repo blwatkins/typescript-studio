@@ -4,17 +4,10 @@
 
 import path from 'path';
 
-import {
-    NameUtility,
-    TitleUtility,
-    HexColorRGB,
-    Name,
-    Title,
-    URLSource
-} from '@blwatkins/base-schemas';
-
+import { URLSource } from '@blwatkins/base-schemas';
 import { ChromaAdapter } from '@blwatkins/color-utils';
 import { PaletteColorUtility, PaletteColor } from '@blwatkins/palette-schemas';
+import { NameUtility, SlugUtility, StringUtility } from '@blwatkins/utils';
 
 import { MarkdownDocument, Frontmatter, Markdown } from './markdown-document';
 
@@ -59,10 +52,10 @@ interface PaletteColorFrontmatter extends Frontmatter {
     /**
      * The color hex.
      *
-     * @type {HexColorRGB}
+     * @type {string}
      * @readonly
      */
-    readonly hex: HexColorRGB;
+    readonly hex: string;
 
     /**
      * The color luminance.
@@ -75,18 +68,18 @@ interface PaletteColorFrontmatter extends Frontmatter {
     /**
      * The color name.
      *
-     * @type {Name}
+     * @type {string}
      * @readonly
      */
-    readonly name: Name;
+    readonly name: string;
 
     /**
      * The palettes that use the color.
      *
-     * @type {Set<Name>}
+     * @type {Set<string>}
      * @readonly
      */
-    readonly palettes: Set<Name>;
+    readonly palettes: Set<string>;
 
     /**
      * The sources of the color.
@@ -147,11 +140,11 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource, P
     /**
      * The hex color of the document.
      *
-     * @type {HexColorRGB}
+     * @type {string}
      * @readonly
      * @private
      */
-    readonly #hex: HexColorRGB;
+    readonly #hex: string;
 
     /**
      * Public constructor.
@@ -200,7 +193,7 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource, P
      */
     protected override buildFilePath(directoryPath: string): string {
         const categoryDir: string = path.join(directoryPath, this.#category);
-        const filenameSlug: string = PaletteColorUtility.buildSlug(this.#hex);
+        const filenameSlug: string = SlugUtility.toSlug(this.#hex);
         return path.join(categoryDir, `pc-${filenameSlug}.md`);
     }
 
@@ -280,18 +273,21 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource, P
     /**
      * Adds a palette to the {@link PaletteColorDocument}.
      *
+     * @see {@link StringUtility.assertString}
      * @see {@link NameUtility.assertName}
      *
-     * @param {Name} name
+     * @param {string} name
      *
      * @returns {void}
      *
-     * @throws {SchemaTypeError} When `name` is not a well-formed {@link Name}.
+     * @throws {PrimitiveTypeError} When `name` is not a string.
+     * @throws {StringFormatError} When `name` is not a well-formed name.
      *
      * @public
      */
-    public addPalette(name: Name): void {
-        NameUtility.assertName(name, 'name must be a well-formed Name.');
+    public addPalette(name: string): void {
+        StringUtility.assertString(name, 'name must be a string.');
+        NameUtility.assertName(name, 'name must be a well-formed name.');
         this.markdown.frontmatter.palettes.add(name);
     }
 
@@ -312,11 +308,11 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource, P
     static #buildFrontmatter(color: PaletteColor, category: ColorCategory): PaletteColorFrontmatter {
         PaletteColorUtility.assertPaletteColor(color, 'color must be a well-formed PaletteColor.');
         const contrast: ColorContrastCategory = PaletteColorDocument.#getContrastCategory(color);
-        const hex: HexColorRGB = color.hex;
+        const hex: string = color.hex;
         const luminance: number = Number.parseFloat(ChromaAdapter.luminance(color).toFixed(10));
         const sources: URLSource[] | undefined = color.sources;
         let name: string;
-        let title: Title;
+        let title: string;
 
         if (color.name) {
             name = color.name;
@@ -326,8 +322,6 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource, P
             name = color.hex;
             title = color.hex;
         }
-
-        TitleUtility.assertTitle(title, 'title must be a well-formed Title.');
 
         let article: string = 'a';
 
@@ -344,7 +338,7 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource, P
             luminance,
             name,
             title,
-            palettes: new Set<Name>(),
+            palettes: new Set<string>(),
             sources
         };
     }

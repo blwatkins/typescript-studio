@@ -2,8 +2,9 @@
  * Copyright (c) 2024-2026 Brittni Watkins. All rights reserved.
  */
 
-import { PrimitiveTypeError, StaticInstanceError } from '../../error';
+import { StaticInstanceError, StringFormatError, throwError } from '../../error';
 
+import { SlugUtility } from '../slug';
 import { StringUtility } from '../string-utility';
 
 const regularExpressions = {
@@ -13,7 +14,9 @@ const regularExpressions = {
 };
 
 /**
- * Static properties and methods for validating formatted hex code color strings.
+ * Static properties and methods for validating and building hex-code color strings.
+ *
+ * This class is static and cannot be instantiated.
  */
 export class HexColorUtility {
     /**
@@ -29,11 +32,11 @@ export class HexColorUtility {
     }
 
     /**
-     * Gets the regular expression for hex colors.
+     * Gets the regular expression for hex colors in the format `#RRGGBB` or `#RRGGBBAA`.
      *
      * @remarks Case must be consistent in hex color strings: either all lowercase or all uppercase.
      *
-     * @returns {RegExp} Regular expression pattern for hex color strings in the format `#RRGGBB` or `#RRGGBBAA`.
+     * @returns {RegExp}
      *
      * @public
      */
@@ -42,11 +45,11 @@ export class HexColorUtility {
     }
 
     /**
-     * Gets the regular expression for hex colors in RGB format.
+     * Gets the regular expression for hex colors in the format `#RRGGBB`.
      *
      * @remarks Case must be consistent in hex color strings: either all lowercase or all uppercase.
      *
-     * @returns {RegExp} Regular expression pattern for hex color strings in the format `#RRGGBB`.
+     * @returns {RegExp}
      *
      * @public
      */
@@ -55,11 +58,11 @@ export class HexColorUtility {
     }
 
     /**
-     * Gets the regular expression for hex colors in RGBA format.
+     * Gets the regular expression for hex colors in the format `#RRGGBBAA`.
      *
      * @remarks Case must be consistent in hex color strings: either all lowercase or all uppercase.
      *
-     * @returns {RegExp} Regular expression pattern for hex color strings in the format `#RRGGBBAA`.
+     * @returns {RegExp}
      *
      * @public
      */
@@ -68,131 +71,271 @@ export class HexColorUtility {
     }
 
     /**
-     * Is `input` a string matching {@link HexColorUtility.hexColor}?
+     * Is `input` a well-formed hex color string?
      *
-     * @remarks Case must be consistent in hex color strings: either all lowercase or all uppercase.
+     * @see {@link StringUtility.assertString}
+     * @see {@link HexColorUtility.hexColor}
      *
-     * @see {@link StringUtility.isString}
+     * @param {string} input
      *
-     * @param {unknown} input
+     * @returns {boolean}
      *
-     * @returns {input is string}
+     * @throws {PrimitiveTypeError} When `input` is not a string.
      *
      * @public
      */
-    public static isHexColor(input: unknown): input is string {
-        return StringUtility.isString(input) && HexColorUtility.hexColor.test(input);
+    public static isHexColor(input: string): boolean {
+        StringUtility.assertString(input);
+        return HexColorUtility.hexColor.test(input);
     }
 
     /**
-     * Asserts that `input` matches {@link HexColorUtility.hexColor}.
-     *
-     * @remarks Case must be consistent in hex color strings: either all lowercase or all uppercase.
+     * Asserts that `input` is a well-formed hex color string.
      *
      * @see {@link HexColorUtility.isHexColor}
      *
-     * @param {unknown} input
+     * @param {string} input
      * @param {string} [message]
      *
-     * @returns {asserts input is string}
+     * @returns {void}
      *
-     * @throws {PrimitiveTypeError} When `input` does not match {@link HexColorUtility.hexColor}.
+     * @throws {PrimitiveTypeError} When `input` is not a string.
+     * @throws {StringFormatError} When `input` is not a well-formed hex color string.
      *
      * @public
      */
-    public static assertHexColor(input: unknown, message?: string): asserts input is string {
+    public static assertHexColor(input: string, message?: string): void {
         if (!HexColorUtility.isHexColor(input)) {
-            if (StringUtility.isSingleLineText(message)) {
-                throw new PrimitiveTypeError(message);
-            }
-
-            throw new PrimitiveTypeError('Expected a hex color string.');
+            throwError(StringFormatError, 'Expected a well-formed hex color string.', message);
         }
     }
 
     /**
-     * Is `input` a string matching {@link HexColorUtility.hexColorRGB}?
+     * Is `input` a well-formed RGB hex color string?
      *
-     * @remarks Case must be consistent in hex color strings: either all lowercase or all uppercase.
+     * @see {@link StringUtility.assertString}
+     * @see {@link HexColorUtility.hexColorRGB}
      *
-     * @see {@link StringUtility.isString}
+     * @param {string} input
      *
-     * @param {unknown} input
+     * @returns {boolean}
      *
-     * @returns {input is string}
+     * @throws {PrimitiveTypeError} When `input` is not a string.
      *
      * @public
      */
-    public static isHexColorRGB(input: unknown): input is string {
-        return StringUtility.isString(input) && HexColorUtility.hexColorRGB.test(input);
+    public static isHexColorRGB(input: string): boolean {
+        StringUtility.assertString(input);
+        return HexColorUtility.hexColorRGB.test(input);
     }
 
     /**
-     * Asserts that `input` matches {@link HexColorUtility.hexColorRGB}.
-     *
-     * @remarks Case must be consistent in hex color strings: either all lowercase or all uppercase.
+     * Asserts that `input` is a well-formed RGB hex color string.
      *
      * @see {@link HexColorUtility.isHexColorRGB}
      *
-     * @param {unknown} input
+     * @param {string} input
      * @param {string} [message]
      *
-     * @returns {asserts input is string}
+     * @returns {void}
      *
-     * @throws {PrimitiveTypeError} When `input` does not match {@link HexColorUtility.hexColorRGB}.
+     * @throws {PrimitiveTypeError} When `input` is not a string.
+     * @throws {StringFormatError} When `input` is not a well-formed RGB hex color string.
      *
      * @public
      */
-    public static assertHexColorRGB(input: unknown, message?: string): asserts input is string {
+    public static assertHexColorRGB(input: string, message?: string): void {
         if (!HexColorUtility.isHexColorRGB(input)) {
-            if (StringUtility.isSingleLineText(message)) {
-                throw new PrimitiveTypeError(message);
-            }
-
-            throw new PrimitiveTypeError('Expected a hex color RGB string.');
+            throwError(StringFormatError, 'Expected a well-formed RGB hex color string.', message);
         }
     }
 
     /**
-     * Is `input` a string matching {@link HexColorUtility.hexColorRGBA}?
+     * Is `input` a well-formed RGBA hex color string?
      *
-     * @remarks Case must be consistent in hex color strings: either all lowercase or all uppercase.
+     * @see {@link StringUtility.assertString}
+     * @see {@link HexColorUtility.hexColorRGBA}
      *
-     * @see {@link StringUtility.isString}
+     * @param {string} input
      *
-     * @param {unknown} input
+     * @returns {boolean}
      *
-     * @returns {input is string}
+     * @throws {PrimitiveTypeError} When `input` is not a string.
      *
      * @public
      */
-    public static isHexColorRGBA(input: unknown): input is string {
-        return StringUtility.isString(input) && HexColorUtility.hexColorRGBA.test(input);
+    public static isHexColorRGBA(input: string): boolean {
+        StringUtility.assertString(input);
+        return HexColorUtility.hexColorRGBA.test(input);
     }
 
     /**
-     * Asserts that `input` matches {@link HexColorUtility.hexColorRGBA}.
-     *
-     * @remarks Case must be consistent in hex color strings: either all lowercase or all uppercase.
+     * Asserts that `input` is a well-formed RGBA hex color string.
      *
      * @see {@link HexColorUtility.isHexColorRGBA}
      *
-     * @param {unknown} input
+     * @param {string} input
      * @param {string} [message]
      *
-     * @returns {asserts input is string}
+     * @returns {void}
      *
-     * @throws {PrimitiveTypeError} When `input` does not match {@link HexColorUtility.hexColorRGBA}.
+     * @throws {PrimitiveTypeError} When `input` is not a string.
+     * @throws {StringFormatError} When `input` is not a well-formed RGBA hex color string.
      *
      * @public
      */
-    public static assertHexColorRGBA(input: unknown, message?: string): asserts input is string {
+    public static assertHexColorRGBA(input: string, message?: string): void {
         if (!HexColorUtility.isHexColorRGBA(input)) {
-            if (StringUtility.isSingleLineText(message)) {
-                throw new PrimitiveTypeError(message);
-            }
-
-            throw new PrimitiveTypeError('Expected a hex color RGBA string.');
+            throwError(StringFormatError, 'Expected a well-formed RGBA hex color string.', message);
         }
+    }
+
+    /**
+     * Is `input` a well-formed hex color slug?
+     *
+     * @see {@link StringUtility.assertString}
+     * @see {@link HexColorUtility.isHexColor}
+     * @see {@link SlugUtility.isSlug}
+     *
+     * @param {string} input
+     *
+     * @returns {boolean}
+     *
+     * @throws {PrimitiveTypeError} When `input` is not a string.
+     *
+     * @public
+     */
+    public static isSlug(input: string): boolean {
+        StringUtility.assertString(input);
+        return HexColorUtility.isHexColor(`#${input}`) && SlugUtility.isSlug(input);
+    }
+
+    /**
+     * Asserts that `input` is a well-formed hex color slug.
+     *
+     * @see {@link HexColorUtility.isSlug}
+     *
+     * @param {string} input
+     * @param {string} [message]
+     *
+     * @returns {void}
+     *
+     * @throws {PrimitiveTypeError} When `input` is not a string.
+     * @throws {StringFormatError} When `input` is not a well-formed hex color slug.
+     *
+     * @public
+     */
+    public static assertSlug(input: string, message?: string): void {
+        if (!HexColorUtility.isSlug(input)) {
+            throwError(StringFormatError, 'Expected a well-formed hex color slug.', message);
+        }
+    }
+
+    /**
+     * Is `input` a well-formed RGB hex color slug?
+     *
+     * @see {@link StringUtility.assertString}
+     * @see {@link HexColorUtility.isHexColorRGB}
+     * @see {@link SlugUtility.isSlug}
+     *
+     * @param {string} input
+     *
+     * @returns {boolean}
+     *
+     * @throws {PrimitiveTypeError} When `input` is not a string.
+     *
+     * @public
+     */
+    public static isRGBSlug(input: string): boolean {
+        StringUtility.assertString(input);
+        return HexColorUtility.isHexColorRGB(`#${input}`) && SlugUtility.isSlug(input);
+    }
+
+    /**
+     * Asserts that `input` is a well-formed RGB hex color slug.
+     *
+     * @see {@link HexColorUtility.isRGBSlug}
+     *
+     * @param {string} input
+     * @param {string} [message]
+     *
+     * @returns {void}
+     *
+     * @throws {PrimitiveTypeError} When `input` is not a string.
+     * @throws {StringFormatError} When `input` is not a well-formed RGB hex color slug.
+     *
+     * @public
+     */
+    public static assertRGBSlug(input: string, message?: string): void {
+        if (!HexColorUtility.isRGBSlug(input)) {
+            throwError(StringFormatError, 'Expected a well-formed RGB hex color slug.', message);
+        }
+    }
+
+    /**
+     * Is `input` a well-formed RGBA hex color slug?
+     *
+     * @see {@link StringUtility.assertString}
+     * @see {@link HexColorUtility.isHexColorRGBA}
+     * @see {@link SlugUtility.isSlug}
+     *
+     * @param {string} input
+     *
+     * @returns {boolean}
+     *
+     * @throws {PrimitiveTypeError} When `input` is not a string.
+     *
+     * @public
+     */
+    public static isRGBASlug(input: string): boolean {
+        StringUtility.assertString(input);
+        return HexColorUtility.isHexColorRGBA(`#${input}`) && SlugUtility.isSlug(input);
+    }
+
+    /**
+     * Asserts that `input` is a well-formed RGBA hex color slug.
+     *
+     * @see {@link HexColorUtility.isRGBASlug}
+     *
+     * @param {string} input
+     * @param {string} [message]
+     *
+     * @returns {void}
+     *
+     * @throws {PrimitiveTypeError} When `input` is not a string.
+     * @throws {StringFormatError} When `input` is not a well-formed RGBA hex color slug.
+     *
+     * @public
+     */
+    public static assertRGBASlug(input: string, message?: string): void {
+        if (!HexColorUtility.isRGBASlug(input)) {
+            throwError(StringFormatError, 'Expected a well-formed RGBA hex color slug.', message);
+        }
+    }
+
+    /**
+     * Strips the alpha channel from a hex color string, if an alpha channel is present.
+     *
+     * @see {@link StringUtility.assertString}
+     * @see {@link HexColorUtility.assertHexColor}
+     *
+     * @param {string} color
+     *
+     * @returns {string}
+     *
+     * @throws {PrimitiveTypeError} When `color` is not a string.
+     * @throws {StringFormatError} When `color` is not a well-formed hex color string.
+     *
+     * @public
+     */
+    public static stripAlpha(color: string): string {
+        StringUtility.assertString(color, 'color must be a string.');
+        HexColorUtility.assertHexColor(color, 'color must be a well-formed hex color.');
+
+        if (HexColorUtility.isHexColorRGB(color)) {
+            return color;
+        }
+
+        return color.substring(0, color.length - 2);
     }
 }

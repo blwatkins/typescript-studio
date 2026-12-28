@@ -2,15 +2,8 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
-import {
-    SluggableUtility,
-    URLSourceUtility,
-    HexColorRGB,
-    Sluggable,
-    URLSource
-} from '@blwatkins/base-schemas';
-
-import { HexColorUtility } from '@blwatkins/utils';
+import { URLSourceUtility, URLSource } from '@blwatkins/base-schemas';
+import { HexColorUtility, NameUtility, StringUtility } from '@blwatkins/utils';
 
 import { PaletteColor } from './palette-color';
 import { PaletteColorUtility } from './palette-color-utility';
@@ -22,18 +15,18 @@ export class PaletteColorBuilder {
     /**
      * The hex color value of the {@link PaletteColor}.
      *
-     * @type {HexColorRGB}
+     * @type {string}
      * @private
      */
-    #hex: HexColorRGB = '#000000';
+    #hex: string = '#000000';
 
     /**
      * The name of the {@link PaletteColor}.
      *
-     * @type {Sluggable | undefined}
+     * @type {string | undefined}
      * @private
      */
-    #name: Sluggable | undefined = undefined;
+    #name: string | undefined = undefined;
 
     /**
      * The sources of the {@link PaletteColor}.
@@ -50,21 +43,23 @@ export class PaletteColorBuilder {
      * @see {@link PaletteColorBuilder.setName}
      * @see {@link PaletteColorBuilder.setSources}
      *
-     * @param {HexColorRGB} hex
-     * @param {Sluggable} [name]
+     * @param {string} hex
+     * @param {string} [name]
      * @param {URLSource[]} [sources]
      *
      * @returns {PaletteColor}
      *
-     * @throws {PrimitiveTypeError} When `hex` is not a well-formed {@link HexColorRGB}.
-     * @throws {SchemaTypeError} When `name` is not a well-formed {@link Sluggable}.
+     * @throws {PrimitiveTypeError} When `hex` is not a string.
+     * @throws {StringFormatError} When `hex` is not a well-formed RGB hex color.
+     * @throws {PrimitiveTypeError} When `name` is not a string or undefined.
+     * @throws {StringFormatError} When `name` is not a well-formed name.
      * @throws {PrimitiveTypeError} When `sources` is not a dense array.
      * @throws {LengthRangeError} When `sources` is an empty array.
      * @throws {SchemaTypeError} When any element of `sources` is not a well-formed {@link URLSource}.
      *
      * @public
      */
-    public static buildFrom(hex: HexColorRGB, name?: Sluggable, sources?: URLSource[]): PaletteColor {
+    public static buildFrom(hex: string, name?: string, sources?: URLSource[]): PaletteColor {
         return new PaletteColorBuilder()
             .setHex(hex)
             .setName(name)
@@ -77,16 +72,18 @@ export class PaletteColorBuilder {
      *
      * @see {@link HexColorUtility.assertHexColorRGB}
      *
-     * @param {HexColorRGB} hex
+     * @param {string} hex
      *
      * @returns {this}
      *
-     * @throws {PrimitiveTypeError} When `hex` is not a well-formed {@link HexColorRGB}.
+     * @throws {PrimitiveTypeError} When `hex` is not a string.
+     * @throws {StringFormatError} When `hex` is not a well-formed RGB hex color.
      *
      * @public
      */
-    public setHex(hex: HexColorRGB): this {
-        HexColorUtility.assertHexColorRGB(hex, 'hex must be a well-formed HexColorRGB.');
+    public setHex(hex: string): this {
+        StringUtility.assertString(hex, 'hex must be a string.');
+        HexColorUtility.assertHexColorRGB(hex, 'hex must be a well-formed RGB hex color.');
         this.#hex = hex;
         return this;
     }
@@ -94,19 +91,22 @@ export class PaletteColorBuilder {
     /**
      * Sets the name of the {@link PaletteColor}.
      *
-     * @see {@link SluggableUtility.assertSluggable}
+     * @see {@link StringUtility.assertString}
+     * @see {@link NameUtility.assertName}
      *
-     * @param {Sluggable | undefined} name
+     * @param {string | undefined} name
      *
      * @returns {this}
      *
-     * @throws {SchemaTypeError} When `name` is not a well-formed {@link Sluggable}.
+     * @throws {PrimitiveTypeError} When `name` is not a string or undefined.
+     * @throws {StringFormatError} When `name` is not a well-formed name.
      *
      * @public
      */
-    public setName(name: Sluggable | undefined): this {
+    public setName(name: string | undefined): this {
         if (name !== undefined) {
-            SluggableUtility.assertSluggable(name, 'name must be a well-formed Sluggable.');
+            StringUtility.assertString(name, 'name must be a string.');
+            NameUtility.assertName(name, 'name must be a well-formed name.');
         }
 
         this.#name = name;

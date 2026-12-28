@@ -2,7 +2,7 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
-import { SchemaTypeError, StaticInstanceError, throwError } from '@blwatkins/utils';
+import { StaticInstanceError, StringFormatError, StringUtility, throwError } from '@blwatkins/utils';
 
 import { urlValidator } from './url';
 
@@ -27,15 +27,19 @@ export class URLUtility {
     /**
      * Is `input` a well-formed URL?
      *
+     * @see {@link StringUtility.assertString}
      * @see {@link urlValidator}
      *
-     * @param {unknown} input
+     * @param {string} input
      *
-     * @returns {input is string}
+     * @returns {boolean}
+     *
+     * @throws {PrimitiveTypeError} When `input` is not a string.
      *
      * @public
      */
-    public static isURL(input: unknown): input is string {
+    public static isURL(input: string): boolean {
+        StringUtility.assertString(input);
         return urlValidator.Check(input);
     }
 
@@ -44,18 +48,19 @@ export class URLUtility {
      *
      * @see {@link URLUtility.isURL}
      *
-     * @param {unknown} input
+     * @param {string} input
      * @param {string} [message]
      *
-     * @returns {asserts input is string}
+     * @returns {void}
      *
-     * @throws {SchemaTypeError} When `input` is not a well-formed URL.
+     * @throws {PrimitiveTypeError} When `input` is not a string.
+     * @throws {StringFormatError} When `input` is not a well-formed URL.
      *
      * @public
      */
-    public static assertURL(input: unknown, message?: string): asserts input is string {
+    public static assertURL(input: string, message?: string): void {
         if (!URLUtility.isURL(input)) {
-            throwError(SchemaTypeError, 'Expected input to be a well-formed URL.', message);
+            throwError(StringFormatError, 'Expected a well-formed URL.', message);
         }
     }
 }

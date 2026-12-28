@@ -2,8 +2,6 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
-import { NameUtility, SlugUtility, Slug } from '@blwatkins/base-schemas';
-
 import {
     blackPaletteColors,
     bluePaletteColors,
@@ -24,7 +22,7 @@ import {
     yellowPaletteColors
 } from '@blwatkins/palette-colors';
 
-import { PaletteColorUtility, Palette, PaletteColor, PaletteColorSlug } from '@blwatkins/palette-schemas';
+import { Palette, PaletteColor } from '@blwatkins/palette-schemas';
 
 import {
     alexCristachePalettes,
@@ -39,7 +37,13 @@ import {
     naturePalettes
 } from '@blwatkins/palettes';
 
-import { HexColorUtility, ObjectUtility } from '@blwatkins/utils';
+import {
+    HexColorUtility,
+    NameUtility,
+    ObjectUtility,
+    SlugUtility,
+    StringUtility
+} from '@blwatkins/utils';
 
 import {
     Directory,
@@ -176,8 +180,8 @@ const paletteCollections: PaletteCollection[] = [
     }
 ];
 
-const paletteColorDocuments: Map<PaletteColorSlug, PaletteColorDocument> = new Map<PaletteColorSlug, PaletteColorDocument>();
-const paletteDocuments: Map<Slug, PaletteDocument> = new Map<Slug, PaletteDocument>();
+const paletteColorDocuments: Map<string, PaletteColorDocument> = new Map<string, PaletteColorDocument>();
+const paletteDocuments: Map<string, PaletteDocument> = new Map<string, PaletteDocument>();
 
 /**
  * Builds {@link PaletteColorDocument} objects and populates {@link paletteColorDocuments}.
@@ -188,7 +192,7 @@ function buildPaletteColorDocuments(): void {
     for (const colorCollection of colorCollections) {
         for (const color of colorCollection.colors) {
             try {
-                const colorKey: PaletteColorSlug = PaletteColorUtility.buildSlug(color.hex);
+                const colorKey: string = SlugUtility.toSlug(color.hex);
 
                 if (paletteColorDocuments.has(colorKey)) {
                     console.error(`Failed to build a ${colorCollection.category} palette color document for ${color.hex}. PaletteColorDocument already exists.`);
@@ -202,7 +206,9 @@ function buildPaletteColorDocuments(): void {
                     paletteColorDocuments.set(colorKey, document);
                 }
             } catch {
-                if (ObjectUtility.isObject(color) && HexColorUtility.isHexColor(color.hex)) {
+                if (ObjectUtility.isObject(color)
+                    && StringUtility.isString(color.hex)
+                    && HexColorUtility.isHexColor(color.hex)) {
                     console.error(`Failed to build a ${colorCollection.category} palette color document for ${color.hex}.`);
                 } else {
                     console.error(`Failed to build a ${colorCollection.category} palette color document.`);
@@ -223,7 +229,7 @@ function buildPaletteDocuments(): void {
     for (const paletteCollection of paletteCollections) {
         for (const palette of paletteCollection.palettes) {
             try {
-                const paletteKey: Slug = SlugUtility.buildSlug(palette.name);
+                const paletteKey: string = SlugUtility.toSlug(palette.name);
                 let document: PaletteDocument | undefined;
 
                 if (paletteDocuments.has(paletteKey)) {
@@ -239,7 +245,7 @@ function buildPaletteDocuments(): void {
                     paletteDocuments.set(paletteKey, document);
 
                     for (const color of palette.colors) {
-                        const colorKey: PaletteColorSlug = PaletteColorUtility.buildSlug(color.hex);
+                        const colorKey: string = SlugUtility.toSlug(color.hex);
 
                         if (paletteColorDocuments.has(colorKey)) {
                             const colorDocument: PaletteColorDocument | undefined = paletteColorDocuments.get(colorKey);
@@ -252,7 +258,9 @@ function buildPaletteDocuments(): void {
                     document.addCategory(paletteCollection.category);
                 }
             } catch {
-                if (ObjectUtility.isObject(palette) && NameUtility.isName(palette.name)) {
+                if (ObjectUtility.isObject(palette)
+                    && StringUtility.isString(palette.name)
+                    && NameUtility.isName(palette.name)) {
                     console.error(`Failed to build a ${paletteCollection.category} palette document for ${palette.name}.`);
                 } else {
                     console.error(`Failed to build a ${paletteCollection.category} palette document.`);
