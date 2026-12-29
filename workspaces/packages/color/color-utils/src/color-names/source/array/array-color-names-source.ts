@@ -63,7 +63,13 @@ export class ArrayColorNamesSource extends ColorNamesSource {
     /**
      * Public constructor.
      *
+     * @see {@link ArrayUtility.assertArray}
+     * @see {@link ArrayUtility.assertMinLength}
+     *
      * @param {{ name: string; hex: string; }[]} [colorNames] - The color names to match against. When omitted, the source uses the default colors of the `nearest-color` package.
+     *
+     * @throws {PrimitiveTypeError} When `colorNames` is not an array.
+     * @throws {LengthRangeError} When `colorNames` has no well-formed color name elements.
      *
      * @public
      */
@@ -72,23 +78,25 @@ export class ArrayColorNamesSource extends ColorNamesSource {
 
         if (colorNames) {
             ArrayUtility.assertArray(colorNames, 'colorNames must be an array.');
-            const wellFormedColorNames: { name: string; hex: string; }[] = colorNames.filter((colorName: {name: string, hex: string}): boolean => {
+            const wellFormedColorNames: { name: string; hex: string; }[] = colorNames.filter((colorName: { name: string; hex: string; }): boolean => {
                 const isObject: boolean = ObjectUtility.isObject(colorName);
-                const isWellFormedName: boolean = StringUtility.isString(colorName.name) && NameUtility.isName(colorName.name);
-                const isWellFormedColor: boolean = StringUtility.isString(colorName.hex) && HexColorUtility.isHexColor(colorName.hex);
 
                 if (!isObject) {
                     console.error('Error loading color names - color name is not an object.');
                     return false;
                 }
 
+                const isWellFormedName: boolean = StringUtility.isString(colorName.name) && NameUtility.isName(colorName.name);
+
                 if (!isWellFormedName) {
                     console.error('Error loading color names - color name is not a well-formed name.');
                     return false;
                 }
 
+                const isWellFormedColor: boolean = StringUtility.isString(colorName.hex) && HexColorUtility.isHexColorRGB(colorName.hex);
+
                 if (!isWellFormedColor) {
-                    console.error('Error loading color names - color name hex is not a well-formed hex color.');
+                    console.error('Error loading color names - color name hex is not a well-formed RGB hex color.');
                     return false;
                 }
 
@@ -99,6 +107,13 @@ export class ArrayColorNamesSource extends ColorNamesSource {
             const colors = wellFormedColorNames.reduce((o, { name, hex }) => Object.assign(o, { [name]: hex }), {});
             this.#nearestColor = nearestColor.from(colors);
         }
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public override get isSyncSupported(): boolean {
+        return true;
     }
 
     /**

@@ -32,6 +32,17 @@ export abstract class ColorNamesSource {
     protected abstract getNameFromHex(color: string): Promise<string>;
 
     /**
+     * Is {@link ColorNamesSource.getNameFromHexSync} supported?
+     *
+     * @returns {boolean}
+     *
+     * @public
+     */
+    public get isSyncSupported(): boolean {
+        return false;
+    }
+
+    /**
      * Gets the name of `color`.
      *
      * @see {@link StringUtility.assertString}
@@ -62,6 +73,7 @@ export abstract class ColorNamesSource {
     /**
      * Gets the name of `color`.
      *
+     * @see {@link ColorNamesSource.isSyncSupported}
      * @see {@link StringUtility.assertString}
      * @see {@link HexColorUtility.assertHexColor}
      * @see {@link ColorNamesSource.getNameFromHexSync}
@@ -71,17 +83,21 @@ export abstract class ColorNamesSource {
      *
      * @returns {string}
      *
+     * @throws {UnsupportedOperationError} When a synchronous lookup is not supported by this instance.
      * @throws {PrimitiveTypeError} When `color` is not a string.
      * @throws {StringFormatError} When `color` is not a well-formed hex color.
-     * @throws {UnsupportedOperationError} When a synchronous lookup is not supported by this instance.
      * @throws {PrimitiveTypeError} When the name found for `color` is not a string.
      * @throws {StringFormatError} When the name found for `color` is not a well-formed name.
      *
      * @public
      */
     public getNameSync(color: string): string {
+        if (!this.isSyncSupported) {
+            throw new UnsupportedOperationError();
+        }
+
         ColorNamesSource.#assertWellFormedColor(color);
-        const name: string = this.getNameFromHexSync(color);
+        const name: string = this.getNameFromHexSync(HexColorUtility.stripAlpha(color));
         ColorNamesSource.#assertWellFormedName(name);
         return name;
     }
@@ -91,7 +107,9 @@ export abstract class ColorNamesSource {
      *
      * @param {string} _color
      *
-     * @returns {string}
+     * @returns {never}
+     *
+     * @throws {UnsupportedOperationError} When a synchronous lookup is not supported by this instance.
      *
      * @protected
      */
