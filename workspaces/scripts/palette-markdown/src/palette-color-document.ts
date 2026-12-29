@@ -9,6 +9,7 @@ import { ChromaAdapter } from '@blwatkins/color-utils';
 import { PaletteColorUtility, PaletteColor } from '@blwatkins/palette-schemas';
 import { NameUtility, SlugUtility, StringUtility } from '@blwatkins/utils';
 
+import { colorNamesCache } from './color-names-cache';
 import { MarkdownDocument, Frontmatter, Markdown } from './markdown-document';
 
 /**
@@ -311,16 +312,16 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource, P
         const hex: string = color.hex;
         const luminance: number = Number.parseFloat(ChromaAdapter.luminance(color).toFixed(10));
         const sources: URLSource[] | undefined = color.sources;
+        const colorName: string | undefined = color.name ?? colorNamesCache.getNameSync(color.hex);
         let name: string;
         let title: string;
 
-        if (color.name) {
-            name = color.name;
-            title = `${color.name} (${color.hex})`;
+        if (colorName) {
+            name = colorName;
+            title = `${name} (${color.hex})`;
         } else {
-            // TODO - if color.name is undefined, request the name from the color names cache.
             name = color.hex;
-            title = color.hex;
+            title = name;
         }
 
         let article: string = 'a';
