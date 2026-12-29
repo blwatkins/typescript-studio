@@ -1,6 +1,6 @@
 {
   "name": "@blwatkins/eslint-config",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "license": "MIT",
   "private": false,
   "description": "ESLint configuration helpers for JavaScript and TypeScript.",
