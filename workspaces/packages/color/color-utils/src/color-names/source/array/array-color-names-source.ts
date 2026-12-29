@@ -171,6 +171,15 @@ export class ArrayColorNamesSource extends ColorNamesSource {
         return colorName;
     }
 
+    /**
+     * Sanitizes `colorName`.
+     *
+     * @param {string} colorName
+     *
+     * @returns {string | undefined} The sanitized name, or `undefined` if `colorName` is not a string, is not a well-formed name, or cannot be sanitized.
+     *
+     * @private
+     */
     static #sanitizeName(colorName: string): string | undefined {
         if (!StringUtility.isString(colorName)) {
             return undefined;
