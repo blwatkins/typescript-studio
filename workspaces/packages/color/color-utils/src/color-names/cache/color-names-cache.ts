@@ -18,6 +18,13 @@ export class ColorNamesCache {
     readonly #colorNames: Map<string, string> = new Map<string, string>();
     readonly #colorNamesSource: ColorNamesSource | undefined;
 
+    /**
+     * Public constructor.
+     *
+     * @param {ColorNamesSource} [colorNamesSource]
+     *
+     * @public
+     */
     public constructor(colorNamesSource?: ColorNamesSource) {
         if (!(colorNamesSource instanceof ColorNamesSource)) {
             this.#colorNamesSource = undefined
@@ -26,6 +33,20 @@ export class ColorNamesCache {
         }
     }
 
+    /**
+     * Gets the name of `color`.
+     *
+     * @see {@link HexColorUtility.assertHexColor}
+     *
+     * @param {string} color
+     *
+     * @returns {Promise<string | undefined>}
+     *
+     * @throws {PrimitiveTypeError} When `color` is not a string.
+     * @throws {StringFormatError} When `color` is not a well-formed rgb hex color.
+     *
+     * @public
+     */
     public async getName(color: string): Promise<string | undefined> {
         HexColorUtility.assertHexColor(color, 'color must be a well-formed rgb hex color.');
         const colorRGB: string = HexColorUtility.stripAlpha(color);
@@ -38,6 +59,20 @@ export class ColorNamesCache {
         return await this.#fetchName(colorRGB);
     }
 
+    /**
+     * Gets the name of `color`.
+     *
+     * @see {@link HexColorUtility.assertHexColor}
+     *
+     * @param {string} color
+     *
+     * @returns {string | undefined}
+     *
+     * @throws {PrimitiveTypeError} When `color` is not a string.
+     * @throws {StringFormatError} When `color` is not a well-formed rgb hex color.
+     *
+     * @public
+     */
     public getNameSync(color: string): string | undefined {
         HexColorUtility.assertHexColor(color, 'color must be a well-formed rgb hex color.');
         const colorRGB: string = HexColorUtility.stripAlpha(color);
