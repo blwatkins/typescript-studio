@@ -4,7 +4,7 @@
 
 import { SlugMap } from '@blwatkins/base-models';
 import { PaletteColorUtility, PaletteColor } from '@blwatkins/palette-schemas';
-import { HexColorUtility, SlugUtility, StringUtility } from '@blwatkins/utils';
+import { HexColorUtility, SlugUtility } from '@blwatkins/utils';
 
 /**
  * Map of RGB color slug strings to {@link PaletteColor} objects.
@@ -31,7 +31,7 @@ export class PaletteColorMap extends SlugMap<PaletteColor> {
     /**
      * Builds a key from `input`.
      *
-     * @see {@link StringUtility.assertString}
+     * @see {@link HexColorUtility.isRGBSlug}
      * @see {@link HexColorUtility.assertHexColorRGB}
      *
      * @param {string} input
@@ -45,8 +45,6 @@ export class PaletteColorMap extends SlugMap<PaletteColor> {
      * @override
      */
     protected override buildKey(input: string): string {
-        StringUtility.assertString(input, 'input must be a string.');
-
         if (HexColorUtility.isRGBSlug(input)) {
             return input;
         }
@@ -79,7 +77,6 @@ export class PaletteColorMap extends SlugMap<PaletteColor> {
      *
      * @remarks Returns `true` only when {@link PaletteColorMap.buildKey} can build a key from `input`.
      *
-     * @see {@link StringUtility.assertString}
      * @see {@link HexColorUtility.isHexColorRGB}
      * @see {@link HexColorUtility.isRGBSlug}
      *
@@ -93,7 +90,6 @@ export class PaletteColorMap extends SlugMap<PaletteColor> {
      * @override
      */
     protected override isAcceptedInput(input: string): boolean {
-        StringUtility.assertString(input);
         return HexColorUtility.isHexColorRGB(input) || HexColorUtility.isRGBSlug(input);
     }
 

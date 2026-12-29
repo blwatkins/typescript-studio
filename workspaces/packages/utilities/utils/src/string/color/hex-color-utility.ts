@@ -316,7 +316,6 @@ export class HexColorUtility {
     /**
      * Strips the alpha channel from a hex color string, if an alpha channel is present.
      *
-     * @see {@link StringUtility.assertString}
      * @see {@link HexColorUtility.assertHexColor}
      *
      * @param {string} color
@@ -329,7 +328,6 @@ export class HexColorUtility {
      * @public
      */
     public static stripAlpha(color: string): string {
-        StringUtility.assertString(color, 'color must be a string.');
         HexColorUtility.assertHexColor(color, 'color must be a well-formed hex color.');
 
         if (HexColorUtility.isHexColorRGB(color)) {

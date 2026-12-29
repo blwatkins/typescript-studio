@@ -7,7 +7,7 @@ import path from 'path';
 import { URLSource } from '@blwatkins/base-schemas';
 import { ChromaAdapter } from '@blwatkins/color-utils';
 import { PaletteColorUtility, PaletteColor } from '@blwatkins/palette-schemas';
-import { NameUtility, SlugUtility, StringUtility } from '@blwatkins/utils';
+import { NameUtility, SlugUtility } from '@blwatkins/utils';
 
 import { colorNamesCache } from './color-names-cache';
 import { MarkdownDocument, Frontmatter, Markdown } from './markdown-document';
@@ -274,7 +274,6 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource, P
     /**
      * Adds a palette to the {@link PaletteColorDocument}.
      *
-     * @see {@link StringUtility.assertString}
      * @see {@link NameUtility.assertName}
      *
      * @param {string} name
@@ -287,7 +286,6 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource, P
      * @public
      */
     public addPalette(name: string): void {
-        StringUtility.assertString(name, 'name must be a string.');
         NameUtility.assertName(name, 'name must be a well-formed name.');
         this.markdown.frontmatter.palettes.add(name);
     }
