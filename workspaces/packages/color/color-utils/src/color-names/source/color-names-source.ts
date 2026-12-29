@@ -40,20 +40,16 @@ export abstract class ColorNamesSource {
      * @async
      */
     public async getName(color: string): Promise<string> {
-        StringUtility.assertString(color, 'color must be a string.');
-        HexColorUtility.assertHexColor(color, 'color must be a well-formed hex color.');
+        ColorNamesSource.#assertWellFormedColor(color);
         const name: string = await this.getNameFromHex(HexColorUtility.stripAlpha(color));
-        StringUtility.assertString(name);
-        NameUtility.assertName(name);
+        ColorNamesSource.#assertWellFormedName(name);
         return name;
     }
 
     public getNameSync(color: string): string {
-        StringUtility.assertString(color, 'color must be a string.');
-        HexColorUtility.assertHexColor(color, 'color must be a well-formed hex color.');
+        ColorNamesSource.#assertWellFormedColor(color);
         const name: string = this.getNameFromHexSync(color);
-        StringUtility.assertString(name);
-        NameUtility.assertName(name);
+        ColorNamesSource.#assertWellFormedName(name);
         return name;
     }
 
@@ -71,5 +67,15 @@ export abstract class ColorNamesSource {
 
     protected getNameFromHexSync(_color: string): string {
         throw new UnsupportedOperationError();
+    }
+
+    static #assertWellFormedColor(color: string): void {
+        StringUtility.assertString(color, 'color must be a string.');
+        HexColorUtility.assertHexColor(color, 'color must be a well-formed hex color.');
+    }
+
+    static #assertWellFormedName(name: string): void {
+        StringUtility.assertString(name, 'name must be a string.');
+        NameUtility.assertName(name, 'name must be a well-formed name.');
     }
 }
