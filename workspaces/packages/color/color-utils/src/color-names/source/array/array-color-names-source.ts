@@ -8,7 +8,8 @@ import {
     ArrayUtility,
     HexColorUtility,
     NameUtility,
-    ObjectUtility, SingleLineUtility,
+    ObjectUtility,
+    SingleLineUtility,
     StringUtility
 } from '@blwatkins/utils';
 
