@@ -26,7 +26,21 @@ export class FormatRegistry {
     }
 
     /**
+     * The prefix added to every registered format name.
+     *
+     * @returns {string}
+     *
+     * @private
+     */
+    static get #prefix(): string {
+        return 'blwatkins';
+    }
+
+    /**
      * Registers a TypeBox string format.
+     *
+     * The registered format name is `formatSlug` with a `blwatkins:` prefix,
+     * so the `format` of the returned schema is `blwatkins:<formatSlug>`.
      *
      * @see {@link StringUtility.assertString}
      * @see {@link SlugUtility.assertSlug}
@@ -47,7 +61,8 @@ export class FormatRegistry {
         StringUtility.assertString(formatSlug, 'formatSlug must be a string.');
         SlugUtility.assertSlug(formatSlug, 'formatSlug must be a well-formed slug.');
         FunctionUtility.assertFunction(formatValidator, 'formatValidator must be a function.');
-        Format.Set(formatSlug, formatValidator);
-        return Type.String({ format: formatSlug });
+        const format: string = `${FormatRegistry.#prefix}:${formatSlug}`;
+        Format.Set(format, formatValidator);
+        return Type.String({ format });
     }
 }
