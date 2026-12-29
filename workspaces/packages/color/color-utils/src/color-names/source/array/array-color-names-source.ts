@@ -42,11 +42,11 @@ interface NearestColorMatch {
 }
 
 /**
- * A {@link ColorNamesSource} that names a color after the nearest color in a list of color names.
+ * A {@link ColorNamesSource} that names a color after the nearest color in an array of color names.
  */
-export class JsonColorNamesSource extends ColorNamesSource {
+export class ArrayColorNamesSource extends ColorNamesSource {
     /**
-     * Finds the nearest color in the list of color names, or `null` when the source uses the default colors of the `nearest-color` package.
+     * Finds the nearest color in the array of color names, or `null` when the source uses the default colors of the `nearest-color` package.
      *
      * @type {((hex: string) => NearestColorMatch | null) | null}
      * @readonly
@@ -79,19 +79,21 @@ export class JsonColorNamesSource extends ColorNamesSource {
      *
      * @param {string} color
      *
-     * @returns {string}
+     * @returns {Promise<string>}
      *
      * @throws {PrimitiveTypeError} When a name is not found or the name found for `color` is not a string.
      * @throws {StringFormatError} When the name found for `color` is not a well-formed name.
      *
      * @protected
      * @override
+     *
+     * @async
      */
-    protected override getNameFromHex(color: string): string {
+    protected override async getNameFromHex(color: string): Promise<string> {
         const colorName: string | undefined = this.#getNearestColorName(color);
         StringUtility.assertString(colorName);
         NameUtility.assertName(colorName);
-        return colorName;
+        return Promise.resolve(colorName);
     }
 
     /**
