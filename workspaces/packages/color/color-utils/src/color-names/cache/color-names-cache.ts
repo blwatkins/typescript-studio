@@ -14,10 +14,13 @@ import {
 
 import { ColorNamesSource } from '../source';
 
+/**
+ * A cache of color names.
+ */
 export class ColorNamesCache {
     readonly #colorNames: Map<string, string> = new Map<string, string>();
     readonly #colorNamesSource: ColorNamesSource | undefined;
-    readonly #asyncLookups: Set<string> = new Set<string>();
+    readonly #lookups: Map<string, Promise<string | undefined>> = new Map<string, Promise<string | undefined>>();
 
     /**
      * Public constructor.
@@ -140,7 +143,25 @@ export class ColorNamesCache {
             return undefined;
         }
 
-        return await this.#colorNamesSource.getName(colorRGB);
+        const colorSlug: string = SlugUtility.toSlug(colorRGB);
+        let name: string | undefined;
+
+        if (this.#lookups.has(colorSlug)) {
+            return this.#lookups.get(colorSlug);
+        }
+
+        try {
+            const namePromise: Promise<string> = this.#colorNamesSource.getName(colorRGB);
+            this.#lookups.set(colorSlug, namePromise);
+            name = await namePromise;
+            this.add(colorRGB, name);
+        } catch {
+            name = undefined;
+        } finally {
+            this.#lookups.delete(colorSlug);
+        }
+
+        return name;
     }
 
     #fetchNameSync(colorRGB: string): string | undefined {
@@ -149,25 +170,31 @@ export class ColorNamesCache {
         }
 
         if (!this.#colorNamesSource.isSyncSupported) {
-            if (!this.#asyncLookups.has(colorRGB)) {
-                this.#asyncLookups.add(colorRGB);
-                this.#colorNamesSource.getName(colorRGB)
-                    .then((name: string): void => {
-                        this.add(colorRGB, name);
-                    })
+            const colorSlug: string = SlugUtility.toSlug(colorRGB);
+
+            if (!this.#lookups.has(colorSlug)) {
+                this.#fetchName(colorRGB)
                     .catch((error: unknown): void => {
                         if (error instanceof Error) {
                             console.error(error);
                         } else {
                             console.error('An unknown error occurred during color name lookup.');
                         }
-                    })
-                    .finally(() => this.#asyncLookups.delete(colorRGB));
+                    });
             }
 
             return undefined;
         }
 
-        return this.#colorNamesSource.getNameSync(colorRGB);
+        let name: string | undefined;
+
+        try {
+            name = this.#colorNamesSource.getNameSync(colorRGB);
+            this.add(colorRGB, name);
+        } catch {
+            name = undefined;
+        }
+
+        return name;
     }
 }
