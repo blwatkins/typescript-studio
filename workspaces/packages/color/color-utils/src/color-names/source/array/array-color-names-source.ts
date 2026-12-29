@@ -176,7 +176,7 @@ export class ArrayColorNamesSource extends ColorNamesSource {
      *
      * @param {string} colorName
      *
-     * @returns {string | undefined} The sanitized name, or `undefined` if `colorName` is not a string, is not a well-formed name, or cannot be sanitized.
+     * @returns {string | undefined} `colorName` with each U+2019 replaced by an apostrophe, or `undefined` when `colorName` is not a single-line string.
      *
      * @private
      */
