@@ -143,6 +143,18 @@ export class ColorNamesCache {
         }
     }
 
+    /**
+     * Gets the slug of `color`.
+     *
+     * @param {string} color
+     *
+     * @returns {string}
+     *
+     * @throws {PrimitiveTypeError} When `color` is not a string.
+     * @throws {StringFormatError} When `color` is not a well-formed hex color.
+     *
+     * @private
+     */
     static #getColorSlug(color: string): string {
         HexColorUtility.assertHexColor(color, 'color must be a well-formed hex color.');
         const colorRGB: string = HexColorUtility.stripAlpha(color);
