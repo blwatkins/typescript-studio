@@ -31,7 +31,7 @@ export class ColorNamesCache {
      */
     public constructor(colorNamesSource?: ColorNamesSource) {
         if (!(colorNamesSource instanceof ColorNamesSource)) {
-            this.#colorNamesSource = undefined
+            this.#colorNamesSource = undefined;
         } else {
             this.#colorNamesSource = colorNamesSource;
         }
