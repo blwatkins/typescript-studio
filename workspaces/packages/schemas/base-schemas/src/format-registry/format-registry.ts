@@ -5,7 +5,7 @@
 import { TString, Type } from 'typebox';
 import { Format } from 'typebox/format';
 
-import { FunctionUtility, SlugUtility, StaticInstanceError, StringUtility } from '@blwatkins/utils';
+import { FunctionUtility, SlugUtility, StaticInstanceError } from '@blwatkins/utils';
 
 /**
  * Static properties and methods for registering TypeBox string formats.
@@ -42,7 +42,6 @@ export class FormatRegistry {
      * The registered format name is `formatSlug` with a `blwatkins:` prefix,
      * so the `format` of the returned schema is `blwatkins:<formatSlug>`.
      *
-     * @see {@link StringUtility.assertString}
      * @see {@link SlugUtility.assertSlug}
      * @see {@link FunctionUtility.assertFunction}
      *
@@ -58,7 +57,6 @@ export class FormatRegistry {
      * @public
      */
     public static register(formatSlug: string, formatValidator: (value: string) => boolean): TString {
-        StringUtility.assertString(formatSlug, 'formatSlug must be a string.');
         SlugUtility.assertSlug(formatSlug, 'formatSlug must be a well-formed slug.');
         FunctionUtility.assertFunction(formatValidator, 'formatValidator must be a function.');
         const format: string = `${FormatRegistry.#prefix}:${formatSlug}`;

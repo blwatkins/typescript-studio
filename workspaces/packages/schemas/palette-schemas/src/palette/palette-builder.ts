@@ -3,7 +3,7 @@
  */
 
 import { URLSourceUtility, URLSource } from '@blwatkins/base-schemas';
-import { ArrayUtility, BooleanUtility, NameUtility, StringUtility } from '@blwatkins/utils';
+import { ArrayUtility, BooleanUtility, NameUtility } from '@blwatkins/utils';
 
 import { PaletteColorUtility, PaletteColor } from '../palette-color';
 
@@ -130,7 +130,6 @@ export class PaletteBuilder {
     /**
      * Sets the name of the {@link Palette}.
      *
-     * @see {@link StringUtility.assertString}
      * @see {@link NameUtility.assertName}
      *
      * @param {string} name
@@ -143,7 +142,6 @@ export class PaletteBuilder {
      * @public
      */
     public setName(name: string): this {
-        StringUtility.assertString(name, 'name must be a string.');
         NameUtility.assertName(name, 'name must be a well-formed name.');
         this.#name = name;
         return this;
