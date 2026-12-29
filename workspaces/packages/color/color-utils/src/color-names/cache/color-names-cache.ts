@@ -17,6 +17,7 @@ import { ColorNamesSource } from '../source';
 export class ColorNamesCache {
     readonly #colorNames: Map<string, string> = new Map<string, string>();
     readonly #colorNamesSource: ColorNamesSource | undefined;
+    readonly #asyncLookups: Set<string> = new Set<string>();
 
     /**
      * Public constructor.
@@ -134,11 +135,39 @@ export class ColorNamesCache {
         }
     }
 
-    async #fetchName(color: string): Promise<string | undefined> {
+    async #fetchName(colorRGB: string): Promise<string | undefined> {
+        if (!this.#colorNamesSource) {
+            return undefined;
+        }
 
+        return await this.#colorNamesSource.getName(colorRGB);
     }
 
-    #fetchNameSync(color: string): string | undefined {
+    #fetchNameSync(colorRGB: string): string | undefined {
+        if (!this.#colorNamesSource) {
+            return undefined;
+        }
 
+        if (!this.#colorNamesSource.isSyncSupported) {
+            if (!this.#asyncLookups.has(colorRGB)) {
+                this.#asyncLookups.add(colorRGB);
+                this.#colorNamesSource.getName(colorRGB)
+                    .then((name: string): void => {
+                        this.add(colorRGB, name);
+                    })
+                    .catch((error: unknown): void => {
+                        if (error instanceof Error) {
+                            console.error(error);
+                        } else {
+                            console.error('An unknown error occurred during color name lookup.');
+                        }
+                    })
+                    .finally(() => this.#asyncLookups.delete(colorRGB));
+            }
+
+            return undefined;
+        }
+
+        return this.#colorNamesSource.getNameSync(colorRGB);
     }
 }
