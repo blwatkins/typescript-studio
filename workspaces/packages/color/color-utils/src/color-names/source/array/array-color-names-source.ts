@@ -4,7 +4,13 @@
 
 import nearestColor from 'nearest-color';
 
-import { NameUtility, StringUtility } from '@blwatkins/utils';
+import {
+    ArrayUtility,
+    HexColorUtility,
+    NameUtility,
+    ObjectUtility,
+    StringUtility
+} from '@blwatkins/utils';
 
 import { ColorNamesSource } from '../color-names-source';
 
@@ -65,8 +71,32 @@ export class ArrayColorNamesSource extends ColorNamesSource {
         super();
 
         if (colorNames) {
-            // TODO - assert that colorNames is an array of objects with name and hex properties with at least 1 element
-            const colors = colorNames.reduce((o, { name, hex }) => Object.assign(o, { [name]: hex }), {});
+            ArrayUtility.assertArray(colorNames, 'colorNames must be an array.');
+            const wellFormedColorNames: { name: string; hex: string; }[] = colorNames.filter((colorName: {name: string, hex: string}): boolean => {
+                const isObject: boolean = ObjectUtility.isObject(colorName);
+                const isWellFormedName: boolean = StringUtility.isString(colorName.name) && NameUtility.isName(colorName.name);
+                const isWellFormedColor: boolean = StringUtility.isString(colorName.hex) && HexColorUtility.isHexColor(colorName.hex);
+
+                if (!isObject) {
+                    console.error('Error loading color names - color name is not an object.');
+                    return false;
+                }
+
+                if (!isWellFormedName) {
+                    console.error('Error loading color names - color name is not a well-formed name.');
+                    return false;
+                }
+
+                if (!isWellFormedColor) {
+                    console.error('Error loading color names - color name hex is not a well-formed hex color.');
+                    return false;
+                }
+
+                return true;
+            });
+
+            ArrayUtility.assertMinLength(wellFormedColorNames, 1, 'colorNames must have at least 1 entry with a well-formed name and hex color.');
+            const colors = wellFormedColorNames.reduce((o, { name, hex }) => Object.assign(o, { [name]: hex }), {});
             this.#nearestColor = nearestColor.from(colors);
         }
     }
