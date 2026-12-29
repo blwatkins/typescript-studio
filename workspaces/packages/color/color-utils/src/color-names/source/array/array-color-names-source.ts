@@ -110,6 +110,8 @@ export class ArrayColorNamesSource extends ColorNamesSource {
     }
 
     /**
+     * @override
+     *
      * @inheritDoc
      */
     public override get isSyncSupported(): boolean {

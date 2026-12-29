@@ -32,7 +32,7 @@ export abstract class ColorNamesSource {
     protected abstract getNameFromHex(color: string): Promise<string>;
 
     /**
-     * Is {@link ColorNamesSource.getNameFromHexSync} supported?
+     * Is {@link ColorNamesSource.getNameSync} supported?
      *
      * @returns {boolean}
      *
