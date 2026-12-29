@@ -21,6 +21,7 @@ export class ColorNamesCache {
     readonly #colorNames: Map<string, string> = new Map<string, string>();
     readonly #colorNamesSource: ColorNamesSource | undefined;
     readonly #lookups: Map<string, Promise<string | undefined>> = new Map<string, Promise<string | undefined>>();
+    readonly #misses: Set<string> = new Set<string>();
 
     /**
      * Public constructor.
@@ -47,17 +48,21 @@ export class ColorNamesCache {
      * @returns {Promise<string | undefined>}
      *
      * @throws {PrimitiveTypeError} When `color` is not a string.
-     * @throws {StringFormatError} When `color` is not a well-formed rgb hex color.
+     * @throws {StringFormatError} When `color` is not a well-formed hex color.
      *
      * @public
      */
     public async getName(color: string): Promise<string | undefined> {
-        HexColorUtility.assertHexColor(color, 'color must be a well-formed rgb hex color.');
+        HexColorUtility.assertHexColor(color, 'color must be a well-formed hex color.');
         const colorRGB: string = HexColorUtility.stripAlpha(color);
         const colorSlug: string = SlugUtility.toSlug(colorRGB);
 
         if (this.#colorNames.has(colorSlug)) {
             return this.#colorNames.get(colorSlug);
+        }
+
+        if (this.#misses.has(colorSlug)) {
+            return undefined;
         }
 
         return await this.#fetchName(colorRGB);
@@ -73,17 +78,21 @@ export class ColorNamesCache {
      * @returns {string | undefined}
      *
      * @throws {PrimitiveTypeError} When `color` is not a string.
-     * @throws {StringFormatError} When `color` is not a well-formed rgb hex color.
+     * @throws {StringFormatError} When `color` is not a well-formed hex color.
      *
      * @public
      */
     public getNameSync(color: string): string | undefined {
-        HexColorUtility.assertHexColor(color, 'color must be a well-formed rgb hex color.');
+        HexColorUtility.assertHexColor(color, 'color must be a well-formed hex color.');
         const colorRGB: string = HexColorUtility.stripAlpha(color);
         const colorSlug: string = SlugUtility.toSlug(colorRGB);
 
         if (this.#colorNames.has(colorSlug)) {
             return this.#colorNames.get(colorSlug);
+        }
+
+        if (this.#misses.has(colorSlug)) {
+            return undefined;
         }
 
         return this.#fetchNameSync(colorRGB);
@@ -140,6 +149,7 @@ export class ColorNamesCache {
 
     /**
      * Fetches and caches the name of `colorRGB`.
+     * Callers that request the same color while a lookup is in flight share that lookup.
      *
      * @see {@link SlugUtility.toSlug}
      *
@@ -158,19 +168,38 @@ export class ColorNamesCache {
         }
 
         const colorSlug: string = SlugUtility.toSlug(colorRGB);
-        let name: string | undefined;
+        const pendingLookup: Promise<string | undefined> | undefined = this.#lookups.get(colorSlug);
 
-        if (this.#lookups.has(colorSlug)) {
-            return this.#lookups.get(colorSlug);
+        if (pendingLookup) {
+            return pendingLookup;
         }
 
+        const lookup: Promise<string | undefined> = this.#lookUpName(this.#colorNamesSource, colorRGB, colorSlug);
+        this.#lookups.set(colorSlug, lookup);
+        return lookup;
+    }
+
+    /**
+     * Looks up the name of `colorRGB` in `colorNamesSource` and caches the result.
+     * A failed lookup is cached as a miss, so `colorRGB` is not looked up again.
+     *
+     * @param {ColorNamesSource} colorNamesSource
+     * @param {string} colorRGB
+     * @param {string} colorSlug
+     *
+     * @returns {Promise<string | undefined>} The name of `colorRGB`, or `undefined` when the lookup fails.
+     *
+     * @private
+     */
+    async #lookUpName(colorNamesSource: ColorNamesSource, colorRGB: string, colorSlug: string): Promise<string | undefined> {
+        let name: string | undefined;
+
         try {
-            const namePromise: Promise<string> = this.#colorNamesSource.getName(colorRGB);
-            this.#lookups.set(colorSlug, namePromise);
-            name = await namePromise;
+            name = await colorNamesSource.getName(colorRGB);
             this.add(colorRGB, name);
         } catch {
             name = undefined;
+            this.#misses.add(colorSlug);
         } finally {
             this.#lookups.delete(colorSlug);
         }
@@ -221,6 +250,7 @@ export class ColorNamesCache {
             this.add(colorRGB, name);
         } catch {
             name = undefined;
+            this.#misses.add(SlugUtility.toSlug(colorRGB));
         }
 
         return name;
