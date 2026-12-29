@@ -2,7 +2,7 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
-import { HexColorUtility, NameUtility, StringUtility } from '@blwatkins/utils';
+import { HexColorUtility, NameUtility, StringUtility, UnsupportedOperationError } from '@blwatkins/utils';
 
 /**
  * A source of color names.
@@ -28,7 +28,7 @@ export abstract class ColorNamesSource {
      *
      * @param {string} color
      *
-     * @returns {string}
+     * @returns {Promise<string>}
      *
      * @throws {PrimitiveTypeError} When `color` is not a string.
      * @throws {StringFormatError} When `color` is not a well-formed hex color.
@@ -36,11 +36,22 @@ export abstract class ColorNamesSource {
      * @throws {StringFormatError} When the name found for `color` is not a well-formed name.
      *
      * @public
+     *
+     * @async
      */
-    public getName(color: string): string {
+    public async getName(color: string): Promise<string> {
         StringUtility.assertString(color, 'color must be a string.');
         HexColorUtility.assertHexColor(color, 'color must be a well-formed hex color.');
-        const name: string = this.getNameFromHex(HexColorUtility.stripAlpha(color));
+        const name: string = await this.getNameFromHex(HexColorUtility.stripAlpha(color));
+        StringUtility.assertString(name);
+        NameUtility.assertName(name);
+        return name;
+    }
+
+    public getNameSync(color: string): string {
+        StringUtility.assertString(color, 'color must be a string.');
+        HexColorUtility.assertHexColor(color, 'color must be a well-formed hex color.');
+        const name: string = this.getNameFromHexSync(color);
         StringUtility.assertString(name);
         NameUtility.assertName(name);
         return name;
@@ -51,10 +62,14 @@ export abstract class ColorNamesSource {
      *
      * @param {string} color
      *
-     * @returns {string}
+     * @returns {Promise<string>}
      *
      * @protected
      * @abstract
      */
-    protected abstract getNameFromHex(color: string): string;
+    protected abstract getNameFromHex(color: string): Promise<string>;
+
+    protected getNameFromHexSync(_color: string): string {
+        throw new UnsupportedOperationError();
+    }
 }
