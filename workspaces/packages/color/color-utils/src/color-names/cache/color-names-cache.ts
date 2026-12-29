@@ -138,6 +138,20 @@ export class ColorNamesCache {
         }
     }
 
+    /**
+     * Fetches and caches the name of `colorRGB`.
+     *
+     * @see {@link SlugUtility.toSlug}
+     *
+     * @param {string} colorRGB
+     *
+     * @returns {Promise<string | undefined>}
+     *
+     * @throws {PrimitiveTypeError} When `colorRGB` is not a string.
+     * @throws {StringFormatError} When `colorRGB` is not sluggable.
+     *
+     * @private
+     */
     async #fetchName(colorRGB: string): Promise<string | undefined> {
         if (!this.#colorNamesSource) {
             return undefined;
@@ -164,6 +178,20 @@ export class ColorNamesCache {
         return name;
     }
 
+    /**
+     * Fetches and caches the name of `colorRGB`.
+     *
+     * @see {@link SlugUtility.toSlug}
+     *
+     * @param {string} colorRGB
+     *
+     * @returns {string | undefined}
+     *
+     * @throws {PrimitiveTypeError} When `colorRGB` is not a string.
+     * @throws {StringFormatError} When `colorRGB` is not sluggable.
+     *
+     * @private
+     */
     #fetchNameSync(colorRGB: string): string | undefined {
         if (!this.#colorNamesSource) {
             return undefined;
