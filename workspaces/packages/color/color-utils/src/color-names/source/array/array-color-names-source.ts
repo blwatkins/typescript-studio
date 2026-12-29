@@ -8,7 +8,7 @@ import {
     ArrayUtility,
     HexColorUtility,
     NameUtility,
-    ObjectUtility,
+    ObjectUtility, SingleLineUtility,
     StringUtility
 } from '@blwatkins/utils';
 
@@ -86,11 +86,19 @@ export class ArrayColorNamesSource extends ColorNamesSource {
                     return false;
                 }
 
-                const isWellFormedName: boolean = StringUtility.isString(colorName.name) && NameUtility.isName(colorName.name);
+                const sanitizedName: string | undefined = ArrayColorNamesSource.#sanitizeName(colorName.name);
+                const isWellFormedName: boolean = StringUtility.isString(sanitizedName) && NameUtility.isName(sanitizedName);
 
                 if (!isWellFormedName) {
-                    console.error('Error loading color names - color name is not a well-formed name.');
+                    if (StringUtility.isString(colorName.name) && SingleLineUtility.singleLine.test(colorName.name)) {
+                        console.error(`Error loading color names - color name '${colorName.name}' is not a well-formed name.`);
+                    } else {
+                        console.error('Error loading color names - color name is not a well-formed name.');
+                    }
+
                     return false;
+                } else {
+                    colorName.name = sanitizedName ?? colorName.name;
                 }
 
                 const isWellFormedColor: boolean = StringUtility.isString(colorName.hex) && HexColorUtility.isHexColorRGB(colorName.hex);
@@ -160,6 +168,22 @@ export class ArrayColorNamesSource extends ColorNamesSource {
         StringUtility.assertString(colorName);
         NameUtility.assertName(colorName);
         return colorName;
+    }
+
+    static #sanitizeName(colorName: string): string | undefined {
+        if (!StringUtility.isString(colorName)) {
+            return undefined;
+        }
+
+        if (NameUtility.isName(colorName)) {
+            return colorName;
+        }
+
+        if (SingleLineUtility.singleLine.test(colorName)) {
+            return colorName.replaceAll('\u{2019}', "'");
+        }
+
+        return undefined;
     }
 
     /**
