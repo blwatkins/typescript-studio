@@ -3,7 +3,7 @@
  */
 
 import { URLSourceUtility, URLSource } from '@blwatkins/base-schemas';
-import { HexColorUtility, NameUtility, StringUtility } from '@blwatkins/utils';
+import { HexColorUtility, NameUtility } from '@blwatkins/utils';
 
 import { PaletteColor } from './palette-color';
 import { PaletteColorUtility } from './palette-color-utility';
@@ -82,7 +82,6 @@ export class PaletteColorBuilder {
      * @public
      */
     public setHex(hex: string): this {
-        StringUtility.assertString(hex, 'hex must be a string.');
         HexColorUtility.assertHexColorRGB(hex, 'hex must be a well-formed RGB hex color.');
         this.#hex = hex;
         return this;
@@ -91,7 +90,6 @@ export class PaletteColorBuilder {
     /**
      * Sets the name of the {@link PaletteColor}.
      *
-     * @see {@link StringUtility.assertString}
      * @see {@link NameUtility.assertName}
      *
      * @param {string | undefined} name
@@ -105,7 +103,6 @@ export class PaletteColorBuilder {
      */
     public setName(name: string | undefined): this {
         if (name !== undefined) {
-            StringUtility.assertString(name, 'name must be a string.');
             NameUtility.assertName(name, 'name must be a well-formed name.');
         }
 
