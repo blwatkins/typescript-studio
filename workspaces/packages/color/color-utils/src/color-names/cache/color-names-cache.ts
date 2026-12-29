@@ -2,6 +2,108 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
-export class ColorNamesCache {
+import { PaletteColor, PaletteColorUtility } from '@blwatkins/palette-schemas';
 
+import {
+    HexColorUtility,
+    NameUtility,
+    SlugUtility,
+    StringUtility,
+    ValueRangeError
+} from '@blwatkins/utils';
+
+import { ColorNamesSource } from '../source';
+
+export class ColorNamesCache {
+    readonly #colorNames: Map<string, string> = new Map<string, string>();
+    readonly #colorNamesSource: ColorNamesSource | undefined;
+
+    public constructor(colorNamesSource?: ColorNamesSource) {
+        if (!(colorNamesSource instanceof ColorNamesSource)) {
+            this.#colorNamesSource = undefined
+        } else {
+            this.#colorNamesSource = colorNamesSource;
+        }
+    }
+
+    public async getName(color: string): Promise<string | undefined> {
+        HexColorUtility.assertHexColor(color, 'color must be a well-formed rgb hex color.');
+        const colorRGB: string = HexColorUtility.stripAlpha(color);
+        const colorSlug: string = SlugUtility.toSlug(colorRGB);
+
+        if (this.#colorNames.has(colorSlug)) {
+            return this.#colorNames.get(colorSlug);
+        }
+
+        return await this.#fetchName(colorRGB);
+    }
+
+    public getNameSync(color: string): string | undefined {
+        HexColorUtility.assertHexColor(color, 'color must be a well-formed rgb hex color.');
+        const colorRGB: string = HexColorUtility.stripAlpha(color);
+        const colorSlug: string = SlugUtility.toSlug(colorRGB);
+
+        if (this.#colorNames.has(colorSlug)) {
+            return this.#colorNames.get(colorSlug);
+        }
+
+        return this.#fetchNameSync(colorRGB);
+    }
+
+    /**
+     * Adds `color` to the cache with `color.name`.
+     *
+     * @param {PaletteColor} color
+     *
+     * @returns {void}
+     *
+     * @throws {ValueRangeError} When `color.name` is undefined.
+     *
+     * @public
+     */
+    public add(color: PaletteColor): void;
+    /**
+     * Adds `color` to the cache with `name`.
+     *
+     * @see {@link HexColorUtility.assertHexColorRGB}
+     * @see {@link StringUtility.assertString}
+     * @see {@link NameUtility.assertName}
+     *
+     * @param {string} color
+     * @param {string} name
+     *
+     * @returns {void}
+     *
+     * @throws {PrimitiveTypeError} When `color` is not a string.
+     * @throws {StringFormatError} When `color` is not a well-formed rgb hex color.
+     * @throws {PrimitiveTypeError} When `name` is not a string.
+     * @throws {StringFormatError} When `name` is not a well-formed name.
+     *
+     * @public
+     */
+    public add(color: string, name: string): void;
+    public add(color: PaletteColor | string, name?: string): void {
+        if (PaletteColorUtility.isPaletteColor(color)) {
+            if (color.name === undefined) {
+                throw new ValueRangeError('color.name is undefined.');
+            }
+
+            const colorSlug: string = SlugUtility.toSlug(color.hex);
+            this.#colorNames.set(colorSlug, color.name);
+        } else {
+            HexColorUtility.assertHexColorRGB(color, 'color must be a well-formed rgb hex color.');
+            StringUtility.assertString(name, 'name must be a string.');
+            NameUtility.assertName(name, 'name must be a well-formed name.');
+            const colorSlug: string = SlugUtility.toSlug(color);
+            this.#colorNames.set(colorSlug, name);
+        }
+    }
+
+    async #fetchName(color: string): Promise<string | undefined> {
+
+    }
+
+    #fetchNameSync(color: string): string | undefined {
+
+    }
 }
