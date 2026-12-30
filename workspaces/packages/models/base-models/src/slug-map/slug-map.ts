@@ -100,8 +100,8 @@ export abstract class SlugMap<ValueType> extends Map<string, ValueType> {
      * @protected
      */
     protected static build<MType extends SlugMap<VType>, VType>(elements: VType[], MapType: new () => MType): MType {
-        FunctionUtility.assertFunction(MapType, 'MapType must be a function.');
-        ArrayUtility.assertDenseArray(elements, 'elements must be a dense array.');
+        FunctionUtility.assertFunction(MapType);
+        ArrayUtility.assertDenseArray(elements);
         const map: MType = new MapType();
 
         for (const element of elements) {

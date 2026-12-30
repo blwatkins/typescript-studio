@@ -148,8 +148,8 @@ export class ArrayUtility {
      * @public
      */
     public static hasMinLength(input: unknown[], minLength: number): boolean {
-        ArrayUtility.assertArray(input, 'input must be an array.');
-        NumberUtility.assertPositiveInteger(minLength, true, 'minLength must be a positive integer or zero.');
+        ArrayUtility.assertArray(input);
+        NumberUtility.assertPositiveInteger(minLength, true);
         return input.length >= minLength;
     }
 
@@ -193,8 +193,8 @@ export class ArrayUtility {
      * @public
      */
     public static hasMaxLength(input: unknown[], maxLength: number): boolean {
-        ArrayUtility.assertArray(input, 'input must be an array.');
-        NumberUtility.assertPositiveInteger(maxLength, true, 'maxLength must be a positive integer or zero.');
+        ArrayUtility.assertArray(input);
+        NumberUtility.assertPositiveInteger(maxLength, true);
         return input.length <= maxLength;
     }
 
@@ -238,8 +238,8 @@ export class ArrayUtility {
      * @public
      */
     public static hasLength(input: unknown[], length: number): boolean {
-        ArrayUtility.assertArray(input, 'input must be an array.');
-        NumberUtility.assertPositiveInteger(length, true, 'length must be a positive integer or zero.');
+        ArrayUtility.assertArray(input);
+        NumberUtility.assertPositiveInteger(length, true);
         return input.length === length;
     }
 
@@ -285,9 +285,9 @@ export class ArrayUtility {
      * @public
      */
     public static isIndex(index: number, array: unknown[]): boolean {
-        NumberUtility.assertPositiveInteger(index, true, 'index must be a positive integer or zero.');
-        NumberUtility.assertLTE(index, ArrayUtility.MAX_LENGTH, 'index must be less than or equal to ArrayUtility.MAX_LENGTH.');
-        ArrayUtility.assertArray(array, 'array must be an array.');
+        NumberUtility.assertPositiveInteger(index, true);
+        NumberUtility.assertLTE(index, ArrayUtility.MAX_LENGTH);
+        ArrayUtility.assertArray(array);
         return index < array.length && Object.hasOwn(array, index);
     }
 
@@ -334,9 +334,9 @@ export class ArrayUtility {
      * @public
      */
     public static truncate(input: unknown[], targetLength: number): unknown[] {
-        ArrayUtility.assertArray(input, 'input must be an array.');
-        NumberUtility.assertPositiveInteger(targetLength, true, 'targetLength must be a positive integer or zero.');
-        NumberUtility.assertLTE(targetLength, ArrayUtility.MAX_LENGTH, 'targetLength must be less than or equal to ArrayUtility.MAX_LENGTH.');
+        ArrayUtility.assertArray(input);
+        NumberUtility.assertPositiveInteger(targetLength, true);
+        NumberUtility.assertLTE(targetLength, ArrayUtility.MAX_LENGTH);
         return input.slice(0, targetLength);
     }
 }

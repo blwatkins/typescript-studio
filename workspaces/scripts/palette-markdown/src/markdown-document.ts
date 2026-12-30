@@ -126,7 +126,7 @@ export abstract class MarkdownDocument<SourceType, MarkdownType extends Markdown
      */
     public async save(directoryPath: string): Promise<void> {
         const filePath: string = this.buildFilePath(directoryPath);
-        SingleLineUtility.assertSingleLineText(filePath, 'File path must be a well-formed, single-line text string.');
+        SingleLineUtility.assertSingleLineText(filePath);
         const markdown: string = this.toString();
         const logPath: string = LogSettings.getLogPath(filePath);
 
@@ -155,7 +155,7 @@ export abstract class MarkdownDocument<SourceType, MarkdownType extends Markdown
      */
     public saveSync(directoryPath: string): void {
         const filePath: string = this.buildFilePath(directoryPath);
-        SingleLineUtility.assertSingleLineText(filePath, 'File path must be a well-formed, single-line text string.');
+        SingleLineUtility.assertSingleLineText(filePath);
         const markdown: string = this.toString();
         const logPath: string = LogSettings.getLogPath(filePath);
 
@@ -187,7 +187,7 @@ export abstract class MarkdownDocument<SourceType, MarkdownType extends Markdown
      */
     protected static buildArrayYAML(elements: string[], name: string): string {
         if (ArrayUtility.isDenseArray(elements) && ArrayUtility.hasMinLength(elements, 1)) {
-            SingleLineUtility.assertSingleLineLowercaseText(name, 'name must be a well-formed, single-line, lowercase text string.');
+            SingleLineUtility.assertSingleLineLowercaseText(name);
             let yaml: string = `${name}:\n`;
 
             for (const element of elements) {
@@ -228,7 +228,7 @@ export abstract class MarkdownDocument<SourceType, MarkdownType extends Markdown
 
             for (const source of sources) {
                 try {
-                    URLSourceUtility.assertURLSource(source, 'Every element of sources must be a well-formed URLSource.');
+                    URLSourceUtility.assertURLSource(source);
 
                     if (source.title) {
                         yaml += `  - title: '${MarkdownDocument.formatYAML(source.title)}'\n`;
@@ -264,7 +264,7 @@ export abstract class MarkdownDocument<SourceType, MarkdownType extends Markdown
      * @protected
      */
     protected static formatYAML(input: string): string {
-        SingleLineUtility.assertSingleLineText(input, 'YAML input must be a well-formed, single-line text string.');
+        SingleLineUtility.assertSingleLineText(input);
         return input.replaceAll("'", "''");
     }
 

@@ -190,7 +190,7 @@ export class NumberUtility {
      * @public
      */
     public static isPositive(input: unknown, zeroInclusive: boolean = false): input is number {
-        BooleanUtility.assertBoolean(zeroInclusive, 'zeroInclusive must be a boolean.');
+        BooleanUtility.assertBoolean(zeroInclusive);
 
         if (NumberUtility.isSafe(input)) {
             if (zeroInclusive) {
@@ -290,8 +290,8 @@ export class NumberUtility {
      * @public
      */
     public static isGT(a: number, b: number): boolean {
-        NumberUtility.assertSafe(a, 'a must be in the range [MIN_SAFE_INTEGER, MAX_SAFE_INTEGER].');
-        NumberUtility.assertSafe(b, 'b must be in the range [MIN_SAFE_INTEGER, MAX_SAFE_INTEGER].');
+        NumberUtility.assertSafe(a);
+        NumberUtility.assertSafe(b);
         return a > b;
     }
 
@@ -332,8 +332,8 @@ export class NumberUtility {
      * @public
      */
     public static isGTE(a: number, b: number): boolean {
-        NumberUtility.assertSafe(a, 'a must be in the range [MIN_SAFE_INTEGER, MAX_SAFE_INTEGER].');
-        NumberUtility.assertSafe(b, 'b must be in the range [MIN_SAFE_INTEGER, MAX_SAFE_INTEGER].');
+        NumberUtility.assertSafe(a);
+        NumberUtility.assertSafe(b);
         return a >= b;
     }
 
@@ -374,8 +374,8 @@ export class NumberUtility {
      * @public
      */
     public static isLT(a: number, b: number): boolean {
-        NumberUtility.assertSafe(a, 'a must be in the range [MIN_SAFE_INTEGER, MAX_SAFE_INTEGER].');
-        NumberUtility.assertSafe(b, 'b must be in the range [MIN_SAFE_INTEGER, MAX_SAFE_INTEGER].');
+        NumberUtility.assertSafe(a);
+        NumberUtility.assertSafe(b);
         return a < b;
     }
 
@@ -416,8 +416,8 @@ export class NumberUtility {
      * @public
      */
     public static isLTE(a: number, b: number): boolean {
-        NumberUtility.assertSafe(a, 'a must be in the range [MIN_SAFE_INTEGER, MAX_SAFE_INTEGER].');
-        NumberUtility.assertSafe(b, 'b must be in the range [MIN_SAFE_INTEGER, MAX_SAFE_INTEGER].');
+        NumberUtility.assertSafe(a);
+        NumberUtility.assertSafe(b);
         return a <= b;
     }
 

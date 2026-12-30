@@ -93,7 +93,7 @@ export class LogSettings {
      * @public
      */
     public static getLogPath(filePath: string): string {
-        SingleLineUtility.assertSingleLineText(filePath, 'filePath must be a well-formed, single-line text string.');
+        SingleLineUtility.assertSingleLineText(filePath);
 
         switch (LogSettings.pathType) {
             case LogPathType.Base:
