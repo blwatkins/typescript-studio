@@ -3,6 +3,7 @@
  */
 
 import {
+    ArrayFormatError,
     IndexRangeError,
     LengthRangeError,
     PrimitiveTypeError,
@@ -12,7 +13,6 @@ import {
 
 import { NumberUtility } from '../number';
 
-// TODO - update dense array checks to throw different error
 /**
  * Static properties and methods for validating arrays and array types.
  *
@@ -88,16 +88,18 @@ export class ArrayUtility {
      * An empty array is a dense array.
      * This method does not enforce size requirements or type checking for any array elements.
      *
-     * @param {unknown} input
+     * @see {@link ArrayUtility.assertArray}
      *
-     * @returns {input is unknown[]}
+     * @param {unknown[]} input
+     *
+     * @returns {boolean}
+     *
+     * @throws {PrimitiveTypeError} When `input` is not an array.
      *
      * @public
      */
-    public static isDenseArray(input: unknown): input is unknown[] {
-        if (!ArrayUtility.isArray(input)) {
-            return false;
-        }
+    public static isDenseArray(input: unknown[]): boolean {
+        ArrayUtility.assertArray(input);
 
         for (let index: number = 0; index < input.length; index++) {
             if (!Object.hasOwn(input, index)) {
@@ -111,26 +113,21 @@ export class ArrayUtility {
     /**
      * Asserts that `input` is a dense array.
      *
-     * @remarks A dense array has an element at every index.
-     * An array with a hole at any index, such as `[1, , 3]` or `new Array(3)`, is a sparse array and is rejected.
-     * An element that is explicitly `undefined` is not a hole, so `[undefined, 1]` is a dense array.
-     * An empty array is a dense array.
-     * This method does not enforce size requirements or type checking for any array elements.
-     *
      * @see {@link ArrayUtility.isDenseArray}
      *
-     * @param {unknown} input
+     * @param {unknown[]} input
      * @param {string} [message]
      *
-     * @returns {asserts input is unknown[]}
+     * @returns {void}
      *
-     * @throws {PrimitiveTypeError} When `input` is not a dense array.
+     * @throws {PrimitiveTypeError} When `input` is not an array.
+     * @throws {ArrayFormatError} When `input` is not a dense array.
      *
      * @public
      */
-    public static assertDenseArray(input: unknown, message?: string): asserts input is unknown[] {
+    public static assertDenseArray(input: unknown[], message?: string): void {
         if (!ArrayUtility.isDenseArray(input)) {
-            throwError(PrimitiveTypeError, 'Expected a dense array.', message);
+            throwError(ArrayFormatError, 'Expected a dense array.', message);
         }
     }
 
@@ -151,8 +148,8 @@ export class ArrayUtility {
      * @public
      */
     public static hasMinLength(input: unknown[], minLength: number): boolean {
-        ArrayUtility.assertArray(input, 'input must be an array.');
-        NumberUtility.assertPositiveInteger(minLength, true, 'minLength must be a positive integer or zero.');
+        ArrayUtility.assertArray(input);
+        NumberUtility.assertPositiveInteger(minLength, true);
         return input.length >= minLength;
     }
 
@@ -175,7 +172,7 @@ export class ArrayUtility {
      */
     public static assertMinLength(input: unknown[], minLength: number, message?: string): void {
         if (!ArrayUtility.hasMinLength(input, minLength)) {
-            throwError(LengthRangeError, 'Expected input to meet minimum length requirements.', message);
+            throwError(LengthRangeError, 'Expected an array that meets minimum length requirements.', message);
         }
     }
 
@@ -196,8 +193,8 @@ export class ArrayUtility {
      * @public
      */
     public static hasMaxLength(input: unknown[], maxLength: number): boolean {
-        ArrayUtility.assertArray(input, 'input must be an array.');
-        NumberUtility.assertPositiveInteger(maxLength, true, 'maxLength must be a positive integer or zero.');
+        ArrayUtility.assertArray(input);
+        NumberUtility.assertPositiveInteger(maxLength, true);
         return input.length <= maxLength;
     }
 
@@ -220,7 +217,7 @@ export class ArrayUtility {
      */
     public static assertMaxLength(input: unknown[], maxLength: number, message?: string): void {
         if (!ArrayUtility.hasMaxLength(input, maxLength)) {
-            throwError(LengthRangeError, 'Expected input to meet maximum length requirements.', message);
+            throwError(LengthRangeError, 'Expected an array that meets maximum length requirements.', message);
         }
     }
 
@@ -241,8 +238,8 @@ export class ArrayUtility {
      * @public
      */
     public static hasLength(input: unknown[], length: number): boolean {
-        ArrayUtility.assertArray(input, 'input must be an array.');
-        NumberUtility.assertPositiveInteger(length, true, 'length must be a positive integer or zero.');
+        ArrayUtility.assertArray(input);
+        NumberUtility.assertPositiveInteger(length, true);
         return input.length === length;
     }
 
@@ -265,7 +262,7 @@ export class ArrayUtility {
      */
     public static assertLength(input: unknown[], length: number, message?: string): void {
         if (!ArrayUtility.hasLength(input, length)) {
-            throwError(LengthRangeError, 'Expected input to meet length requirements.', message);
+            throwError(LengthRangeError, 'Expected an array that meets length requirements.', message);
         }
     }
 
@@ -288,9 +285,9 @@ export class ArrayUtility {
      * @public
      */
     public static isIndex(index: number, array: unknown[]): boolean {
-        NumberUtility.assertPositiveInteger(index, true, 'index must be a positive integer or zero.');
-        NumberUtility.assertLTE(index, ArrayUtility.MAX_LENGTH, 'index must be less than or equal to ArrayUtility.MAX_LENGTH.');
-        ArrayUtility.assertArray(array, 'array must be an array.');
+        NumberUtility.assertPositiveInteger(index, true);
+        NumberUtility.assertLTE(index, ArrayUtility.MAX_LENGTH);
+        ArrayUtility.assertArray(array);
         return index < array.length && Object.hasOwn(array, index);
     }
 
@@ -314,7 +311,7 @@ export class ArrayUtility {
      */
     public static assertIndex(index: number, array: unknown[], message?: string): void {
         if (!ArrayUtility.isIndex(index, array)) {
-            throwError(IndexRangeError, 'Expected index to be an existing index of array.', message);
+            throwError(IndexRangeError, 'Expected an existing index of the array.', message);
         }
     }
 
@@ -337,9 +334,9 @@ export class ArrayUtility {
      * @public
      */
     public static truncate(input: unknown[], targetLength: number): unknown[] {
-        ArrayUtility.assertArray(input, 'input must be an array.');
-        NumberUtility.assertPositiveInteger(targetLength, true, 'targetLength must be a positive integer or zero.');
-        NumberUtility.assertLTE(targetLength, ArrayUtility.MAX_LENGTH, 'targetLength must be less than or equal to ArrayUtility.MAX_LENGTH.');
+        ArrayUtility.assertArray(input);
+        NumberUtility.assertPositiveInteger(targetLength, true);
+        NumberUtility.assertLTE(targetLength, ArrayUtility.MAX_LENGTH);
         return input.slice(0, targetLength);
     }
 }

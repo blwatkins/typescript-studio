@@ -180,7 +180,6 @@ export const paletteDirectory: Directory = {
  * Builds a {@link Directory}.
  *
  * @see {@link NameUtility.assertName}
- * @see {@link ArrayUtility.assertArray}
  * @see {@link ArrayUtility.assertMinLength}
  *
  * @param {string} name
@@ -197,7 +196,6 @@ export function buildDirectory(name: string, subdirectories?: Directory[]): Dire
     NameUtility.assertName(name);
 
     if (subdirectories) {
-        ArrayUtility.assertArray(subdirectories);
         ArrayUtility.assertMinLength(subdirectories, 1);
 
         return {
@@ -255,7 +253,7 @@ export function makeDirectory(workingPath: string, directory: Directory): void {
  * @remarks This method recursively populates a {@link Map} with the paths of all leaf directories in a {@link Directory}.
  * A leaf directory is a directory that does not have any subdirectories.
  *
- * @see {@link StringUtility.assertString}
+ * @see {@link StringUtility.isEmpty}
  * @see {@link SingleLineUtility.assertSingleLineText}
  * @see {@link ObjectUtility.assertObject}
  * @see {@link NameUtility.assertName}
@@ -273,7 +271,6 @@ export function makeDirectory(workingPath: string, directory: Directory): void {
  * @throws {StringFormatError} When the name of `directory` or one of its subdirectories is not a well-formed name.
  */
 export function populateDirectoryPathMap(workingPath: string, directory: Directory, map: Map<string, string>): void {
-    StringUtility.assertString(workingPath);
     if (!StringUtility.isEmpty(workingPath)) SingleLineUtility.assertSingleLineText(workingPath);
     ObjectUtility.assertObject(directory);
     NameUtility.assertName(directory.name);
