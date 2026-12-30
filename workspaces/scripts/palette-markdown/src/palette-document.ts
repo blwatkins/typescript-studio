@@ -250,7 +250,7 @@ export class PaletteDocument extends MarkdownDocument<Palette, PaletteMarkdown> 
      * @private
      */
     static #buildFrontmatter(palette: Palette): PaletteFrontmatter {
-        PaletteUtility.assertPalette(palette, 'palette must be a well-formed Palette.');
+        PaletteUtility.assertPalette(palette);
         const categories: Set<PaletteCategory> = new Set<PaletteCategory>();
         const name: string = palette.name;
         const title: string = `${name} Palette`;

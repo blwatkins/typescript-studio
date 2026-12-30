@@ -61,13 +61,14 @@ export class PaletteColorUtility {
      */
     public static assertPaletteColor(input: unknown, message?: string): asserts input is PaletteColor {
         if (!PaletteColorUtility.isPaletteColor(input)) {
-            throwError(SchemaTypeError, 'Expected input to be a well-formed PaletteColor.', message);
+            throwError(SchemaTypeError, 'Expected a well-formed PaletteColor.', message);
         }
     }
 
     /**
      * Copies `colors`.
      *
+     * @see {@link ArrayUtility.assertArray}
      * @see {@link ArrayUtility.assertDenseArray}
      * @see {@link ArrayUtility.assertMinLength}
      * @see {@link PaletteColorUtility.assertPaletteColor}
@@ -76,7 +77,8 @@ export class PaletteColorUtility {
      *
      * @returns {PaletteColor[]} A shallow copy of `colors`.
      *
-     * @throws {PrimitiveTypeError} When `colors` is not a dense array.
+     * @throws {PrimitiveTypeError} When `colors` is not an array.
+     * @throws {ArrayFormatError} When `colors` is not a dense array.
      * @throws {LengthRangeError} When `colors` is an empty array.
      * @throws {SchemaTypeError} When any element of `colors` is not a well-formed {@link PaletteColor}.
      *
@@ -87,6 +89,7 @@ export class PaletteColorUtility {
      * Copies `colors`.
      *
      * @see {@link BooleanUtility.assertBoolean}
+     * @see {@link ArrayUtility.assertArray}
      * @see {@link ArrayUtility.assertDenseArray}
      * @see {@link ArrayUtility.assertMinLength}
      * @see {@link PaletteColorUtility.assertPaletteColor}
@@ -98,7 +101,8 @@ export class PaletteColorUtility {
      * @returns {PaletteColor[] | undefined} A shallow copy of `colors`, or `undefined` when `optional` is `true` and `colors` is `undefined`.
      *
      * @throws {PrimitiveTypeError} When `optional` is not a boolean.
-     * @throws {PrimitiveTypeError} When `colors` is not a dense array.
+     * @throws {PrimitiveTypeError} When `colors` is not an array.
+     * @throws {ArrayFormatError} When `colors` is not a dense array.
      * @throws {LengthRangeError} When `colors` is an empty array.
      * @throws {SchemaTypeError} When any element of `colors` is not a well-formed {@link PaletteColor}.
      *
@@ -106,7 +110,7 @@ export class PaletteColorUtility {
      */
     public static copyPaletteColors(colors: PaletteColor[] | undefined, optional: boolean): PaletteColor[] | undefined;
     public static copyPaletteColors(colors: PaletteColor[] | undefined, optional: boolean = false): PaletteColor[] | undefined {
-        BooleanUtility.assertBoolean(optional, 'optional must be a boolean.');
+        BooleanUtility.assertBoolean(optional);
 
         if (!optional || colors !== undefined) {
             PaletteColorUtility.#assertPaletteColors(colors);
@@ -119,6 +123,7 @@ export class PaletteColorUtility {
     /**
      * Asserts that `colors` is a dense, non-empty array of well-formed {@link PaletteColor} objects.
      *
+     * @see {@link ArrayUtility.assertArray}
      * @see {@link ArrayUtility.assertDenseArray}
      * @see {@link ArrayUtility.assertMinLength}
      * @see {@link PaletteColorUtility.assertPaletteColor}
@@ -135,11 +140,11 @@ export class PaletteColorUtility {
      * @private
      */
     static #assertPaletteColors(colors: PaletteColor[] | undefined): asserts colors is PaletteColor[] {
-        ArrayUtility.assertArray(colors, 'colors must be an array.');
-        ArrayUtility.assertDenseArray(colors, 'colors must be a dense array.');
-        ArrayUtility.assertMinLength(colors, 1, 'colors must contain at least one element.');
+        ArrayUtility.assertArray(colors);
+        ArrayUtility.assertDenseArray(colors);
+        ArrayUtility.assertMinLength(colors, 1);
         colors.forEach((color: PaletteColor) => {
-            PaletteColorUtility.assertPaletteColor(color, 'Every element of colors must be a well-formed PaletteColor.');
+            PaletteColorUtility.assertPaletteColor(color);
         });
     }
 }

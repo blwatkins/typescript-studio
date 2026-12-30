@@ -190,7 +190,7 @@ export class NumberUtility {
      * @public
      */
     public static isPositive(input: unknown, zeroInclusive: boolean = false): input is number {
-        BooleanUtility.assertBoolean(zeroInclusive, 'zeroInclusive must be a boolean.');
+        BooleanUtility.assertBoolean(zeroInclusive);
 
         if (NumberUtility.isSafe(input)) {
             if (zeroInclusive) {
@@ -290,8 +290,8 @@ export class NumberUtility {
      * @public
      */
     public static isGT(a: number, b: number): boolean {
-        NumberUtility.assertSafe(a, 'a must be in the range [MIN_SAFE_INTEGER, MAX_SAFE_INTEGER].');
-        NumberUtility.assertSafe(b, 'b must be in the range [MIN_SAFE_INTEGER, MAX_SAFE_INTEGER].');
+        NumberUtility.assertSafe(a);
+        NumberUtility.assertSafe(b);
         return a > b;
     }
 
@@ -313,7 +313,7 @@ export class NumberUtility {
      */
     public static assertGT(a: number, b: number, message?: string): void {
         if (!NumberUtility.isGT(a, b)) {
-            throwError(ValueRangeError, 'Expected a to be greater than b.', message);
+            throwError(ValueRangeError, 'Expected the first number to be greater than the second number.', message);
         }
     }
 
@@ -332,8 +332,8 @@ export class NumberUtility {
      * @public
      */
     public static isGTE(a: number, b: number): boolean {
-        NumberUtility.assertSafe(a, 'a must be in the range [MIN_SAFE_INTEGER, MAX_SAFE_INTEGER].');
-        NumberUtility.assertSafe(b, 'b must be in the range [MIN_SAFE_INTEGER, MAX_SAFE_INTEGER].');
+        NumberUtility.assertSafe(a);
+        NumberUtility.assertSafe(b);
         return a >= b;
     }
 
@@ -355,7 +355,7 @@ export class NumberUtility {
      */
     public static assertGTE(a: number, b: number, message?: string): void {
         if (!NumberUtility.isGTE(a, b)) {
-            throwError(ValueRangeError, 'Expected a to be greater than or equal to b.', message);
+            throwError(ValueRangeError, 'Expected the first number to be greater than or equal to the second number.', message);
         }
     }
 
@@ -374,8 +374,8 @@ export class NumberUtility {
      * @public
      */
     public static isLT(a: number, b: number): boolean {
-        NumberUtility.assertSafe(a, 'a must be in the range [MIN_SAFE_INTEGER, MAX_SAFE_INTEGER].');
-        NumberUtility.assertSafe(b, 'b must be in the range [MIN_SAFE_INTEGER, MAX_SAFE_INTEGER].');
+        NumberUtility.assertSafe(a);
+        NumberUtility.assertSafe(b);
         return a < b;
     }
 
@@ -397,7 +397,7 @@ export class NumberUtility {
      */
     public static assertLT(a: number, b: number, message?: string): void {
         if (!NumberUtility.isLT(a, b)) {
-            throwError(ValueRangeError, 'Expected a to be less than b.', message);
+            throwError(ValueRangeError, 'Expected the first number to be less than the second number.', message);
         }
     }
 
@@ -416,8 +416,8 @@ export class NumberUtility {
      * @public
      */
     public static isLTE(a: number, b: number): boolean {
-        NumberUtility.assertSafe(a, 'a must be in the range [MIN_SAFE_INTEGER, MAX_SAFE_INTEGER].');
-        NumberUtility.assertSafe(b, 'b must be in the range [MIN_SAFE_INTEGER, MAX_SAFE_INTEGER].');
+        NumberUtility.assertSafe(a);
+        NumberUtility.assertSafe(b);
         return a <= b;
     }
 
@@ -439,7 +439,7 @@ export class NumberUtility {
      */
     public static assertLTE(a: number, b: number, message?: string): void {
         if (!NumberUtility.isLTE(a, b)) {
-            throwError(ValueRangeError, 'Expected a to be less than or equal to b.', message);
+            throwError(ValueRangeError, 'Expected the first number to be less than or equal to the second number.', message);
         }
     }
 }

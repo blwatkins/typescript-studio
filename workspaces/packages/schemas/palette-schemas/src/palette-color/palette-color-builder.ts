@@ -53,7 +53,8 @@ export class PaletteColorBuilder {
      * @throws {StringFormatError} When `hex` is not a well-formed RGB hex color.
      * @throws {PrimitiveTypeError} When `name` is not a string or undefined.
      * @throws {StringFormatError} When `name` is not a well-formed name.
-     * @throws {PrimitiveTypeError} When `sources` is not a dense array.
+     * @throws {PrimitiveTypeError} When `sources` is not an array.
+     * @throws {ArrayFormatError} When `sources` is not a dense array.
      * @throws {LengthRangeError} When `sources` is an empty array.
      * @throws {SchemaTypeError} When any element of `sources` is not a well-formed {@link URLSource}.
      *
@@ -82,7 +83,7 @@ export class PaletteColorBuilder {
      * @public
      */
     public setHex(hex: string): this {
-        HexColorUtility.assertHexColorRGB(hex, 'hex must be a well-formed RGB hex color.');
+        HexColorUtility.assertHexColorRGB(hex);
         this.#hex = hex;
         return this;
     }
@@ -103,7 +104,7 @@ export class PaletteColorBuilder {
      */
     public setName(name: string | undefined): this {
         if (name !== undefined) {
-            NameUtility.assertName(name, 'name must be a well-formed name.');
+            NameUtility.assertName(name);
         }
 
         this.#name = name;
@@ -119,7 +120,8 @@ export class PaletteColorBuilder {
      *
      * @returns {this}
      *
-     * @throws {PrimitiveTypeError} When `sources` is not a dense array.
+     * @throws {PrimitiveTypeError} When `sources` is not an array.
+     * @throws {ArrayFormatError} When `sources` is not a dense array.
      * @throws {LengthRangeError} When `sources` is an empty array.
      * @throws {SchemaTypeError} When any element of `sources` is not a well-formed {@link URLSource}.
      *

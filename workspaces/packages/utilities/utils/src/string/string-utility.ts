@@ -151,8 +151,8 @@ export class StringUtility {
      * @public
      */
     public static hasMinLength(input: string, minLength: number): boolean {
-        StringUtility.assertString(input, 'input must be a string.');
-        NumberUtility.assertPositiveInteger(minLength, true, 'minLength must be a positive integer or zero.');
+        StringUtility.assertString(input);
+        NumberUtility.assertPositiveInteger(minLength, true);
         return input.length >= minLength;
     }
 
@@ -175,7 +175,7 @@ export class StringUtility {
      */
     public static assertMinLength(input: string, minLength: number, message?: string): void {
         if (!StringUtility.hasMinLength(input, minLength)) {
-            throwError(LengthRangeError, 'Expected input to meet minimum length requirements.', message);
+            throwError(LengthRangeError, 'Expected a string that meets minimum length requirements.', message);
         }
     }
 
@@ -196,8 +196,8 @@ export class StringUtility {
      * @public
      */
     public static hasMaxLength(input: string, maxLength: number): boolean {
-        StringUtility.assertString(input, 'input must be a string.');
-        NumberUtility.assertPositiveInteger(maxLength, true, 'maxLength must be a positive integer or zero.');
+        StringUtility.assertString(input);
+        NumberUtility.assertPositiveInteger(maxLength, true);
         return input.length <= maxLength;
     }
 
@@ -220,7 +220,7 @@ export class StringUtility {
      */
     public static assertMaxLength(input: string, maxLength: number, message?: string): void {
         if (!StringUtility.hasMaxLength(input, maxLength)) {
-            throwError(LengthRangeError, 'Expected input to meet maximum length requirements.', message);
+            throwError(LengthRangeError, 'Expected a string that meets maximum length requirements.', message);
         }
     }
 
@@ -241,8 +241,8 @@ export class StringUtility {
      * @public
      */
     public static hasLength(input: string, length: number): boolean {
-        StringUtility.assertString(input, 'input must be a string.');
-        NumberUtility.assertPositiveInteger(length, true, 'length must be a positive integer or zero.');
+        StringUtility.assertString(input);
+        NumberUtility.assertPositiveInteger(length, true);
         return input.length === length;
     }
 
@@ -265,7 +265,7 @@ export class StringUtility {
      */
     public static assertLength(input: string, length: number, message?: string): void {
         if (!StringUtility.hasLength(input, length)) {
-            throwError(LengthRangeError, 'Expected input to meet length requirements.', message);
+            throwError(LengthRangeError, 'Expected a string that meets length requirements.', message);
         }
     }
 
@@ -286,8 +286,8 @@ export class StringUtility {
      * @public
      */
     public static truncate(input: string, targetLength: number): string {
-        StringUtility.assertString(input, 'input must be a string.');
-        NumberUtility.assertPositiveInteger(targetLength, true, 'targetLength must be a positive integer or zero.');
+        StringUtility.assertString(input);
+        NumberUtility.assertPositiveInteger(targetLength, true);
         return input.substring(0, targetLength);
     }
 }

@@ -35,7 +35,7 @@ export class ColorNamesCache {
      */
     public constructor(colorNamesSource?: ColorNamesSource) {
         if (colorNamesSource !== undefined && !(colorNamesSource instanceof ColorNamesSource)) {
-            throw new InstanceTypeError('colorNamesSource must be an instance of ColorNamesSource.');
+            throw new InstanceTypeError('Expected an instance of ColorNamesSource.');
         }
 
         this.#colorNamesSource = colorNamesSource;
@@ -138,9 +138,9 @@ export class ColorNamesCache {
             const colorSlug: string = SlugUtility.toSlug(color.hex);
             this.#colorNames.set(colorSlug, color.name);
         } else {
-            HexColorUtility.assertHexColorRGB(color, 'color must be a well-formed rgb hex color.');
-            StringUtility.assertString(name, 'name must be a string.');
-            NameUtility.assertName(name, 'name must be a well-formed name.');
+            HexColorUtility.assertHexColorRGB(color);
+            StringUtility.assertString(name);
+            NameUtility.assertName(name);
             const colorSlug: string = SlugUtility.toSlug(color);
             this.#colorNames.set(colorSlug, name);
         }
@@ -161,7 +161,7 @@ export class ColorNamesCache {
      * @private
      */
     static #getColorSlug(color: string): string {
-        HexColorUtility.assertHexColor(color, 'color must be a well-formed hex color.');
+        HexColorUtility.assertHexColor(color);
         const colorRGB: string = HexColorUtility.stripAlpha(color);
         return SlugUtility.toSlug(colorRGB);
     }
