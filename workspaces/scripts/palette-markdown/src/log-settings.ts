@@ -72,7 +72,7 @@ export class LogSettings {
      */
     public static set pathType(pathType: LogPathType) {
         if (!Object.values(LogPathType).includes(pathType)) {
-            throwError(PrimitiveTypeError, 'pathType must be a LogPathType value.');
+            throwError(PrimitiveTypeError, 'Expected a LogPathType value.');
         }
 
         LogSettings.#pathType = pathType;

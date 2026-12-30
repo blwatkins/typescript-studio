@@ -313,7 +313,7 @@ export class NumberUtility {
      */
     public static assertGT(a: number, b: number, message?: string): void {
         if (!NumberUtility.isGT(a, b)) {
-            throwError(ValueRangeError, 'Expected a to be greater than b.', message);
+            throwError(ValueRangeError, 'Expected the first number to be greater than the second number.', message);
         }
     }
 
@@ -355,7 +355,7 @@ export class NumberUtility {
      */
     public static assertGTE(a: number, b: number, message?: string): void {
         if (!NumberUtility.isGTE(a, b)) {
-            throwError(ValueRangeError, 'Expected a to be greater than or equal to b.', message);
+            throwError(ValueRangeError, 'Expected the first number to be greater than or equal to the second number.', message);
         }
     }
 
@@ -397,7 +397,7 @@ export class NumberUtility {
      */
     public static assertLT(a: number, b: number, message?: string): void {
         if (!NumberUtility.isLT(a, b)) {
-            throwError(ValueRangeError, 'Expected a to be less than b.', message);
+            throwError(ValueRangeError, 'Expected the first number to be less than the second number.', message);
         }
     }
 
@@ -439,7 +439,7 @@ export class NumberUtility {
      */
     public static assertLTE(a: number, b: number, message?: string): void {
         if (!NumberUtility.isLTE(a, b)) {
-            throwError(ValueRangeError, 'Expected a to be less than or equal to b.', message);
+            throwError(ValueRangeError, 'Expected the first number to be less than or equal to the second number.', message);
         }
     }
 }

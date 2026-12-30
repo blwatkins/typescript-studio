@@ -108,7 +108,7 @@ export abstract class SlugMap<ValueType> extends Map<string, ValueType> {
             const success: boolean = map.add(element);
 
             if (!success) {
-                throwError(ValueRangeError, 'elements must not contain duplicate keys.');
+                throwError(ValueRangeError, 'Expected elements that build unique keys.');
             }
         }
 
@@ -207,7 +207,7 @@ export abstract class SlugMap<ValueType> extends Map<string, ValueType> {
      */
     public override set(input: string, value: ValueType): this {
         if (!this.isAcceptedInput(input)) {
-            throwError(UnsupportedTypeError, 'input must be an accepted input.');
+            throwError(UnsupportedTypeError, 'Expected an accepted input.');
         }
 
         this.assertValue(value);
@@ -217,7 +217,7 @@ export abstract class SlugMap<ValueType> extends Map<string, ValueType> {
         SlugUtility.assertSlug(valueKey);
 
         if (key !== valueKey) {
-            throwError(ValueRangeError, 'input and value must build matching keys.');
+            throwError(ValueRangeError, 'Expected the input and the value to build matching keys.');
         }
 
         return super.set(key, value);

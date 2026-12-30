@@ -66,7 +66,7 @@ export class PaletteUtility {
      */
     public static assertPalette(input: unknown, message?: string): asserts input is Palette {
         if (!PaletteUtility.isPalette(input)) {
-            throwError(SchemaTypeError, 'Expected input to be a well-formed Palette.', message);
+            throwError(SchemaTypeError, 'Expected a well-formed Palette.', message);
         }
     }
 }

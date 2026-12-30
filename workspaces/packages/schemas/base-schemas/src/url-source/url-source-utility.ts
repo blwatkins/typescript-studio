@@ -61,7 +61,7 @@ export class URLSourceUtility {
      */
     public static assertURLSource(input: unknown, message?: string): asserts input is URLSource {
         if (!URLSourceUtility.isURLSource(input)) {
-            throwError(SchemaTypeError, 'Expected input to be a well-formed URLSource.', message);
+            throwError(SchemaTypeError, 'Expected a well-formed URLSource.', message);
         }
     }
 

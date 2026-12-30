@@ -61,7 +61,7 @@ export class PaletteColorUtility {
      */
     public static assertPaletteColor(input: unknown, message?: string): asserts input is PaletteColor {
         if (!PaletteColorUtility.isPaletteColor(input)) {
-            throwError(SchemaTypeError, 'Expected input to be a well-formed PaletteColor.', message);
+            throwError(SchemaTypeError, 'Expected a well-formed PaletteColor.', message);
         }
     }
 

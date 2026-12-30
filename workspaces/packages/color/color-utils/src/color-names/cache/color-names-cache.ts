@@ -35,7 +35,7 @@ export class ColorNamesCache {
      */
     public constructor(colorNamesSource?: ColorNamesSource) {
         if (colorNamesSource !== undefined && !(colorNamesSource instanceof ColorNamesSource)) {
-            throw new InstanceTypeError('colorNamesSource must be an instance of ColorNamesSource.');
+            throw new InstanceTypeError('Expected an instance of ColorNamesSource.');
         }
 
         this.#colorNamesSource = colorNamesSource;

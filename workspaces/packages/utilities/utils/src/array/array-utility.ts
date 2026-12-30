@@ -172,7 +172,7 @@ export class ArrayUtility {
      */
     public static assertMinLength(input: unknown[], minLength: number, message?: string): void {
         if (!ArrayUtility.hasMinLength(input, minLength)) {
-            throwError(LengthRangeError, 'Expected input to meet minimum length requirements.', message);
+            throwError(LengthRangeError, 'Expected an array that meets minimum length requirements.', message);
         }
     }
 
@@ -217,7 +217,7 @@ export class ArrayUtility {
      */
     public static assertMaxLength(input: unknown[], maxLength: number, message?: string): void {
         if (!ArrayUtility.hasMaxLength(input, maxLength)) {
-            throwError(LengthRangeError, 'Expected input to meet maximum length requirements.', message);
+            throwError(LengthRangeError, 'Expected an array that meets maximum length requirements.', message);
         }
     }
 
@@ -262,7 +262,7 @@ export class ArrayUtility {
      */
     public static assertLength(input: unknown[], length: number, message?: string): void {
         if (!ArrayUtility.hasLength(input, length)) {
-            throwError(LengthRangeError, 'Expected input to meet length requirements.', message);
+            throwError(LengthRangeError, 'Expected an array that meets length requirements.', message);
         }
     }
 
@@ -311,7 +311,7 @@ export class ArrayUtility {
      */
     public static assertIndex(index: number, array: unknown[], message?: string): void {
         if (!ArrayUtility.isIndex(index, array)) {
-            throwError(IndexRangeError, 'Expected index to be an existing index of array.', message);
+            throwError(IndexRangeError, 'Expected an existing index of the array.', message);
         }
     }
 
