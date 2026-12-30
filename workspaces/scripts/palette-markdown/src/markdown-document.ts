@@ -171,6 +171,7 @@ export abstract class MarkdownDocument<SourceType, MarkdownType extends Markdown
     /**
      * Builds YAML for an array of strings.
      *
+     * @see {@link ArrayUtility.isDenseArray}
      * @see {@link SingleLineUtility.assertSingleLineLowercaseText}
      *
      * @param {string[]} elements
@@ -178,6 +179,7 @@ export abstract class MarkdownDocument<SourceType, MarkdownType extends Markdown
      *
      * @returns {string}
      *
+     * @throws {PrimitiveTypeError} When `elements` is not an array.
      * @throws {PrimitiveTypeError} When `name` is not a string.
      * @throws {StringFormatError} When `name` is not a well-formed, single-line, lowercase text string.
      *
@@ -206,13 +208,23 @@ export abstract class MarkdownDocument<SourceType, MarkdownType extends Markdown
     /**
      * Builds YAML for an array of {@link URLSource} objects.
      *
+     * @see {@link ArrayUtility.assertArray}
+     *
      * @param {URLSource[] | undefined} sources
      *
      * @returns {string}
      *
+     * @throws {PrimitiveTypeError} When `sources` is not an array.
+     *
      * @protected
      */
     protected static buildURLSourcesYAML(sources: URLSource[] | undefined): string {
+        if (sources === undefined) {
+            return '';
+        }
+
+        ArrayUtility.assertArray(sources, 'sources must be an array.');
+
         if (ArrayUtility.isDenseArray(sources) && ArrayUtility.hasMinLength(sources, 1)) {
             let yaml: string = 'sources:\n';
 

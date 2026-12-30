@@ -92,7 +92,8 @@ export abstract class SlugMap<ValueType> extends Map<string, ValueType> {
      * @returns {MType}
      *
      * @throws {PrimitiveTypeError} When `MapType` is not a function.
-     * @throws {PrimitiveTypeError} When `elements` is not a dense array.
+     * @throws {PrimitiveTypeError} When `elements` is not an array.
+     * @throws {ArrayFormatError} When `elements` is not a dense array.
      * @throws {Error} When any element of `elements` is not a well-formed {@link VType}.
      * @throws {ValueRangeError} When two elements of `elements` build the same key.
      *

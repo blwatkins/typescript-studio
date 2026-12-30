@@ -127,13 +127,15 @@ export class URLSourceUtility {
      *
      * @returns {asserts sources is URLSource[]}
      *
-     * @throws {PrimitiveTypeError} When `sources` is not a dense array.
+     * @throws {PrimitiveTypeError} When `sources` is not an array.
+     * @throws {ArrayFormatError} When `sources` is not a dense array.
      * @throws {LengthRangeError} When `sources` is an empty array.
      * @throws {SchemaTypeError} When any element of `sources` is not a well-formed {@link URLSource}.
      *
      * @private
      */
     static #assertURLSources(sources: URLSource[] | undefined): asserts sources is URLSource[] {
+        ArrayUtility.assertArray(sources, 'sources must be an array.');
         ArrayUtility.assertDenseArray(sources, 'sources must be a dense array.');
         ArrayUtility.assertMinLength(sources, 1, 'sources must contain at least one element.');
         sources.forEach((source: URLSource) => {

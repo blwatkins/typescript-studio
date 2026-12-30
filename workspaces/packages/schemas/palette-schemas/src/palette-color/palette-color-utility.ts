@@ -127,13 +127,15 @@ export class PaletteColorUtility {
      *
      * @returns {asserts colors is PaletteColor[]}
      *
-     * @throws {PrimitiveTypeError} When `colors` is not a dense array.
+     * @throws {PrimitiveTypeError} When `colors` is not an array.
+     * @throws {ArrayFormatError} When `colors` is not a dense array.
      * @throws {LengthRangeError} When `colors` is an empty array.
      * @throws {SchemaTypeError} When any element of `colors` is not a well-formed {@link PaletteColor}.
      *
      * @private
      */
     static #assertPaletteColors(colors: PaletteColor[] | undefined): asserts colors is PaletteColor[] {
+        ArrayUtility.assertArray(colors, 'colors must be an array.');
         ArrayUtility.assertDenseArray(colors, 'colors must be a dense array.');
         ArrayUtility.assertMinLength(colors, 1, 'colors must contain at least one element.');
         colors.forEach((color: PaletteColor) => {
