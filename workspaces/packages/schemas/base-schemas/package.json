@@ -13,7 +13,7 @@
     "@blwatkins/utils": "*"
   },
   "peerDependencies": {
-    "typebox": "^1.4.10"
+    "typebox": "^1.4.13"
   },
   "devDependencies": {
     "@blwatkins/eslint-config": "*",
