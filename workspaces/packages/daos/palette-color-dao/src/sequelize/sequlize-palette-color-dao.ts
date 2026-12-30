@@ -4,9 +4,8 @@
 
 import { DataTypes, Sequelize } from 'sequelize';
 
-import { HexColorRGB, nameMaxLength } from '@blwatkins/base-schemas';
-import { PaletteColor, PaletteColorSlug } from '@blwatkins/palette-schemas';
-import { HexColorUtility, StringUtility } from '@blwatkins/utils';
+import { PaletteColor } from '@blwatkins/palette-schemas';
+import { HexColorUtility, NameUtility, SingleLineUtility, StringUtility } from '@blwatkins/utils';
 
 import { PaletteColorDAO } from '../dao';
 
@@ -31,13 +30,14 @@ export class SequelizePaletteColorDAO extends PaletteColorDAO {
                     }
                 },
                 name: {
-                    type: DataTypes.STRING(nameMaxLength),
+                    type: DataTypes.STRING(NameUtility.maxLength),
                     allowNull: false,
                     unique: true,
                     validate: {
-                        len: [1, nameMaxLength],
+                        len: [1, NameUtility.maxLength],
                         isSingleLineText(value: unknown): void {
-                            StringUtility.assertSingleLineText(value);
+                            StringUtility.assertString(value);
+                            SingleLineUtility.assertSingleLineText(value);
                         }
                     }
                 }
@@ -55,7 +55,7 @@ export class SequelizePaletteColorDAO extends PaletteColorDAO {
         return [];
     }
 
-    public override getByHex(hex: HexColorRGB): PaletteColor | undefined {
+    public override getByHex(hex: string): PaletteColor | undefined {
         console.log(hex);
         return undefined;
     }
@@ -65,7 +65,7 @@ export class SequelizePaletteColorDAO extends PaletteColorDAO {
         return undefined;
     }
 
-    public override getBySlug(slug: PaletteColorSlug): PaletteColor | undefined {
+    public override getBySlug(slug: string): PaletteColor | undefined {
         console.log(slug);
         return undefined;
     }
