@@ -6,7 +6,8 @@ import { PaletteColor, PaletteColorUtility } from '@blwatkins/palette-schemas';
 
 import {
     HexColorUtility,
-    NameUtility, SchemaTypeError,
+    InstanceTypeError,
+    NameUtility,
     SlugUtility,
     StringUtility,
     ValueRangeError
@@ -28,13 +29,13 @@ export class ColorNamesCache {
      *
      * @param {ColorNamesSource} [colorNamesSource]
      *
-     * @throws {SchemaTypeError} When `colorNamesSource` is not an instance of {@link ColorNamesSource}.
+     * @throws {InstanceTypeError} When `colorNamesSource` is not an instance of {@link ColorNamesSource}.
      *
      * @public
      */
     public constructor(colorNamesSource?: ColorNamesSource) {
         if (colorNamesSource !== undefined && !(colorNamesSource instanceof ColorNamesSource)) {
-            throw new SchemaTypeError('colorNamesSource must be an instance of ColorNamesSource.');
+            throw new InstanceTypeError('colorNamesSource must be an instance of ColorNamesSource.');
         }
 
         this.#colorNamesSource = colorNamesSource;
@@ -148,6 +149,8 @@ export class ColorNamesCache {
     /**
      * Gets the slug of `color`.
      *
+     * @see {@link HexColorUtility.assertHexColor}
+     *
      * @param {string} color
      *
      * @returns {string}
@@ -207,7 +210,7 @@ export class ColorNamesCache {
         let name: string | undefined;
 
         try {
-            const colorRGB = `#${colorSlug}`;
+            const colorRGB: string = `#${colorSlug}`;
             name = await this.#colorNamesSource.getName(colorRGB);
             this.add(colorRGB, name);
         } catch {
@@ -245,7 +248,7 @@ export class ColorNamesCache {
         let name: string | undefined;
 
         try {
-            const colorRGB = `#${colorSlug}`;
+            const colorRGB: string = `#${colorSlug}`;
             name = this.#colorNamesSource.getNameSync(colorRGB);
             this.add(colorRGB, name);
         } catch {
