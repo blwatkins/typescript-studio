@@ -6,7 +6,7 @@ import { PaletteColor, PaletteColorUtility } from '@blwatkins/palette-schemas';
 
 import {
     HexColorUtility,
-    NameUtility,
+    NameUtility, SchemaTypeError,
     SlugUtility,
     StringUtility,
     ValueRangeError
@@ -28,14 +28,16 @@ export class ColorNamesCache {
      *
      * @param {ColorNamesSource} [colorNamesSource]
      *
+     * @throws {SchemaTypeError} When `colorNamesSource` is not an instance of {@link ColorNamesSource}.
+     *
      * @public
      */
     public constructor(colorNamesSource?: ColorNamesSource) {
-        if (!(colorNamesSource instanceof ColorNamesSource)) {
-            this.#colorNamesSource = undefined;
-        } else {
-            this.#colorNamesSource = colorNamesSource;
+        if (colorNamesSource !== undefined && !(colorNamesSource instanceof ColorNamesSource)) {
+            throw new SchemaTypeError('colorNamesSource must be an instance of ColorNamesSource.');
         }
+
+        this.#colorNamesSource = colorNamesSource;
     }
 
     /**
