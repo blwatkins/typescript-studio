@@ -76,6 +76,7 @@ read_time: false
 
 - [typescript-eslint](https://typescript-eslint.io/)
 - [typescript-eslint - Rules](https://typescript-eslint.io/rules/#rules)
+  - [typescript-eslint Rules - no-unnecessary-type-annotations](https://typescript-eslint.io/rules/no-unnecessary-type-annotations/)
 - [npm - typescript-eslint](https://www.npmjs.com/package/typescript-eslint)
 - [GitHub - typescript-eslint/typescript-eslint](https://github.com/typescript-eslint/typescript-eslint)
 

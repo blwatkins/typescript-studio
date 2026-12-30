@@ -83,6 +83,8 @@ export const typescriptRules = {
 
     '@typescript-eslint/no-inferrable-types': 'off',
 
+    '@typescript-eslint/no-unnecessary-type-annotations': 'off',
+
     '@typescript-eslint/no-unsafe-member-access': 'error',
 
     '@typescript-eslint/prefer-for-of': 'error',
