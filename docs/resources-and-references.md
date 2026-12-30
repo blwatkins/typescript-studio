@@ -3,7 +3,7 @@ title: 'Resources and References'
 description: 'Resources and references used to develop the projects in Brittni''s TypeScript Studio.'
 layout: 'custom-post'
 date: 2026-11-19
-modified_date: 2026-12-22
+modified_date: 2026-12-29
 toc: true
 read_time: false
 ---
@@ -29,6 +29,7 @@ read_time: false
 - [MDN Web Docs - Error](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error)
 - [MDN Web Docs - Error() constructor](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error/Error)
 - [MDN Web Docs - Map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map)
+- [MDN Web Docs - Nullish coalescing operator (??)](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing)
 - [MDN Web Docs - Object.is()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/is)
 - [MDN Web Docs - typeof](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/typeof)
 

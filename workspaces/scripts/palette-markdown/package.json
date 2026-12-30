@@ -15,7 +15,8 @@
     "@blwatkins/palette-colors": "*",
     "@blwatkins/palette-schemas": "*",
     "@blwatkins/palettes": "*",
-    "@blwatkins/utils": "*"
+    "@blwatkins/utils": "*",
+    "color-name-list": "^14.90.0"
   },
   "devDependencies": {
     "@blwatkins/eslint-config": "*",
