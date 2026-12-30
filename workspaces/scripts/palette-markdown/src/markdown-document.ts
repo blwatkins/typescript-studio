@@ -208,7 +208,7 @@ export abstract class MarkdownDocument<SourceType, MarkdownType extends Markdown
     /**
      * Builds YAML for an array of {@link URLSource} objects.
      *
-     * @see {@link ArrayUtility.assertArray}
+     * @see {@link ArrayUtility.isDenseArray}
      *
      * @param {URLSource[] | undefined} sources
      *
@@ -222,8 +222,6 @@ export abstract class MarkdownDocument<SourceType, MarkdownType extends Markdown
         if (sources === undefined) {
             return '';
         }
-
-        ArrayUtility.assertArray(sources, 'sources must be an array.');
 
         if (ArrayUtility.isDenseArray(sources) && ArrayUtility.hasMinLength(sources, 1)) {
             let yaml: string = 'sources:\n';

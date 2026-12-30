@@ -13,7 +13,6 @@ import {
 
 import { NumberUtility } from '../number';
 
-// TODO - update dense array checks to throw different error
 /**
  * Static properties and methods for validating arrays and array types.
  *
@@ -88,6 +87,8 @@ export class ArrayUtility {
      * An element that is explicitly `undefined` is not a hole, so `[undefined, 1]` is a dense array.
      * An empty array is a dense array.
      * This method does not enforce size requirements or type checking for any array elements.
+     *
+     * @see {@link ArrayUtility.assertArray}
      *
      * @param {unknown[]} input
      *
