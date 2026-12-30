@@ -25,7 +25,7 @@ export class PaletteColorMap extends SlugMap<PaletteColor> {
      * @override
      */
     protected override assertValue(value: unknown): asserts value is PaletteColor {
-        PaletteColorUtility.assertPaletteColor(value, 'value must be a well-formed PaletteColor.');
+        PaletteColorUtility.assertPaletteColor(value);
     }
 
     /**
@@ -49,7 +49,7 @@ export class PaletteColorMap extends SlugMap<PaletteColor> {
             return input;
         }
 
-        HexColorUtility.assertHexColorRGB(input, 'input must be a well-formed RGB hex color.');
+        HexColorUtility.assertHexColorRGB(input);
         return SlugUtility.toSlug(input);
     }
 
@@ -102,7 +102,8 @@ export class PaletteColorMap extends SlugMap<PaletteColor> {
      *
      * @returns {PaletteColorMap}
      *
-     * @throws {PrimitiveTypeError} When `elements` is not a dense array.
+     * @throws {PrimitiveTypeError} When `elements` is not an array.
+     * @throws {ArrayFormatError} When `elements` is not a dense array.
      * @throws {SchemaTypeError} When any element of `elements` is not a well-formed {@link PaletteColor}.
      * @throws {ValueRangeError} When two elements of `elements` build the same key.
      *

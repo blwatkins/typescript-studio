@@ -57,8 +57,8 @@ export class FormatRegistry {
      * @public
      */
     public static register(formatSlug: string, formatValidator: (value: string) => boolean): TString {
-        SlugUtility.assertSlug(formatSlug, 'formatSlug must be a well-formed slug.');
-        FunctionUtility.assertFunction(formatValidator, 'formatValidator must be a function.');
+        SlugUtility.assertSlug(formatSlug);
+        FunctionUtility.assertFunction(formatValidator);
         const format: string = `${FormatRegistry.#prefix}:${formatSlug}`;
         Format.Set(format, formatValidator);
         return Type.String({ format });

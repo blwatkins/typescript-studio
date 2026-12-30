@@ -107,7 +107,7 @@ export class SlugUtility {
      * @public
      */
     public static toSlug(input: string): string {
-        SluggableUtility.assertSluggable(input, 'input must be sluggable.');
+        SluggableUtility.assertSluggable(input);
         return input.toLowerCase()
             .normalize('NFD')
             .replaceAll(globalExpressions.spaces, '-')

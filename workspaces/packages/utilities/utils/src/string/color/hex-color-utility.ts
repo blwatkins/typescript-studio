@@ -328,7 +328,7 @@ export class HexColorUtility {
      * @public
      */
     public static stripAlpha(color: string): string {
-        HexColorUtility.assertHexColor(color, 'color must be a well-formed hex color.');
+        HexColorUtility.assertHexColor(color);
 
         if (HexColorUtility.isHexColorRGB(color)) {
             return color;

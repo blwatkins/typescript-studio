@@ -72,7 +72,7 @@ export class LogSettings {
      */
     public static set pathType(pathType: LogPathType) {
         if (!Object.values(LogPathType).includes(pathType)) {
-            throwError(PrimitiveTypeError, 'pathType must be a LogPathType value.');
+            throwError(PrimitiveTypeError, 'Expected a LogPathType value.');
         }
 
         LogSettings.#pathType = pathType;
@@ -93,7 +93,7 @@ export class LogSettings {
      * @public
      */
     public static getLogPath(filePath: string): string {
-        SingleLineUtility.assertSingleLineText(filePath, 'filePath must be a well-formed, single-line text string.');
+        SingleLineUtility.assertSingleLineText(filePath);
 
         switch (LogSettings.pathType) {
             case LogPathType.Base:
