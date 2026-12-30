@@ -146,7 +146,8 @@ export class StringUtility {
      * @returns {boolean}
      *
      * @throws {PrimitiveTypeError} When `input` is not a string.
-     * @throws {PrimitiveTypeError} When `minLength` is not a positive integer or zero.
+     * @throws {PrimitiveTypeError} When `minLength` is not a number.
+     * @throws {ValueRangeError} When `minLength` is not a positive integer or zero.
      *
      * @public
      */
@@ -168,7 +169,8 @@ export class StringUtility {
      * @returns {void}
      *
      * @throws {PrimitiveTypeError} When `input` is not a string.
-     * @throws {PrimitiveTypeError} When `minLength` is not a positive integer or zero.
+     * @throws {PrimitiveTypeError} When `minLength` is not a number.
+     * @throws {ValueRangeError} When `minLength` is not a positive integer or zero.
      * @throws {LengthRangeError} When `input` does not have a length greater than or equal to `minLength`.
      *
      * @public
@@ -191,7 +193,8 @@ export class StringUtility {
      * @returns {boolean}
      *
      * @throws {PrimitiveTypeError} When `input` is not a string.
-     * @throws {PrimitiveTypeError} When `maxLength` is not a positive integer or zero.
+     * @throws {PrimitiveTypeError} When `maxLength` is not a number.
+     * @throws {ValueRangeError} When `maxLength` is not a positive integer or zero.
      *
      * @public
      */
@@ -213,7 +216,8 @@ export class StringUtility {
      * @returns {void}
      *
      * @throws {PrimitiveTypeError} When `input` is not a string.
-     * @throws {PrimitiveTypeError} When `maxLength` is not a positive integer or zero.
+     * @throws {PrimitiveTypeError} When `maxLength` is not a number.
+     * @throws {ValueRangeError} When `maxLength` is not a positive integer or zero.
      * @throws {LengthRangeError} When `input` does not have a length less than or equal to `maxLength`.
      *
      * @public
@@ -236,7 +240,8 @@ export class StringUtility {
      * @returns {boolean}
      *
      * @throws {PrimitiveTypeError} When `input` is not a string.
-     * @throws {PrimitiveTypeError} When `length` is not a positive integer or zero.
+     * @throws {PrimitiveTypeError} When `length` is not a number.
+     * @throws {ValueRangeError} When `length` is not a positive integer or zero.
      *
      * @public
      */
@@ -258,7 +263,8 @@ export class StringUtility {
      * @returns {void}
      *
      * @throws {PrimitiveTypeError} When `input` is not a string.
-     * @throws {PrimitiveTypeError} When `length` is not a positive integer or zero.
+     * @throws {PrimitiveTypeError} When `length` is not a number.
+     * @throws {ValueRangeError} When `length` is not a positive integer or zero.
      * @throws {LengthRangeError} When `input` does not have a length equal to `length`.
      *
      * @public
@@ -281,7 +287,8 @@ export class StringUtility {
      * @returns {string}
      *
      * @throws {PrimitiveTypeError} When `input` is not a string.
-     * @throws {PrimitiveTypeError} When `targetLength` is not a positive integer or zero.
+     * @throws {PrimitiveTypeError} When `targetLength` is not a number.
+     * @throws {ValueRangeError} When `targetLength` is not a positive integer or zero.
      *
      * @public
      */
