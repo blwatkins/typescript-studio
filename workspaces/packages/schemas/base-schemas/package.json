@@ -10,10 +10,11 @@
     "validate": "npm run lint && npx tsc --noEmit"
   },
   "dependencies": {
+    "@blwatkins/palette-schemas": "file:../palette-schemas",
     "@blwatkins/utils": "*"
   },
   "peerDependencies": {
-    "typebox": "^1.4.10"
+    "typebox": "^1.4.13"
   },
   "devDependencies": {
     "@blwatkins/eslint-config": "*",
