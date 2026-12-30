@@ -5,7 +5,7 @@
 import { DataTypes, Sequelize } from 'sequelize';
 
 import { PaletteColor } from '@blwatkins/palette-schemas';
-import { HexColorUtility, NameUtility, SingleLineUtility, StringUtility } from '@blwatkins/utils';
+import { HexColorUtility, NameUtility, StringUtility } from '@blwatkins/utils';
 
 import { PaletteColorDAO } from '../dao';
 
@@ -34,10 +34,9 @@ export class SequelizePaletteColorDAO extends PaletteColorDAO {
                     allowNull: false,
                     unique: true,
                     validate: {
-                        len: [1, NameUtility.maxLength],
-                        isSingleLineText(value: unknown): void {
+                        isName(value: unknown): void {
                             StringUtility.assertString(value);
-                            SingleLineUtility.assertSingleLineText(value);
+                            NameUtility.assertName(value);
                         }
                     }
                 }
