@@ -2,8 +2,9 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
+import Format from 'typebox/format';
+
 import { TString, Type } from 'typebox';
-import { Format } from 'typebox/format';
 
 import { FunctionUtility, SlugUtility, StaticInstanceError } from '@blwatkins/utils';
 
@@ -32,15 +33,14 @@ export class FormatRegistry {
      *
      * @private
      */
-    static get #prefix(): string {
+    static get #prefix(): 'blwatkins' {
         return 'blwatkins';
     }
 
     /**
      * Registers a TypeBox string format.
      *
-     * The registered format name is `formatSlug` with a `blwatkins:` prefix,
-     * so the `format` of the returned schema is `blwatkins:<formatSlug>`.
+     * @remarks The registered format name is `formatSlug` with a `blwatkins:` prefix, so the `format` of the returned schema is `blwatkins:<formatSlug>`.
      *
      * @see {@link SlugUtility.assertSlug}
      * @see {@link FunctionUtility.assertFunction}

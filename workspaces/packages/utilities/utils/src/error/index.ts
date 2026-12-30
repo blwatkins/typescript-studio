@@ -10,5 +10,6 @@ export * from './schema-type-error';
 export * from './static-instance-error';
 export * from './string-format-error';
 export * from './throw-error';
+export * from './unsupported-operation-error';
 export * from './unsupported-type-error';
 export * from './value-range-error';

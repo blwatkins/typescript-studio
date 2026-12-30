@@ -2,7 +2,7 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
-import { HexColorUtility, NameUtility, StringUtility } from '@blwatkins/utils';
+import { HexColorUtility, NameUtility, UnsupportedOperationError } from '@blwatkins/utils';
 
 /**
  * A source of color names.
@@ -22,13 +22,36 @@ export abstract class ColorNamesSource {
     /**
      * Gets the name of `color`.
      *
-     * @see {@link StringUtility.assertString}
+     * @param {string} color
+     *
+     * @returns {Promise<string>}
+     *
+     * @protected
+     * @abstract
+     */
+    protected abstract getNameFromHex(color: string): Promise<string>;
+
+    /**
+     * Is {@link ColorNamesSource.getNameSync} supported?
+     *
+     * @returns {boolean}
+     *
+     * @public
+     */
+    public get isSyncSupported(): boolean {
+        return false;
+    }
+
+    /**
+     * Gets the name of `color`.
+     *
      * @see {@link HexColorUtility.assertHexColor}
+     * @see {@link ColorNamesSource.getNameFromHex}
      * @see {@link NameUtility.assertName}
      *
      * @param {string} color
      *
-     * @returns {string}
+     * @returns {Promise<string>}
      *
      * @throws {PrimitiveTypeError} When `color` is not a string.
      * @throws {StringFormatError} When `color` is not a well-formed hex color.
@@ -36,12 +59,12 @@ export abstract class ColorNamesSource {
      * @throws {StringFormatError} When the name found for `color` is not a well-formed name.
      *
      * @public
+     *
+     * @async
      */
-    public getName(color: string): string {
-        StringUtility.assertString(color, 'color must be a string.');
+    public async getName(color: string): Promise<string> {
         HexColorUtility.assertHexColor(color, 'color must be a well-formed hex color.');
-        const name: string = this.getNameFromHex(HexColorUtility.stripAlpha(color));
-        StringUtility.assertString(name);
+        const name: string = await this.getNameFromHex(HexColorUtility.stripAlpha(color));
         NameUtility.assertName(name);
         return name;
     }
@@ -49,12 +72,46 @@ export abstract class ColorNamesSource {
     /**
      * Gets the name of `color`.
      *
+     * @see {@link ColorNamesSource.isSyncSupported}
+     * @see {@link HexColorUtility.assertHexColor}
+     * @see {@link ColorNamesSource.getNameFromHexSync}
+     * @see {@link NameUtility.assertName}
+     *
      * @param {string} color
      *
      * @returns {string}
      *
-     * @protected
-     * @abstract
+     * @throws {UnsupportedOperationError} When a synchronous lookup is not supported by this instance.
+     * @throws {PrimitiveTypeError} When `color` is not a string.
+     * @throws {StringFormatError} When `color` is not a well-formed hex color.
+     * @throws {PrimitiveTypeError} When the name found for `color` is not a string.
+     * @throws {StringFormatError} When the name found for `color` is not a well-formed name.
+     *
+     * @public
      */
-    protected abstract getNameFromHex(color: string): string;
+    public getNameSync(color: string): string {
+        if (!this.isSyncSupported) {
+            throw new UnsupportedOperationError();
+        }
+
+        HexColorUtility.assertHexColor(color, 'color must be a well-formed hex color.');
+        const name: string = this.getNameFromHexSync(HexColorUtility.stripAlpha(color));
+        NameUtility.assertName(name);
+        return name;
+    }
+
+    /**
+     * Gets the name of `color`.
+     *
+     * @param {string} _color
+     *
+     * @returns {never}
+     *
+     * @throws {UnsupportedOperationError} When a synchronous lookup is not supported by this instance.
+     *
+     * @protected
+     */
+    protected getNameFromHexSync(_color: string): string {
+        throw new UnsupportedOperationError();
+    }
 }
