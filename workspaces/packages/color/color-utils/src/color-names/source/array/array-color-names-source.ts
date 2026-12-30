@@ -79,40 +79,33 @@ export class ArrayColorNamesSource extends ColorNamesSource {
 
         if (colorNames !== undefined) {
             ArrayUtility.assertArray(colorNames, 'colorNames must be an array.');
-            const wellFormedColorNames: { name: string; hex: string; }[] = colorNames.map((colorName: { name: string; hex: string; }): { name: string; hex: string; } => {
-                const empty = {
-                    name: '',
-                    hex: ''
-                };
-
+            const wellFormedColorNames: { name: string; hex: string; }[] = colorNames.flatMap((colorName: { name: string; hex: string; }): { name: string; hex: string; }[] => {
                 if (!ObjectUtility.isObject(colorName)) {
                     console.error('Error loading color names source - color name is not an object.');
-                    return empty;
+                    return [];
                 }
 
                 const sanitizedName: string | undefined = ArrayColorNamesSource.#sanitizeName(colorName.name);
 
                 if (!StringUtility.isString(sanitizedName)) {
                     console.error('Error loading color names source - color name is not a well-formed name.');
-                    return empty;
+                    return [];
                 }
 
                 if (!NameUtility.isName(sanitizedName)) {
                     console.error(`Error loading color names source - color name '${colorName.name}' is not a well-formed name.`);
-                    return empty;
+                    return [];
                 }
 
                 if (!StringUtility.isString(colorName.hex) || !HexColorUtility.isHexColorRGB(colorName.hex)) {
                     console.error('Error loading color names source - color name hex is not a well-formed RGB hex color.');
-                    return empty;
+                    return [];
                 }
 
-                return {
+                return [{
                     name: sanitizedName,
                     hex: colorName.hex
-                };
-            }).filter((colorName: { name: string; hex: string; }): boolean => {
-                return colorName.name !== '' && colorName.hex !== '';
+                }];
             });
 
             ArrayUtility.assertMinLength(wellFormedColorNames, 1, 'colorNames must have at least 1 entry with a well-formed name and hex color.');
