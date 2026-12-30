@@ -1,0 +1,23 @@
+{
+  "name": "@blwatkins/base-dao",
+  "private": true,
+  "description": "Data access objects and functionality for base schema objects.",
+  "type": "module",
+  "main": "src/index.ts",
+  "sideEffects": false,
+  "scripts": {
+    "lint": "eslint .",
+    "validate": "npm run lint && npx tsc --noEmit"
+  },
+  "peerDependencies": {
+    "@blwatkins/base-schemas": "*",
+    "@blwatkins/palette-schemas": "*",
+    "@blwatkins/utils": "*",
+    "sequelize": "^6.37.8"
+  },
+  "devDependencies": {
+    "@blwatkins/eslint-config": "*",
+    "@types/node": "^26.6.12",
+    "typescript": "^6.0.3"
+  }
+}
