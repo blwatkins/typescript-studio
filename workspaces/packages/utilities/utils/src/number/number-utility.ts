@@ -59,6 +59,8 @@ export class NumberUtility {
     /**
      * Is `input` a finite number?
      *
+     * @see {@link NumberUtility.assertNumber}
+     *
      * @param {number} input
      *
      * @returns {boolean}

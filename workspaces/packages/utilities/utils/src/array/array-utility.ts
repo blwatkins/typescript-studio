@@ -336,7 +336,7 @@ export class ArrayUtility {
      * @returns {unknown[]}
      *
      * @throws {PrimitiveTypeError} When `input` is not an array.
-     * @throws {ValueRangeError} When `targetLength` is not a number.
+     * @throws {PrimitiveTypeError} When `targetLength` is not a number.
      * @throws {ValueRangeError} When `targetLength` is not a positive integer or zero.
      * @throws {ValueRangeError} When `targetLength` is greater than {@link ArrayUtility.MAX_LENGTH}.
      *
