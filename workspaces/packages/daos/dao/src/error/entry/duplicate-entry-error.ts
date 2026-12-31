@@ -2,12 +2,12 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
-import { EntryValidationError } from './entry-validation-error';
+import { DataAccessError } from '../data-access-error';
 
 /**
  * An error thrown when a data access entry duplicates an existing entry.
  */
-export class DuplicateEntryError extends EntryValidationError {
+export class DuplicateEntryError extends DataAccessError {
     /**
      * Public constructor.
      *
