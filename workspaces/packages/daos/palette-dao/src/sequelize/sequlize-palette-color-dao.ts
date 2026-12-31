@@ -4,6 +4,7 @@
 
 import { DataTypes, Model, Sequelize } from 'sequelize';
 
+import { AccessConfigurationError } from '@blwatkins/base-dao';
 import { PaletteColor } from '@blwatkins/palette-schemas';
 import { HexColorUtility, NameUtility, StringUtility } from '@blwatkins/utils';
 
@@ -59,21 +60,37 @@ export class SequelizePaletteColorDAO extends PaletteColorDAO {
     }
 
     public override getAll(limit: number): PaletteColor[] {
+        if (!SequelizePaletteColorDAO.#initialized) {
+            throw new AccessConfigurationError('PaletteColorDAO not initialized.');
+        }
+
         console.log(limit);
         return [];
     }
 
     public override getByHex(hex: string): PaletteColor | undefined {
+        if (!SequelizePaletteColorDAO.#initialized) {
+            throw new AccessConfigurationError('PaletteColorDAO not initialized.');
+        }
+
         console.log(hex);
         return undefined;
     }
 
     public override getById(id: number): PaletteColor | undefined {
+        if (!SequelizePaletteColorDAO.#initialized) {
+            throw new AccessConfigurationError('PaletteColorDAO not initialized.');
+        }
+
         console.log(id);
         return undefined;
     }
 
     public override getBySlug(slug: string): PaletteColor | undefined {
+        if (!SequelizePaletteColorDAO.#initialized) {
+            throw new AccessConfigurationError('PaletteColorDAO not initialized.');
+        }
+
         console.log(slug);
         return undefined;
     }
