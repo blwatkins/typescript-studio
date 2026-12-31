@@ -4,11 +4,12 @@
 
 import { DataTypes, Model, Sequelize } from 'sequelize';
 
-import {URLSource, URLSourceUtility} from '@blwatkins/base-schemas';
+import { URLSource, URLSourceUtility } from '@blwatkins/base-schemas';
+import { DataAccessConfigurationError } from '@blwatkins/dao';
+import { translateError } from '@blwatkins/sequelize-dao';
 import { StringUtility, TitleUtility } from '@blwatkins/utils';
 
 import { URLSourceDAO } from '../dao';
-import {AccessConfigurationError} from "../../error";
 
 class URLSourceModel extends Model {
     declare id: number;
@@ -118,9 +119,9 @@ export class SequelizeURLSourceDAO extends URLSourceDAO {
      *
      * @async
      */
-    public override async create(urlSource: URLSource): Promise<number | undefined> {
+    public override async create(urlSource: URLSource): Promise<number> {
         if (!SequelizeURLSourceDAO.isInitialized) {
-            throw new AccessConfigurationError('URLSourceDAO not initialized.');
+            throw new DataAccessConfigurationError('URLSourceDAO not initialized.');
         }
 
         URLSourceUtility.assertURLSource(urlSource);
@@ -133,14 +134,31 @@ export class SequelizeURLSourceDAO extends URLSourceDAO {
             await source.save();
             return source.id;
         } catch (error: unknown) {
-            if (error instanceof Error) {
-                console.error(`SequelizeURLSourceDAO failed to create URLSource: ${JSON.stringify(urlSource)}.`);
-                console.error(error);
-            } else {
-                console.error(`SequelizeURLSourceDAO failed to create URLSource: ${JSON.stringify(urlSource)}.`);
-            }
+            throw translateError(error);
         }
+    }
 
+    public override getByID(_id: number): URLSource | undefined {
         return undefined;
+    }
+
+    public override getByURL(_url: string): URLSource | undefined {
+        return undefined;
+    }
+
+    public override getByTitle(_title: string, _limit: number = 10): URLSource[] {
+        return [];
+    }
+
+    public override update(_id: number, _urlSource: URLSource): boolean {
+        return false;
+    }
+
+    public override deleteByID(_id: number): boolean {
+        return false;
+    }
+
+    public override deleteByURL(_url: string): boolean {
+        return false;
     }
 }
