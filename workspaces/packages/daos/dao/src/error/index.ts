@@ -3,4 +3,5 @@
  */
 
 export * from './data-access-configuration-error';
+export * from './data-access-connection-error';
 export * from './data-access-error';
