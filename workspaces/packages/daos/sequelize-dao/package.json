@@ -10,7 +10,7 @@
     "validate": "npm run lint && npx tsc --noEmit"
   },
   "peerDependencies": {
-    "@blwatkins/utils": "*",
+    "@blwatkins/dao": "*",
     "sequelize": "^6.37.8"
   },
   "devDependencies": {
