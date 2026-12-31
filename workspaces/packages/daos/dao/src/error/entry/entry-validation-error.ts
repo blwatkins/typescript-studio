@@ -30,6 +30,6 @@ export class EntryValidationError extends DataAccessError {
      * @override
      */
     public static override get defaultMessage(): string {
-        return 'Data access entry invalid or malformed.';
+        return 'Data access entry is invalid or malformed.';
     }
 }

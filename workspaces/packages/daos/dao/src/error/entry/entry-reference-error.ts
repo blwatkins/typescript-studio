@@ -5,7 +5,7 @@
 import { DataAccessError } from '../data-access-error';
 
 /**
- * An error thrown when a data access entry references a non-existent entry or is still an active reference.
+ * An error thrown when a data access entry references a non-existent entry or is still referenced by another entry.
  */
 export class EntryReferenceError extends DataAccessError {
     /**
@@ -30,6 +30,6 @@ export class EntryReferenceError extends DataAccessError {
      * @override
      */
     public static override get defaultMessage(): string {
-        return 'Data access entry references a non-existent entry or is still an active reference.';
+        return 'Data access entry references a non-existent entry or is still referenced by another entry.';
     }
 }
