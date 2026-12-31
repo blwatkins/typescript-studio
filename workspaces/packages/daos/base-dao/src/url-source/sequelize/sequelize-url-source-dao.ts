@@ -109,15 +109,11 @@ export class SequelizeURLSourceDAO extends URLSourceDAO {
     }
 
     /**
-     *
-     * @param {URLSource} urlSource
-     *
-     * @throws {SchemaTypeError} When `urlSource` is not a well-formed {@link URLSource}.
+     * @see {@link URLSourceUtility.assertURLSource}
      *
      * @override
-     * @public
      *
-     * @async
+     * @inheritdoc
      */
     public override async create(urlSource: URLSource): Promise<number> {
         if (!SequelizeURLSourceDAO.isInitialized) {
@@ -125,39 +121,69 @@ export class SequelizeURLSourceDAO extends URLSourceDAO {
         }
 
         URLSourceUtility.assertURLSource(urlSource);
-        const source: URLSourceModel = URLSourceModel.build({
-            url: urlSource.url,
-            title: urlSource.title ?? null
-        });
 
         try {
-            await source.save();
+            const source: URLSourceModel = await URLSourceModel.create({
+                url: urlSource.url,
+                title: urlSource.title ?? null
+            });
+
             return source.id;
         } catch (error: unknown) {
             throw translateError(error);
         }
     }
 
+    /**
+     * @override
+     *
+     * @inheritDoc
+     */
     public override getByID(_id: number): URLSource | undefined {
         return undefined;
     }
 
+    /**
+     * @override
+     *
+     * @inheritDoc
+     */
     public override getByURL(_url: string): URLSource | undefined {
         return undefined;
     }
 
+    /**
+     * @override
+     *
+     * @inheritDoc
+     */
     public override getByTitle(_title: string, _limit: number = 10): URLSource[] {
         return [];
     }
 
+    /**
+     * @override
+     *
+     * @inheritDoc
+     */
     public override update(_id: number, _urlSource: URLSource): boolean {
         return false;
     }
 
+    /**
+     * @override
+     *
+     * @inheritDoc
+     */
     public override deleteByID(_id: number): boolean {
         return false;
     }
 
+    /**
+     * @override
+     *
+     * @inheritDoc
+     */
     public override deleteByURL(_url: string): boolean {
         return false;
     }

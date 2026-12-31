@@ -4,18 +4,109 @@
 
 import { URLSource } from '@blwatkins/base-schemas';
 
+/**
+ * A data access object for {@link URLSource} objects.
+ */
 export abstract class URLSourceDAO {
+    /**
+     * Creates a new {@link URLSource} in the database.
+     *
+     * @param {URLSource} urlSource
+     *
+     * @returns {Promise<number>} The ID of the newly created {@link URLSource}.
+     *
+     * @throws {SchemaTypeError} When `urlSource` is not a well-formed {@link URLSource}.
+     *
+     * @public
+     */
     public abstract create(urlSource: URLSource): Promise<number>;
 
+    /**
+     * Gets a {@link URLSource} by its ID.
+     *
+     * @param {number} id
+     *
+     * @returns {URLSource | undefined}
+     *
+     * @throws {PrimitiveTypeError} When `id` is not a number.
+     * @throws {ValueRangeError} When `id` is not in the range of valid IDs.
+     *
+     * @public
+     */
     public abstract getByID(id: number): URLSource | undefined;
 
+    /**
+     * Gets a {@link URLSource} by its URL.
+     *
+     * @param {string} url
+     *
+     * @returns {URLSource | undefined}
+     *
+     * @throws {PrimitiveTypeError} When `url` is not a string.
+     * @throws {StringFormatError} When `url` is not a well-formed URL.
+     *
+     * @public
+     */
     public abstract getByURL(url: string): URLSource | undefined;
 
+    /**
+     * Gets {@link URLSource} objects by their title.
+     *
+     * @param {string} title
+     * @param {number} limit
+     *
+     * @returns {URLSource[]}
+     *
+     * @throws {PrimitiveTypeError} When `title` is not a string.
+     * @throws {StringFormatError} When `title` is not a well-formed title.
+     * @throws {PrimitiveTypeError} When `limit` is not a number.
+     * @throws {ValueRangeError} When `limit` is not a positive integer.
+     *
+     * @public
+     */
     public abstract getByTitle(title: string, limit: number): URLSource[];
 
+    /**
+     * Updates a {@link URLSource} object.
+     *
+     * @param {number} id
+     * @param {URLSource} urlSource
+     *
+     * @returns {boolean}
+     *
+     * @throws {PrimitiveTypeError} When `id` is not a number.
+     * @throws {ValueRangeError} When `id` is not in the range of valid IDs.
+     * @throws {SchemaTypeError} When `urlSource` is not a well-formed {@link URLSource}.
+     *
+     * @public
+     */
     public abstract update(id: number, urlSource: URLSource): boolean;
 
+    /**
+     * Deletes a {@link URLSource} object by its ID.
+     *
+     * @param {number} id
+     *
+     * @returns {boolean}
+     *
+     * @throws {PrimitiveTypeError} When `id` is not a number.
+     * @throws {ValueRangeError} When `id` is not in the range of valid IDs.
+     *
+     * @public
+     */
     public abstract deleteByID(id: number): boolean;
 
+    /**
+     * Deletes a {@link URLSource} object by its URL.
+     *
+     * @param {string} url
+     *
+     * @returns {boolean}
+     *
+     * @throws {PrimitiveTypeError} When `url` is not a string.
+     * @throws {StringFormatError} When `url` is not a well-formed URL.
+     *
+     * @public
+     */
     public abstract deleteByURL(url: string): boolean;
 }
