@@ -140,7 +140,7 @@ export class SequelizeURLSourceDAO extends URLSourceDAO {
      *
      * @inheritDoc
      */
-    public override getByID(_id: number): URLSource | undefined {
+    public override async getByID(_id: number): Promise<URLSource | undefined> {
         return undefined;
     }
 
@@ -149,7 +149,7 @@ export class SequelizeURLSourceDAO extends URLSourceDAO {
      *
      * @inheritDoc
      */
-    public override getByURL(_url: string): URLSource | undefined {
+    public override async getByURL(_url: string): Promise<URLSource | undefined> {
         return undefined;
     }
 
@@ -158,7 +158,7 @@ export class SequelizeURLSourceDAO extends URLSourceDAO {
      *
      * @inheritDoc
      */
-    public override getByTitle(_title: string, _limit: number = 10): URLSource[] {
+    public override async getByTitle(_title: string, _limit: number): Promise<URLSource[]> {
         return [];
     }
 
@@ -167,7 +167,7 @@ export class SequelizeURLSourceDAO extends URLSourceDAO {
      *
      * @inheritDoc
      */
-    public override update(_id: number, _urlSource: URLSource): boolean {
+    public override async update(_id: number, _urlSource: URLSource): Promise<boolean> {
         return false;
     }
 
@@ -176,7 +176,7 @@ export class SequelizeURLSourceDAO extends URLSourceDAO {
      *
      * @inheritDoc
      */
-    public override deleteByID(_id: number): boolean {
+    public override async deleteByID(_id: number): Promise<boolean> {
         return false;
     }
 
@@ -185,7 +185,7 @@ export class SequelizeURLSourceDAO extends URLSourceDAO {
      *
      * @inheritDoc
      */
-    public override deleteByURL(_url: string): boolean {
+    public override async deleteByURL(_url: string): Promise<boolean> {
         return false;
     }
 }

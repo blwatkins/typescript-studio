@@ -26,28 +26,28 @@ export abstract class URLSourceDAO {
      *
      * @param {number} id
      *
-     * @returns {URLSource | undefined}
+     * @returns {Promise<URLSource | undefined>}
      *
      * @throws {PrimitiveTypeError} When `id` is not a number.
      * @throws {ValueRangeError} When `id` is not in the range of valid IDs.
      *
      * @public
      */
-    public abstract getByID(id: number): URLSource | undefined;
+    public abstract getByID(id: number): Promise<URLSource | undefined>;
 
     /**
      * Gets a {@link URLSource} by its URL.
      *
      * @param {string} url
      *
-     * @returns {URLSource | undefined}
+     * @returns {Promise<URLSource | undefined>}
      *
      * @throws {PrimitiveTypeError} When `url` is not a string.
      * @throws {StringFormatError} When `url` is not a well-formed URL.
      *
      * @public
      */
-    public abstract getByURL(url: string): URLSource | undefined;
+    public abstract getByURL(url: string): Promise<URLSource | undefined>;
 
     /**
      * Gets {@link URLSource} objects by their title.
@@ -55,7 +55,7 @@ export abstract class URLSourceDAO {
      * @param {string} title
      * @param {number} limit
      *
-     * @returns {URLSource[]}
+     * @returns {Promise<URLSource[]>}
      *
      * @throws {PrimitiveTypeError} When `title` is not a string.
      * @throws {StringFormatError} When `title` is not a well-formed title.
@@ -64,7 +64,7 @@ export abstract class URLSourceDAO {
      *
      * @public
      */
-    public abstract getByTitle(title: string, limit: number): URLSource[];
+    public abstract getByTitle(title: string, limit: number): Promise<URLSource[]>;
 
     /**
      * Updates a {@link URLSource} object.
@@ -72,7 +72,7 @@ export abstract class URLSourceDAO {
      * @param {number} id
      * @param {URLSource} urlSource
      *
-     * @returns {boolean}
+     * @returns {Promise<boolean>}
      *
      * @throws {PrimitiveTypeError} When `id` is not a number.
      * @throws {ValueRangeError} When `id` is not in the range of valid IDs.
@@ -80,33 +80,33 @@ export abstract class URLSourceDAO {
      *
      * @public
      */
-    public abstract update(id: number, urlSource: URLSource): boolean;
+    public abstract update(id: number, urlSource: URLSource): Promise<boolean>;
 
     /**
      * Deletes a {@link URLSource} object by its ID.
      *
      * @param {number} id
      *
-     * @returns {boolean}
+     * @returns {Promise<boolean>}
      *
      * @throws {PrimitiveTypeError} When `id` is not a number.
      * @throws {ValueRangeError} When `id` is not in the range of valid IDs.
      *
      * @public
      */
-    public abstract deleteByID(id: number): boolean;
+    public abstract deleteByID(id: number): Promise<boolean>;
 
     /**
      * Deletes a {@link URLSource} object by its URL.
      *
      * @param {string} url
      *
-     * @returns {boolean}
+     * @returns {Promise<boolean>}
      *
      * @throws {PrimitiveTypeError} When `url` is not a string.
      * @throws {StringFormatError} When `url` is not a well-formed URL.
      *
      * @public
      */
-    public abstract deleteByURL(url: string): boolean;
+    public abstract deleteByURL(url: string): Promise<boolean>;
 }
