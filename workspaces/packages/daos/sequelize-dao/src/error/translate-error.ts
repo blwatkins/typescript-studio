@@ -20,10 +20,11 @@ import {
 
 /**
  * Translates a Sequelize error into a {@link DataAccessError}.
+ * All other errors pass through unchanged.
  *
  * @param {unknown} error
  *
- * @returns {unknown}
+ * @returns {unknown} The translated error, or the original error when it is not a Sequelize error.
  */
 export function translateError(error: unknown): unknown {
     if (error instanceof ForeignKeyConstraintError) {
