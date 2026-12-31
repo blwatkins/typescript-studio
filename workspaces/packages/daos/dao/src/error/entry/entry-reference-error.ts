@@ -2,12 +2,12 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
-import { EntryValidationError } from './entry-validation-error';
+import { DataAccessError } from '../data-access-error';
 
 /**
- * An error thrown when a data access entry contains an invalid or malformed reference.
+ * An error thrown when a data access entry references a non-existent entry or is still an active reference.
  */
-export class EntryReferenceError extends EntryValidationError {
+export class EntryReferenceError extends DataAccessError {
     /**
      * Public constructor.
      *
@@ -30,6 +30,6 @@ export class EntryReferenceError extends EntryValidationError {
      * @override
      */
     public static override get defaultMessage(): string {
-        return 'Data access reference is invalid or malformed.';
+        return 'Data access entry references a non-existent entry or is still an active reference.';
     }
 }
