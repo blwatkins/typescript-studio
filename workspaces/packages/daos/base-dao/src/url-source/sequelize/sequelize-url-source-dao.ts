@@ -79,7 +79,7 @@ export class SequelizeURLSourceDAO extends URLSourceDAO {
                     autoIncrement: true
                 },
                 url: {
-                    type: DataTypes.STRING,
+                    type: DataTypes.TEXT,
                     allowNull: false,
                     unique: true,
                     validate: {
@@ -92,6 +92,7 @@ export class SequelizeURLSourceDAO extends URLSourceDAO {
                     unique: false,
                     validate: {
                         isTitle(value: unknown): void {
+                            if (value === null) return;
                             StringUtility.assertString(value);
                             TitleUtility.assertTitle(value);
                         }
