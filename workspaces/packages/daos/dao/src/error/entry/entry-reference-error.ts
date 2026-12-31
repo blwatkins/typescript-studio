@@ -5,7 +5,7 @@
 import { EntryValidationError } from './entry-validation-error';
 
 /**
- * An error thrown when a data access entry contains an invalid or malformed refernce.
+ * An error thrown when a data access entry contains an invalid or malformed reference.
  */
 export class EntryReferenceError extends EntryValidationError {
     /**
