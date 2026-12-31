@@ -27,6 +27,6 @@ export class DataAccessError extends Error {
      * @public
      */
     public static get defaultMessage(): string {
-        return 'Data access error.';
+        return 'Data access failed.';
     }
 }

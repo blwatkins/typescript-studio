@@ -30,6 +30,6 @@ export class DataAccessConfigurationError extends DataAccessError {
      * @override
      */
     public static override get defaultMessage(): string {
-        return 'Data access configuration error.';
+        return 'Data access configuration is missing or not well-formed.';
     }
 }

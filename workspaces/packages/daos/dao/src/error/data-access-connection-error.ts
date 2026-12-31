@@ -30,6 +30,6 @@ export class DataAccessConnectionError extends DataAccessError {
      * @override
      */
     public static override get defaultMessage(): string {
-        return 'Data access connection error.';
+        return 'Data access source could not be reached.';
     }
 }
