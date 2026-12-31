@@ -59,30 +59,12 @@ export class SequelizePaletteColorDAO extends PaletteColorDAO {
         SequelizePaletteColorDAO.#initialized = true;
     }
 
-    public override getAll(limit: number): PaletteColor[] {
-        if (!SequelizePaletteColorDAO.#initialized) {
-            throw new AccessConfigurationError('PaletteColorDAO not initialized.');
-        }
-
-        console.log(limit);
-        return [];
-    }
-
     public override getByHex(hex: string): PaletteColor | undefined {
         if (!SequelizePaletteColorDAO.#initialized) {
             throw new AccessConfigurationError('PaletteColorDAO not initialized.');
         }
 
         console.log(hex);
-        return undefined;
-    }
-
-    public override getById(id: number): PaletteColor | undefined {
-        if (!SequelizePaletteColorDAO.#initialized) {
-            throw new AccessConfigurationError('PaletteColorDAO not initialized.');
-        }
-
-        console.log(id);
         return undefined;
     }
 
