@@ -9,12 +9,8 @@
     "lint": "eslint .",
     "validate": "npm run lint && npx tsc --noEmit"
   },
-  "peerDependencies": {
-    "@blwatkins/utils": "*"
-  },
   "devDependencies": {
     "@blwatkins/eslint-config": "*",
-    "@types/node": "^26.6.12",
     "typescript": "^6.0.3"
   }
 }
