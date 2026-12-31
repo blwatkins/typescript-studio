@@ -58,6 +58,17 @@ export class SequelizeURLSourceDAO extends URLSourceDAO {
     }
 
     /**
+     * Gets the table name of the {@link URLSource} model.
+     *
+     * @returns {string}
+     *
+     * @public
+     */
+    public static get tableName(): 'url_sources' {
+        return 'url_sources';
+    }
+
+    /**
      * Initializes the {@link URLSource} model.
      *
      * @param {Sequelize} sequelize
@@ -102,6 +113,8 @@ export class SequelizeURLSourceDAO extends URLSourceDAO {
             {
                 sequelize,
                 modelName: SequelizeURLSourceDAO.modelName,
+                tableName: SequelizeURLSourceDAO.tableName,
+                underscored: true,
                 timestamps: true
             }
         );
@@ -112,9 +125,11 @@ export class SequelizeURLSourceDAO extends URLSourceDAO {
     /**
      * @see {@link URLSourceUtility.assertURLSource}
      *
+     * @throws {DataAccessConfigurationError} When the {@link SequelizeURLSourceDAO} is not initialized.
+     *
      * @override
      *
-     * @inheritdoc
+     * @inheritDoc
      */
     public override async create(urlSource: URLSource): Promise<number> {
         if (!SequelizeURLSourceDAO.isInitialized) {
@@ -158,7 +173,7 @@ export class SequelizeURLSourceDAO extends URLSourceDAO {
      *
      * @inheritDoc
      */
-    public override async getByTitle(_title: string, _limit: number): Promise<URLSource[]> {
+    public override async getByTitle(_title: string, _limit: number = 10): Promise<URLSource[]> {
         return [];
     }
 

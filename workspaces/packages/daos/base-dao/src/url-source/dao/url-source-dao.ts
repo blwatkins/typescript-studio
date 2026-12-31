@@ -16,6 +16,8 @@ export abstract class URLSourceDAO {
      * @returns {Promise<number>} The ID of the newly created {@link URLSource}.
      *
      * @throws {SchemaTypeError} When `urlSource` is not a well-formed {@link URLSource}.
+     * @throws {DuplicateEntryError} When a {@link URLSource} with the same URL already exists.
+     * @throws {DataAccessError} When an error occurs while saving `urlSource`.
      *
      * @public
      */
@@ -53,7 +55,7 @@ export abstract class URLSourceDAO {
      * Gets {@link URLSource} objects by their title.
      *
      * @param {string} title
-     * @param {number} limit
+     * @param {number} [limit]
      *
      * @returns {Promise<URLSource[]>}
      *
@@ -64,7 +66,7 @@ export abstract class URLSourceDAO {
      *
      * @public
      */
-    public abstract getByTitle(title: string, limit: number): Promise<URLSource[]>;
+    public abstract getByTitle(title: string, limit?: number): Promise<URLSource[]>;
 
     /**
      * Updates a {@link URLSource} object.
