@@ -8,6 +8,39 @@ import { SequelizeURLSourceDAO } from '@blwatkins/base-dao';
 
 let sequelize: Sequelize;
 
+function getPort(portString: string | undefined): number | undefined {
+    if (portString !== undefined) {
+        const port: number = Number.parseInt(portString, 10);
+
+        if (Number.isNaN(port)) {
+           return undefined;
+        } else {
+            return port;
+        }
+    }
+
+    return undefined;
+}
+
+function buildSequelizeConfiguration() {
+    const host: string | undefined = process.env['DB_HOST'];
+    const username: string | undefined = process.env['DB_USERNAME'];
+    const password: string | undefined = process.env['DB_PASSWORD'];
+    const database: string | undefined = process.env['DB_DATABASE'];
+    const portString: string | undefined = process.env['DB_PORT'];
+    const port: number | undefined = getPort(portString);
+    const logging: boolean = process.env['DB_LOGGING'] === 'true';
+
+    return {
+        host,
+        username,
+        password,
+        database,
+        port,
+        logging
+    };
+}
+
 /**
  * Main method.
  *
@@ -15,7 +48,7 @@ let sequelize: Sequelize;
  */
 async function main(): Promise<void> {
     console.debug('SCRIPT START');
-    sequelize = new Sequelize();
+    sequelize = new Sequelize(buildSequelizeConfiguration());
     await sequelize.authenticate();
     const urlSourceDAO = new SequelizeURLSourceDAO(sequelize);
     console.debug(urlSourceDAO);
