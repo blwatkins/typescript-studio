@@ -6,8 +6,9 @@
   "main": "src/index.ts",
   "scripts": {
     "lint": "eslint .",
+    "build:deps": "npm run build -w @blwatkins/port-helper",
     "validate": "npm run lint && npx tsc --noEmit",
-    "start": "dotenvx run -- tsx src/index.ts"
+    "start": "npm run build:deps && dotenvx run -- tsx src/index.ts"
   },
   "dependencies": {
     "@blwatkins/base-dao": "*",

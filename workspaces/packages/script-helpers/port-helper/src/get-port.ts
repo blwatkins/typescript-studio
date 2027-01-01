@@ -5,16 +5,16 @@
 /**
  * The minimum port number that can be used.
  *
- * @type {3000}
+ * @type {1024}
  */
-export const minPort: 3000 = 3000 as const;
+export const minPort: 1024 = 1024 as const;
 
 /**
  * The maximum port number that can be used.
  *
- * @type {9999}
+ * @type {65535}
  */
-export const maxPort: 9999 = 9999 as const;
+export const maxPort: 65535 = 65535 as const;
 
 /**
  * Is `input` a usable port number?
@@ -37,7 +37,7 @@ function isPortNumber(input: unknown): input is number {
  *
  * @type {RegExp}
  */
-const portPattern: RegExp = /^[0-9]{4}$/;
+const portPattern: RegExp = /^[1-9][0-9]{3,4}$/;
 
 /**
  * Gets the port number from `input`, if `input` is a usable port number.

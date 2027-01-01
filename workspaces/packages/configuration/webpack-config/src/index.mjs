@@ -14,7 +14,7 @@ import { getPort } from '@blwatkins/port-helper';
  *
  * @param {string} sketchDir
  * @param {number} [port] - Port number for the webpack dev server configuration.
- * Should be an integer between 3000 and 9999.
+ * Should be an integer between 1024 and 65535.
  *
  * @returns {object} The webpack configuration object.
  */
