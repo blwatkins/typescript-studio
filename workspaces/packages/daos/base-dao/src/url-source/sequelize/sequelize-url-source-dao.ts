@@ -141,7 +141,7 @@ export class SequelizeURLSourceDAO extends URLSourceDAO {
      *
      * @param {Sequelize} sequelize
      *
-     * @returns {ModelStatic}
+     * @returns {ModelStatic<URLSourceModel>}
      *
      * @private
      */
