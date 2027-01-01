@@ -40,7 +40,7 @@ function getPort(portString: string | undefined): number | undefined {
  * @returns {((...data: unknown[]) => void) | boolean}
  */
 function getLogging(loggingString: string | undefined): ((...data: unknown[]) => void) | boolean {
-    if (loggingString !== undefined && loggingString === 'true') {
+    if (loggingString === 'true') {
         return console.log;
     }
 
@@ -55,14 +55,14 @@ function getLogging(loggingString: string | undefined): ((...data: unknown[]) =>
 function buildSequelizeConfiguration(): Options {
     const dialect: Dialect | undefined = process.env['DB_DIALECT'] as Dialect;
     const host: string | undefined = process.env['DB_HOST'];
+    const portString: string | undefined = process.env['DB_PORT'];
+    const port: number | undefined = getPort(portString);
     const username: string | undefined = process.env['DB_USERNAME'];
     const password: string | undefined = process.env['DB_PASSWORD'];
     const database: string | undefined = process.env['DB_DATABASE'];
-    const portString: string | undefined = process.env['DB_PORT'];
-    const port: number | undefined = getPort(portString);
+    const ssl: boolean = process.env['DB_SSL'] === 'true';
     const loggingString: string | undefined = process.env['DB_LOGGING'];
     const logging: ((...data: unknown[]) => void) | boolean = getLogging(loggingString);
-    const ssl: boolean = process.env['DB_SSL'] === 'true';
 
     const options: Options = {
         dialect,
