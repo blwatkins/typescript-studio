@@ -2,18 +2,25 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
-import { Sequelize } from 'sequelize';
+import { Sequelize, Options } from 'sequelize';
 
 import { SequelizeURLSourceDAO } from '@blwatkins/base-dao';
 
 let sequelize: Sequelize;
 
+/**
+ * Gets the port number from a string.
+ *
+ * @param {string | undefined} portString
+ *
+ * @returns {number | undefined}
+ */
 function getPort(portString: string | undefined): number | undefined {
     if (portString !== undefined) {
         const port: number = Number.parseInt(portString, 10);
 
         if (Number.isNaN(port)) {
-           return undefined;
+            return undefined;
         } else {
             return port;
         }
@@ -22,7 +29,12 @@ function getPort(portString: string | undefined): number | undefined {
     return undefined;
 }
 
-function buildSequelizeConfiguration() {
+/**
+ * Builds the configuration for the {@link Sequelize} instance.
+ *
+ * @returns {Options}
+ */
+function buildSequelizeConfiguration(): Options {
     const host: string | undefined = process.env['DB_HOST'];
     const username: string | undefined = process.env['DB_USERNAME'];
     const password: string | undefined = process.env['DB_PASSWORD'];
