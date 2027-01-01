@@ -1,0 +1,20 @@
+{
+  "name": "@blwatkins/db-init",
+  "private": true,
+  "description": "A script for initializing studio databases.",
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": {
+    "lint": "eslint .",
+    "validate": "npm run lint && npx tsc --noEmit",
+    "start": "tsx src/index.ts"
+  },
+  "dependencies": {
+  },
+  "devDependencies": {
+    "@blwatkins/eslint-config": "*",
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.18",
+    "typescript": "^6.0.3"
+  }
+}
