@@ -2,78 +2,44 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
-import { DataTypes, Model, Sequelize } from 'sequelize';
-
-import { AccessConfigurationError } from '@blwatkins/base-dao';
 import { PaletteColor } from '@blwatkins/palette-schemas';
-import { HexColorUtility, NameUtility, StringUtility } from '@blwatkins/utils';
 
 import { PaletteColorDAO } from '../dao';
 
-class PaletteColorModel extends Model {}
-
 export class SequelizePaletteColorDAO extends PaletteColorDAO {
-    static #initialized: boolean = false;
-
     public constructor() {
         super();
     }
 
-    public static get modelName(): string {
-        return 'PaletteColor';
+    public override async create(_paletteColor: PaletteColor): Promise<string> {
+        return Promise.resolve("");
     }
 
-    public static initialize(sequelize: Sequelize): void {
-        if (SequelizePaletteColorDAO.#initialized) {
-            return;
-        }
-
-        PaletteColorModel.init(
-            {
-                slug: {
-                    type: DataTypes.STRING(6),
-                    primaryKey: true,
-                    validate: {
-                        is: HexColorUtility.hexColorSlug
-                    }
-                },
-                name: {
-                    type: DataTypes.STRING(NameUtility.maxLength),
-                    allowNull: false,
-                    unique: true,
-                    validate: {
-                        isName(value: unknown): void {
-                            StringUtility.assertString(value);
-                            NameUtility.assertName(value);
-                        }
-                    }
-                }
-            },
-            {
-                sequelize,
-                modelName: SequelizePaletteColorDAO.modelName,
-                timestamps: true
-            }
-        );
-
-        SequelizePaletteColorDAO.#initialized = true;
+    public override async deleteByHex(_hex: string): Promise<boolean> {
+        return Promise.resolve(false);
     }
 
-    public override getByHex(hex: string): PaletteColor | undefined {
-        if (!SequelizePaletteColorDAO.#initialized) {
-            throw new AccessConfigurationError('PaletteColorDAO not initialized.');
-        }
-
-        console.log(hex);
-        return undefined;
+    public override async deleteByName(_name: string): Promise<boolean> {
+        return Promise.resolve(false);
     }
 
-    public override getBySlug(slug: string): PaletteColor | undefined {
-        if (!SequelizePaletteColorDAO.#initialized) {
-            throw new AccessConfigurationError('PaletteColorDAO not initialized.');
-        }
+    public override async deleteBySlug(_slug: string): Promise<boolean> {
+        return Promise.resolve(false);
+    }
 
-        console.log(slug);
-        return undefined;
+    public override async getByHex(_hex: string): Promise<PaletteColor | undefined> {
+        return Promise.resolve(undefined);
+    }
+
+    public override async getByName(_name: string): Promise<PaletteColor | undefined> {
+        return Promise.resolve(undefined);
+    }
+
+    public override async getBySlug(_slug: string): Promise<PaletteColor | undefined> {
+        return Promise.resolve(undefined);
+    }
+
+    public override async update(_slug: string, _paletteColor: PaletteColor): Promise<boolean> {
+        return Promise.resolve(false);
     }
 }
