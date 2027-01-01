@@ -6,17 +6,34 @@ import { Sequelize } from 'sequelize';
 
 import { SequelizeURLSourceDAO } from '@blwatkins/base-dao';
 
+let sequelize: Sequelize;
+
 /**
  * Main method.
  *
- * @returns {void}
+ * @returns {Promise<void>}
  */
-function main(): void {
+async function main(): Promise<void> {
     console.debug('SCRIPT START');
-    const sequelize = new Sequelize();
+    sequelize = new Sequelize();
+    await sequelize.authenticate();
     const urlSourceDAO = new SequelizeURLSourceDAO(sequelize);
     console.debug(urlSourceDAO);
-    console.debug('SCRIPT COMPLETE');
 }
 
-main();
+main()
+    .then(async (): Promise<void> => {
+        try {
+            await sequelize.close();
+            console.debug('Sequelize closed.');
+            console.debug('SCRIPT COMPLETE');
+        } catch {
+            console.error('Failed to close sequelize.');
+            process.exitCode = 1;
+        }
+    })
+    .catch((error: unknown): void => {
+        if (error instanceof Error) console.error(error);
+        process.exitCode = 1;
+        console.debug('SCRIPT FAILURE');
+    });
