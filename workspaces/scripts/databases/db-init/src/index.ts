@@ -2,7 +2,7 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
-import { Sequelize, Options } from 'sequelize';
+import { Sequelize, Options, Dialect } from 'sequelize';
 
 import { SequelizeURLSourceDAO } from '@blwatkins/base-dao';
 
@@ -35,6 +35,7 @@ function getPort(portString: string | undefined): number | undefined {
  * @returns {Options}
  */
 function buildSequelizeConfiguration(): Options {
+    const dialect: Dialect | undefined = process.env['DB_DIALECT'] as Dialect;
     const host: string | undefined = process.env['DB_HOST'];
     const username: string | undefined = process.env['DB_USERNAME'];
     const password: string | undefined = process.env['DB_PASSWORD'];
@@ -44,6 +45,7 @@ function buildSequelizeConfiguration(): Options {
     const logging: boolean = process.env['DB_LOGGING'] === 'true';
 
     return {
+        dialect,
         host,
         username,
         password,
