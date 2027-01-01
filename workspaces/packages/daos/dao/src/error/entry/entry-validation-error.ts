@@ -5,7 +5,7 @@
 import { DataAccessError } from '../data-access-error';
 
 /**
- * An error thrown when a data access entry is invalid or malformed.
+ * An error thrown when a data access entry is not well-formed.
  */
 export class EntryValidationError extends DataAccessError {
     /**
@@ -30,6 +30,6 @@ export class EntryValidationError extends DataAccessError {
      * @override
      */
     public static override get defaultMessage(): string {
-        return 'Data access entry is invalid or malformed.';
+        return 'Data access entry is not well-formed.';
     }
 }

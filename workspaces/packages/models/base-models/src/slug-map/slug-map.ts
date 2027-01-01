@@ -6,9 +6,9 @@ import {
     ArrayUtility,
     FunctionUtility,
     SlugUtility,
+    throwError,
     UnsupportedTypeError,
-    ValueRangeError,
-    throwError
+    ValueRangeError
 } from '@blwatkins/utils';
 
 /**

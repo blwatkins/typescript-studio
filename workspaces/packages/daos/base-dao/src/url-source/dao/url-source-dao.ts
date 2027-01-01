@@ -6,6 +6,8 @@ import { URLSource } from '@blwatkins/base-schemas';
 
 /**
  * A data access object for {@link URLSource} objects.
+ *
+ * @abstract
  */
 export abstract class URLSourceDAO {
     /**
@@ -20,6 +22,7 @@ export abstract class URLSourceDAO {
      * @throws {DataAccessError} When an error occurs while saving `urlSource`.
      *
      * @public
+     * @abstract
      */
     public abstract create(urlSource: URLSource): Promise<number>;
 
@@ -32,8 +35,10 @@ export abstract class URLSourceDAO {
      *
      * @throws {PrimitiveTypeError} When `id` is not a number.
      * @throws {ValueRangeError} When `id` is not in the range of valid IDs.
+     * @throws {DataAccessError} When an error occurs while getting the {@link URLSource}.
      *
      * @public
+     * @abstract
      */
     public abstract getByID(id: number): Promise<URLSource | undefined>;
 
@@ -46,8 +51,10 @@ export abstract class URLSourceDAO {
      *
      * @throws {PrimitiveTypeError} When `url` is not a string.
      * @throws {StringFormatError} When `url` is not a well-formed URL.
+     * @throws {DataAccessError} When an error occurs while getting the {@link URLSource}.
      *
      * @public
+     * @abstract
      */
     public abstract getByURL(url: string): Promise<URLSource | undefined>;
 
@@ -65,6 +72,7 @@ export abstract class URLSourceDAO {
      * @throws {ValueRangeError} When `limit` is not a positive integer.
      *
      * @public
+     * @abstract
      */
     public abstract getByTitle(title: string, limit?: number): Promise<URLSource[]>;
 
@@ -81,6 +89,7 @@ export abstract class URLSourceDAO {
      * @throws {SchemaTypeError} When `urlSource` is not a well-formed {@link URLSource}.
      *
      * @public
+     * @abstract
      */
     public abstract update(id: number, urlSource: URLSource): Promise<boolean>;
 
@@ -95,6 +104,7 @@ export abstract class URLSourceDAO {
      * @throws {ValueRangeError} When `id` is not in the range of valid IDs.
      *
      * @public
+     * @abstract
      */
     public abstract deleteByID(id: number): Promise<boolean>;
 
@@ -109,6 +119,7 @@ export abstract class URLSourceDAO {
      * @throws {StringFormatError} When `url` is not a well-formed URL.
      *
      * @public
+     * @abstract
      */
     public abstract deleteByURL(url: string): Promise<boolean>;
 }

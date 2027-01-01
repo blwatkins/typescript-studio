@@ -4,9 +4,9 @@
 
 import { DataTypes, Model, ModelStatic, Sequelize } from 'sequelize';
 
-import { URLSource, URLSourceUtility } from '@blwatkins/base-schemas';
+import { URLSource, URLSourceBuilder, URLSourceUtility, URLUtility } from '@blwatkins/base-schemas';
 import { translateError } from '@blwatkins/sequelize-dao';
-import { StringUtility, TitleUtility } from '@blwatkins/utils';
+import { NumberUtility, StringUtility, TitleUtility } from '@blwatkins/utils';
 
 import { URLSourceDAO } from '../dao';
 
@@ -16,6 +16,9 @@ class URLSourceModel extends Model {
     declare title: string | null;
 }
 
+/**
+ * A data access object for {@link URLSource} objects, using Sequelize.
+ */
 export class SequelizeURLSourceDAO extends URLSourceDAO {
     /**
      * Model for {@link URLSource}.
@@ -71,33 +74,69 @@ export class SequelizeURLSourceDAO extends URLSourceDAO {
         URLSourceUtility.assertURLSource(urlSource);
 
         try {
-            const source: URLSourceModel = await this.#model.create({
+            const model: URLSourceModel = await this.#model.create({
                 url: urlSource.url,
                 title: urlSource.title ?? null
             });
 
-            return source.id;
+            return model.id;
         } catch (error: unknown) {
             throw translateError(error);
         }
     }
 
     /**
+     * @see {@link NumberUtility.assertPositiveInteger}
+     * @see {@link URLSourceBuilder.buildFrom}
+     *
+     * @throws {StringFormatError} When the entry found does not contain a well-formed URL.
+     * @throws {StringFormatError} When the entry found does not contain a well-formed title.
+     *
      * @override
      *
      * @inheritDoc
      */
-    public override async getByID(_id: number): Promise<URLSource | undefined> {
-        return Promise.resolve(undefined);
+    public override async getByID(id: number): Promise<URLSource | undefined> {
+        NumberUtility.assertPositiveInteger(id);
+        let model: URLSourceModel | null;
+
+        try {
+            model = await this.#model.findByPk(id);
+        } catch (error: unknown) {
+            throw translateError(error);
+        }
+
+        if (!model) return undefined;
+        return SequelizeURLSourceDAO.#modelToURLSource(model);
     }
 
     /**
+     * @see {@link URLUtility.assertURL}
+     * @see {@link URLSourceBuilder.buildFrom}
+     *
+     * @throws {StringFormatError} When the entry found does not contain a well-formed URL.
+     * @throws {StringFormatError} When the entry found does not contain a well-formed title.
+     *
      * @override
      *
      * @inheritDoc
      */
-    public override async getByURL(_url: string): Promise<URLSource | undefined> {
-        return Promise.resolve(undefined);
+    public override async getByURL(url: string): Promise<URLSource | undefined> {
+        URLUtility.assertURL(url);
+        let model: URLSourceModel | null;
+
+        try {
+            model = await this.#model.findOne({
+                where: {
+                    url
+                }
+            });
+        } catch (error: unknown) {
+            throw translateError(error);
+        }
+
+        if (!model) return undefined;
+        return SequelizeURLSourceDAO.#modelToURLSource(model);
     }
 
     /**
@@ -162,7 +201,11 @@ export class SequelizeURLSourceDAO extends URLSourceDAO {
                         allowNull: false,
                         unique: true,
                         validate: {
-                            isUrl: true
+                            isUrl: true,
+                            isWellFormedURL(value: unknown): void {
+                                StringUtility.assertString(value);
+                                URLUtility.assertURL(value);
+                            }
                         }
                     },
                     title: {
@@ -185,5 +228,21 @@ export class SequelizeURLSourceDAO extends URLSourceDAO {
                 }
             );
         }
+    }
+
+    /**
+     * Converts `model` to a {@link URLSource}.
+     *
+     * @param {URLSourceModel} model
+     *
+     * @returns {URLSource}
+     *
+     * @throws {StringFormatError} When `model.url` is not a well-formed URL.
+     * @throws {StringFormatError} When `model.title` is not a well-formed title.
+     *
+     * @private
+     */
+    static #modelToURLSource(model: URLSourceModel): URLSource {
+        return URLSourceBuilder.buildFrom(model.url, model.title ?? undefined);
     }
 }

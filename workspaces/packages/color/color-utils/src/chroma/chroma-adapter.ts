@@ -4,8 +4,8 @@
 
 import chroma from 'chroma-js';
 
-import { PaletteColorUtility, PaletteColor } from '@blwatkins/palette-schemas';
-import { HexColorUtility, StaticInstanceError, StringUtility, UnsupportedTypeError, throwError } from '@blwatkins/utils';
+import { PaletteColor, PaletteColorUtility } from '@blwatkins/palette-schemas';
+import { HexColorUtility, StaticInstanceError, StringUtility, throwError, UnsupportedTypeError } from '@blwatkins/utils';
 
 /**
  * Union of the types supported by {@link ChromaAdapter}.
