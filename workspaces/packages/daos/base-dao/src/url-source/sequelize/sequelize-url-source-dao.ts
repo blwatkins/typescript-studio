@@ -2,7 +2,7 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
-import { DataTypes, Model, Sequelize, ModelStatic } from 'sequelize';
+import { DataTypes, Model, ModelStatic, Sequelize } from 'sequelize';
 
 import { URLSource, URLSourceUtility } from '@blwatkins/base-schemas';
 import { translateError } from '@blwatkins/sequelize-dao';
@@ -21,6 +21,7 @@ export class SequelizeURLSourceDAO extends URLSourceDAO {
      * Model for {@link URLSource}.
      *
      * @type {ModelStatic<URLSourceModel>}
+     * @readonly
      * @private
      */
     readonly #model: ModelStatic<URLSourceModel>;
@@ -34,8 +35,7 @@ export class SequelizeURLSourceDAO extends URLSourceDAO {
      */
     public constructor(sequelize: Sequelize) {
         super();
-        SequelizeURLSourceDAO.#defineModelIfAbsent(sequelize);
-        this.#model = sequelize.models[SequelizeURLSourceDAO.modelName] as ModelStatic<URLSourceModel>;
+        this.#model = SequelizeURLSourceDAO.#getModel(sequelize);
     }
 
     /**
@@ -71,7 +71,7 @@ export class SequelizeURLSourceDAO extends URLSourceDAO {
         URLSourceUtility.assertURLSource(urlSource);
 
         try {
-            const source = await this.#model.create({
+            const source: URLSourceModel = await this.#model.create({
                 url: urlSource.url,
                 title: urlSource.title ?? null
             });
@@ -136,9 +136,20 @@ export class SequelizeURLSourceDAO extends URLSourceDAO {
         return Promise.resolve(false);
     }
 
-    static #defineModelIfAbsent(sequelize: Sequelize): void {
-        if (!sequelize.models[SequelizeURLSourceDAO.modelName]) {
-            sequelize.define<URLSourceModel>(
+    /**
+     * Gets the Sequelize {@link URLSource} model.
+     *
+     * @param {Sequelize} sequelize
+     *
+     * @returns {ModelStatic}
+     *
+     * @private
+     */
+    static #getModel(sequelize: Sequelize): ModelStatic<URLSourceModel> {
+        if (sequelize.isDefined(SequelizeURLSourceDAO.modelName)) {
+            return sequelize.model(SequelizeURLSourceDAO.modelName) as ModelStatic<URLSourceModel>;
+        } else {
+            return sequelize.define<URLSourceModel>(
                 SequelizeURLSourceDAO.modelName,
                 {
                     id: {
@@ -160,7 +171,7 @@ export class SequelizeURLSourceDAO extends URLSourceDAO {
                         unique: false,
                         validate: {
                             isTitle(value: unknown): void {
-                                if (value === null) return;
+                                if (value === null || value === undefined) return;
                                 StringUtility.assertString(value);
                                 TitleUtility.assertTitle(value);
                             }
