@@ -144,7 +144,7 @@ export class SequelizeURLSourceDAO extends URLSourceDAO {
      *
      * @inheritDoc
      */
-    public override async getByTitle(_title: string, _limit: number = 10): Promise<never> {
+    public override getByTitle(_title: string, _limit: number = 10): never {
         // TODO - Implement getByTitle
         throw new UnsupportedOperationError();
     }
@@ -154,7 +154,7 @@ export class SequelizeURLSourceDAO extends URLSourceDAO {
      *
      * @inheritDoc
      */
-    public override async update(_id: number, _urlSource: URLSource): Promise<never> {
+    public override update(_id: number, _urlSource: URLSource): never {
         // TODO - Implement update
         throw new UnsupportedOperationError();
     }
@@ -164,7 +164,7 @@ export class SequelizeURLSourceDAO extends URLSourceDAO {
      *
      * @inheritDoc
      */
-    public override async deleteByID(_id: number): Promise<never> {
+    public override deleteByID(_id: number): never {
         // TODO - Implement deleteByID
         throw new UnsupportedOperationError();
     }
@@ -174,7 +174,7 @@ export class SequelizeURLSourceDAO extends URLSourceDAO {
      *
      * @inheritDoc
      */
-    public override async deleteByURL(_url: string): Promise<never> {
+    public override deleteByURL(_url: string): never {
         // TODO - Implement deleteByURL
         throw new UnsupportedOperationError();
     }
