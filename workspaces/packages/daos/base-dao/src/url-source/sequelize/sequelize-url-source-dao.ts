@@ -28,6 +28,8 @@ export class SequelizeURLSourceDAO extends URLSourceDAO {
     /**
      * Public constructor.
      *
+     * @param {Sequelize} sequelize
+     *
      * @public
      */
     public constructor(sequelize: Sequelize) {
@@ -86,7 +88,7 @@ export class SequelizeURLSourceDAO extends URLSourceDAO {
      * @inheritDoc
      */
     public override async getByID(_id: number): Promise<URLSource | undefined> {
-        return undefined;
+        return Promise.resolve(undefined);
     }
 
     /**
@@ -95,7 +97,7 @@ export class SequelizeURLSourceDAO extends URLSourceDAO {
      * @inheritDoc
      */
     public override async getByURL(_url: string): Promise<URLSource | undefined> {
-        return undefined;
+        return Promise.resolve(undefined);
     }
 
     /**
@@ -104,7 +106,7 @@ export class SequelizeURLSourceDAO extends URLSourceDAO {
      * @inheritDoc
      */
     public override async getByTitle(_title: string, _limit: number = 10): Promise<URLSource[]> {
-        return [];
+        return Promise.resolve([]);
     }
 
     /**
@@ -113,7 +115,7 @@ export class SequelizeURLSourceDAO extends URLSourceDAO {
      * @inheritDoc
      */
     public override async update(_id: number, _urlSource: URLSource): Promise<boolean> {
-        return false;
+        return Promise.resolve(false);
     }
 
     /**
@@ -122,7 +124,7 @@ export class SequelizeURLSourceDAO extends URLSourceDAO {
      * @inheritDoc
      */
     public override async deleteByID(_id: number): Promise<boolean> {
-        return false;
+        return Promise.resolve(false);
     }
 
     /**
@@ -131,11 +133,11 @@ export class SequelizeURLSourceDAO extends URLSourceDAO {
      * @inheritDoc
      */
     public override async deleteByURL(_url: string): Promise<boolean> {
-        return false;
+        return Promise.resolve(false);
     }
 
     static #defineModelIfAbsent(sequelize: Sequelize): void {
-        if (sequelize.models[SequelizeURLSourceDAO.modelName] === undefined) {
+        if (!sequelize.models[SequelizeURLSourceDAO.modelName]) {
             sequelize.define<URLSourceModel>(
                 SequelizeURLSourceDAO.modelName,
                 {
