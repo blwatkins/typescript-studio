@@ -7,7 +7,7 @@ import path from 'path';
 import HtmlWebpackPlugin from 'html-webpack-plugin';
 import MiniCssExtractPlugin from 'mini-css-extract-plugin';
 
-import { getPort } from './port.mjs';
+import { getPort } from '@blwatkins/port-helper';
 
 /**
  * Builds the webpack configuration for a sketch.
@@ -69,7 +69,7 @@ export function buildSketchConfig(sketchDir, port) {
             },
             compress: true,
             host: '127.0.0.1',
-            port: getPort(port),
+            port: getPort(port ?? process.env.WEBPACK_DEV_SERVER_PORT) ?? 'auto',
             hot: true,
             watchFiles: [
                 path.join(sketchDir, 'src/**/*.ts')
