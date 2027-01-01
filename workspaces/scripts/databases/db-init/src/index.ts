@@ -6,6 +6,9 @@ import { Sequelize, Options, Dialect } from 'sequelize';
 
 import { SequelizeURLSourceDAO } from '@blwatkins/base-dao';
 
+/**
+ * @type {Sequelize}
+ */
 let sequelize: Sequelize;
 
 /**
@@ -29,6 +32,13 @@ function getPort(portString: string | undefined): number | undefined {
     return undefined;
 }
 
+/**
+ * Gets the logging settings from a string.
+ *
+ * @param {string | undefined} loggingString
+ *
+ * @returns {((...data: unknown[]) => void) | boolean}
+ */
 function getLogging(loggingString: string | undefined): ((...data: unknown[]) => void) | boolean {
     if (loggingString !== undefined && loggingString === 'true') {
         return console.log;
@@ -52,16 +62,26 @@ function buildSequelizeConfiguration(): Options {
     const port: number | undefined = getPort(portString);
     const loggingString: string | undefined = process.env['DB_LOGGING'];
     const logging: ((...data: unknown[]) => void) | boolean = getLogging(loggingString);
+    const ssl: boolean = process.env['DB_SSL'] === 'true';
 
-    return {
+    const options: Options = {
         dialect,
         host,
         username,
         password,
         database,
         port,
-        logging
+        logging,
+        ssl
     };
+
+    if (ssl) {
+        options.dialectOptions = {
+            ssl
+        };
+    }
+
+    return options;
 }
 
 /**
@@ -73,8 +93,8 @@ async function main(): Promise<void> {
     console.debug('SCRIPT START');
     sequelize = new Sequelize(buildSequelizeConfiguration());
     await sequelize.authenticate();
-    const urlSourceDAO = new SequelizeURLSourceDAO(sequelize);
-    console.debug(urlSourceDAO);
+    new SequelizeURLSourceDAO(sequelize);
+    await sequelize.sync({ alter: true });
 }
 
 main()
