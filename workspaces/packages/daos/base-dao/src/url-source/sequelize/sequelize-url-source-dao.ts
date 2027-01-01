@@ -6,7 +6,7 @@ import { DataTypes, Model, ModelStatic, Sequelize } from 'sequelize';
 
 import { URLSource, URLSourceBuilder, URLSourceUtility, URLUtility } from '@blwatkins/base-schemas';
 import { translateError } from '@blwatkins/sequelize-dao';
-import { NumberUtility, StringUtility, TitleUtility } from '@blwatkins/utils';
+import { NumberUtility, StringUtility, TitleUtility, UnsupportedOperationError } from '@blwatkins/utils';
 
 import { URLSourceDAO } from '../dao';
 
@@ -144,8 +144,9 @@ export class SequelizeURLSourceDAO extends URLSourceDAO {
      *
      * @inheritDoc
      */
-    public override async getByTitle(_title: string, _limit: number = 10): Promise<URLSource[]> {
-        return Promise.resolve([]);
+    public override async getByTitle(_title: string, _limit: number = 10): Promise<never> {
+        // TODO - Implement getByTitle
+        throw new UnsupportedOperationError();
     }
 
     /**
@@ -153,8 +154,9 @@ export class SequelizeURLSourceDAO extends URLSourceDAO {
      *
      * @inheritDoc
      */
-    public override async update(_id: number, _urlSource: URLSource): Promise<boolean> {
-        return Promise.resolve(false);
+    public override async update(_id: number, _urlSource: URLSource): Promise<never> {
+        // TODO - Implement update
+        throw new UnsupportedOperationError();
     }
 
     /**
@@ -162,8 +164,9 @@ export class SequelizeURLSourceDAO extends URLSourceDAO {
      *
      * @inheritDoc
      */
-    public override async deleteByID(_id: number): Promise<boolean> {
-        return Promise.resolve(false);
+    public override async deleteByID(_id: number): Promise<never> {
+        // TODO - Implement deleteByID
+        throw new UnsupportedOperationError();
     }
 
     /**
@@ -171,8 +174,9 @@ export class SequelizeURLSourceDAO extends URLSourceDAO {
      *
      * @inheritDoc
      */
-    public override async deleteByURL(_url: string): Promise<boolean> {
-        return Promise.resolve(false);
+    public override async deleteByURL(_url: string): Promise<never> {
+        // TODO - Implement deleteByURL
+        throw new UnsupportedOperationError();
     }
 
     /**
