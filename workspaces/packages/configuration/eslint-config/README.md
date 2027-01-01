@@ -41,4 +41,4 @@ ESLint configuration helpers for JavaScript and TypeScript.
 
 ---
 
-Copyright &copy; 2026 Brittni Watkins.
+Copyright &copy; 2026-2027 Brittni Watkins.

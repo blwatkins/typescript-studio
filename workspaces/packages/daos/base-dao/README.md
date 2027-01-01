@@ -6,4 +6,4 @@ Data access objects and functionality for base schema objects.
 
 ---
 
-Copyright &copy; 2026 Brittni Watkins. All rights reserved.
+Copyright &copy; 2026-2027 Brittni Watkins. All rights reserved.
