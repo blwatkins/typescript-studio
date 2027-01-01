@@ -5,11 +5,12 @@
   "type": "module",
   "scripts": {
     "lint": "eslint .",
-    "build": "webpack --mode production",
-    "build:dev": "webpack --mode development",
+    "build:deps": "npm run build -w @blwatkins/port-helper",
+    "build": "npm run build:deps && webpack --mode production",
+    "build:dev": "npm run build:deps && webpack --mode development",
     "build:check": "npm run build:dev && npm run build",
-    "dev": "webpack-dev-server --mode development",
-    "preview": "webpack-dev-server --mode production",
+    "dev": "npm run build:deps && webpack-dev-server --mode development",
+    "preview": "npm run build:deps && webpack-dev-server --mode production",
     "validate": "npm run lint && npm run build:check"
   },
   "dependencies": {
