@@ -146,7 +146,7 @@ export class SequelizeURLSourceDAO extends URLSourceDAO {
      *
      * @inheritDoc
      */
-    public override getByTitle(_title: string, _limit: number = 10): Promise<never> {
+    public override async getByTitle(_title: string, _limit: number = 10): Promise<never> {
         // TODO - Implement getByTitle
         return Promise.reject(new UnsupportedOperationError());
     }
