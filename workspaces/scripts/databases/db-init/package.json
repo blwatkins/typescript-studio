@@ -1,0 +1,27 @@
+{
+  "name": "@blwatkins/db-init-script",
+  "private": true,
+  "description": "A script for initializing studio databases.",
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": {
+    "lint": "eslint .",
+    "build:deps": "npm run build -w @blwatkins/port-helper",
+    "validate": "npm run lint && npx tsc --noEmit",
+    "start": "npm run build:deps && dotenvx run -- tsx src/index.ts"
+  },
+  "dependencies": {
+    "@blwatkins/base-dao": "*",
+    "@blwatkins/port-helper": "*",
+    "@dotenvx/dotenvx": "^2.38.2",
+    "pg": "^8.23.1",
+    "pg-hstore": "^2.3.4",
+    "sequelize": "^6.37.8"
+  },
+  "devDependencies": {
+    "@blwatkins/eslint-config": "*",
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.18",
+    "typescript": "^6.0.3"
+  }
+}

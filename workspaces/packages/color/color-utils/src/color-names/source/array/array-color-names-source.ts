@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2024-2026 Brittni Watkins. All rights reserved.
+ * Copyright (c) 2024-2027 Brittni Watkins. All rights reserved.
  */
 
 import nearestColor from 'nearest-color';
