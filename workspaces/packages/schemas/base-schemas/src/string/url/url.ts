@@ -14,6 +14,10 @@ import { FormatRegistry } from '../../format-registry';
 /**
  * TypeBox schema for a well-formed URL.
  *
+ * @remarks A well-formed URL must fulfill the following requirements:
+ * - Must be an absolute URL that {@link URL.parse} can parse.
+ * - Must use the `http` or `https` protocol.
+ *
  * @see {@link StringUtility.isString}
  *
  * @type {TString}
@@ -21,8 +25,7 @@ import { FormatRegistry } from '../../format-registry';
 export const urlSchema: TString = FormatRegistry.register('url', (value: string): boolean => {
     return StringUtility.isString(value)
         && Format.IsUrl(value)
-        && URL.canParse(value)
-        && ['http:', 'https:'].includes((new URL(value)).protocol);
+        && ['http:', 'https:'].includes(URL.parse(value)?.protocol ?? '');
 });
 
 /**
