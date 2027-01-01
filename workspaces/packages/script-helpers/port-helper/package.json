@@ -1,0 +1,16 @@
+{
+  "name": "@blwatkins/port-helper",
+  "private": true,
+  "description": "Helper methods for handling ports.",
+  "type": "module",
+  "sideEffects": false,
+  "main": "src/index.ts",
+  "scripts": {
+    "lint": "eslint .",
+    "validate": "npm run lint && npx tsc --noEmit"
+  },
+  "devDependencies": {
+    "@blwatkins/eslint-config": "*",
+    "typescript": "^6.0.3"
+  }
+}

@@ -28,6 +28,7 @@
     "workspaces/packages/daos/*",
     "workspaces/packages/models/*",
     "workspaces/packages/schemas/*",
+    "workspaces/packages/script-helpers/*",
     "workspaces/packages/utilities/*",
     "workspaces/scripts/*",
     "workspaces/scripts/databases/*",
