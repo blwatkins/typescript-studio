@@ -6,4 +6,4 @@ Generic data access objects and functionality.
 
 ---
 
-Copyright &copy; 2026 Brittni Watkins. All rights reserved.
+Copyright &copy; 2026-2027 Brittni Watkins. All rights reserved.

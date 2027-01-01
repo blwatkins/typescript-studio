@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@blwatkins/base-dao": "*",
+    "@blwatkins/port-helper": "*",
     "@dotenvx/dotenvx": "^2.38.2",
     "pg": "^8.23.1",
     "pg-hstore": "^2.3.4",
