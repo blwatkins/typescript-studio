@@ -13,6 +13,8 @@
     "@blwatkins/base-dao": "*",
     "@blwatkins/base-schemas": "*",
     "@blwatkins/dao": "*",
+    "pg": "^8.23.1",
+    "pg-hstore": "^2.3.4",
     "sequelize": "^6.37.8"
   },
   "devDependencies": {
