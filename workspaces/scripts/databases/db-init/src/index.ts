@@ -48,12 +48,34 @@ function getLogging(loggingString: string | undefined): ((...data: unknown[]) =>
 }
 
 /**
+ * Gets the {@link Dialect} from a string.
+ *
+ * @param {string | undefined} dialectString
+ *
+ * @returns {Dialect | undefined}
+ */
+function getDialect(dialectString: string | undefined): Dialect | undefined {
+    if (dialectString && [
+        'mysql',
+        'postgres',
+        'sqlite',
+        'db2',
+        'mariadb',
+        'mssql'
+    ].includes(dialectString)) {
+        return dialectString as Dialect;
+    }
+
+    return undefined;
+}
+
+/**
  * Builds the configuration for the {@link Sequelize} instance.
  *
  * @returns {Options}
  */
 function buildSequelizeConfiguration(): Options {
-    const dialect: Dialect | undefined = process.env['DB_DIALECT'] as Dialect;
+    const dialect: Dialect | undefined = getDialect(process.env['DB_DIALECT']);
     const host: string | undefined = process.env['DB_HOST'];
     const portString: string | undefined = process.env['DB_PORT'];
     const port: number | undefined = getPort(portString);
@@ -100,7 +122,7 @@ async function main(): Promise<void> {
 main()
     .catch((error: unknown): void => {
         if (error instanceof Error) {
-           console.error(error);
+            console.error(error);
         } else {
             console.error('An unknown value was thrown.');
         }
@@ -110,11 +132,8 @@ main()
     })
     .finally(async (): Promise<void> => {
         try {
-            if (sequelize) {
-                await sequelize.close();
-                console.debug('Sequelize closed.');
-            }
-
+            await sequelize.close();
+            console.debug('Sequelize closed.');
             console.debug('SCRIPT COMPLETE');
         } catch {
             console.error('Failed to close sequelize.');
