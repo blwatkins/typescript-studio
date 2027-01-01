@@ -22,7 +22,7 @@ export const urlSchema: TString = FormatRegistry.register('url', (value: string)
     return StringUtility.isString(value)
         && Format.IsUrl(value)
         && URL.canParse(value)
-        && ['http:', 'https:'].includes((new URL(value)).protocol)
+        && ['http:', 'https:'].includes((new URL(value)).protocol);
 });
 
 /**

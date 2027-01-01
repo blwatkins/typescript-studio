@@ -12,7 +12,7 @@ export class SequelizePaletteColorDAO extends PaletteColorDAO {
     }
 
     public override async create(_paletteColor: PaletteColor): Promise<string> {
-        return Promise.resolve("");
+        return Promise.resolve('');
     }
 
     public override async deleteByHex(_hex: string): Promise<boolean> {
