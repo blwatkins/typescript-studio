@@ -2,7 +2,7 @@
  * Copyright (c) 2026-2027 Brittni Watkins. All rights reserved.
  */
 
-import { Sequelize, Options, Dialect } from 'sequelize';
+import { Dialect, Options, Sequelize } from 'sequelize';
 
 import { SequelizeURLSourceDAO } from '@blwatkins/base-dao';
 import { getPort } from '@blwatkins/port-helper';
@@ -20,11 +20,33 @@ let sequelize: Sequelize;
  * @returns {((...data: unknown[]) => void) | boolean}
  */
 function getLogging(loggingString: string | undefined): ((...data: unknown[]) => void) | boolean {
-    if (loggingString !== undefined && loggingString === 'true') {
+    if (loggingString === 'true') {
         return console.log;
     }
 
     return false;
+}
+
+/**
+ * Gets the {@link Dialect} from a string.
+ *
+ * @param {string | undefined} dialectString
+ *
+ * @returns {Dialect | undefined}
+ */
+function getDialect(dialectString: string | undefined): Dialect | undefined {
+    if (dialectString && [
+        'mysql',
+        'postgres',
+        'sqlite',
+        'db2',
+        'mariadb',
+        'mssql'
+    ].includes(dialectString)) {
+        return dialectString as Dialect;
+    }
+
+    return undefined;
 }
 
 /**
@@ -33,16 +55,16 @@ function getLogging(loggingString: string | undefined): ((...data: unknown[]) =>
  * @returns {Options}
  */
 function buildSequelizeConfiguration(): Options {
-    const dialect: Dialect | undefined = process.env['DB_DIALECT'] as Dialect;
+    const dialect: Dialect | undefined = getDialect(process.env['DB_DIALECT']);
     const host: string | undefined = process.env['DB_HOST'];
+    const portString: string | undefined = process.env['DB_PORT'];
+    const port: number | undefined = getPort(portString);
     const username: string | undefined = process.env['DB_USERNAME'];
     const password: string | undefined = process.env['DB_PASSWORD'];
     const database: string | undefined = process.env['DB_DATABASE'];
-    const portString: string | undefined = process.env['DB_PORT'];
-    const port: number | undefined = getPort(portString);
+    const ssl: boolean = process.env['DB_SSL'] === 'true';
     const loggingString: string | undefined = process.env['DB_LOGGING'];
     const logging: ((...data: unknown[]) => void) | boolean = getLogging(loggingString);
-    const ssl: boolean = process.env['DB_SSL'] === 'true';
 
     const options: Options = {
         dialect,
@@ -78,7 +100,17 @@ async function main(): Promise<void> {
 }
 
 main()
-    .then(async (): Promise<void> => {
+    .catch((error: unknown): void => {
+        if (error instanceof Error) {
+            console.error(error);
+        } else {
+            console.error('An unknown value was thrown.');
+        }
+
+        process.exitCode = 1;
+        console.debug('SCRIPT FAILURE');
+    })
+    .finally(async (): Promise<void> => {
         try {
             await sequelize.close();
             console.debug('Sequelize closed.');
@@ -86,10 +118,6 @@ main()
         } catch {
             console.error('Failed to close sequelize.');
             process.exitCode = 1;
+            console.debug('SCRIPT FAILURE');
         }
-    })
-    .catch((error: unknown): void => {
-        if (error instanceof Error) console.error(error);
-        process.exitCode = 1;
-        console.debug('SCRIPT FAILURE');
     });

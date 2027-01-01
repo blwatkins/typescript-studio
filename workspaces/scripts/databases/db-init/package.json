@@ -1,5 +1,5 @@
 {
-  "name": "@blwatkins/db-init",
+  "name": "@blwatkins/db-init-script",
   "private": true,
   "description": "A script for initializing studio databases.",
   "type": "module",
@@ -11,8 +11,6 @@
   },
   "dependencies": {
     "@blwatkins/base-dao": "*",
-    "@blwatkins/base-schemas": "*",
-    "@blwatkins/dao": "*",
     "@blwatkins/port-helper": "*",
     "@dotenvx/dotenvx": "^2.38.2",
     "pg": "^8.23.1",
