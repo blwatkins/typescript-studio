@@ -7,9 +7,11 @@ import { defineConfig } from 'tsdown';
 /**
  * Builds the tsdown configuration.
  *
+ * @param {boolean} [minify]
+ *
  * @returns {object} The tsdown configuration object.
  */
-export function buildConfig() {
+export function buildConfig(minify = false) {
     return defineConfig({
         entry: {
             index: './src/index.ts'
@@ -19,7 +21,7 @@ export function buildConfig() {
         clean: true,
         dts: true,
         failOnWarn: true,
-        minify: true,
+        minify: minify === true,
         format: ['esm']
     });
 }
