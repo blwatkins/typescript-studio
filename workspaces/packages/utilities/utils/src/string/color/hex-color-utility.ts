@@ -10,8 +10,7 @@ import { StringUtility } from '../string-utility';
 const regularExpressions = {
     hexColor: /^#(?:[A-F0-9]{6}(?:[A-F0-9]{2})?|[a-f0-9]{6}(?:[a-f0-9]{2})?)$/,
     hexColorRGB: /^#(?:[A-F0-9]{6}|[a-f0-9]{6})$/,
-    hexColorRGBA: /^#(?:[A-F0-9]{8}|[a-f0-9]{8})$/,
-    hexColorSlug: /^[a-f0-9]{6}$/
+    hexColorRGBA: /^#(?:[A-F0-9]{8}|[a-f0-9]{8})$/
 };
 
 /**
@@ -69,10 +68,6 @@ export class HexColorUtility {
      */
     public static get hexColorRGBA(): RegExp {
         return regularExpressions.hexColorRGBA;
-    }
-
-    public static get hexColorSlug(): RegExp {
-        return regularExpressions.hexColorSlug;
     }
 
     /**
