@@ -5,32 +5,12 @@
 import { Sequelize, Options, Dialect } from 'sequelize';
 
 import { SequelizeURLSourceDAO } from '@blwatkins/base-dao';
+import { getPort } from '@blwatkins/port-helper';
 
 /**
  * @type {Sequelize}
  */
 let sequelize: Sequelize;
-
-/**
- * Gets the port number from a string.
- *
- * @param {string | undefined} portString
- *
- * @returns {number | undefined}
- */
-function getPort(portString: string | undefined): number | undefined {
-    if (portString !== undefined) {
-        const port: number = Number.parseInt(portString, 10);
-
-        if (Number.isNaN(port)) {
-            return undefined;
-        } else {
-            return port;
-        }
-    }
-
-    return undefined;
-}
 
 /**
  * Gets the logging settings from a string.
@@ -94,7 +74,7 @@ async function main(): Promise<void> {
     sequelize = new Sequelize(buildSequelizeConfiguration());
     await sequelize.authenticate();
     new SequelizeURLSourceDAO(sequelize);
-    await sequelize.sync({ alter: true });
+    await sequelize.sync({ alter: false });
 }
 
 main()
