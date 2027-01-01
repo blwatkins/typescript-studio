@@ -69,7 +69,7 @@ export function buildSketchConfig(sketchDir, port) {
             },
             compress: true,
             host: '127.0.0.1',
-            port: getPort(port ?? process.env.WEBPACK_DEV_SERVER_PORT) ?? 'auto',
+            port: getPort(port) ?? getPort(process.env.WEBPACK_DEV_SERVER_PORT) ?? 'auto',
             hot: true,
             watchFiles: [
                 path.join(sketchDir, 'src/**/*.ts')

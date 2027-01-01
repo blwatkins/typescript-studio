@@ -7,7 +7,7 @@ import { defineConfig } from 'tsdown';
 /**
  * Builds the tsdown configuration.
  *
- * @param {boolean} [minify]
+ * @param {boolean} [minify] Should the tsdown output be minified?
  *
  * @returns {object} The tsdown configuration object.
  */
