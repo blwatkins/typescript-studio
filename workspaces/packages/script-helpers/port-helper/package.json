@@ -4,13 +4,28 @@
   "description": "Helper methods for handling ports.",
   "type": "module",
   "sideEffects": false,
-  "main": "src/index.ts",
+  "main": "./_dist/index.mjs",
+  "types": "./_dist/index.d.mts",
+  "exports": {
+    ".": {
+      "types": "./_dist/index.d.mts",
+      "default": "./_dist/index.mjs"
+    }
+  },
+  "files": [
+    "./_dist",
+    "./LICENSE",
+    "./README.md"
+  ],
   "scripts": {
     "lint": "eslint .",
-    "validate": "npm run lint && npx tsc --noEmit"
+    "build": "tsdown",
+    "validate": "npm run lint && npx tsc --noEmit && npm run build",
+    "prepack": "npm run build"
   },
   "devDependencies": {
     "@blwatkins/eslint-config": "*",
+    "@blwatkins/tsdown-config": "*",
     "typescript": "^6.0.3"
   }
 }
