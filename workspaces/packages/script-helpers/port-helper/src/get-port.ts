@@ -42,11 +42,11 @@ const portPattern: RegExp = /^[0-9]{4}$/;
 /**
  * Gets the port number from `input`.
  *
- * @param {string | number} input
+ * @param {string | number | undefined} input
  *
  * @returns {number | undefined} The port number, or `undefined` if `input` cannot be parsed into a usable port number.
  */
-export function getPort(input: string | number): number | undefined {
+export function getPort(input: string | number | undefined): number | undefined {
     if (isPortNumber(input)) {
         return input;
     }
