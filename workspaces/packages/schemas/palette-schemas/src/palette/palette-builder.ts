@@ -2,10 +2,10 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
-import { URLSourceUtility, URLSource } from '@blwatkins/base-schemas';
+import { URLSource, URLSourceUtility } from '@blwatkins/base-schemas';
 import { ArrayUtility, BooleanUtility, NameUtility } from '@blwatkins/utils';
 
-import { PaletteColorUtility, PaletteColor } from '../palette-color';
+import { PaletteColor, PaletteColorUtility } from '../palette-color';
 
 import { Palette } from './palette';
 import { PaletteUtility } from './palette-utility';

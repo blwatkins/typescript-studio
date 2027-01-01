@@ -3,7 +3,7 @@
  */
 
 import { BooleanUtility } from '../boolean';
-import { PrimitiveTypeError, StaticInstanceError, ValueRangeError, throwError } from '../error';
+import { PrimitiveTypeError, StaticInstanceError, throwError, ValueRangeError } from '../error';
 
 /**
  * Static properties and methods for validating numbers and number types.

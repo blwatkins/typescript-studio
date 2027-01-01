@@ -4,7 +4,7 @@
 
 import { DataTypes, Model, ModelStatic, Sequelize } from 'sequelize';
 
-import { URLSourceBuilder, URLSourceUtility, URLUtility, URLSource } from '@blwatkins/base-schemas';
+import { URLSource, URLSourceBuilder, URLSourceUtility, URLUtility } from '@blwatkins/base-schemas';
 import { translateError } from '@blwatkins/sequelize-dao';
 import { NumberUtility, StringUtility, TitleUtility } from '@blwatkins/utils';
 
