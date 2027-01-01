@@ -1,11 +1,11 @@
 /*
- * Copyright (c) 2026 Brittni Watkins. All rights reserved.
+ * Copyright (c) 2026-2027 Brittni Watkins. All rights reserved.
  */
 
 import { writeFileSync } from 'fs';
 import { writeFile } from 'fs/promises';
 
-import { URLSourceUtility, URLSource } from '@blwatkins/base-schemas';
+import { URLSource, URLSourceUtility } from '@blwatkins/base-schemas';
 import { ArrayUtility, SingleLineUtility } from '@blwatkins/utils';
 
 import { LogSettings } from './log-settings';

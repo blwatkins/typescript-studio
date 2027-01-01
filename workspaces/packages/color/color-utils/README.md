@@ -6,4 +6,4 @@ A toolkit of TypeScript and JavaScript utilities for creating and managing color
 
 ---
 
-Copyright &copy; 2024-2026 Brittni Watkins. All rights reserved.
+Copyright &copy; 2024-2027 Brittni Watkins. All rights reserved.

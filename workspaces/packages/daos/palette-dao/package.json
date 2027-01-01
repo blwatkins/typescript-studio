@@ -1,0 +1,21 @@
+{
+  "name": "@blwatkins/palette-dao",
+  "private": true,
+  "description": "Data access objects and functionality for palettes and palette colors.",
+  "type": "module",
+  "main": "src/index.ts",
+  "sideEffects": false,
+  "scripts": {
+    "lint": "eslint .",
+    "validate": "npm run lint && npx tsc --noEmit"
+  },
+  "peerDependencies": {
+    "@blwatkins/palette-schemas": "*",
+    "@blwatkins/utils": "*"
+  },
+  "devDependencies": {
+    "@blwatkins/eslint-config": "*",
+    "@types/node": "^26.6.12",
+    "typescript": "^6.0.3"
+  }
+}

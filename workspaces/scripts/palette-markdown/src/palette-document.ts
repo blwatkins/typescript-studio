@@ -1,15 +1,15 @@
 /*
- * Copyright (c) 2026 Brittni Watkins. All rights reserved.
+ * Copyright (c) 2026-2027 Brittni Watkins. All rights reserved.
  */
 
 import path from 'path';
 
 import { URLSource } from '@blwatkins/base-schemas';
-import { PaletteUtility, Palette, PaletteColor } from '@blwatkins/palette-schemas';
+import { Palette, PaletteColor, PaletteUtility } from '@blwatkins/palette-schemas';
 import { SlugUtility } from '@blwatkins/utils';
 
 import { palettePathMap } from './directories';
-import { MarkdownDocument, Frontmatter, Markdown } from './markdown-document';
+import { Frontmatter, Markdown, MarkdownDocument } from './markdown-document';
 
 /**
  * Accepted palette categories.

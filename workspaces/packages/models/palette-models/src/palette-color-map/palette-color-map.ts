@@ -1,9 +1,9 @@
 /*
- * Copyright (c) 2026 Brittni Watkins. All rights reserved.
+ * Copyright (c) 2026-2027 Brittni Watkins. All rights reserved.
  */
 
 import { SlugMap } from '@blwatkins/base-models';
-import { PaletteColorUtility, PaletteColor } from '@blwatkins/palette-schemas';
+import { PaletteColor, PaletteColorUtility } from '@blwatkins/palette-schemas';
 import { HexColorUtility, SlugUtility } from '@blwatkins/utils';
 
 /**

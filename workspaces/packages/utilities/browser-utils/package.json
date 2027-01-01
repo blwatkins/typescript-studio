@@ -9,7 +9,7 @@
     "lint": "eslint .",
     "validate": "npm run lint && npx tsc --noEmit"
   },
-  "dependencies": {
+  "peerDependencies": {
     "@blwatkins/utils": "*"
   },
   "devDependencies": {

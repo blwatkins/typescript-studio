@@ -1,16 +1,16 @@
 /*
- * Copyright (c) 2026 Brittni Watkins. All rights reserved.
+ * Copyright (c) 2026-2027 Brittni Watkins. All rights reserved.
  */
 
 import path from 'path';
 
 import { URLSource } from '@blwatkins/base-schemas';
 import { ChromaAdapter } from '@blwatkins/color-utils';
-import { PaletteColorUtility, PaletteColor } from '@blwatkins/palette-schemas';
+import { PaletteColor, PaletteColorUtility } from '@blwatkins/palette-schemas';
 import { NameUtility, SlugUtility } from '@blwatkins/utils';
 
 import { colorNamesCache } from './color-names-cache';
-import { MarkdownDocument, Frontmatter, Markdown } from './markdown-document';
+import { Frontmatter, Markdown, MarkdownDocument } from './markdown-document';
 
 /**
  * Accepted color categories.
