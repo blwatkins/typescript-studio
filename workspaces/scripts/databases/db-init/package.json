@@ -1,5 +1,5 @@
 {
-  "name": "@blwatkins/db-init",
+  "name": "@blwatkins/db-init-script",
   "private": true,
   "description": "A script for initializing studio databases.",
   "type": "module",
