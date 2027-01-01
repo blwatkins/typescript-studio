@@ -140,43 +140,51 @@ export class SequelizeURLSourceDAO extends URLSourceDAO {
     }
 
     /**
+     * @throws {UnsupportedOperationError}
+     *
      * @override
      *
      * @inheritDoc
      */
-    public override getByTitle(_title: string, _limit: number = 10): never {
+    public override getByTitle(_title: string, _limit: number = 10): Promise<never> {
         // TODO - Implement getByTitle
-        throw new UnsupportedOperationError();
+        return Promise.reject(new UnsupportedOperationError());
     }
 
     /**
+     * @throws {UnsupportedOperationError}
+     *
      * @override
      *
      * @inheritDoc
      */
-    public override update(_id: number, _urlSource: URLSource): never {
+    public override async update(_id: number, _urlSource: URLSource): Promise<never> {
         // TODO - Implement update
-        throw new UnsupportedOperationError();
+        return Promise.reject(new UnsupportedOperationError());
     }
 
     /**
+     * @throws {UnsupportedOperationError}
+     *
      * @override
      *
      * @inheritDoc
      */
-    public override deleteByID(_id: number): never {
+    public override async deleteByID(_id: number): Promise<never> {
         // TODO - Implement deleteByID
-        throw new UnsupportedOperationError();
+        return Promise.reject(new UnsupportedOperationError());
     }
 
     /**
+     * @throws {UnsupportedOperationError}
+     *
      * @override
      *
      * @inheritDoc
      */
-    public override deleteByURL(_url: string): never {
+    public override async deleteByURL(_url: string): Promise<never> {
         // TODO - Implement deleteByURL
-        throw new UnsupportedOperationError();
+        return Promise.reject(new UnsupportedOperationError());
     }
 
     /**
