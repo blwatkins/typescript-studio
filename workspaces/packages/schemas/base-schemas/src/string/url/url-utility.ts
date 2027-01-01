@@ -27,6 +27,10 @@ export class URLUtility {
     /**
      * Is `input` a well-formed URL?
      *
+     * @remarks A well-formed URL must fulfill the following requirements:
+     * - Must be an absolute URL that {@link URL.canParse} can parse.
+     * - Must use the `http` or `https` protocol.
+     *
      * @see {@link StringUtility.assertString}
      * @see {@link urlValidator}
      *
