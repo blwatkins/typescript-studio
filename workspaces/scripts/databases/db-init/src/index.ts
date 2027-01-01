@@ -108,16 +108,19 @@ main()
         }
 
         process.exitCode = 1;
-        console.debug('SCRIPT FAILURE');
     })
     .finally(async (): Promise<void> => {
         try {
             await sequelize.close();
             console.debug('Sequelize closed.');
-            console.debug('SCRIPT COMPLETE');
         } catch {
             console.error('Failed to close sequelize.');
             process.exitCode = 1;
+        }
+
+        if (!process.exitCode) {
+            console.debug('SCRIPT COMPLETE');
+        } else {
             console.debug('SCRIPT FAILURE');
         }
     });
