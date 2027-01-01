@@ -2,10 +2,9 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
-import { DataTypes, Model, Sequelize } from 'sequelize';
+import { DataTypes, Model, Sequelize, ModelStatic } from 'sequelize';
 
 import { URLSource, URLSourceUtility } from '@blwatkins/base-schemas';
-import { DataAccessConfigurationError } from '@blwatkins/dao';
 import { translateError } from '@blwatkins/sequelize-dao';
 import { StringUtility, TitleUtility } from '@blwatkins/utils';
 
@@ -19,31 +18,22 @@ class URLSourceModel extends Model {
 
 export class SequelizeURLSourceDAO extends URLSourceDAO {
     /**
-     * Is the {@link URLSource} model initialized?
+     * Model for {@link URLSource}.
      *
-     * @type {boolean}
+     * @type {ModelStatic<URLSourceModel>}
      * @private
      */
-    static #isInitialized: boolean = false;
+    readonly #model: ModelStatic<URLSourceModel>;
 
     /**
      * Public constructor.
      *
      * @public
      */
-    public constructor() {
+    public constructor(sequelize: Sequelize) {
         super();
-    }
-
-    /**
-     * Is the {@link URLSource} model initialized?
-     *
-     * @returns {boolean}
-     *
-     * @public
-     */
-    public static get isInitialized(): boolean {
-        return SequelizeURLSourceDAO.#isInitialized;
+        SequelizeURLSourceDAO.#defineModelIfAbsent(sequelize);
+        this.#model = sequelize.models[SequelizeURLSourceDAO.modelName] as ModelStatic<URLSourceModel>;
     }
 
     /**
@@ -69,77 +59,17 @@ export class SequelizeURLSourceDAO extends URLSourceDAO {
     }
 
     /**
-     * Initializes the {@link URLSource} model.
-     *
-     * @param {Sequelize} sequelize
-     *
-     * @returns {void}
-     *
-     * @public
-     */
-    public static initialize(sequelize: Sequelize): void {
-        if (SequelizeURLSourceDAO.isInitialized) {
-            return;
-        }
-
-        URLSourceModel.init(
-            {
-                id: {
-                    type: DataTypes.INTEGER,
-                    primaryKey: true,
-                    autoIncrement: true
-                },
-                url: {
-                    type: DataTypes.TEXT,
-                    allowNull: false,
-                    unique: true,
-                    validate: {
-                        isUrl: true
-                    }
-                },
-                title: {
-                    type: DataTypes.STRING(TitleUtility.maxLength),
-                    allowNull: true,
-                    unique: false,
-                    validate: {
-                        isTitle(value: unknown): void {
-                            if (value === null) return;
-                            StringUtility.assertString(value);
-                            TitleUtility.assertTitle(value);
-                        }
-                    }
-                }
-            },
-            {
-                sequelize,
-                modelName: SequelizeURLSourceDAO.modelName,
-                tableName: SequelizeURLSourceDAO.tableName,
-                underscored: true,
-                timestamps: true
-            }
-        );
-
-        SequelizeURLSourceDAO.#isInitialized = true;
-    }
-
-    /**
      * @see {@link URLSourceUtility.assertURLSource}
-     *
-     * @throws {DataAccessConfigurationError} When the {@link SequelizeURLSourceDAO} is not initialized.
      *
      * @override
      *
      * @inheritDoc
      */
     public override async create(urlSource: URLSource): Promise<number> {
-        if (!SequelizeURLSourceDAO.isInitialized) {
-            throw new DataAccessConfigurationError('URLSourceDAO not initialized.');
-        }
-
         URLSourceUtility.assertURLSource(urlSource);
 
         try {
-            const source: URLSourceModel = await URLSourceModel.create({
+            const source = await this.#model.create({
                 url: urlSource.url,
                 title: urlSource.title ?? null
             });
@@ -202,5 +132,45 @@ export class SequelizeURLSourceDAO extends URLSourceDAO {
      */
     public override async deleteByURL(_url: string): Promise<boolean> {
         return false;
+    }
+
+    static #defineModelIfAbsent(sequelize: Sequelize): void {
+        if (sequelize.models[SequelizeURLSourceDAO.modelName] === undefined) {
+            sequelize.define<URLSourceModel>(
+                SequelizeURLSourceDAO.modelName,
+                {
+                    id: {
+                        type: DataTypes.INTEGER,
+                        primaryKey: true,
+                        autoIncrement: true
+                    },
+                    url: {
+                        type: DataTypes.TEXT,
+                        allowNull: false,
+                        unique: true,
+                        validate: {
+                            isUrl: true
+                        }
+                    },
+                    title: {
+                        type: DataTypes.STRING(TitleUtility.maxLength),
+                        allowNull: true,
+                        unique: false,
+                        validate: {
+                            isTitle(value: unknown): void {
+                                if (value === null) return;
+                                StringUtility.assertString(value);
+                                TitleUtility.assertTitle(value);
+                            }
+                        }
+                    }
+                },
+                {
+                    tableName: SequelizeURLSourceDAO.tableName,
+                    underscored: true,
+                    timestamps: true
+                }
+            );
+        }
     }
 }
