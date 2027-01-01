@@ -10,6 +10,10 @@
     "start": "tsx src/index.ts"
   },
   "dependencies": {
+    "@blwatkins/base-dao": "*",
+    "@blwatkins/base-schemas": "*",
+    "@blwatkins/dao": "*",
+    "sequelize": "^6.37.8"
   },
   "devDependencies": {
     "@blwatkins/eslint-config": "*",
