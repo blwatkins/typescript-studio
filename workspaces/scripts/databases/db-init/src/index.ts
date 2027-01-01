@@ -98,18 +98,27 @@ async function main(): Promise<void> {
 }
 
 main()
-    .then(async (): Promise<void> => {
+    .catch((error: unknown): void => {
+        if (error instanceof Error) {
+           console.error(error);
+        } else {
+            console.error('An unknown value was thrown.');
+        }
+
+        process.exitCode = 1;
+        console.debug('SCRIPT FAILURE');
+    })
+    .finally(async (): Promise<void> => {
         try {
-            await sequelize.close();
-            console.debug('Sequelize closed.');
+            if (sequelize) {
+                await sequelize.close();
+                console.debug('Sequelize closed.');
+            }
+
             console.debug('SCRIPT COMPLETE');
         } catch {
             console.error('Failed to close sequelize.');
             process.exitCode = 1;
+            console.debug('SCRIPT FAILURE');
         }
-    })
-    .catch((error: unknown): void => {
-        if (error instanceof Error) console.error(error);
-        process.exitCode = 1;
-        console.debug('SCRIPT FAILURE');
     });
