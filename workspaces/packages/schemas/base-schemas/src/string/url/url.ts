@@ -2,14 +2,27 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
-import { Type } from 'typebox';
+import Format from 'typebox/format';
+
+import { TString } from 'typebox';
 import { Compile } from 'typebox/compile';
 
+import { StringUtility } from '@blwatkins/utils';
+
+import { FormatRegistry } from '../../format-registry';
+
 /**
- * TypeBox schema for a URL string.
+ * TypeBox schema for a well-formed URL.
+ *
+ * @see {@link StringUtility.isString}
+ *
+ * @type {TString}
  */
-export const urlSchema = Type.String({
-    format: 'url'
+export const urlSchema: TString = FormatRegistry.register('url', (value: string): boolean => {
+    return StringUtility.isString(value)
+        && Format.IsUrl(value)
+        && URL.canParse(value)
+        && ['http:', 'https:'].includes((new URL(value)).protocol)
 });
 
 /**
