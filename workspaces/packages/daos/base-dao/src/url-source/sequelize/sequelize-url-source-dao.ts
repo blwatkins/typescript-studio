@@ -201,7 +201,8 @@ export class SequelizeURLSourceDAO extends URLSourceDAO {
                         allowNull: false,
                         unique: true,
                         validate: {
-                            isURL(value: unknown): void {
+                            isUrl: true,
+                            isWellFormedURL(value: unknown): void {
                                 StringUtility.assertString(value);
                                 URLUtility.assertURL(value);
                             }
