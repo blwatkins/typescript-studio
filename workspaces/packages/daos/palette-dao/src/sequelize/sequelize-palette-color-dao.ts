@@ -3,6 +3,7 @@
  */
 
 import { PaletteColor } from '@blwatkins/palette-schemas';
+import { UnsupportedOperationError } from '@blwatkins/utils';
 
 import { PaletteColorDAO } from '../dao';
 
@@ -20,74 +21,98 @@ export class SequelizePaletteColorDAO extends PaletteColorDAO {
     }
 
     /**
+     * @throws {UnsupportedOperationError}
+     *
      * @override
      *
      * @inheritDoc
      */
-    public override async create(_paletteColor: PaletteColor): Promise<string> {
-        return Promise.resolve('');
+    public override async create(_paletteColor: PaletteColor): Promise<never> {
+        // TODO - implement create
+        return Promise.reject(new UnsupportedOperationError());
     }
 
     /**
+     * @throws {UnsupportedOperationError}
+     *
      * @override
      *
      * @inheritDoc
      */
-    public override async deleteByHex(_hex: string): Promise<boolean> {
-        return Promise.resolve(false);
+    public override async deleteByHex(_hex: string): Promise<never> {
+        // TODO - implement deleteByHex
+        return Promise.reject(new UnsupportedOperationError());
     }
 
     /**
+     * @throws {UnsupportedOperationError}
+     *
      * @override
      *
      * @inheritDoc
      */
-    public override async deleteByName(_name: string): Promise<boolean> {
-        return Promise.resolve(false);
+    public override async deleteByName(_name: string): Promise<never> {
+        // TODO - implement deleteByName
+        return Promise.reject(new UnsupportedOperationError());
     }
 
     /**
+     * @throws {UnsupportedOperationError}
+     *
      * @override
      *
      * @inheritDoc
      */
-    public override async deleteBySlug(_slug: string): Promise<boolean> {
-        return Promise.resolve(false);
+    public override async deleteBySlug(_slug: string): Promise<never> {
+        // TODO - implement deleteBySlug
+        return Promise.reject(new UnsupportedOperationError());
     }
 
     /**
+     * @throws {UnsupportedOperationError}
+     *
      * @override
      *
      * @inheritDoc
      */
-    public override async getByHex(_hex: string): Promise<PaletteColor | undefined> {
-        return Promise.resolve(undefined);
+    public override async getByHex(_hex: string): Promise<never> {
+        // TODO - implement getByHex
+        return Promise.reject(new UnsupportedOperationError());
     }
 
     /**
+     * @throws {UnsupportedOperationError}
+     *
      * @override
      *
      * @inheritDoc
      */
-    public override async getByName(_name: string): Promise<PaletteColor | undefined> {
-        return Promise.resolve(undefined);
+    public override async getByName(_name: string): Promise<never> {
+        // TODO - implement getByName
+        return Promise.reject(new UnsupportedOperationError());
     }
 
     /**
+     * @throws {UnsupportedOperationError}
+     *
      * @override
      *
      * @inheritDoc
      */
-    public override async getBySlug(_slug: string): Promise<PaletteColor | undefined> {
-        return Promise.resolve(undefined);
+    public override async getBySlug(_slug: string): Promise<never> {
+        // TODO - implement getBySlug
+        return Promise.reject(new UnsupportedOperationError());
     }
 
     /**
+     * @throws {UnsupportedOperationError}
+     *
      * @override
      *
      * @inheritDoc
      */
-    public override async update(_slug: string, _paletteColor: PaletteColor): Promise<boolean> {
-        return Promise.resolve(false);
+    public override async update(_slug: string, _paletteColor: PaletteColor): Promise<never> {
+        // TODO - implement update
+        return Promise.reject(new UnsupportedOperationError());
     }
 }
