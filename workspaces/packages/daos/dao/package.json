@@ -1,0 +1,16 @@
+{
+  "name": "@blwatkins/dao",
+  "private": true,
+  "description": "Generic data access objects and functionality.",
+  "type": "module",
+  "main": "src/index.ts",
+  "sideEffects": false,
+  "scripts": {
+    "lint": "eslint .",
+    "validate": "npm run lint && npx tsc --noEmit"
+  },
+  "devDependencies": {
+    "@blwatkins/eslint-config": "*",
+    "typescript": "^6.0.3"
+  }
+}

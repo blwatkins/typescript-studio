@@ -1,0 +1,21 @@
+{
+  "name": "@blwatkins/sequelize-dao",
+  "private": true,
+  "description": "Data access objects and functionality using Sequelize.",
+  "type": "module",
+  "main": "src/index.ts",
+  "sideEffects": false,
+  "scripts": {
+    "lint": "eslint .",
+    "validate": "npm run lint && npx tsc --noEmit"
+  },
+  "peerDependencies": {
+    "@blwatkins/dao": "*",
+    "sequelize": "^6.37.8"
+  },
+  "devDependencies": {
+    "@blwatkins/eslint-config": "*",
+    "@types/node": "^26.6.12",
+    "typescript": "^6.0.3"
+  }
+}

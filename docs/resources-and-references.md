@@ -3,7 +3,7 @@ title: 'Resources and References'
 description: 'Resources and references used to develop the projects in Brittni''s TypeScript Studio.'
 layout: 'custom-post'
 date: 2026-11-19
-modified_date: 2026-12-29
+modified_date: 2026-12-30
 toc: true
 read_time: false
 ---
@@ -79,6 +79,11 @@ read_time: false
   - [typescript-eslint Rules - no-unnecessary-type-annotations](https://typescript-eslint.io/rules/no-unnecessary-type-annotations/)
 - [npm - typescript-eslint](https://www.npmjs.com/package/typescript-eslint)
 - [GitHub - typescript-eslint/typescript-eslint](https://github.com/typescript-eslint/typescript-eslint)
+
+### Sequelize
+
+- [Sequelize](https://sequelize.org/)
+- [Sequelize - Validations & Constraints](https://sequelize.org/docs/v6/core-concepts/validations-and-constraints/)
 
 ## Runtime Environments
 

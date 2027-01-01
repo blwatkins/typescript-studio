@@ -2,14 +2,19 @@
  * Copyright (c) 2026 Brittni Watkins. All rights reserved.
  */
 
-import { DataTypes, Sequelize } from 'sequelize';
+import { DataTypes, Model, Sequelize } from 'sequelize';
 
+import { AccessConfigurationError } from '@blwatkins/base-dao';
 import { PaletteColor } from '@blwatkins/palette-schemas';
 import { HexColorUtility, NameUtility, StringUtility } from '@blwatkins/utils';
 
 import { PaletteColorDAO } from '../dao';
 
+class PaletteColorModel extends Model {}
+
 export class SequelizePaletteColorDAO extends PaletteColorDAO {
+    static #initialized: boolean = false;
+
     public constructor() {
         super();
     }
@@ -19,8 +24,11 @@ export class SequelizePaletteColorDAO extends PaletteColorDAO {
     }
 
     public static initialize(sequelize: Sequelize): void {
-        const PaletteColorModel = sequelize.define(
-            SequelizePaletteColorDAO.modelName,
+        if (SequelizePaletteColorDAO.#initialized) {
+            return;
+        }
+
+        PaletteColorModel.init(
             {
                 slug: {
                     type: DataTypes.STRING(6),
@@ -42,29 +50,29 @@ export class SequelizePaletteColorDAO extends PaletteColorDAO {
                 }
             },
             {
+                sequelize,
+                modelName: SequelizePaletteColorDAO.modelName,
                 timestamps: true
             }
         );
 
-        console.log(PaletteColorModel);
-    }
-
-    public override getAll(limit: number): PaletteColor[] {
-        console.log(limit);
-        return [];
+        SequelizePaletteColorDAO.#initialized = true;
     }
 
     public override getByHex(hex: string): PaletteColor | undefined {
+        if (!SequelizePaletteColorDAO.#initialized) {
+            throw new AccessConfigurationError('PaletteColorDAO not initialized.');
+        }
+
         console.log(hex);
         return undefined;
     }
 
-    public override getById(id: number): PaletteColor | undefined {
-        console.log(id);
-        return undefined;
-    }
-
     public override getBySlug(slug: string): PaletteColor | undefined {
+        if (!SequelizePaletteColorDAO.#initialized) {
+            throw new AccessConfigurationError('PaletteColorDAO not initialized.');
+        }
+
         console.log(slug);
         return undefined;
     }
