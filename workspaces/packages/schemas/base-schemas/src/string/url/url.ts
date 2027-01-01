@@ -29,7 +29,7 @@ export const urlSchema: TString = FormatRegistry.register('url', (value: string)
 });
 
 /**
- * TypeBox validator for a URL string.
+ * TypeBox validator for a well-formed URL.
  *
  * @see {@link urlSchema}
  */
