@@ -16,6 +16,9 @@ class URLSourceModel extends Model {
     declare title: string | null;
 }
 
+/**
+ * A data access object for {@link URLSource} objects, using Sequelize.
+ */
 export class SequelizeURLSourceDAO extends URLSourceDAO {
     /**
      * Model for {@link URLSource}.
@@ -83,10 +86,13 @@ export class SequelizeURLSourceDAO extends URLSourceDAO {
     }
 
     /**
-     * @override
+     * @see {@link NumberUtility.assertPositiveInteger}
+     * @see {@link URLSourceBuilder.buildFrom}
      *
      * @throws {StringFormatError} When the entry found does not contain a well-formed URL.
      * @throws {StringFormatError} When the entry found does not contain a well-formed title.
+     *
+     * @override
      *
      * @inheritDoc
      */
@@ -98,10 +104,13 @@ export class SequelizeURLSourceDAO extends URLSourceDAO {
     }
 
     /**
-     * @override
+     * @see {@link URLUtility.assertURL}
+     * @see {@link URLSourceBuilder.buildFrom}
      *
      * @throws {StringFormatError} When the entry found does not contain a well-formed URL.
      * @throws {StringFormatError} When the entry found does not contain a well-formed title.
+     *
+     * @override
      *
      * @inheritDoc
      */
