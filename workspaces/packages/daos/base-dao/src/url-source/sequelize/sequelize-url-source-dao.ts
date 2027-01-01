@@ -98,7 +98,14 @@ export class SequelizeURLSourceDAO extends URLSourceDAO {
      */
     public override async getByID(id: number): Promise<URLSource | undefined> {
         NumberUtility.assertPositiveInteger(id);
-        const model: URLSourceModel | null  = await this.#model.findByPk(id);
+        let model: URLSourceModel | null;
+
+        try {
+            model = await this.#model.findByPk(id);
+        } catch (error: unknown) {
+            throw translateError(error);
+        }
+
         if (!model) return undefined;
         return SequelizeURLSourceDAO.#modelToURLSource(model);
     }
@@ -116,11 +123,18 @@ export class SequelizeURLSourceDAO extends URLSourceDAO {
      */
     public override async getByURL(url: string): Promise<URLSource | undefined> {
         URLUtility.assertURL(url);
-        const model: URLSourceModel | null = await this.#model.findOne({
-            where: {
-                url
-            }
-        });
+        let model: URLSourceModel | null;
+
+        try {
+            model = await this.#model.findOne({
+                where: {
+                    url
+                }
+            });
+        } catch (error: unknown) {
+            throw translateError(error);
+        }
+
         if (!model) return undefined;
         return SequelizeURLSourceDAO.#modelToURLSource(model);
     }
