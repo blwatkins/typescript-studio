@@ -19,6 +19,7 @@ export abstract class URLSourceDAO {
      *
      * @throws {SchemaTypeError} When `urlSource` is not a well-formed {@link URLSource}.
      * @throws {DuplicateEntryError} When a {@link URLSource} with the same URL already exists.
+     * @throws {EntryValidationError} When `urlSource` fails the database validation.
      * @throws {DataAccessError} When an error occurs while saving `urlSource`.
      *
      * @public

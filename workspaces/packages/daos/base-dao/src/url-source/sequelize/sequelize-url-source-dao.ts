@@ -245,6 +245,8 @@ export class SequelizeURLSourceDAO extends URLSourceDAO {
     /**
      * Converts `model` to a {@link URLSource}.
      *
+     * @see {@link URLSourceBuilder.buildFrom}
+     *
      * @param {URLSourceModel} model
      *
      * @returns {URLSource}
