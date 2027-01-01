@@ -29,6 +29,14 @@ function getPort(portString: string | undefined): number | undefined {
     return undefined;
 }
 
+function getLogging(loggingString: string | undefined): ((...data: unknown[]) => void) | boolean {
+    if (loggingString !== undefined && loggingString === 'true') {
+        return console.log;
+    }
+
+    return false;
+}
+
 /**
  * Builds the configuration for the {@link Sequelize} instance.
  *
@@ -42,7 +50,8 @@ function buildSequelizeConfiguration(): Options {
     const database: string | undefined = process.env['DB_DATABASE'];
     const portString: string | undefined = process.env['DB_PORT'];
     const port: number | undefined = getPort(portString);
-    const logging: boolean = process.env['DB_LOGGING'] === 'true';
+    const loggingString: string | undefined = process.env['DB_LOGGING'];
+    const logging: ((...data: unknown[]) => void) | boolean = getLogging(loggingString);
 
     return {
         dialect,
