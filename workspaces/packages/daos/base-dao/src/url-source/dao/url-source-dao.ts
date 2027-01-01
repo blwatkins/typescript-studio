@@ -35,6 +35,7 @@ export abstract class URLSourceDAO {
      *
      * @throws {PrimitiveTypeError} When `id` is not a number.
      * @throws {ValueRangeError} When `id` is not in the range of valid IDs.
+     * @throws {DataAccessError} When an error occurs while getting the {@link URLSource}.
      *
      * @public
      * @abstract
@@ -50,6 +51,7 @@ export abstract class URLSourceDAO {
      *
      * @throws {PrimitiveTypeError} When `url` is not a string.
      * @throws {StringFormatError} When `url` is not a well-formed URL.
+     * @throws {DataAccessError} When an error occurs while getting the {@link URLSource}.
      *
      * @public
      * @abstract
