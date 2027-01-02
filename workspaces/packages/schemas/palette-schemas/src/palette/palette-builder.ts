@@ -1,11 +1,11 @@
 /*
- * Copyright (c) 2026 Brittni Watkins. All rights reserved.
+ * Copyright (c) 2026-2027 Brittni Watkins. All rights reserved.
  */
 
-import { URLSourceUtility, URLSource } from '@blwatkins/base-schemas';
+import { URLSource, URLSourceUtility } from '@blwatkins/base-schemas';
 import { ArrayUtility, BooleanUtility, NameUtility } from '@blwatkins/utils';
 
-import { PaletteColorUtility, PaletteColor } from '../palette-color';
+import { PaletteColor, PaletteColorUtility } from '../palette-color';
 
 import { Palette } from './palette';
 import { PaletteUtility } from './palette-utility';
@@ -66,10 +66,11 @@ export class PaletteBuilder {
      * @throws {StringFormatError} When `name` is not a well-formed name.
      * @throws {PrimitiveTypeError} When `colors` is not an array.
      * @throws {LengthRangeError} When `colors` does not contain at least two elements.
-     * @throws {PrimitiveTypeError} When `colors` is not a dense array.
+     * @throws {ArrayFormatError} When `colors` is not a dense array.
      * @throws {SchemaTypeError} When any element of `colors` is not a well-formed {@link PaletteColor}.
      * @throws {PrimitiveTypeError} When `isGradient` is not a boolean.
-     * @throws {PrimitiveTypeError} When `sources` is not a dense array.
+     * @throws {PrimitiveTypeError} When `sources` is not an array.
+     * @throws {ArrayFormatError} When `sources` is not a dense array.
      * @throws {LengthRangeError} When `sources` is an empty array.
      * @throws {SchemaTypeError} When any element of `sources` is not a well-formed {@link URLSource}.
      * @throws {SchemaTypeError} When the built object is not a well-formed {@link Palette}.
@@ -97,13 +98,13 @@ export class PaletteBuilder {
      *
      * @throws {PrimitiveTypeError} When `colors` is not an array.
      * @throws {LengthRangeError} When `colors` does not contain at least two elements.
-     * @throws {PrimitiveTypeError} When `colors` is not a dense array.
+     * @throws {ArrayFormatError} When `colors` is not a dense array.
      * @throws {SchemaTypeError} When any element of `colors` is not a well-formed {@link PaletteColor}.
      *
      * @public
      */
     public setColors(colors: PaletteColor[]): this {
-        ArrayUtility.assertMinLength(colors, 2, 'colors must contain at least two elements.');
+        ArrayUtility.assertMinLength(colors, 2);
         this.#colors = PaletteColorUtility.copyPaletteColors(colors);
         return this;
     }
@@ -122,7 +123,7 @@ export class PaletteBuilder {
      * @public
      */
     public setIsGradient(isGradient: boolean): this {
-        BooleanUtility.assertBoolean(isGradient, 'isGradient must be a boolean.');
+        BooleanUtility.assertBoolean(isGradient);
         this.#isGradient = isGradient;
         return this;
     }
@@ -142,7 +143,7 @@ export class PaletteBuilder {
      * @public
      */
     public setName(name: string): this {
-        NameUtility.assertName(name, 'name must be a well-formed name.');
+        NameUtility.assertName(name);
         this.#name = name;
         return this;
     }
@@ -156,7 +157,8 @@ export class PaletteBuilder {
      *
      * @returns {this}
      *
-     * @throws {PrimitiveTypeError} When `sources` is not a dense array.
+     * @throws {PrimitiveTypeError} When `sources` is not an array.
+     * @throws {ArrayFormatError} When `sources` is not a dense array.
      * @throws {LengthRangeError} When `sources` is an empty array.
      * @throws {SchemaTypeError} When any element of `sources` is not a well-formed {@link URLSource}.
      *

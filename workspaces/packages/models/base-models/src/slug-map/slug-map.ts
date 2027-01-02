@@ -1,14 +1,14 @@
 /*
- * Copyright (c) 2026 Brittni Watkins. All rights reserved.
+ * Copyright (c) 2026-2027 Brittni Watkins. All rights reserved.
  */
 
 import {
     ArrayUtility,
     FunctionUtility,
     SlugUtility,
+    throwError,
     UnsupportedTypeError,
-    ValueRangeError,
-    throwError
+    ValueRangeError
 } from '@blwatkins/utils';
 
 /**
@@ -92,22 +92,23 @@ export abstract class SlugMap<ValueType> extends Map<string, ValueType> {
      * @returns {MType}
      *
      * @throws {PrimitiveTypeError} When `MapType` is not a function.
-     * @throws {PrimitiveTypeError} When `elements` is not a dense array.
+     * @throws {PrimitiveTypeError} When `elements` is not an array.
+     * @throws {ArrayFormatError} When `elements` is not a dense array.
      * @throws {Error} When any element of `elements` is not a well-formed {@link VType}.
      * @throws {ValueRangeError} When two elements of `elements` build the same key.
      *
      * @protected
      */
     protected static build<MType extends SlugMap<VType>, VType>(elements: VType[], MapType: new () => MType): MType {
-        FunctionUtility.assertFunction(MapType, 'MapType must be a function.');
-        ArrayUtility.assertDenseArray(elements, 'elements must be a dense array.');
+        FunctionUtility.assertFunction(MapType);
+        ArrayUtility.assertDenseArray(elements);
         const map: MType = new MapType();
 
         for (const element of elements) {
             const success: boolean = map.add(element);
 
             if (!success) {
-                throwError(ValueRangeError, 'elements must not contain duplicate keys.');
+                throwError(ValueRangeError, 'Expected elements that build unique keys.');
             }
         }
 
@@ -206,7 +207,7 @@ export abstract class SlugMap<ValueType> extends Map<string, ValueType> {
      */
     public override set(input: string, value: ValueType): this {
         if (!this.isAcceptedInput(input)) {
-            throwError(UnsupportedTypeError, 'input must be an accepted input.');
+            throwError(UnsupportedTypeError, 'Expected an accepted input.');
         }
 
         this.assertValue(value);
@@ -216,7 +217,7 @@ export abstract class SlugMap<ValueType> extends Map<string, ValueType> {
         SlugUtility.assertSlug(valueKey);
 
         if (key !== valueKey) {
-            throwError(ValueRangeError, 'input and value must build matching keys.');
+            throwError(ValueRangeError, 'Expected the input and the value to build matching keys.');
         }
 
         return super.set(key, value);

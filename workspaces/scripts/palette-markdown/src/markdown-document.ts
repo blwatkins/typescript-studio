@@ -1,11 +1,11 @@
 /*
- * Copyright (c) 2026 Brittni Watkins. All rights reserved.
+ * Copyright (c) 2026-2027 Brittni Watkins. All rights reserved.
  */
 
 import { writeFileSync } from 'fs';
 import { writeFile } from 'fs/promises';
 
-import { URLSourceUtility, URLSource } from '@blwatkins/base-schemas';
+import { URLSource, URLSourceUtility } from '@blwatkins/base-schemas';
 import { ArrayUtility, SingleLineUtility } from '@blwatkins/utils';
 
 import { LogSettings } from './log-settings';
@@ -126,7 +126,7 @@ export abstract class MarkdownDocument<SourceType, MarkdownType extends Markdown
      */
     public async save(directoryPath: string): Promise<void> {
         const filePath: string = this.buildFilePath(directoryPath);
-        SingleLineUtility.assertSingleLineText(filePath, 'File path must be a well-formed, single-line text string.');
+        SingleLineUtility.assertSingleLineText(filePath);
         const markdown: string = this.toString();
         const logPath: string = LogSettings.getLogPath(filePath);
 
@@ -155,7 +155,7 @@ export abstract class MarkdownDocument<SourceType, MarkdownType extends Markdown
      */
     public saveSync(directoryPath: string): void {
         const filePath: string = this.buildFilePath(directoryPath);
-        SingleLineUtility.assertSingleLineText(filePath, 'File path must be a well-formed, single-line text string.');
+        SingleLineUtility.assertSingleLineText(filePath);
         const markdown: string = this.toString();
         const logPath: string = LogSettings.getLogPath(filePath);
 
@@ -171,6 +171,7 @@ export abstract class MarkdownDocument<SourceType, MarkdownType extends Markdown
     /**
      * Builds YAML for an array of strings.
      *
+     * @see {@link ArrayUtility.isDenseArray}
      * @see {@link SingleLineUtility.assertSingleLineLowercaseText}
      *
      * @param {string[]} elements
@@ -178,6 +179,7 @@ export abstract class MarkdownDocument<SourceType, MarkdownType extends Markdown
      *
      * @returns {string}
      *
+     * @throws {PrimitiveTypeError} When `elements` is not an array.
      * @throws {PrimitiveTypeError} When `name` is not a string.
      * @throws {StringFormatError} When `name` is not a well-formed, single-line, lowercase text string.
      *
@@ -185,7 +187,7 @@ export abstract class MarkdownDocument<SourceType, MarkdownType extends Markdown
      */
     protected static buildArrayYAML(elements: string[], name: string): string {
         if (ArrayUtility.isDenseArray(elements) && ArrayUtility.hasMinLength(elements, 1)) {
-            SingleLineUtility.assertSingleLineLowercaseText(name, 'name must be a well-formed, single-line, lowercase text string.');
+            SingleLineUtility.assertSingleLineLowercaseText(name);
             let yaml: string = `${name}:\n`;
 
             for (const element of elements) {
@@ -206,19 +208,27 @@ export abstract class MarkdownDocument<SourceType, MarkdownType extends Markdown
     /**
      * Builds YAML for an array of {@link URLSource} objects.
      *
+     * @see {@link ArrayUtility.isDenseArray}
+     *
      * @param {URLSource[] | undefined} sources
      *
      * @returns {string}
      *
+     * @throws {PrimitiveTypeError} When `sources` is not an array.
+     *
      * @protected
      */
     protected static buildURLSourcesYAML(sources: URLSource[] | undefined): string {
+        if (sources === undefined) {
+            return '';
+        }
+
         if (ArrayUtility.isDenseArray(sources) && ArrayUtility.hasMinLength(sources, 1)) {
             let yaml: string = 'sources:\n';
 
             for (const source of sources) {
                 try {
-                    URLSourceUtility.assertURLSource(source, 'Every element of sources must be a well-formed URLSource.');
+                    URLSourceUtility.assertURLSource(source);
 
                     if (source.title) {
                         yaml += `  - title: '${MarkdownDocument.formatYAML(source.title)}'\n`;
@@ -254,7 +264,7 @@ export abstract class MarkdownDocument<SourceType, MarkdownType extends Markdown
      * @protected
      */
     protected static formatYAML(input: string): string {
-        SingleLineUtility.assertSingleLineText(input, 'YAML input must be a well-formed, single-line text string.');
+        SingleLineUtility.assertSingleLineText(input);
         return input.replaceAll("'", "''");
     }
 

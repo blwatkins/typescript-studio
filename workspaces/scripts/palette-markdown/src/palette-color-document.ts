@@ -1,16 +1,16 @@
 /*
- * Copyright (c) 2026 Brittni Watkins. All rights reserved.
+ * Copyright (c) 2026-2027 Brittni Watkins. All rights reserved.
  */
 
 import path from 'path';
 
 import { URLSource } from '@blwatkins/base-schemas';
 import { ChromaAdapter } from '@blwatkins/color-utils';
-import { PaletteColorUtility, PaletteColor } from '@blwatkins/palette-schemas';
+import { PaletteColor, PaletteColorUtility } from '@blwatkins/palette-schemas';
 import { NameUtility, SlugUtility } from '@blwatkins/utils';
 
 import { colorNamesCache } from './color-names-cache';
-import { MarkdownDocument, Frontmatter, Markdown } from './markdown-document';
+import { Frontmatter, Markdown, MarkdownDocument } from './markdown-document';
 
 /**
  * Accepted color categories.
@@ -286,7 +286,7 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource, P
      * @public
      */
     public addPalette(name: string): void {
-        NameUtility.assertName(name, 'name must be a well-formed name.');
+        NameUtility.assertName(name);
         this.markdown.frontmatter.palettes.add(name);
     }
 
@@ -305,7 +305,7 @@ export class PaletteColorDocument extends MarkdownDocument<PaletteColorSource, P
      * @private
      */
     static #buildFrontmatter(color: PaletteColor, category: ColorCategory): PaletteColorFrontmatter {
-        PaletteColorUtility.assertPaletteColor(color, 'color must be a well-formed PaletteColor.');
+        PaletteColorUtility.assertPaletteColor(color);
         const contrast: ColorContrastCategory = PaletteColorDocument.#getContrastCategory(color);
         const hex: string = color.hex;
         const luminance: number = Number.parseFloat(ChromaAdapter.luminance(color).toFixed(10));

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2024-2026 Brittni Watkins. All rights reserved.
+ * Copyright (c) 2024-2027 Brittni Watkins. All rights reserved.
  */
 
 import { StaticInstanceError, StringFormatError, throwError } from '../../error';
@@ -328,7 +328,7 @@ export class HexColorUtility {
      * @public
      */
     public static stripAlpha(color: string): string {
-        HexColorUtility.assertHexColor(color, 'color must be a well-formed hex color.');
+        HexColorUtility.assertHexColor(color);
 
         if (HexColorUtility.isHexColorRGB(color)) {
             return color;

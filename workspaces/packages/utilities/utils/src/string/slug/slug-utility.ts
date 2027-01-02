@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 Brittni Watkins. All rights reserved.
+ * Copyright (c) 2026-2027 Brittni Watkins. All rights reserved.
  */
 
 import { StaticInstanceError, StringFormatError, throwError } from '../../error';
@@ -107,7 +107,7 @@ export class SlugUtility {
      * @public
      */
     public static toSlug(input: string): string {
-        SluggableUtility.assertSluggable(input, 'input must be sluggable.');
+        SluggableUtility.assertSluggable(input);
         return input.toLowerCase()
             .normalize('NFD')
             .replaceAll(globalExpressions.spaces, '-')

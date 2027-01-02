@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 Brittni Watkins. All rights reserved.
+ * Copyright (c) 2026-2027 Brittni Watkins. All rights reserved.
  */
 
 import {
@@ -61,13 +61,14 @@ export class URLSourceUtility {
      */
     public static assertURLSource(input: unknown, message?: string): asserts input is URLSource {
         if (!URLSourceUtility.isURLSource(input)) {
-            throwError(SchemaTypeError, 'Expected input to be a well-formed URLSource.', message);
+            throwError(SchemaTypeError, 'Expected a well-formed URLSource.', message);
         }
     }
 
     /**
      * Copies `sources`.
      *
+     * @see {@link ArrayUtility.assertArray}
      * @see {@link ArrayUtility.assertDenseArray}
      * @see {@link ArrayUtility.assertMinLength}
      * @see {@link URLSourceUtility.assertURLSource}
@@ -76,7 +77,8 @@ export class URLSourceUtility {
      *
      * @returns {URLSource[]} A shallow copy of `sources`.
      *
-     * @throws {PrimitiveTypeError} When `sources` is not a dense array.
+     * @throws {PrimitiveTypeError} When `sources` is not an array.
+     * @throws {ArrayFormatError} When `sources` is not a dense array.
      * @throws {LengthRangeError} When `sources` is an empty array.
      * @throws {SchemaTypeError} When any element of `sources` is not a well-formed {@link URLSource}.
      *
@@ -87,6 +89,7 @@ export class URLSourceUtility {
      * Copies `sources`.
      *
      * @see {@link BooleanUtility.assertBoolean}
+     * @see {@link ArrayUtility.assertArray}
      * @see {@link ArrayUtility.assertDenseArray}
      * @see {@link ArrayUtility.assertMinLength}
      * @see {@link URLSourceUtility.assertURLSource}
@@ -98,7 +101,8 @@ export class URLSourceUtility {
      * @returns {URLSource[] | undefined} A shallow copy of `sources`, or `undefined` when `optional` is `true` and `sources` is `undefined`.
      *
      * @throws {PrimitiveTypeError} When `optional` is not a boolean.
-     * @throws {PrimitiveTypeError} When `sources` is not a dense array.
+     * @throws {PrimitiveTypeError} When `sources` is not an array.
+     * @throws {ArrayFormatError} When `sources` is not a dense array.
      * @throws {LengthRangeError} When `sources` is an empty array.
      * @throws {SchemaTypeError} When any element of `sources` is not a well-formed {@link URLSource}.
      *
@@ -106,7 +110,7 @@ export class URLSourceUtility {
      */
     public static copyURLSources(sources: URLSource[] | undefined, optional: boolean): URLSource[] | undefined;
     public static copyURLSources(sources: URLSource[] | undefined, optional: boolean = false): URLSource[] | undefined {
-        BooleanUtility.assertBoolean(optional, 'optional must be a boolean.');
+        BooleanUtility.assertBoolean(optional);
 
         if (!optional || sources !== undefined) {
             URLSourceUtility.#assertURLSources(sources);
@@ -119,6 +123,7 @@ export class URLSourceUtility {
     /**
      * Asserts that `sources` is a dense, non-empty array of well-formed {@link URLSource} objects.
      *
+     * @see {@link ArrayUtility.assertArray}
      * @see {@link ArrayUtility.assertDenseArray}
      * @see {@link ArrayUtility.assertMinLength}
      * @see {@link URLSourceUtility.assertURLSource}
@@ -127,17 +132,19 @@ export class URLSourceUtility {
      *
      * @returns {asserts sources is URLSource[]}
      *
-     * @throws {PrimitiveTypeError} When `sources` is not a dense array.
+     * @throws {PrimitiveTypeError} When `sources` is not an array.
+     * @throws {ArrayFormatError} When `sources` is not a dense array.
      * @throws {LengthRangeError} When `sources` is an empty array.
      * @throws {SchemaTypeError} When any element of `sources` is not a well-formed {@link URLSource}.
      *
      * @private
      */
     static #assertURLSources(sources: URLSource[] | undefined): asserts sources is URLSource[] {
-        ArrayUtility.assertDenseArray(sources, 'sources must be a dense array.');
-        ArrayUtility.assertMinLength(sources, 1, 'sources must contain at least one element.');
+        ArrayUtility.assertArray(sources);
+        ArrayUtility.assertDenseArray(sources);
+        ArrayUtility.assertMinLength(sources, 1);
         sources.forEach((source: URLSource) => {
-            URLSourceUtility.assertURLSource(source, 'Every element of sources must be a well-formed URLSource.');
+            URLSourceUtility.assertURLSource(source);
         });
     }
 }

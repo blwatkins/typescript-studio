@@ -1,9 +1,9 @@
 /*
- * Copyright (c) 2026 Brittni Watkins. All rights reserved.
+ * Copyright (c) 2026-2027 Brittni Watkins. All rights reserved.
  */
 
 import { SlugMap } from '@blwatkins/base-models';
-import { PaletteUtility, Palette } from '@blwatkins/palette-schemas';
+import { Palette, PaletteUtility } from '@blwatkins/palette-schemas';
 import { SluggableUtility, SlugUtility } from '@blwatkins/utils';
 
 /**
@@ -25,7 +25,7 @@ export class PaletteMap extends SlugMap<Palette> {
      * @override
      */
     protected override assertValue(value: unknown): asserts value is Palette {
-        PaletteUtility.assertPalette(value, 'value must be a well-formed Palette.');
+        PaletteUtility.assertPalette(value);
     }
 
     /**
@@ -90,7 +90,8 @@ export class PaletteMap extends SlugMap<Palette> {
      *
      * @returns {PaletteMap}
      *
-     * @throws {PrimitiveTypeError} When `elements` is not a dense array.
+     * @throws {PrimitiveTypeError} When `elements` is not an array.
+     * @throws {ArrayFormatError} When `elements` is not a dense array.
      * @throws {SchemaTypeError} When any element of `elements` is not a well-formed {@link Palette}.
      * @throws {ValueRangeError} When two elements of `elements` build the same key.
      *

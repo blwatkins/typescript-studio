@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 Brittni Watkins. All rights reserved.
+ * Copyright (c) 2026-2027 Brittni Watkins. All rights reserved.
  */
 
 import { HexColorUtility, NameUtility, UnsupportedOperationError } from '@blwatkins/utils';
@@ -63,7 +63,7 @@ export abstract class ColorNamesSource {
      * @async
      */
     public async getName(color: string): Promise<string> {
-        HexColorUtility.assertHexColor(color, 'color must be a well-formed hex color.');
+        HexColorUtility.assertHexColor(color);
         const name: string = await this.getNameFromHex(HexColorUtility.stripAlpha(color));
         NameUtility.assertName(name);
         return name;
@@ -94,7 +94,7 @@ export abstract class ColorNamesSource {
             throw new UnsupportedOperationError();
         }
 
-        HexColorUtility.assertHexColor(color, 'color must be a well-formed hex color.');
+        HexColorUtility.assertHexColor(color);
         const name: string = this.getNameFromHexSync(HexColorUtility.stripAlpha(color));
         NameUtility.assertName(name);
         return name;

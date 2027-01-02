@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 Brittni Watkins. All rights reserved.
+ * Copyright (c) 2026-2027 Brittni Watkins. All rights reserved.
  */
 
 import {
@@ -46,21 +46,21 @@ import {
 } from '@blwatkins/utils';
 
 import {
-    Directory,
     buildDirectory,
+    Directory,
     makeDirectory,
-    populateDirectoryPathMap,
     outputBaseName,
     packagePath,
     paletteColorsBaseName,
     paletteColorsPath,
     paletteDirectory,
     palettePathMap,
-    palettesPath
+    palettesPath,
+    populateDirectoryPathMap
 } from './directories';
 
-import { PaletteColorDocument, ColorCategory } from './palette-color-document';
-import { PaletteDocument, PaletteCategory } from './palette-document';
+import { ColorCategory, PaletteColorDocument } from './palette-color-document';
+import { PaletteCategory, PaletteDocument } from './palette-document';
 
 interface ColorCollection { readonly category: ColorCategory; readonly colors: PaletteColor[]; }
 
