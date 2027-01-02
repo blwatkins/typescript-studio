@@ -56,4 +56,4 @@ This project would not exist without you.
 
 ---
 
-Copyright &copy; 2022-2026 Brittni Watkins. All rights reserved.
+Copyright &copy; 2022-2027 Brittni Watkins. All rights reserved.

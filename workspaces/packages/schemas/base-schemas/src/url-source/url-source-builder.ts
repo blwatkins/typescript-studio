@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 Brittni Watkins. All rights reserved.
+ * Copyright (c) 2026-2027 Brittni Watkins. All rights reserved.
  */
 
 import { TitleUtility } from '@blwatkins/utils';
@@ -67,7 +67,7 @@ export class URLSourceBuilder {
      */
     public setTitle(title: string | undefined): this {
         if (title !== undefined) {
-            TitleUtility.assertTitle(title, 'title must be a well-formed title.');
+            TitleUtility.assertTitle(title);
         }
 
         this.#title = title;
@@ -89,7 +89,7 @@ export class URLSourceBuilder {
      * @public
      */
     public setURL(url: string): this {
-        URLUtility.assertURL(url, 'url must be a well-formed URL.');
+        URLUtility.assertURL(url);
         this.#url = url;
         return this;
     }

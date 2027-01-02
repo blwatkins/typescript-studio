@@ -1,11 +1,10 @@
 /*
- * Copyright (c) 2026 Brittni Watkins. All rights reserved.
+ * Copyright (c) 2026-2027 Brittni Watkins. All rights reserved.
  */
 
 import { BooleanUtility } from '../boolean';
-import { PrimitiveTypeError, StaticInstanceError, ValueRangeError, throwError } from '../error';
+import { PrimitiveTypeError, StaticInstanceError, throwError, ValueRangeError } from '../error';
 
-// TODO - update safe, positive, and integer checks to throw different error
 /**
  * Static properties and methods for validating numbers and number types.
  *
@@ -60,13 +59,18 @@ export class NumberUtility {
     /**
      * Is `input` a finite number?
      *
-     * @param {unknown} input
+     * @see {@link NumberUtility.assertNumber}
      *
-     * @returns {input is number}
+     * @param {number} input
+     *
+     * @returns {boolean}
+     *
+     * @throws {PrimitiveTypeError} When `input` is not a number.
      *
      * @public
      */
-    public static isFinite(input: unknown): input is number {
+    public static isFinite(input: number): boolean {
+        NumberUtility.assertNumber(input);
         return Number.isFinite(input);
     }
 
@@ -75,18 +79,19 @@ export class NumberUtility {
      *
      * @see {@link NumberUtility.isFinite}
      *
-     * @param {unknown} input
+     * @param {number} input
      * @param {string} [message]
      *
-     * @returns {asserts input is number}
+     * @returns {void}
      *
-     * @throws {PrimitiveTypeError} When `input` is not a finite number.
+     * @throws {PrimitiveTypeError} When `input` is not a number.
+     * @throws {ValueRangeError} When `input` is not a finite number.
      *
      * @public
      */
-    public static assertFinite(input: unknown, message?: string): asserts input is number {
+    public static assertFinite(input: number, message?: string): void {
         if (!NumberUtility.isFinite(input)) {
-            throwError(PrimitiveTypeError, 'Expected a finite number.', message);
+            throwError(ValueRangeError, 'Expected a finite number.', message);
         }
     }
 
@@ -97,13 +102,15 @@ export class NumberUtility {
      *
      * @see {@link NumberUtility.isFinite}
      *
-     * @param {unknown} input
+     * @param {number} input
      *
-     * @returns {input is number}
+     * @returns {boolean}
+     *
+     * @throws {PrimitiveTypeError} When `input` is not a number.
      *
      * @public
      */
-    public static isSafe(input: unknown): input is number {
+    public static isSafe(input: number): boolean {
         if (NumberUtility.isFinite(input)) {
             return (input >= Number.MIN_SAFE_INTEGER) && (input <= Number.MAX_SAFE_INTEGER);
         }
@@ -114,83 +121,80 @@ export class NumberUtility {
     /**
      * Asserts that `input` is a number within the safe integer range.
      *
-     * @remarks To be within the safe integer range, a value must be a finite number in the range [{@link Number.MIN_SAFE_INTEGER}, {@link Number.MAX_SAFE_INTEGER}].
-     *
      * @see {@link NumberUtility.isSafe}
      *
-     * @param {unknown} input
+     * @param {number} input
      * @param {string} [message]
      *
-     * @returns {asserts input is number}
+     * @returns {void}
      *
-     * @throws {PrimitiveTypeError} When `input` is not a finite number in the range [{@link Number.MIN_SAFE_INTEGER}, {@link Number.MAX_SAFE_INTEGER}].
+     * @throws {PrimitiveTypeError} When `input` is not a number.
+     * @throws {ValueRangeError} When `input` is not in the range [{@link Number.MIN_SAFE_INTEGER}, {@link Number.MAX_SAFE_INTEGER}].
      *
      * @public
      */
-    public static assertSafe(input: unknown, message?: string): asserts input is number {
+    public static assertSafe(input: number, message?: string): void {
         if (!NumberUtility.isSafe(input)) {
-            throwError(PrimitiveTypeError, 'Expected a finite number in the range [MIN_SAFE_INTEGER, MAX_SAFE_INTEGER].', message);
+            throwError(ValueRangeError, 'Expected a finite number in the range [MIN_SAFE_INTEGER, MAX_SAFE_INTEGER].', message);
         }
     }
 
     /**
      * Is `input` an integer within the safe integer range?
      *
-     * @remarks To be within the safe integer range, a value must be a finite number in the range [{@link Number.MIN_SAFE_INTEGER}, {@link Number.MAX_SAFE_INTEGER}].
-     *
      * @see {@link NumberUtility.isSafe}
      *
-     * @param {unknown} input
+     * @param {number} input
      *
-     * @returns {input is number}
+     * @returns {boolean}
+     *
+     * @throws {PrimitiveTypeError} When `input` is not a number.
      *
      * @public
      */
-    public static isSafeInteger(input: unknown): input is number {
+    public static isSafeInteger(input: number): boolean {
         return NumberUtility.isSafe(input) && Number.isInteger(input);
     }
 
     /**
      * Asserts that `input` is an integer within the safe integer range.
      *
-     * @remarks To be within the safe integer range, a value must be a finite number in the range [{@link Number.MIN_SAFE_INTEGER}, {@link Number.MAX_SAFE_INTEGER}].
-     *
      * @see {@link NumberUtility.isSafeInteger}
      *
-     * @param {unknown} input
+     * @param {number} input
      * @param {string} [message]
      *
-     * @returns {asserts input is number}
+     * @returns {void}
      *
-     * @throws {PrimitiveTypeError} When `input` is not an integer in the range [{@link Number.MIN_SAFE_INTEGER}, {@link Number.MAX_SAFE_INTEGER}].
+     * @throws {PrimitiveTypeError} When `input` is not a number.
+     * @throws {ValueRangeError} When `input` is not an integer in the range [{@link Number.MIN_SAFE_INTEGER}, {@link Number.MAX_SAFE_INTEGER}].
      *
      * @public
      */
-    public static assertSafeInteger(input: unknown, message?: string): asserts input is number {
+    public static assertSafeInteger(input: number, message?: string): void {
         if (!NumberUtility.isSafeInteger(input)) {
-            throwError(PrimitiveTypeError, 'Expected an integer in the range [MIN_SAFE_INTEGER, MAX_SAFE_INTEGER].', message);
+            throwError(ValueRangeError, 'Expected an integer in the range [MIN_SAFE_INTEGER, MAX_SAFE_INTEGER].', message);
         }
     }
 
     /**
      * Is `input` a positive number within the safe integer range?
      *
-     * @remarks To be within the safe integer range, a value must be a finite number in the range [{@link Number.MIN_SAFE_INTEGER}, {@link Number.MAX_SAFE_INTEGER}].
-     *
      * @see {@link BooleanUtility.assertBoolean}
      * @see {@link NumberUtility.isSafe}
      *
-     * @param {unknown} input
+     * @param {number} input
      * @param {boolean} [zeroInclusive] - `true` if zero (0) should return `true`; `false` if zero (0) should return `false`.
      *
-     * @returns {input is number}
+     * @returns {boolean}
      *
      * @throws {PrimitiveTypeError} When `zeroInclusive` is not a boolean.
+     * @throws {PrimitiveTypeError} When `input` is not a number.
      *
      * @public
      */
-    public static isPositive(input: unknown, zeroInclusive: boolean = false): input is number {
-        BooleanUtility.assertBoolean(zeroInclusive, 'zeroInclusive must be a boolean.');
+    public static isPositive(input: number, zeroInclusive: boolean = false): boolean {
+        BooleanUtility.assertBoolean(zeroInclusive);
 
         if (NumberUtility.isSafe(input)) {
             if (zeroInclusive) {
@@ -206,72 +210,69 @@ export class NumberUtility {
     /**
      * Asserts that `input` is a positive number within the safe integer range.
      *
-     * @remarks To be within the safe integer range, a value must be a finite number in the range [{@link Number.MIN_SAFE_INTEGER}, {@link Number.MAX_SAFE_INTEGER}].
-     *
      * @see {@link NumberUtility.isPositive}
      *
-     * @param {unknown} input
+     * @param {number} input
      * @param {boolean} [zeroInclusive] - `true` if zero (0) should return `true`; `false` if zero (0) should return `false`.
      * @param {string} [message]
      *
-     * @returns {asserts input is number}
+     * @returns {void}
      *
      * @throws {PrimitiveTypeError} When `zeroInclusive` is not a boolean.
-     * @throws {PrimitiveTypeError} When `input` is not a positive number less than or equal to {@link Number.MAX_SAFE_INTEGER} or zero when `zeroInclusive` is `true`.
+     * @throws {PrimitiveTypeError} When `input` is not a number.
+     * @throws {ValueRangeError} When `input` is not a positive number less than or equal to {@link Number.MAX_SAFE_INTEGER} or zero when `zeroInclusive` is `true`.
      *
      * @public
      */
-    public static assertPositive(input: unknown, zeroInclusive: boolean = false, message?: string): asserts input is number {
+    public static assertPositive(input: number, zeroInclusive: boolean = false, message?: string): void {
         if (!NumberUtility.isPositive(input, zeroInclusive)) {
             let rangeCharacter: '[' | '(' = '(';
             if (zeroInclusive) rangeCharacter = '[';
-            throwError(PrimitiveTypeError, `Expected a number in the range ${rangeCharacter}0, MAX_SAFE_INTEGER].`, message);
+            throwError(ValueRangeError, `Expected a number in the range ${rangeCharacter}0, MAX_SAFE_INTEGER].`, message);
         }
     }
 
     /**
      * Is `input` a positive integer within the safe integer range?
      *
-     * @remarks To be within the safe integer range, a value must be a finite number in the range [{@link Number.MIN_SAFE_INTEGER}, {@link Number.MAX_SAFE_INTEGER}].
-     *
      * @see {@link NumberUtility.isPositive}
      *
-     * @param {unknown} input
+     * @param {number} input
      * @param {boolean} [zeroInclusive] - `true` if zero (0) should return `true`; `false` if zero (0) should return `false`.
      *
-     * @returns {input is number}
+     * @returns {boolean}
      *
      * @throws {PrimitiveTypeError} When `zeroInclusive` is not a boolean.
+     * @throws {PrimitiveTypeError} When `input` is not a number.
      *
      * @public
      */
-    public static isPositiveInteger(input: unknown, zeroInclusive: boolean = false): input is number {
+    public static isPositiveInteger(input: number, zeroInclusive: boolean = false): boolean {
         return NumberUtility.isPositive(input, zeroInclusive) && Number.isInteger(input);
     }
 
     /**
      * Asserts that `input` is a positive integer within the safe integer range.
      *
-     * @remarks To be within the safe integer range, a value must be a finite number in the range [{@link Number.MIN_SAFE_INTEGER}, {@link Number.MAX_SAFE_INTEGER}].
-     *
      * @see {@link NumberUtility.isPositiveInteger}
      *
-     * @param {unknown} input
+     * @param {number} input
      * @param {boolean} [zeroInclusive] - `true` if zero (0) should return `true`; `false` if zero (0) should return `false`.
      * @param {string} [message]
      *
-     * @returns {asserts input is number}
+     * @returns {void}
      *
      * @throws {PrimitiveTypeError} When `zeroInclusive` is not a boolean.
-     * @throws {PrimitiveTypeError} When `input` is not a positive integer less than or equal to {@link Number.MAX_SAFE_INTEGER} or zero when `zeroInclusive` is `true`.
+     * @throws {PrimitiveTypeError} When `input` is not a number.
+     * @throws {ValueRangeError} When `input` is not a positive integer less than or equal to {@link Number.MAX_SAFE_INTEGER} or zero when `zeroInclusive` is `true`.
      *
      * @public
      */
-    public static assertPositiveInteger(input: unknown, zeroInclusive: boolean = false, message?: string): asserts input is number {
+    public static assertPositiveInteger(input: number, zeroInclusive: boolean = false, message?: string): void {
         if (!NumberUtility.isPositiveInteger(input, zeroInclusive)) {
             let rangeCharacter: '[' | '(' = '(';
             if (zeroInclusive) rangeCharacter = '[';
-            throwError(PrimitiveTypeError, `Expected an integer in the range ${rangeCharacter}0, MAX_SAFE_INTEGER].`, message);
+            throwError(ValueRangeError, `Expected an integer in the range ${rangeCharacter}0, MAX_SAFE_INTEGER].`, message);
         }
     }
 
@@ -285,13 +286,16 @@ export class NumberUtility {
      *
      * @returns {boolean}
      *
-     * @throws {PrimitiveTypeError} When `a` and `b` are not both numbers in the range [{@link Number.MIN_SAFE_INTEGER}, {@link Number.MAX_SAFE_INTEGER}].
+     * @throws {PrimitiveTypeError} When `a` is not a number.
+     * @throws {ValueRangeError} When `a` is not in the range [{@link Number.MIN_SAFE_INTEGER}, {@link Number.MAX_SAFE_INTEGER}].
+     * @throws {PrimitiveTypeError} When `b` is not a number.
+     * @throws {ValueRangeError} When `b` is not in the range [{@link Number.MIN_SAFE_INTEGER}, {@link Number.MAX_SAFE_INTEGER}].
      *
      * @public
      */
     public static isGT(a: number, b: number): boolean {
-        NumberUtility.assertSafe(a, 'a must be in the range [MIN_SAFE_INTEGER, MAX_SAFE_INTEGER].');
-        NumberUtility.assertSafe(b, 'b must be in the range [MIN_SAFE_INTEGER, MAX_SAFE_INTEGER].');
+        NumberUtility.assertSafe(a);
+        NumberUtility.assertSafe(b);
         return a > b;
     }
 
@@ -306,14 +310,17 @@ export class NumberUtility {
      *
      * @returns {void}
      *
-     * @throws {PrimitiveTypeError} When `a` and `b` are not both numbers in the range [{@link Number.MIN_SAFE_INTEGER}, {@link Number.MAX_SAFE_INTEGER}].
+     * @throws {PrimitiveTypeError} When `a` is not a number.
+     * @throws {ValueRangeError} When `a` is not in the range [{@link Number.MIN_SAFE_INTEGER}, {@link Number.MAX_SAFE_INTEGER}].
+     * @throws {PrimitiveTypeError} When `b` is not a number.
+     * @throws {ValueRangeError} When `b` is not in the range [{@link Number.MIN_SAFE_INTEGER}, {@link Number.MAX_SAFE_INTEGER}].
      * @throws {ValueRangeError} When `a` is not greater than `b`.
      *
      * @public
      */
     public static assertGT(a: number, b: number, message?: string): void {
         if (!NumberUtility.isGT(a, b)) {
-            throwError(ValueRangeError, 'Expected a to be greater than b.', message);
+            throwError(ValueRangeError, 'Expected the first number to be greater than the second number.', message);
         }
     }
 
@@ -327,13 +334,16 @@ export class NumberUtility {
      *
      * @returns {boolean}
      *
-     * @throws {PrimitiveTypeError} When `a` and `b` are not both numbers in the range [{@link Number.MIN_SAFE_INTEGER}, {@link Number.MAX_SAFE_INTEGER}].
+     * @throws {PrimitiveTypeError} When `a` is not a number.
+     * @throws {ValueRangeError} When `a` is not in the range [{@link Number.MIN_SAFE_INTEGER}, {@link Number.MAX_SAFE_INTEGER}].
+     * @throws {PrimitiveTypeError} When `b` is not a number.
+     * @throws {ValueRangeError} When `b` is not in the range [{@link Number.MIN_SAFE_INTEGER}, {@link Number.MAX_SAFE_INTEGER}].
      *
      * @public
      */
     public static isGTE(a: number, b: number): boolean {
-        NumberUtility.assertSafe(a, 'a must be in the range [MIN_SAFE_INTEGER, MAX_SAFE_INTEGER].');
-        NumberUtility.assertSafe(b, 'b must be in the range [MIN_SAFE_INTEGER, MAX_SAFE_INTEGER].');
+        NumberUtility.assertSafe(a);
+        NumberUtility.assertSafe(b);
         return a >= b;
     }
 
@@ -348,14 +358,17 @@ export class NumberUtility {
      *
      * @returns {void}
      *
-     * @throws {PrimitiveTypeError} When `a` and `b` are not both numbers in the range [{@link Number.MIN_SAFE_INTEGER}, {@link Number.MAX_SAFE_INTEGER}].
+     * @throws {PrimitiveTypeError} When `a` is not a number.
+     * @throws {ValueRangeError} When `a` is not in the range [{@link Number.MIN_SAFE_INTEGER}, {@link Number.MAX_SAFE_INTEGER}].
+     * @throws {PrimitiveTypeError} When `b` is not a number.
+     * @throws {ValueRangeError} When `b` is not in the range [{@link Number.MIN_SAFE_INTEGER}, {@link Number.MAX_SAFE_INTEGER}].
      * @throws {ValueRangeError} When `a` is not greater than or equal to `b`.
      *
      * @public
      */
     public static assertGTE(a: number, b: number, message?: string): void {
         if (!NumberUtility.isGTE(a, b)) {
-            throwError(ValueRangeError, 'Expected a to be greater than or equal to b.', message);
+            throwError(ValueRangeError, 'Expected the first number to be greater than or equal to the second number.', message);
         }
     }
 
@@ -369,13 +382,16 @@ export class NumberUtility {
      *
      * @returns {boolean}
      *
-     * @throws {PrimitiveTypeError} When `a` and `b` are not both numbers in the range [{@link Number.MIN_SAFE_INTEGER}, {@link Number.MAX_SAFE_INTEGER}].
+     * @throws {PrimitiveTypeError} When `a` is not a number.
+     * @throws {ValueRangeError} When `a` is not in the range [{@link Number.MIN_SAFE_INTEGER}, {@link Number.MAX_SAFE_INTEGER}].
+     * @throws {PrimitiveTypeError} When `b` is not a number.
+     * @throws {ValueRangeError} When `b` is not in the range [{@link Number.MIN_SAFE_INTEGER}, {@link Number.MAX_SAFE_INTEGER}].
      *
      * @public
      */
     public static isLT(a: number, b: number): boolean {
-        NumberUtility.assertSafe(a, 'a must be in the range [MIN_SAFE_INTEGER, MAX_SAFE_INTEGER].');
-        NumberUtility.assertSafe(b, 'b must be in the range [MIN_SAFE_INTEGER, MAX_SAFE_INTEGER].');
+        NumberUtility.assertSafe(a);
+        NumberUtility.assertSafe(b);
         return a < b;
     }
 
@@ -390,14 +406,17 @@ export class NumberUtility {
      *
      * @returns {void}
      *
-     * @throws {PrimitiveTypeError} When `a` and `b` are not both numbers in the range [{@link Number.MIN_SAFE_INTEGER}, {@link Number.MAX_SAFE_INTEGER}].
+     * @throws {PrimitiveTypeError} When `a` is not a number.
+     * @throws {ValueRangeError} When `a` is not in the range [{@link Number.MIN_SAFE_INTEGER}, {@link Number.MAX_SAFE_INTEGER}].
+     * @throws {PrimitiveTypeError} When `b` is not a number.
+     * @throws {ValueRangeError} When `b` is not in the range [{@link Number.MIN_SAFE_INTEGER}, {@link Number.MAX_SAFE_INTEGER}].
      * @throws {ValueRangeError} When `a` is not less than `b`.
      *
      * @public
      */
     public static assertLT(a: number, b: number, message?: string): void {
         if (!NumberUtility.isLT(a, b)) {
-            throwError(ValueRangeError, 'Expected a to be less than b.', message);
+            throwError(ValueRangeError, 'Expected the first number to be less than the second number.', message);
         }
     }
 
@@ -411,13 +430,16 @@ export class NumberUtility {
      *
      * @returns {boolean}
      *
-     * @throws {PrimitiveTypeError} When `a` and `b` are not both numbers in the range [{@link Number.MIN_SAFE_INTEGER}, {@link Number.MAX_SAFE_INTEGER}].
+     * @throws {PrimitiveTypeError} When `a` is not a number.
+     * @throws {ValueRangeError} When `a` is not in the range [{@link Number.MIN_SAFE_INTEGER}, {@link Number.MAX_SAFE_INTEGER}].
+     * @throws {PrimitiveTypeError} When `b` is not a number.
+     * @throws {ValueRangeError} When `b` is not in the range [{@link Number.MIN_SAFE_INTEGER}, {@link Number.MAX_SAFE_INTEGER}].
      *
      * @public
      */
     public static isLTE(a: number, b: number): boolean {
-        NumberUtility.assertSafe(a, 'a must be in the range [MIN_SAFE_INTEGER, MAX_SAFE_INTEGER].');
-        NumberUtility.assertSafe(b, 'b must be in the range [MIN_SAFE_INTEGER, MAX_SAFE_INTEGER].');
+        NumberUtility.assertSafe(a);
+        NumberUtility.assertSafe(b);
         return a <= b;
     }
 
@@ -432,14 +454,17 @@ export class NumberUtility {
      *
      * @returns {void}
      *
-     * @throws {PrimitiveTypeError} When `a` and `b` are not both numbers in the range [{@link Number.MIN_SAFE_INTEGER}, {@link Number.MAX_SAFE_INTEGER}].
+     * @throws {PrimitiveTypeError} When `a` is not a number.
+     * @throws {ValueRangeError} When `a` is not in the range [{@link Number.MIN_SAFE_INTEGER}, {@link Number.MAX_SAFE_INTEGER}].
+     * @throws {PrimitiveTypeError} When `b` is not a number.
+     * @throws {ValueRangeError} When `b` is not in the range [{@link Number.MIN_SAFE_INTEGER}, {@link Number.MAX_SAFE_INTEGER}].
      * @throws {ValueRangeError} When `a` is not less than or equal to `b`.
      *
      * @public
      */
     public static assertLTE(a: number, b: number, message?: string): void {
         if (!NumberUtility.isLTE(a, b)) {
-            throwError(ValueRangeError, 'Expected a to be less than or equal to b.', message);
+            throwError(ValueRangeError, 'Expected the first number to be less than or equal to the second number.', message);
         }
     }
 }

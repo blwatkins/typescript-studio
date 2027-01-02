@@ -1,7 +1,8 @@
 /*
- * Copyright (c) 2026 Brittni Watkins. All rights reserved.
+ * Copyright (c) 2026-2027 Brittni Watkins. All rights reserved.
  */
 
+export * from './array-format-error';
 export * from './index-range-error';
 export * from './instance-type-error';
 export * from './length-range-error';

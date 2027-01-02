@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 Brittni Watkins. All rights reserved.
+ * Copyright (c) 2026-2027 Brittni Watkins. All rights reserved.
  */
 
 import { FunctionUtility } from '../function';
@@ -24,7 +24,7 @@ export type ErrorConstructor = new (message?: string) => Error;
  * @throws {PrimitiveTypeError} When `ErrorType` is not a function.
  */
 export function throwError(ErrorType: ErrorConstructor, defaultMessage?: string, customMessage?: string): never {
-    FunctionUtility.assertFunction(ErrorType, 'ErrorType must be a function.');
+    FunctionUtility.assertFunction(ErrorType);
 
     if (StringUtility.isString(customMessage) && SingleLineUtility.isSingleLineText(customMessage)) {
         throw new ErrorType(customMessage);

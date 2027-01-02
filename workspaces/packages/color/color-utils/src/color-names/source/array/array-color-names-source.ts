@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2024-2026 Brittni Watkins. All rights reserved.
+ * Copyright (c) 2024-2027 Brittni Watkins. All rights reserved.
  */
 
 import nearestColor from 'nearest-color';
@@ -78,7 +78,7 @@ export class ArrayColorNamesSource extends ColorNamesSource {
         super();
 
         if (colorNames !== undefined) {
-            ArrayUtility.assertArray(colorNames, 'colorNames must be an array.');
+            ArrayUtility.assertArray(colorNames);
             const wellFormedColorNames: { name: string; hex: string; }[] = colorNames.flatMap((colorName: { name: string; hex: string; }): { name: string; hex: string; }[] => {
                 if (!ObjectUtility.isObject(colorName)) {
                     console.error('Error loading color names source - color name is not an object.');
@@ -108,7 +108,7 @@ export class ArrayColorNamesSource extends ColorNamesSource {
                 }];
             });
 
-            ArrayUtility.assertMinLength(wellFormedColorNames, 1, 'colorNames must have at least 1 entry with a well-formed name and hex color.');
+            ArrayUtility.assertMinLength(wellFormedColorNames, 1);
             const colors = wellFormedColorNames.reduce((o, { name, hex }) => Object.assign(o, { [name]: hex }), {});
             this.#nearestColor = nearestColor.from(colors);
         }

@@ -24,3 +24,7 @@ _compiled/
 _coverage/
 _dist/
 _doc/
+
+# Environment Variables
+.env
+.env.*
