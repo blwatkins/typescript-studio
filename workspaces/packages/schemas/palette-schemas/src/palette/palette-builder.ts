@@ -66,7 +66,6 @@ export class PaletteBuilder {
      * @throws {StringFormatError} When `name` is not a well-formed name.
      * @throws {PrimitiveTypeError} When `colors` is not an array.
      * @throws {LengthRangeError} When `colors` does not contain at least two elements.
-     * @throws {PrimitiveTypeError} When `colors` is not an array.
      * @throws {ArrayFormatError} When `colors` is not a dense array.
      * @throws {SchemaTypeError} When any element of `colors` is not a well-formed {@link PaletteColor}.
      * @throws {PrimitiveTypeError} When `isGradient` is not a boolean.
@@ -99,7 +98,6 @@ export class PaletteBuilder {
      *
      * @throws {PrimitiveTypeError} When `colors` is not an array.
      * @throws {LengthRangeError} When `colors` does not contain at least two elements.
-     * @throws {PrimitiveTypeError} When `colors` is not an array.
      * @throws {ArrayFormatError} When `colors` is not a dense array.
      * @throws {SchemaTypeError} When any element of `colors` is not a well-formed {@link PaletteColor}.
      *
