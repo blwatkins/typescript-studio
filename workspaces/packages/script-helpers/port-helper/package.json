@@ -1,7 +1,8 @@
 {
   "name": "@blwatkins/port-helper",
+  "license": "MIT",
   "private": true,
-  "description": "Helper methods for handling ports.",
+  "description": "Helper methods for handling port numbers.",
   "type": "module",
   "sideEffects": false,
   "main": "./_dist/index.mjs",
@@ -14,6 +15,7 @@
   },
   "files": [
     "./_dist",
+    "./LICENSE",
     "./README.md"
   ],
   "scripts": {

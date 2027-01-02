@@ -2,8 +2,8 @@
 
 ## About
 
-Helper methods for handling ports.
+Helper methods for handling port numbers.
 
 ---
 
-Copyright &copy; 2026-2027 Brittni Watkins. All rights reserved.
+Copyright &copy; 2026-2027 Brittni Watkins.
