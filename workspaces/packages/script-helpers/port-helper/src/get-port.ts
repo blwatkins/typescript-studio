@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2027 Brittni Watkins. All rights reserved.
+ * Copyright (c) 2026-2027 Brittni Watkins. All rights reserved.
  */
 
 /**
@@ -23,7 +23,7 @@ export const maxPort: 65535 = 65535 as const;
  *
  * @param {unknown} input
  *
- * @returns {boolean}
+ * @returns {input is number}
  */
 function isPortNumber(input: unknown): input is number {
     return typeof input === 'number'
